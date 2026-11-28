@@ -75,6 +75,32 @@
 #an .an-msg{margin:.8rem 0 0;padding-left:1.2rem;font-size:.92rem}
 #an .an-msg li{margin:.25rem 0}
 #an .foot{font-size:.8rem;color:#5b6876;margin-top:.8rem}
+#an .an-z{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px}
+#an .an-z:focus-visible{outline:3px solid rgba(228,87,46,.45);outline-offset:2px}
+#an .an-z:hover svg{box-shadow:0 0 0 2px var(--acc)}
+#an-zoom{position:fixed;inset:0;z-index:1000;background:rgba(16,22,30,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+#an-zoom[hidden]{display:none}
+html.an-lock{overflow:hidden}
+#an-zoom .an-zd{background:#fff;border-radius:16px;width:min(720px,100%);max-height:100%;overflow:auto;padding:12px 14px 14px;font-variant-numeric:tabular-nums}
+#an-zoom .an-zh{display:flex;align-items:center;gap:8px}
+#an-zoom .an-zt{flex:1;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:1.4rem;color:#16202a}
+#an-zoom .an-zt small{font-family:Inter,sans-serif;font-size:.8rem;color:#5b6876}
+#an-zoom button.an-zn,#an-zoom button.an-zx{font:inherit;font-size:1.05rem;width:2.3rem;height:2.3rem;border-radius:99px;border:1px solid #e4572e;background:#fff;color:#e4572e;cursor:pointer}
+#an-zoom button.an-zx{border-color:#c9d0d8;color:#16202a}
+#an-zoom button:disabled{opacity:.3;cursor:default}
+#an-zoom .an-zc{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin:.6rem 0}
+#an-zoom .seg{display:inline-flex;border:1px solid #dde2e8;border-radius:10px;overflow:hidden}
+#an-zoom .seg button{font:inherit;font-size:.85rem;background:#fff;color:#16202a;border:0;padding:.35rem .7rem;cursor:pointer}
+#an-zoom .seg button[aria-pressed="true"]{background:#e4572e;color:#fff}
+#an-zoom label{font-size:.85rem;color:#5b6876;display:flex;gap:.35rem;align-items:center}
+#an-zoom .an-zb svg{width:min(100%,62vh);height:auto;aspect-ratio:1;display:block;margin:auto;border-radius:10px;overflow:hidden}
+#an svg.tg-l,#an svg.tg-s{overflow:hidden}
+#an-zoom .an-zs{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:#5b6876;margin-top:.6rem}
+#an-zoom .an-zs b{color:#16202a}
+#an-zoom .an-zl{list-style:none;padding:0;margin:.7rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.35rem}
+#an-zoom .an-zl li{border:1px solid #dde2e8;border-radius:8px;padding:.2rem .4rem;display:flex;gap:.35rem;align-items:baseline;font-size:.85rem}
+#an-zoom .an-zl li span{color:#5b6876;font-size:.75rem}
+#an-zoom .an-zl li small{color:#5b6876;font-size:.72rem}
 @media print{#an .an-b{display:none}#an .card{break-inside:avoid}}
 </style>
 <meta name="robots" content="noindex">
@@ -100,9 +126,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div class="card"><h2>3. La progression</h2><p class="an-n" style="margin-top:0">Le score de chaque série dans l’ordre du match.</p><div id="an-prog"></div></div>
 <div class="card"><h2>4. La gestion du temps</h2><p class="an-n" style="margin-top:0">Comparez la durée de chaque série : une série tirée beaucoup plus vite ou plus lentement que les autres va souvent avec une baisse de score.</p><div id="an-time"></div></div>
 <p class="foot" id="an-upd"></p>
-<p class="foot">Écart type : dispersion autour de la moyenne (plus il est petit, plus c’est régulier). Point moyen : centre du groupement, à corriger avec le cran de mire s’il reste décalé d’un match à l’autre. Diamètre : la plus grande distance entre deux impacts, centre à centre.</p>
+<p class="foot">Touchez une cible pour l’agrandir : numéros des coups, zoom sur le groupement ou la zone noire, série précédente ou suivante (flèches ← →). Écart type : dispersion autour de la moyenne (plus il est petit, plus c’est régulier). Point moyen : centre du groupement, à corriger avec le cran de mire s’il reste décalé d’un match à l’autre. Diamètre : la plus grande distance entre deux impacts, centre à centre.</p>
 </div>
 </div></section>
+<div id="an-zoom" hidden></div>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/analyse-match.html</p></main>
 
 
@@ -266,6 +293,6 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-cookies
 <script src="js/nav.js?v=20261126handi"></script>
 <script src="js/search.js" data-base=""></script>
 <script src="js/listen.js"></script>
-<script src="js/analyse-match.js?v=20261128b"></script>
+<script src="js/analyse-match.js?v=20261128c"></script>
 </body>
 </html>

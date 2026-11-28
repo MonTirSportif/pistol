@@ -79,7 +79,7 @@ const lowTxt = b => b.low.length ? b.low.map(l => `${l.n}×${l.k}`).join(' · ')
 
 /* ---------- Dessins ---------- */
 function el(n, at, p) { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; }
-function target(P, sh, g, R, small) {
+function target(P, sh, g, R, small, num) {
   const t = P.tg, svg = el('svg', { viewBox: `${-R} ${-R} ${2 * R} ${2 * R}`, role: 'img', class: small ? 'tg-s' : 'tg-l' });
   svg.setAttribute('aria-label', 'Cible avec les impacts, le point moyen et le diamètre du groupement');
   el('rect', { x: -R, y: -R, width: 2 * R, height: 2 * R, fill: '#fbfbf7' }, svg);
@@ -95,7 +95,10 @@ function target(P, sh, g, R, small) {
     const tx = el('text', { x: m, y: 0, 'font-size': Math.min(t.pas * 0.42, u * 11), 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: k >= t.noir ? '#e9ecef' : '#3b4046', 'font-family': 'Arial' }, svg); tx.textContent = k;
   }
   const cr = t.cal / 2;
-  sh.filter(s => s.px != null).forEach(s => el('circle', { cx: s.px, cy: s.py, r: cr, fill: s.x10 ? '#2fd3b8' : '#dfe8f4', stroke: '#1b1f23', 'stroke-width': u * 0.7, opacity: .92 }, svg));
+  sh.filter(s => s.px != null).forEach(s => {
+    el('circle', { cx: s.px, cy: s.py, r: cr, fill: s.x10 ? '#2fd3b8' : '#dfe8f4', stroke: '#1b1f23', 'stroke-width': u * 0.7, opacity: .92 }, svg);
+    if (num && cr / u > 5) el('text', { x: s.px, y: s.py, 'font-size': cr * 1.05, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#16202a', 'font-weight': 700, 'font-family': 'Arial' }, svg).textContent = num(s);
+  });
   if (g) {
     if (g.a && g.b) el('line', { x1: g.a.px, y1: g.a.py, x2: g.b.px, y2: g.b.py, stroke: '#e0601f', 'stroke-width': u * 1.6, 'stroke-dasharray': `${u * 4} ${u * 3}` }, svg);
     const c = u * 9;
@@ -182,7 +185,7 @@ function render() {
     const t = P.tg, ext = Math.max(...shots.filter(s => s.px != null).map(s => Math.hypot(s.px, s.py))) + t.cal;
     const R = Math.min(ring(t, 1) + 2, Math.max(ext * 1.08, ring(t, 9) * 1.15));
     P.R = R;
-    h += `<div class="an-grp"><div class="an-tg">${target(P, shots, gG, R)}<p class="an-leg"><span><i class="x"></i>point moyen</span><span><i class="d"></i>diamètre du groupement</span><span><i class="m"></i>mouche</span></p></div><div>` + tiles([
+    h += `<div class="an-grp"><div class="an-tg"><button type="button" class="an-z" data-zg="top" aria-label="Agrandir la cible du match">${target(P, shots, gG, R)}</button><p class="an-leg"><span><i class="x"></i>point moyen</span><span><i class="d"></i>diamètre du groupement</span><span><i class="m"></i>mouche</span></p></div><div>` + tiles([
       ['Point moyen (barycentre)', `${virg(gG.off, 1)} <small>mm du centre</small>`, dirTxt(gG.mx, gG.my)],
       ['Diamètre du groupement', `${virg(gG.diam, 1)} <small>mm</small>`, `centre à centre · ${virg(gG.diam + t.cal, 1)} mm bord à bord`],
       ['Rayon moyen', `${virg(gG.rm, 1)} <small>mm</small>`, 'distance moyenne au point moyen'],
@@ -192,11 +195,12 @@ function render() {
     h += (P.hit ? '' : tiles(bandTiles(bG))) + '<p class="an-n">Point moyen et diamètre du groupement : disponibles pour un match importé d’une cible SQ (positions des impacts).</p>';
   }
   h += '<h3>Par série</h3>';
-  if (gG) h += `<div class="an-mini">${ser.map(s => { const g = groupStats(s.shots); return `<figure>${target(P, s.shots, g, P.R, true)}<figcaption><b>${s.name}</b> · ${f(s.tot)}${g ? `<br>⌀ ${virg(g.diam, 1)} mm` : ''}</figcaption></figure>`; }).join('')}</div>`;
+  if (gG) h += `<div class="an-mini">${ser.map((s, j) => { const g = groupStats(s.shots); return `<figure><button type="button" class="an-z" data-zg="${j}" aria-label="Agrandir la cible de la série ${s.k + 1}">${target(P, s.shots, g, P.R, true)}</button><figcaption><b>${s.name}</b> · ${f(s.tot)}${g ? `<br>⌀ ${virg(g.diam, 1)} mm` : ''}</figcaption></figure>`; }).join('')}</div>`;
   h += `<div class="an-tw"><table><thead><tr><th>Série</th>${gG ? '<th>Point moyen</th><th>Position</th><th>Diamètre</th><th>Rayon moyen</th>' : ''}${P.hit ? '' : `<th>Mouches</th><th>10</th><th>9</th><th>10 + 9</th><th>Sous 9</th><th>Détail sous 9</th>`}</tr></thead><tbody>` +
     ser.map(s => { const g = groupStats(s.shots), b = bands(s.shots, A);
       return `<tr><td>${s.name}</td>${gG ? (g ? `<td>${virg(g.off, 1)} mm</td><td class="l">${dirTxt(g.mx, g.my)}</td><td>${virg(g.diam, 1)} mm</td><td>${virg(g.rm, 1)} mm</td>` : '<td>–</td><td>–</td><td>–</td><td>–</td>') : ''}${P.hit ? '' : `<td>${b.x}</td><td>${b.n10}</td><td>${b.n9}</td><td class="b">${b.hi}</td><td class="${b.lo ? 'neg' : ''}">${b.lo}</td><td class="l">${lowTxt(b)}</td>`}</tr>`; }).join('') + '</tbody></table></div>';
   $('an-group').innerHTML = h;
+  Z.P = P; Z.ser = ser; Z.f = f; if (Z.on != null) zoomDraw();
 
   /* 3. Progression */
   if (ser.length < 2) $('an-prog').innerHTML = '<p class="an-n">La courbe apparaît à partir de deux séries.</p>';
@@ -253,6 +257,47 @@ function render() {
   }
   $('an-upd').textContent = 'Mis à jour ' + new Date(A.at || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · se met à jour quand vous modifiez la feuille de match.';
 }
+
+/* ---------- Zoom sur une cible ---------- */
+const Z = { on: null, mode: 'groupe', num: true };
+function zoomDraw() {
+  const { P, ser, f } = Z, box = $('an-zoom');
+  if (!P || !P.hasPos) { zoomClose(); return; }
+  const top = Z.on === 'top', idx = top ? -1 : Math.min(+Z.on, ser.length - 1), s = top ? null : ser[idx];
+  const sh = top ? P.shots : s.shots, g = groupStats(sh), b = bands(sh, A), t = P.tg;
+  const far = Math.max(0, ...sh.filter(x => x.px != null).map(x => Math.hypot(x.px, x.py))) + t.cal;
+  const R = Z.mode === 'cible' ? ring(t, 1) + 2 : Z.mode === 'noir' ? ring(t, t.noir) + t.pas * 0.4 : Math.min(ring(t, 1) + 2, Math.max(far * 1.08, t.r10 + t.pas * 1.2));
+  const num = Z.num ? (top ? x => x.i + 1 : x => x.i % P.per + 1) : null;
+  const tot = top ? Math.round(sum(sh.map(x => x.v)) * 10) / 10 : s.tot;
+  const mb = (m, l) => `<button type="button" data-zm="${m}" aria-pressed="${Z.mode === m}">${l}</button>`;
+  box.innerHTML = `<div class="an-zd" role="dialog" aria-modal="true" aria-label="Cible agrandie">
+    <div class="an-zh"><button type="button" class="an-zn" data-zs="-1" aria-label="Cible précédente" ${top ? 'disabled' : ''}>←</button>
+      <div class="an-zt"><b>${top ? 'Match complet' : 'Série ' + (s.k + 1)}</b> · ${f(tot)}${!top && s.ph ? ` <small>${esc(s.ph)}</small>` : ''}</div>
+      <button type="button" class="an-zn" data-zs="1" aria-label="Cible suivante" ${idx >= ser.length - 1 ? 'disabled' : ''}>→</button>
+      <button type="button" class="an-zx" data-zclose aria-label="Fermer">✕</button></div>
+    <div class="an-zc"><div class="seg" role="group" aria-label="Zoom">${mb('groupe', 'Groupement')}${mb('noir', 'Zone noire')}${mb('cible', 'Cible entière')}</div>
+      <label><input type="checkbox" data-znum ${Z.num ? 'checked' : ''}> Numéros des coups</label></div>
+    <div class="an-zb">${target(P, sh, g, R, false, num)}</div>
+    <div class="an-zs">${g ? `<span>Point moyen <b>${virg(g.off, 1)} mm</b> ${dirTxt(g.mx, g.my)}</span><span>Diamètre <b>${virg(g.diam, 1)} mm</b></span><span>Rayon moyen <b>${virg(g.rm, 1)} mm</b></span>` : ''}${P.hit ? '' : `<span>10 + 9 <b>${b.hi}</b> (${b.n10} dix + ${b.n9} neuf)</span><span>Mouches <b>${b.x}</b></span><span>Sous 9 <b>${b.lo}</b> ${b.lo ? lowTxt(b) : ''}</span>`}</div>
+    ${top ? '' : `<ol class="an-zl">${sh.map(x => `<li><span>${x.i % P.per + 1}</span><b>${P.dec ? virg(x.v, 1) : (x.x10 ? '10<sup>✱</sup>' : x.v)}</b>${!P.dec && P.hasPos && x.sd !== x.v ? `<small>${virg(x.sd, 1)}</small>` : ''}</li>`).join('')}</ol>`}
+  </div>`;
+}
+function zoomOpen(g) { Z.on = g; Z.back = document.activeElement; $('an-zoom').hidden = false; document.documentElement.classList.add('an-lock'); zoomDraw(); $('an-zoom').querySelector('.an-zx').focus(); }
+function zoomClose() { if (Z.on == null) return; Z.on = null; $('an-zoom').hidden = true; $('an-zoom').innerHTML = ''; document.documentElement.classList.remove('an-lock'); try { Z.back && Z.back.focus(); } catch (e) {} }
+function zoomStep(d) { if (Z.on == null) return; const n = Z.ser.length; let i = Z.on === 'top' ? -1 : +Z.on; i = Math.max(-1, Math.min(n - 1, i + d)); Z.on = i < 0 ? 'top' : String(i); zoomDraw(); }
+document.addEventListener('click', e => {
+  const z = e.target.closest('.an-z'); if (z) { zoomOpen(z.dataset.zg); return; }
+  const box = $('an-zoom'); if (box.hidden) return;
+  if (e.target === box || e.target.closest('[data-zclose]')) { zoomClose(); return; }
+  const m = e.target.closest('[data-zm]'); if (m) { Z.mode = m.dataset.zm; zoomDraw(); return; }
+  const st = e.target.closest('[data-zs]'); if (st) zoomStep(+st.dataset.zs);
+});
+document.addEventListener('change', e => { if (e.target.matches('[data-znum]')) { Z.num = e.target.checked; zoomDraw(); } });
+document.addEventListener('keydown', e => {
+  if (Z.on == null) return;
+  if (e.key === 'Escape') zoomClose(); else if (e.key === 'ArrowRight') zoomStep(1); else if (e.key === 'ArrowLeft') zoomStep(-1); else return;
+  e.preventDefault();
+});
 
 addEventListener('storage', e => { if (e.key === KEY) load(); });
 $('an-print').addEventListener('click', () => window.print());
