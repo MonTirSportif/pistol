@@ -151,7 +151,9 @@ const NS = "http://www.w3.org/2000/svg";
 const fmt = (v, d = 1) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pad = n => String(n).padStart(2, "0");
 const dateFr = t => t ? `${pad(t.getUTCDate())}.${pad(t.getUTCMonth() + 1)}.${t.getUTCFullYear()} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}` : "";
-let S = null, view = "group", sel = 0;
+let S = null, view = "group", sel = 0, TG = null;
+// Lecteur : P.pos = position dans la trace (en mesures), null = trace complète
+const P = { pos: null, on: false, speed: 1, raf: 0, t0: 0 };
 
 function load(buf) {
   $("ls-err").style.display = "none";
@@ -235,8 +237,10 @@ function select(i, scroll = true) {
       <div><dt>Écart visée moyenne – impact</dt><dd>${fmt(a.dist)} mm</dd></div>
       <div><dt>Trace enregistrée</dt><dd>${fmt(s.n / (s.rate || 100))} s</dd></div>
     </dl>`;
+  if (P.on) P.pos = 0; else P.pos = null;
   drawTarget();
   drawChartSel();
+  updatePlayer();
 }
 
 function drawTarget() {
@@ -276,21 +280,113 @@ function drawTarget() {
     if (x === s) return;
     el("circle", { cx: x.a.ix, cy: x.a.iy, r: t.cal / 2, fill: "#dfe8f4", stroke: "#1b1f23", "stroke-width": u * 0.8, opacity: .9 });
   });
-  // trace
-  const o = Math.min(s.index, s.n - 1), R = s.rate || 100, after = Math.min(s.n - 1, o + Math.round(R * 0.3));
-  const path = (from, to) => { let d = ""; for (let j = Math.max(0, from); j <= to; j++) d += (d ? "L" : "M") + s.x[j].toFixed(2) + " " + s.y[j].toFixed(2); return d; };
-  const line = (d, stroke, w, extra = {}) => el("path", { d, fill: "none", stroke, "stroke-width": u * w, "stroke-linejoin": "round", "stroke-linecap": "round", ...extra });
-  // Couleurs SCATT : vert jusqu'à 1 s avant, jaune de 1 s à 0,2 s, bleu les 0,2 dernières s, rouge après le coup
+  TG = { g: el("g", {}), u };
+  drawTrace();
+}
+
+// Bornes de la trace d'un coup : départ o, mesures par seconde R, fin affichée
+const bounds = s => { const o = Math.min(s.index, s.n - 1), R = s.rate || 100; return { o, R, end: Math.max(1, Math.min(s.n - 1, o + Math.round(R * 0.3))) }; };
+const curIdx = () => { const { end } = bounds(S.shots[sel]); return P.pos == null ? end : Math.min(end, Math.floor(P.pos)); };
+// Couleurs SCATT : vert jusqu'à 1 s avant, jaune de 1 s à 0,2 s, bleu les 0,2 dernières s, rouge après le coup
+const phase = (j, o, R) => j > o ? "#d63a2f" : j > o - Math.round(R * 0.2) ? "#2f6fd6" : j > o - R ? "#e3b60b" : "#2e9e44";
+
+function drawTrace() {
+  if (!TG) return;
+  const { g, u } = TG, s = S.shots[sel], a = s.a, t = S.t, { o, R, end } = bounds(s), k = curIdx();
+  g.replaceChildren();
+  const el = (n, at) => { const e = document.createElementNS(NS, n); for (const q in at) e.setAttribute(q, at[q]); g.appendChild(e); return e; };
+  const path = (from, to) => { to = Math.min(to, k, end); let d = ""; for (let j = Math.max(0, from); j <= to; j++) d += (d ? "L" : "M") + s.x[j].toFixed(2) + " " + s.y[j].toFixed(2); return d; };
+  const line = (d, stroke, w, extra = {}) => { if (d.length > 1 && d.includes("L")) el("path", { d, fill: "none", stroke, "stroke-width": u * w, "stroke-linejoin": "round", "stroke-linecap": "round", ...extra }); };
   const b = Math.round(R * 0.2);
   line(path(0, o - R), "#2e9e44", 1.3, { opacity: .8 });
   line(path(o - R, o - b), "#e3b60b", 2.2);
   line(path(o - b, o), "#2f6fd6", 2.6);
-  line(path(o, after), "#d63a2f", 1.8);
-  // visée moyenne
-  const c = u * 7;
-  el("path", { d: `M${a.mx - c} ${a.my}H${a.mx + c}M${a.mx} ${a.my - c}V${a.my + c}`, stroke: "#e3b60b", "stroke-width": u * 2.2 });
-  // impact sélectionné
-  el("circle", { cx: a.ix, cy: a.iy, r: t.cal / 2, fill: "rgba(224,96,31,.45)", stroke: "#e0601f", "stroke-width": u * 2.2 });
+  line(path(o, end), "#d63a2f", 1.8);
+  if (k >= o) {
+    // visée moyenne
+    const c = u * 7;
+    el("path", { d: `M${a.mx - c} ${a.my}H${a.mx + c}M${a.mx} ${a.my - c}V${a.my + c}`, stroke: "#e3b60b", "stroke-width": u * 2.2 });
+    // impact sélectionné
+    el("circle", { cx: a.ix, cy: a.iy, r: t.cal / 2, fill: "rgba(224,96,31,.45)", stroke: "#e0601f", "stroke-width": u * 2.2 });
+  }
+  if (P.pos != null && k < end) el("circle", { cx: s.x[k], cy: s.y[k], r: u * 6, fill: phase(k, o, R), stroke: "#fff", "stroke-width": u * 1.8 });
+}
+
+// Courbe : distance du point de visée au centre en fonction du temps
+const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+function drawCurve() {
+  const svg = $("ls-curve"), W = svg.clientWidth || 600, H = 120, pl = 34, pr = 8, pt = 8, pb = 18;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.replaceChildren();
+  const s = S.shots[sel], t = S.t, { o, R, end } = bounds(s), k = curIdx();
+  const dist = j => Math.hypot(s.x[j], s.y[j]);
+  let ym = 0; for (let j = Math.max(0, o - 2 * R); j <= end; j++) ym = Math.max(ym, dist(j));
+  ym = Math.max(ym * 1.1, t.r10 + t.w);
+  const X = j => pl + j / end * (W - pl - pr), Y = v => pt + (1 - Math.min(v, ym) / ym) * (H - pt - pb);
+  const el = (n, at) => { const e = document.createElementNS(NS, n); for (const q in at) e.setAttribute(q, at[q]); svg.appendChild(e); return e; };
+  const ys = nice(ym / 3);
+  for (let v = 0; v <= ym; v += ys) {
+    el("line", { x1: pl, x2: W - pr, y1: Y(v), y2: Y(v), stroke: "var(--line)" });
+    el("text", { x: pl - 5, y: Y(v), "text-anchor": "end", "dominant-baseline": "central", "font-size": 10, fill: "var(--muted)" }).textContent = fmt(v, v < 1 && v > 0 ? 1 : 0);
+  }
+  const e10 = t.r10 + t.cal / 2;
+  if (e10 < ym) {
+    el("line", { x1: pl, x2: W - pr, y1: Y(e10), y2: Y(e10), stroke: "#e0601f", "stroke-dasharray": "4 3", opacity: .8 });
+    el("text", { x: pl + 4, y: Y(e10) - 4, "text-anchor": "start", "font-size": 10, fill: "#e0601f" }).textContent = "bord du 10";
+  }
+  // graduations en secondes par rapport au départ du coup
+  const span = end / R, xs = [1, 2, 5, 10, 20, 30, 60].find(v => span / v <= 8) || 60;
+  for (let sec = -Math.floor(o / R / xs) * xs; o + sec * R <= end; sec += xs) {
+    const x = X(o + sec * R);
+    if (x < pl - 1) continue;
+    el("text", { x, y: H - 4, "text-anchor": "middle", "font-size": 10, fill: "var(--muted)" }).textContent = sec === 0 ? "coup" : (sec > 0 ? "+" : "−") + Math.abs(sec) + " s";
+  }
+  el("line", { x1: X(o), x2: X(o), y1: pt, y2: H - pb, stroke: "#3b4046", "stroke-dasharray": "2 3" });
+  // tracé par phases, jusqu'à la position du lecteur (1 point par pixel au plus)
+  const step = Math.max(1, Math.floor(end / (W - pl - pr)));
+  let d = "", col = null;
+  const flush = () => { if (d.includes("L")) el("path", { d, fill: "none", stroke: col, "stroke-width": 1.8, "stroke-linejoin": "round" }); };
+  for (let j = 0; j <= k; j += (j + step > k && j < k ? k - j : step)) {
+    const c = phase(j, o, R), pt2 = X(j).toFixed(1) + " " + Y(dist(j)).toFixed(1);
+    if (c !== col) { if (d) { d += "L" + pt2; flush(); } d = "M" + pt2; col = c; } else d += "L" + pt2;
+    if (j === k) break;
+  }
+  flush();
+  if (P.pos != null) {
+    el("line", { x1: X(k), x2: X(k), y1: pt, y2: H - pb, stroke: "var(--acc)", "stroke-width": 1.5 });
+    el("circle", { cx: X(k), cy: Y(dist(k)), r: 3.5, fill: phase(k, o, R), stroke: "#fff", "stroke-width": 1.2 });
+  }
+  svg.onclick = ev => {
+    const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W;
+    P.pos = Math.max(0, Math.min(end, Math.round((x - pl) / (W - pl - pr) * end)));
+    refresh();
+  };
+}
+
+// ---------- Lecteur ----------
+function updatePlayer() {
+  if (!S) return;
+  const s = S.shots[sel], { o, R, end } = bounds(s), k = curIdx(), rel = (k - o) / R;
+  const sk = $("ls-seek"); sk.max = end; sk.value = k;
+  $("ls-clock").innerHTML = Math.abs(rel) < 0.005 ? "<b>départ du coup</b>" : `<b>${rel > 0 ? "+" : "−"}${fmt(Math.abs(rel), 2)} s</b> ${rel > 0 ? "après" : "avant"} le coup`;
+  const b = $("ls-play"); b.textContent = P.on ? "❚❚" : "▶"; b.setAttribute("aria-label", P.on ? "Mettre en pause" : "Lire la trace");
+  drawCurve();
+}
+function refresh() { drawTrace(); updatePlayer(); }
+function tick(ts) {
+  if (!P.on) return;
+  const { R, end } = bounds(S.shots[sel]);
+  P.pos += Math.min(0.1, (ts - P.t0) / 1000) * R * P.speed; P.t0 = ts;
+  if (P.pos >= end) { P.pos = end; P.on = false; }
+  refresh();
+  if (P.on) P.raf = requestAnimationFrame(tick);
+}
+function togglePlay() {
+  if (!S) return;
+  if (P.on) { P.on = false; cancelAnimationFrame(P.raf); updatePlayer(); return; }
+  const { end } = bounds(S.shots[sel]);
+  if (P.pos == null || P.pos >= end) P.pos = 0;
+  P.on = true; P.t0 = performance.now(); P.raf = requestAnimationFrame(tick);
+  refresh();
 }
 
 function drawChart(M) {
@@ -326,10 +422,18 @@ $("ls-shot").onclick = e => { const b = e.target.closest("[data-step]"); if (b) 
 $("ls-rows").onclick = e => { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.i); };
 $("ls-rows").onkeydown = e => { if (e.key === "Enter") { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.i); } };
 $("ls-showAll").onchange = drawTarget;
+$("ls-play").onclick = togglePlay;
+$("ls-rew").onclick = () => { if (S) { P.pos = 0; refresh(); } };
+$("ls-seek").oninput = e => { if (S) { P.pos = +e.target.value; refresh(); } };
+document.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
+  P.speed = +b.dataset.speed;
+  document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
 const views = { "ls-vGroup": "group", "ls-vShot": "shot", "ls-vFull": "full" };
 Object.keys(views).forEach(id => $(id).onclick = () => { view = views[id]; Object.keys(views).forEach(k => $(k).setAttribute("aria-pressed", k === id)); drawTarget(); });
 document.addEventListener("keydown", e => {
   if (!S || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.key === " " && !/BUTTON|A|TR/.test(e.target.tagName)) { togglePlay(); e.preventDefault(); return; }
   if (e.key === "ArrowRight") { select(sel + 1); e.preventDefault(); }
   if (e.key === "ArrowLeft") { select(sel - 1); e.preventDefault(); }
 });
@@ -339,7 +443,7 @@ addEventListener("dragenter", e => { e.preventDefault(); dragN++; dz().classList
 addEventListener("dragleave", () => { if (--dragN <= 0) { dragN = 0; dz().classList.remove("over"); } });
 addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => { e.preventDefault(); dragN = 0; dz().classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) f.arrayBuffer().then(b => load(new Uint8Array(b))); });
-addEventListener("resize", () => { if (S) { drawChart(S.shots.filter(x => x.counts)); drawChartSel(); } });
+addEventListener("resize", () => { if (S) { drawChart(S.shots.filter(x => x.counts)); drawChartSel(); drawCurve(); } });
 
 
 })();
