@@ -150,6 +150,8 @@ function render() {
     ['Écart type par coup', f2(sdev(vals))],
     ['Meilleur / plus faible coup', `${f(Math.max(...vals))} / ${f(Math.min(...vals))}`],
     !P.hit && ['Nombre de 10', bG.n10, A.mouche || bG.x ? `dont ${bG.x} mouche${bG.x > 1 ? 's' : ''}` : ''],
+    !P.hit && ['Nombre de 9', bG.n9],
+    !P.hit && ['Somme des 10 et des 9', bG.hi, `${bG.n10} dix + ${bG.n9} neuf · ${Math.round(bG.hi / shots.length * 100)} % des coups`],
     ['Temps du match', P.hasT ? dur(tMatch) : '–', P.hasT ? (tTot ? `${dur(tTot)} avec les essais` : 'du 1er au dernier coup') : 'import SQ nécessaire'],
     P.hasT && ['Temps moyen par coup', dur(tMatch / Math.max(1, tAll.length - 1)), 'entre deux coups'],
   ]);
@@ -162,9 +164,9 @@ function render() {
     best && ['Écart meilleure – moins bonne', virg(best.tot - worst.tot, dec ? 1 : 0)],
   ]);
   const serDur = s => { const t = s.shots.map(x => x.t).filter(Boolean); return t.length > 1 ? Math.max(...t) - Math.min(...t) : null; };
-  h += `<div class="an-tw"><table><thead><tr><th>Série</th><th>Score</th><th>Moyenne</th><th>Médiane</th><th>Écart type</th><th>Plus faible</th><th>Meilleur</th><th>Écart à la moy.</th>${P.hasT ? '<th>Durée</th>' : ''}</tr></thead><tbody>` +
-    ser.map(s => { const v = s.shots.map(x => x.v), d = s.full && full.length ? s.tot - mean(tots) : null;
-      return `<tr class="${s === best ? 'best' : s === worst && best !== worst ? 'worst' : ''}"><td>${s.name}${s.ph ? ` <small>${esc(s.ph)}</small>` : ''}${s.full ? '' : ` <small>(${s.shots.length} coups)</small>`}</td><td class="b">${f(s.tot)}</td><td>${f2(mean(v))}</td><td>${virg(median(v), 1)}</td><td>${f2(sdev(v))}</td><td>${f(Math.min(...v))}</td><td>${f(Math.max(...v))}</td><td class="${d == null ? '' : d >= .05 ? 'pos' : d <= -.05 ? 'neg' : ''}">${d == null ? '–' : (d >= 0 ? '+' : '−') + virg(Math.abs(d), 1)}</td>${P.hasT ? `<td>${dur(serDur(s))}</td>` : ''}</tr>`; }).join('') + '</tbody></table></div>';
+  h += `<div class="an-tw"><table><thead><tr><th>Série</th><th>Score</th><th>Moyenne</th><th>Médiane</th><th>Écart type</th><th>Plus faible</th><th>Meilleur</th><th>Écart à la moy.</th>${P.hit ? '' : '<th>10</th><th>9</th><th>10 + 9</th>'}${P.hasT ? '<th>Durée</th>' : ''}</tr></thead><tbody>` +
+    ser.map(s => { const v = s.shots.map(x => x.v), d = s.full && full.length ? s.tot - mean(tots) : null, bs = bands(s.shots, A);
+      return `<tr class="${s === best ? 'best' : s === worst && best !== worst ? 'worst' : ''}"><td>${s.name}${s.ph ? ` <small>${esc(s.ph)}</small>` : ''}${s.full ? '' : ` <small>(${s.shots.length} coups)</small>`}</td><td class="b">${f(s.tot)}</td><td>${f2(mean(v))}</td><td>${virg(median(v), 1)}</td><td>${f2(sdev(v))}</td><td>${f(Math.min(...v))}</td><td>${f(Math.max(...v))}</td><td class="${d == null ? '' : d >= .05 ? 'pos' : d <= -.05 ? 'neg' : ''}">${d == null ? '–' : (d >= 0 ? '+' : '−') + virg(Math.abs(d), 1)}</td>${P.hit ? '' : `<td>${bs.n10}</td><td>${bs.n9}</td><td class="b">${bs.hi}</td>`}${P.hasT ? `<td>${dur(serDur(s))}</td>` : ''}</tr>`; }).join('') + '</tbody></table></div>';
   $('an-score').innerHTML = h;
 
   /* 2. Groupement */
@@ -172,7 +174,7 @@ function render() {
   h = '<h3>Globalement</h3>';
   const bandTiles = b => [
     ['Mouches', A.mouche || b.x || P.hasPos ? b.x : '–', '10 intérieurs'],
-    ['9 et plus', b.hi, `${b.n10} dix · ${b.n9} neuf`],
+    ['10 + 9', b.hi, `${b.n10} dix + ${b.n9} neuf`],
     ['En dessous de 9', b.lo, lowTxt(b)],
   ];
   if (P.hit) h += '<p class="an-n">Épreuve en touché / manqué : pas de zones de points à compter.</p>';
@@ -191,7 +193,7 @@ function render() {
   }
   h += '<h3>Par série</h3>';
   if (gG) h += `<div class="an-mini">${ser.map(s => { const g = groupStats(s.shots); return `<figure>${target(P, s.shots, g, P.R, true)}<figcaption><b>${s.name}</b> · ${f(s.tot)}${g ? `<br>⌀ ${virg(g.diam, 1)} mm` : ''}</figcaption></figure>`; }).join('')}</div>`;
-  h += `<div class="an-tw"><table><thead><tr><th>Série</th>${gG ? '<th>Point moyen</th><th>Position</th><th>Diamètre</th><th>Rayon moyen</th>' : ''}${P.hit ? '' : `<th>Mouches</th><th>10</th><th>9</th><th>9 et plus</th><th>Sous 9</th><th>Détail sous 9</th>`}</tr></thead><tbody>` +
+  h += `<div class="an-tw"><table><thead><tr><th>Série</th>${gG ? '<th>Point moyen</th><th>Position</th><th>Diamètre</th><th>Rayon moyen</th>' : ''}${P.hit ? '' : `<th>Mouches</th><th>10</th><th>9</th><th>10 + 9</th><th>Sous 9</th><th>Détail sous 9</th>`}</tr></thead><tbody>` +
     ser.map(s => { const g = groupStats(s.shots), b = bands(s.shots, A);
       return `<tr><td>${s.name}</td>${gG ? (g ? `<td>${virg(g.off, 1)} mm</td><td class="l">${dirTxt(g.mx, g.my)}</td><td>${virg(g.diam, 1)} mm</td><td>${virg(g.rm, 1)} mm</td>` : '<td>–</td><td>–</td><td>–</td><td>–</td>') : ''}${P.hit ? '' : `<td>${b.x}</td><td>${b.n10}</td><td>${b.n9}</td><td class="b">${b.hi}</td><td class="${b.lo ? 'neg' : ''}">${b.lo}</td><td class="l">${lowTxt(b)}</td>`}</tr>`; }).join('') + '</tbody></table></div>';
   $('an-group').innerHTML = h;
