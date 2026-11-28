@@ -312,14 +312,58 @@ function phaseBox() {
 #ls .phases figcaption{font-size:.74rem;line-height:1.25;color:var(--mut2)}
 #ls .phases figcaption b{display:block;color:#16202a;font-size:.82rem}
 #ls .phases figcaption i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
-#ls .phases-t{margin:.8rem 0 0;font-size:.82rem;color:var(--mut2)}`;
+#ls .phases-t{margin:.8rem 0 0;font-size:.82rem;color:var(--mut2)}
+#ls .phases figure{cursor:zoom-in;border-radius:10px}
+#ls .phases figure:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#ls .phz{position:fixed;inset:0;z-index:1000;background:rgba(15,20,28,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+#ls .phz[hidden]{display:none}
+#ls .phz-box{background:#fff;border-radius:14px;width:min(100%,620px);max-height:100%;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#ls .phz-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#ls .phz-head b{font-size:1.05rem;color:var(--ink)}#ls .phz-head i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#ls .phz-sub{font-size:.85rem;color:var(--mut2)}
+#ls .phz button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;color:var(--ink)}
+#ls .phz svg{width:100%;height:auto;max-height:min(68vh,560px);aspect-ratio:1;display:block;margin:0 auto;border-radius:10px}
+#ls .phz-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--mut2)}
+html.phz-on{overflow:hidden}`;
   document.head.appendChild(st);
   const t = document.createElement("p"); t.className = "phases-t"; t.textContent = "La trace en 4 temps : chaque couleur sur sa cible (zoom propre à chaque phase)";
   box = document.createElement("div"); box.className = "phases"; box.id = "ls-phases";
-  box.innerHTML = PHASES.map((p, i) => `<figure><svg role="img" aria-label="Trace ${p.t.toLowerCase()} : ${p.d}" data-ph="${i}"></svg><figcaption><b><i style="background:${p.c}"></i>${p.t}</b>${p.d}<span class="ph-st"></span></figcaption></figure>`).join("");
+  box.innerHTML = PHASES.map((p, i) => `<figure tabindex="0" role="button" aria-label="Agrandir la trace ${p.t.toLowerCase()}" data-phi="${i}"><svg role="img" aria-label="Trace ${p.t.toLowerCase()} : ${p.d}" data-ph="${i}"></svg><figcaption><b><i style="background:${p.c}"></i>${p.t}</b>${p.d}<span class="ph-st"></span></figcaption></figure>`).join("");
   const leg = document.querySelector("#ls .legend");
   leg.after(t); t.after(box);
+  box.addEventListener("click", e => { const f = e.target.closest("[data-phi]"); if (f) phzOpen(+f.dataset.phi); });
+  box.addEventListener("keydown", e => { if (e.key === "Enter") { const f = e.target.closest("[data-phi]"); if (f) { phzOpen(+f.dataset.phi); e.preventDefault(); } } });
   return box;
+}
+// Agrandissement d'une des cibles de phase (suit la lecture et le changement de coup)
+let PZ = null, PZback = null;
+function phzEl() {
+  let o = $("ls-phz");
+  if (o) return o;
+  o = document.createElement("div"); o.id = "ls-phz"; o.className = "phz"; o.hidden = true;
+  o.innerHTML = `<div class="phz-box" role="dialog" aria-modal="true" aria-labelledby="ls-phz-t"><div class="phz-head"><div><b id="ls-phz-t"></b><div class="phz-sub" id="ls-phz-s"></div></div><button type="button" data-phz="close" aria-label="Fermer">✕</button></div><svg id="ls-phz-svg" role="img"></svg><div class="phz-nav"><button type="button" data-phz="-1" aria-label="Phase précédente">◀</button><span>Lecture ▶ et ← → (coups) restent actifs</span><button type="button" data-phz="1" aria-label="Phase suivante">▶</button></div></div>`;
+  document.getElementById("ls").appendChild(o);
+  o.addEventListener("click", e => {
+    if (e.target === o) return phzClose();
+    const b = e.target.closest("[data-phz]"); if (!b) return;
+    if (b.dataset.phz === "close") return phzClose();
+    PZ = (PZ + (+b.dataset.phz) + PHASES.length) % PHASES.length; drawPhaseZoom();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && PZ != null) phzClose(); });
+  return o;
+}
+function phzOpen(i) { const o = phzEl(); PZ = i; PZback = document.activeElement; o.hidden = false; document.documentElement.classList.add("phz-on"); drawPhaseZoom(); o.querySelector('[data-phz="close"]').focus(); }
+function phzClose() { const o = $("ls-phz"); if (!o) return; o.hidden = true; PZ = null; document.documentElement.classList.remove("phz-on"); if (PZback && PZback.focus) try { PZback.focus(); } catch (e) {} }
+function drawPhaseZoom() {
+  if (PZ == null || !PH) return;
+  const ph = PH[PZ], p = ph.p, svg = $("ls-phz-svg"), V = ph.Vz, u = V / 260;
+  $("ls-phz-t").innerHTML = `<i style="background:${p.c}"></i>${p.t} · ${p.d}`;
+  $("ls-phz-s").innerHTML = (S.shots[sel].counts ? "Coup " + S.shots[sel].label : S.shots[sel].label) + " · " + ph.st;
+  svg.setAttribute("aria-label", `Trace ${p.t.toLowerCase()} agrandie`);
+  svg.setAttribute("viewBox", `${-V} ${-V} ${2 * V} ${2 * V}`); svg.replaceChildren();
+  rings(svg, V, u);
+  const g = document.createElementNS(NS, "g"); svg.appendChild(g);
+  paintPhase(g, u, ph.from, ph.to, p);
 }
 function drawPhaseTargets() {
   const box = phaseBox(), s = S.shots[sel], a = s.a, t = S.t, { o, R, end } = bounds(s), b = Math.round(R * 0.2);
@@ -332,23 +376,27 @@ function drawPhaseTargets() {
     svg.setAttribute("viewBox", `${-V} ${-V} ${2 * V} ${2 * V}`); svg.replaceChildren();
     rings(svg, V, u);
     const g = document.createElementNS(NS, "g"); svg.appendChild(g);
-    const sec = (to - from) / R;
-    svg.closest("figure").querySelector(".ph-st").innerHTML = to > from ? `<br>${fmt(sec, sec < 1 ? 2 : 1)} s · ${fmt(L / sec)} mm/s` : "<br>pas de trace";
-    return { g, u, from, to, p };
+    const sec = (to - from) / R, st = to > from ? `${fmt(sec, sec < 1 ? 2 : 1)} s · ${fmt(L / sec)} mm/s` : "pas de trace";
+    svg.closest("figure").querySelector(".ph-st").innerHTML = "<br>" + st;
+    return { g, u, from, to, p, V, st, Vz: Math.min(V, Math.max(m * 1.2, t.r10 * 1.25, t.cal * 2.5)) };
   });
+  drawPhaseZoom();
 }
 function drawPhaseTraces() {
   if (!PH) return;
   const s = S.shots[sel], a = s.a, t = S.t, { o } = bounds(s), k = curIdx();
-  PH.forEach(({ g, u, from, to, p }) => {
-    g.replaceChildren();
-    const el = at => { const e = document.createElementNS(NS, at.n); delete at.n; for (const q in at) e.setAttribute(q, at[q]); g.appendChild(e); return e; };
-    if (k >= o) el({ n: "circle", cx: a.ix, cy: a.iy, r: t.cal / 2, fill: "rgba(224,96,31,.18)", stroke: "#e0601f", "stroke-width": u * 1.4 });
-    const end = Math.min(to, k); let d = "";
-    for (let j = from; j <= end; j++) d += (d ? "L" : "M") + s.x[j].toFixed(2) + " " + s.y[j].toFixed(2);
-    if (d.includes("L")) el({ n: "path", d, fill: "none", stroke: p.c, "stroke-width": u * p.w, "stroke-linejoin": "round", "stroke-linecap": "round" });
-    if (P.pos != null && k >= from && k <= to) el({ n: "circle", cx: s.x[k], cy: s.y[k], r: u * 5, fill: p.c, stroke: "#fff", "stroke-width": u * 1.5 });
-  });
+  PH.forEach(({ g, u, from, to, p }) => paintPhase(g, u, from, to, p));
+  if (PZ != null) { const g = $("ls-phz-svg")?.querySelector("g"); if (g) { const ph = PH[PZ]; paintPhase(g, ph.Vz / 260, ph.from, ph.to, ph.p); } }
+}
+function paintPhase(g, u, from, to, p) {
+  const s = S.shots[sel], a = s.a, t = S.t, { o } = bounds(s), k = curIdx();
+  g.replaceChildren();
+  const el = at => { const e = document.createElementNS(NS, at.n); delete at.n; for (const q in at) e.setAttribute(q, at[q]); g.appendChild(e); return e; };
+  if (k >= o) el({ n: "circle", cx: a.ix, cy: a.iy, r: t.cal / 2, fill: "rgba(224,96,31,.18)", stroke: "#e0601f", "stroke-width": u * 1.4 });
+  const end = Math.min(to, k); let d = "";
+  for (let j = from; j <= end; j++) d += (d ? "L" : "M") + s.x[j].toFixed(2) + " " + s.y[j].toFixed(2);
+  if (d.includes("L")) el({ n: "path", d, fill: "none", stroke: p.c, "stroke-width": u * p.w, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  if (P.pos != null && k >= from && k <= to) el({ n: "circle", cx: s.x[k], cy: s.y[k], r: u * 5, fill: p.c, stroke: "#fff", "stroke-width": u * 1.5 });
 }
 
 // Bornes de la trace d'un coup : départ o, mesures par seconde R, fin affichée
