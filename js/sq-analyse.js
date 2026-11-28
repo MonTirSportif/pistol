@@ -55,14 +55,70 @@ function cibles(data,dec){
   const ds=d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('fr-FR');
   const maxR=Math.max(...match.map(p=>Math.hypot(p.x,p.y)),rad(t,7))+t.pas*0.6;
   const f=v=>dec?virg(v.toFixed(1)):v;
-  let h=`<section class="sqa-card sqa-top"><div>${target(t,match,Math.min(rad(t,1)+1,Math.max(maxR,rad(t,6))))}</div><div class="sqa-info"><div class="sqa-cn">${esc(data.card||t.lab)}<br>${ds}</div><div class="sqa-big">${f(tot)} – ${nx}<span class="sqa-x">✱</span></div><div class="sqa-sers">${sers.map(v=>`<span>${f(v)}</span>`).join('')}</div><div class="sqa-avg">≈ ${virg(avgAll.toFixed(2))}${sdTxt(match.map(val))} par coup${sers.length>1?` · σ séries ${virg(sdev(sers).toFixed(2))}`:''}</div></div></section><div class="sqa-grid">`;
-  groups.forEach(g=>{
+  const grpR=sh=>Math.max(...sh.map(p=>Math.hypot(p.x,p.y)));
+  const views={top:Math.min(rad(t,1)+1,Math.max(maxR,rad(t,6)))};
+  LAST={t,dec,f,groups:groups.map(g=>({name:g.name,e:!!g.e,shots:g.shots})),top:{name:'Match complet',shots:match,tot,nx,avg:avgAll,sd:sdev(match.map(val))}};
+  let h=`<section class="sqa-card sqa-top"><div><button type="button" class="sqa-zt" data-g="top" aria-label="Agrandir la cible du match">${target(t,match,views.top)}</button></div><div class="sqa-info"><div class="sqa-cn">${esc(data.card||t.lab)}<br>${ds}</div><div class="sqa-big">${f(tot)} – ${nx}<span class="sqa-x">✱</span></div><div class="sqa-sers">${sers.map(v=>`<span>${f(v)}</span>`).join('')}</div><div class="sqa-avg">≈ ${virg(avgAll.toFixed(2))}${sdTxt(match.map(val))} par coup${sers.length>1?` · σ séries ${virg(sdev(sers).toFixed(2))}`:''}</div></div></section><p class="sqa-note sqa-tip">Touchez une cible pour l’agrandir et voir le détail des coups.</p><div class="sqa-mgrid">`;
+  groups.forEach((g,i)=>{
     const st=g.shots.reduce((a,p)=>a+val(p),0),sx=g.shots.filter(p=>p.x10).length,av=g.shots.reduce((a,p)=>a+p.sd,0)/g.shots.length;
-    const vr=Math.max(rad(t,6)+t.pas*0.3,Math.max(...g.shots.map(p=>Math.hypot(p.x,p.y)))+3);
-    h+=`<section class="sqa-card sqa-ser"><div>${target(t,g.shots,Math.min(vr,rad(t,1)+1))}</div><ul class="sqa-lst">${g.shots.map(p=>`<li><span class="n">#${p.o}</span><span>${virg(p.sd.toFixed(1))}</span>${arrow(p.x,p.y)}<span class="st">${p.x10?'✱':''}</span></li>`).join('')}</ul><div class="sqa-sum"><div class="t">${g.name}</div><div class="v">${f(st)}</div><div class="m">${sx?sx+' ✱':''}</div><div class="m">≈ ${virg(av.toFixed(2).replace(/0$/,''))}</div><div class="m">${g.shots.length>1?'σ '+virg(sdev(g.shots.map(val)).toFixed(2)):''}</div></div></section>`;
+    const vr=Math.min(rad(t,1)+1,Math.max(t.r10+t.pas*1.2,grpR(g.shots)+3.5));
+    h+=`<section class="sqa-card sqa-mini"><button type="button" class="sqa-zt" data-g="${i}" aria-label="Agrandir la cible : ${esc(g.name)}">${target(t,g.shots,vr)}</button><div class="sqa-mh"><span class="t">${g.name}</span><span class="v">${f(st)}</span><span class="m">${sx?sx+' ✱ · ':''}≈ ${virg(av.toFixed(2))}${g.shots.length>1?' · σ '+virg(sdev(g.shots.map(val)).toFixed(2)):''}</span></div></section>`;
   });
   return h+'</div><p class="sqa-note">✱ : 10 intérieur (mouche). σ : écart type, la dispersion des points autour de la moyenne (plus il est petit, plus le tir est régulier). Les flèches indiquent la direction de chaque impact par rapport au centre.</p>';
 }
+
+/* ---------- Agrandissement d'une cible (fenêtre par-dessus la page) ---------- */
+let LAST=null,ZG=null,ZM='groupe',ZBack=null;
+function zoomHtml(){
+  if(!LAST)return '';
+  const {t,f,dec}=LAST,g=ZG==='top'?LAST.top:LAST.groups[ZG];if(!g)return '';
+  const sh=g.shots,val=p=>dec?p.sd:iv(p);
+  const R=ZM==='groupe'?Math.min(rad(t,1)+1,Math.max(t.r10+t.pas*0.6,Math.max(...sh.map(p=>Math.hypot(p.x,p.y)))+3.5)):ZM==='noir'?rad(t,t.noirMin)+t.pas*0.4:rad(t,1)+1;
+  const st=sh.reduce((a,p)=>a+val(p),0),sx=sh.filter(p=>p.x10).length,av=sh.reduce((a,p)=>a+p.sd,0)/sh.length;
+  const zb=(z,l)=>`<button type="button" data-zm="${z}" aria-pressed="${ZM===z}">${l}</button>`;
+  const list=ZG==='top'?'':`<ul class="sqz-lst">${sh.map(p=>`<li><span class="n">#${p.o}</span><b>${virg(p.sd.toFixed(1))}</b>${arrow(p.x,p.y)}<span>${p.x10?'✱':''}</span></li>`).join('')}</ul>`;
+  return `<div class="sqz-box" role="dialog" aria-modal="true" aria-label="${esc(g.name)}"><div class="sqz-head"><div><b>${esc(g.name)}</b> · ${f(st)}${sx?' · '+sx+' ✱':''}<div class="sqz-sub">≈ ${virg(av.toFixed(2))} par coup${sh.length>1?' · σ '+virg(sdev(sh.map(val)).toFixed(2)):''}</div></div><button type="button" class="sqz-x" data-zclose aria-label="Fermer">✕</button></div><div class="sqz-t">${target(t,sh,R)}</div><div class="sqz-seg" role="group" aria-label="Zoom">${zb('groupe','Groupement')}${zb('noir','Zone noire')}${zb('cible','Cible entière')}</div>${list}</div>`;
+}
+function zoomOpen(g){ZG=g;ZM='groupe';ZBack=document.activeElement;let o=document.getElementById('sqz');
+  if(!o){o=document.createElement('div');o.id='sqz';o.className='sqz';document.body.appendChild(o);
+    o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-zclose]')){zoomClose();return}const b=e.target.closest('[data-zm]');if(b){ZM=b.dataset.zm;o.innerHTML=zoomHtml();const n=o.querySelector(`[data-zm="${ZM}"]`);if(n)n.focus()}})}
+  o.innerHTML=zoomHtml();o.hidden=false;document.documentElement.classList.add('sqz-on');const x=o.querySelector('.sqz-x');if(x)x.focus()}
+function zoomClose(){const o=document.getElementById('sqz');if(!o||o.hidden)return;o.hidden=true;o.innerHTML='';document.documentElement.classList.remove('sqz-on');if(ZBack&&ZBack.focus)try{ZBack.focus()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.sqa-zt');if(b&&LAST)zoomOpen(b.dataset.g==='top'?'top':+b.dataset.g)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zoomClose()});
+(function(){const st=document.createElement('style');st.textContent=`
+#fm .sqa-zt{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;min-height:0;border-radius:8px}
+#fm .sqa-zt:focus-visible{outline:3px solid #12938a;outline-offset:2px}
+#fm .sqa-zt svg{width:100%;height:auto;display:block}
+#fm .sqa-top{grid-template-columns:minmax(120px,200px) 1fr;gap:.8rem}
+#fm .sqa-top>div:first-child{padding:8px}
+#fm .sqa-top .sqa-zt svg{max-height:200px}
+#fm .sqa-info{min-width:0;padding:.8rem .8rem .8rem 0}
+#fm .sqa-big{font-size:clamp(1.8rem,7vw,3rem)}
+#fm .sqa-tip{margin:0}
+#fm .sqa-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem}
+#fm .sqa-mini{display:flex;flex-direction:column;padding:8px;gap:6px;min-width:0}
+#fm .sqa-mini .sqa-zt{max-width:180px;margin:0 auto}
+#fm .sqa-mh{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2;min-width:0}
+#fm .sqa-mh .t{font-size:.85rem;color:var(--muted)}
+#fm .sqa-mh .v{font-family:var(--display);font-size:1.7rem;font-weight:700}
+#fm .sqa-mh .m{font-size:.78rem;color:var(--muted)}
+@media (max-width:420px){#fm .sqa-top{grid-template-columns:1fr}#fm .sqa-top .sqa-zt{max-width:220px;margin:0 auto}#fm .sqa-info{padding:0 .8rem .8rem;text-align:center}#fm .sqa-sers{justify-content:center}}
+html.sqz-on{overflow:hidden}
+.sqz{position:fixed;inset:0;z-index:1000;background:rgba(15,20,28,.72);display:flex;align-items:center;justify-content:center;padding:12px}
+.sqz[hidden]{display:none}
+.sqz-box{background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:14px;width:min(100%,640px);max-height:100%;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.sqz-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:1.05rem}
+.sqz-sub{font-size:.85rem;color:var(--mut,#6b7684)}
+.sqz-x{border:1px solid var(--line,#d3d9e1);background:none;border-radius:10px;min-width:44px;min-height:44px;font-size:1.1rem;cursor:pointer;color:inherit}
+.sqz-t svg{width:100%;height:auto;max-height:min(70vh,560px);display:block;margin:0 auto;border-radius:8px}
+.sqz-seg{display:flex;border:1px solid var(--line,#d3d9e1);border-radius:10px;overflow:hidden;align-self:center}
+.sqz-seg button{border:0;border-radius:0;background:none;color:inherit;min-height:40px;padding:6px 12px;font-size:.88rem;cursor:pointer}
+.sqz-seg button[aria-pressed="true"]{background:#12938a;color:#fff}
+.sqz-lst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.1rem 1rem;font-variant-numeric:tabular-nums}
+.sqz-lst li{display:grid;grid-template-columns:2.4rem 2.6rem 1rem 1rem;align-items:center;gap:.2rem}
+.sqz-lst .n{color:var(--mut,#6b7684);font-size:.8rem}.sqz-lst svg{width:14px;height:14px}
+`;document.head.appendChild(st)})();
 
 /* ---------- Graphiques ---------- */
 const COL=['#e8577a','#3b8fd9','#f2b440','#b9c0c8','#33b8a8','#8fa3c8','#9b6ad6','#e0803a','#5bbf5b','#d65b9b','#4cc3d9','#a0a0a0'];
