@@ -292,19 +292,21 @@ function rings(svg, V, u) {
   }
 }
 
-// ---------- Les 3 phases de la trace, chacune sur sa propre cible ----------
-// Vert : jusqu'à 1 s avant le coup ; jaune : de 1 s à 0,2 s ; bleu : les 0,2 dernières s (le lâcher).
+// ---------- Les 4 phases de la trace, chacune sur sa propre cible ----------
+// Vert : jusqu'à 1 s avant le coup ; jaune : de 1 s à 0,2 s ; bleu : les 0,2 dernières s (le lâcher) ; rouge : après le coup.
 const PHASES = [
   { c: "#2e9e44", t: "Vert", d: "jusqu’à 1 s avant", w: 1.6, r: (o, R, b) => [0, o - R] },
   { c: "#e3b60b", t: "Jaune", d: "de 1 s à 0,2 s", w: 2.2, r: (o, R, b) => [o - R, o - b] },
-  { c: "#2f6fd6", t: "Bleu", d: "0,2 dernière s (lâcher)", w: 2.6, r: (o, R, b) => [o - b, o] }
+  { c: "#2f6fd6", t: "Bleu", d: "0,2 dernière s (lâcher)", w: 2.6, r: (o, R, b) => [o - b, o] },
+  { c: "#d63a2f", t: "Rouge", d: "après le coup", w: 2.2, r: (o, R, b, end) => [o, end] }
 ];
 let PH = null;
 function phaseBox() {
   let box = $("ls-phases");
   if (box) return box;
   const st = document.createElement("style");
-  st.textContent = `#ls .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+  st.textContent = `#ls .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+@media (max-width:560px){#ls .phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #ls .phases figure{margin:0;display:flex;flex-direction:column;gap:.25rem;min-width:0}
 #ls .phases svg{width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#f4f6f8;border:2px solid transparent}
 #ls .phases figcaption{font-size:.74rem;line-height:1.25;color:var(--mut2)}
@@ -312,7 +314,7 @@ function phaseBox() {
 #ls .phases figcaption i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
 #ls .phases-t{margin:.8rem 0 0;font-size:.82rem;color:var(--mut2)}`;
   document.head.appendChild(st);
-  const t = document.createElement("p"); t.className = "phases-t"; t.textContent = "La trace en 3 temps : chaque couleur sur sa cible (zoom propre à chaque phase)";
+  const t = document.createElement("p"); t.className = "phases-t"; t.textContent = "La trace en 4 temps : chaque couleur sur sa cible (zoom propre à chaque phase)";
   box = document.createElement("div"); box.className = "phases"; box.id = "ls-phases";
   box.innerHTML = PHASES.map((p, i) => `<figure><svg role="img" aria-label="Trace ${p.t.toLowerCase()} : ${p.d}" data-ph="${i}"></svg><figcaption><b><i style="background:${p.c}"></i>${p.t}</b>${p.d}<span class="ph-st"></span></figcaption></figure>`).join("");
   const leg = document.querySelector("#ls .legend");
@@ -320,10 +322,10 @@ function phaseBox() {
   return box;
 }
 function drawPhaseTargets() {
-  const box = phaseBox(), s = S.shots[sel], a = s.a, t = S.t, { o, R } = bounds(s), b = Math.round(R * 0.2);
+  const box = phaseBox(), s = S.shots[sel], a = s.a, t = S.t, { o, R, end } = bounds(s), b = Math.round(R * 0.2);
   const outer = t.r10 + 9 * t.w, ring9 = t.r10 + t.w;
   PH = PHASES.map((p, i) => {
-    const svg = box.querySelector(`svg[data-ph="${i}"]`), [f, e] = p.r(o, R, b), from = Math.max(0, f), to = Math.min(e, s.n - 1);
+    const svg = box.querySelector(`svg[data-ph="${i}"]`), [f, e] = p.r(o, R, b, end), from = Math.max(0, f), to = Math.min(e, s.n - 1);
     let m = Math.hypot(a.ix, a.iy), L = 0;
     for (let j = from; j <= to; j++) { m = Math.max(m, Math.hypot(s.x[j], s.y[j])); if (j > from) L += Math.hypot(s.x[j] - s.x[j - 1], s.y[j] - s.y[j - 1]); }
     const V = Math.min(outer * 1.04, Math.max(m * 1.15, ring9 * 1.1)), u = V / 110;
