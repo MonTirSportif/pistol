@@ -1006,10 +1006,14 @@ async function sqLinkImport(link){
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   await loadBrotli();const b=window.BrotliDecode(u8);
   const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
-  if(b.length<22+16||(b.length-22)%16){flash('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.');return}
+  /* Impacts de 13 octets, suivis de 3 octets de plus quand le bit 0x01 du drapeau est mis.
+     On essaie ce découpage ; s'il ne tombe pas juste, on revient à des impacts fixes de 16 octets. */
+  const offs=[];{let o=22;while(o+13<=b.length){offs.push(o);o+=13+((b[o]&1)?3:0)}
+    if(o!==b.length){offs.length=0;if((b.length-22)%16===0)for(let q=22;q+16<=b.length;q+=16)offs.push(q)}}
+  if(b.length<22+13||!offs.length){flash('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.');return}
   const start=dv.getUint32(6,true)*1000;let t=start;const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};
   const shots=[],all=[];
-  for(let o=22;o+16<=b.length;o+=16){
+  for(const o of offs){
     t+=b[o+1]|(b[o+2]<<8)|(b[o+3]<<16);
     const sight=(b[o]&0x10)!==0,sd=b[o+6]/10;
     all.push({e:sight,s:b[o+5],o:b[o+4],sd:sd,x:s24(o+7)/1000,y:s24(o+10)/1000,ts:t});
