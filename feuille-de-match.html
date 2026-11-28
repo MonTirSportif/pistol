@@ -938,11 +938,14 @@ $('#hist').addEventListener('click',e=>{
   if(x){if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Confirmer';setTimeout(()=>{if(x.isConnected){x.dataset.armed='';x.textContent='Supprimer'}},3000);return}
     H=H.filter(h=>String(h.saved)!==x.dataset.del);store.set('mts-solo-hist',H);renderHist()}
 });
-$('#saveM').addEventListener('click',()=>{
-  if(!M.shots.length){flash('Saisissez au moins un coup avant d’enregistrer.');return}
+function saveMatch(){
   const S=stats(M);const rec={cat:M.cat||'S1',disc:M.disc,date:M.date,name:M.name,place:M.place,goal:M.goal,shots:M.shots.map(s=>({...s})),tot:S.tot,complete:S.complete,saved:M.from||Date.now()};if(M.sqv)rec.sqv=M.sqv;
   const i=H.findIndex(h=>h.saved===rec.saved);if(i>=0)H[i]=rec;else H.push(rec);
-  M.from=rec.saved;M.sample=false;store.set('mts-solo-hist',H);save();render();flash('Match enregistré.');
+  M.from=rec.saved;M.sample=false;store.set('mts-solo-hist',H);save();render();
+}
+$('#saveM').addEventListener('click',()=>{
+  if(!M.shots.length){flash('Saisissez au moins un coup avant d’enregistrer.');return}
+  saveMatch();flash('Match enregistré.');
 });
 let newArmed=false;
 $('#newM').addEventListener('click',()=>{
@@ -978,8 +981,13 @@ function sqApply(shots,card,src,all,start){
       shots:all.map(p=>({e:!!p.e,s:p.e?0:p.s,o:p.o,sd:p.sd,x:p.x,y:p.y,t:p.ts,x10:Math.floor(p.sd+1e-9)===10&&Math.hypot(p.x,p.y)<=xr}))};
     M.sqv=view;save();try{localStorage.setItem('mts-sq-view',JSON.stringify(view))}catch(e){}
     stTab='cibles';sqaRender();}
+  /* Enregistrement automatique dans « Mes matchs ». Si la même séance SQ (même épreuve, même heure de début)
+     est déjà enregistrée, on met à jour ce match au lieu d'en créer un doublon. */
+  const st=M.sqv&&M.sqv.start;const dup=st?H.find(h=>h.disc===M.disc&&h.sqv&&h.sqv.start===st):null;
+  if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.goal)M.goal=dup.goal;syncMeta()}
+  saveMatch();
   const extra=shots.length>N?` (${shots.length-N} coup(s) en trop ignoré(s))`:'';
-  flash(`${list.length} coups importés depuis ${src}${extra}. Vérifiez l’épreuve et les coups, puis touchez « Enregistrer ce match ».`);
+  flash(`${list.length} coups importés depuis ${src}${extra} et ${dup?'mis à jour':'enregistrés'} dans « Mes matchs ». Vérifiez l’épreuve et les coups ; une correction s’enregistre en touchant « Enregistrer ce match ».`);
 }
 function sqImport(text){
   const lines=text.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim());
