@@ -262,6 +262,21 @@ function drawTarget() {
   svg.innerHTML = "";
   const u = V / 300; // ~1 px d'écran
   const el = (n, at, p = svg) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); p.appendChild(e); return e; };
+  rings(svg, V, u);
+  // impacts
+  pts.forEach(x => {
+    if (x === s) return;
+    el("circle", { cx: x.a.ix, cy: x.a.iy, r: t.cal / 2, fill: "#dfe8f4", stroke: "#1b1f23", "stroke-width": u * 0.8, opacity: .9 });
+  });
+  TG = { g: el("g", {}), u };
+  drawPhaseTargets();
+  drawTrace();
+}
+
+// Fond de cible (zones et numéros) dans un SVG de demi-largeur V
+function rings(svg, V, u) {
+  const t = S.t, ring = k => t.r10 + (10 - k) * t.w;
+  const el = (n, at) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
   el("rect", { x: -V, y: -V, width: 2 * V, height: 2 * V, fill: "var(--paper)" });
   el("circle", { r: ring(t.black), fill: "var(--black)" });
   for (let k = 1; k <= 10; k++) {
@@ -275,13 +290,63 @@ function drawTarget() {
       });
     }
   }
-  // impacts
-  pts.forEach(x => {
-    if (x === s) return;
-    el("circle", { cx: x.a.ix, cy: x.a.iy, r: t.cal / 2, fill: "#dfe8f4", stroke: "#1b1f23", "stroke-width": u * 0.8, opacity: .9 });
+}
+
+// ---------- Les 3 phases de la trace, chacune sur sa propre cible ----------
+// Vert : jusqu'à 1 s avant le coup ; jaune : de 1 s à 0,2 s ; bleu : les 0,2 dernières s (le lâcher).
+const PHASES = [
+  { c: "#2e9e44", t: "Vert", d: "jusqu’à 1 s avant", w: 1.6, r: (o, R, b) => [0, o - R] },
+  { c: "#e3b60b", t: "Jaune", d: "de 1 s à 0,2 s", w: 2.2, r: (o, R, b) => [o - R, o - b] },
+  { c: "#2f6fd6", t: "Bleu", d: "0,2 dernière s (lâcher)", w: 2.6, r: (o, R, b) => [o - b, o] }
+];
+let PH = null;
+function phaseBox() {
+  let box = $("ls-phases");
+  if (box) return box;
+  const st = document.createElement("style");
+  st.textContent = `#ls .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+#ls .phases figure{margin:0;display:flex;flex-direction:column;gap:.25rem;min-width:0}
+#ls .phases svg{width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#f4f6f8;border:2px solid transparent}
+#ls .phases figcaption{font-size:.74rem;line-height:1.25;color:var(--mut2)}
+#ls .phases figcaption b{display:block;color:#16202a;font-size:.82rem}
+#ls .phases figcaption i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+#ls .phases-t{margin:.8rem 0 0;font-size:.82rem;color:var(--mut2)}`;
+  document.head.appendChild(st);
+  const t = document.createElement("p"); t.className = "phases-t"; t.textContent = "La trace en 3 temps : chaque couleur sur sa cible (zoom propre à chaque phase)";
+  box = document.createElement("div"); box.className = "phases"; box.id = "ls-phases";
+  box.innerHTML = PHASES.map((p, i) => `<figure><svg role="img" aria-label="Trace ${p.t.toLowerCase()} : ${p.d}" data-ph="${i}"></svg><figcaption><b><i style="background:${p.c}"></i>${p.t}</b>${p.d}<span class="ph-st"></span></figcaption></figure>`).join("");
+  const leg = document.querySelector("#ls .legend");
+  leg.after(t); t.after(box);
+  return box;
+}
+function drawPhaseTargets() {
+  const box = phaseBox(), s = S.shots[sel], a = s.a, t = S.t, { o, R } = bounds(s), b = Math.round(R * 0.2);
+  const outer = t.r10 + 9 * t.w, ring9 = t.r10 + t.w;
+  PH = PHASES.map((p, i) => {
+    const svg = box.querySelector(`svg[data-ph="${i}"]`), [f, e] = p.r(o, R, b), from = Math.max(0, f), to = Math.min(e, s.n - 1);
+    let m = Math.hypot(a.ix, a.iy), L = 0;
+    for (let j = from; j <= to; j++) { m = Math.max(m, Math.hypot(s.x[j], s.y[j])); if (j > from) L += Math.hypot(s.x[j] - s.x[j - 1], s.y[j] - s.y[j - 1]); }
+    const V = Math.min(outer * 1.04, Math.max(m * 1.15, ring9 * 1.1)), u = V / 110;
+    svg.setAttribute("viewBox", `${-V} ${-V} ${2 * V} ${2 * V}`); svg.replaceChildren();
+    rings(svg, V, u);
+    const g = document.createElementNS(NS, "g"); svg.appendChild(g);
+    const sec = (to - from) / R;
+    svg.closest("figure").querySelector(".ph-st").innerHTML = to > from ? `<br>${fmt(sec, sec < 1 ? 2 : 1)} s · ${fmt(L / sec)} mm/s` : "<br>pas de trace";
+    return { g, u, from, to, p };
   });
-  TG = { g: el("g", {}), u };
-  drawTrace();
+}
+function drawPhaseTraces() {
+  if (!PH) return;
+  const s = S.shots[sel], a = s.a, t = S.t, { o } = bounds(s), k = curIdx();
+  PH.forEach(({ g, u, from, to, p }) => {
+    g.replaceChildren();
+    const el = at => { const e = document.createElementNS(NS, at.n); delete at.n; for (const q in at) e.setAttribute(q, at[q]); g.appendChild(e); return e; };
+    if (k >= o) el({ n: "circle", cx: a.ix, cy: a.iy, r: t.cal / 2, fill: "rgba(224,96,31,.18)", stroke: "#e0601f", "stroke-width": u * 1.4 });
+    const end = Math.min(to, k); let d = "";
+    for (let j = from; j <= end; j++) d += (d ? "L" : "M") + s.x[j].toFixed(2) + " " + s.y[j].toFixed(2);
+    if (d.includes("L")) el({ n: "path", d, fill: "none", stroke: p.c, "stroke-width": u * p.w, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    if (P.pos != null && k >= from && k <= to) el({ n: "circle", cx: s.x[k], cy: s.y[k], r: u * 5, fill: p.c, stroke: "#fff", "stroke-width": u * 1.5 });
+  });
 }
 
 // Bornes de la trace d'un coup : départ o, mesures par seconde R, fin affichée
@@ -310,6 +375,7 @@ function drawTrace() {
     el("circle", { cx: a.ix, cy: a.iy, r: t.cal / 2, fill: "rgba(224,96,31,.45)", stroke: "#e0601f", "stroke-width": u * 2.2 });
   }
   if (P.pos != null && k < end) el("circle", { cx: s.x[k], cy: s.y[k], r: u * 6, fill: phase(k, o, R), stroke: "#fff", "stroke-width": u * 1.8 });
+  drawPhaseTraces();
 }
 
 // Courbe : distance du point de visée au centre en fonction du temps
