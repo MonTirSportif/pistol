@@ -1,0 +1,49 @@
+TriggerPressure — programme de la carte
+=======================================
+
+Matériel
+--------
+- Carte Seeed Studio XIAO nRF52840 Sense (la version « Sense » : elle a la centrale inertielle)
+- 5 capteurs de force Interlink : FSR 400 (index, majeur, annulaire, auriculaire), FSR 402 (paume)
+- 5 résistances de 10 kΩ
+- une batterie LiPo 3,7 V (300 à 500 mAh), soudée sur les pastilles BAT+ / BAT− sous la carte
+
+Câblage (pour chaque capteur)
+-----------------------------
+  patte 1 du FSR  -> 3V3
+  patte 2 du FSR  -> entrée analogique
+  résistance 10 kΩ entre l'entrée analogique et GND
+
+  A0 = index (queue de détente)
+  A1 = paume (sous le pouce)
+  A2 = majeur
+  A3 = annulaire
+  A4 = auriculaire
+
+Attention : la queue d'un FSR ne se soude pas (le plastique fond).
+Utilisez des connecteurs à sertir (Amphenol FCI « Clincher ») ou des FSR avec connecteur.
+
+Installer le programme
+----------------------
+1. Installer l'Arduino IDE (gratuit) : https://www.arduino.cc/en/software
+2. Fichier > Préférences > « URL de gestionnaire de cartes supplémentaires » :
+   https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
+3. Outils > Carte > Gestionnaire de cartes : installer « Seeed nRF52 Boards »
+   (et PAS « Seeed nRF52 mbed-enabled Boards »).
+4. Outils > Carte : choisir « Seeed XIAO nRF52840 Sense ».
+5. Croquis > Inclure une bibliothèque > Gérer les bibliothèques :
+   installer « Seeed Arduino LSM6DS3 ».
+6. Ouvrir TriggerPressure/TriggerPressure.ino, brancher la carte en USB-C
+   (câble de données) et cliquer sur « Téléverser ».
+7. Moniteur série à 115200 bauds : la carte écrit « Centrale inertielle OK »
+   puis « TriggerPressure prêt ».
+
+Utiliser
+--------
+Ouvrir https://pistol.montirsportif.com/triggerpressure-direct.html dans Chrome ou Edge
+(ordinateur ou Android ; sur iPhone : application Bluefy), cliquer sur « Connecter le capteur »
+et choisir « TriggerPressure ». Puis : faire le zéro, étalonner chaque capteur avec des poids
+connus, régler le bras, et démarrer une séance.
+
+Si la carte n'est pas reconnue pour le téléversement : appuyer deux fois rapidement sur
+le petit bouton « RST » pour la mettre en mode programmation, puis recommencer.

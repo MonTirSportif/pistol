@@ -25,6 +25,7 @@
 <meta property="og:image:alt" content="Prototype">
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="stylesheet" href="css/site.css?v=20261124b">
+<link rel="stylesheet" href="css/triggerpressure.css?v=20261129">
 <script src="js/routes.js" data-base=""></script>
 
 
@@ -37,52 +38,7 @@
 <style>
 #proto .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 1rem;min-width:0}
 #proto .badge{display:inline-block;background:#8a5f00;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px;margin-bottom:.5rem}
-#tp{font-variant-numeric:tabular-nums}
-#tp h3{margin:0 0 .6rem;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em;color:#5b6876}
-#tp .drop-zone{border:2px dashed var(--line);border-radius:14px;padding:1.6rem 1rem;text-align:center;background:#fafbfc}
-#tp .drop-zone.over{border-color:var(--acc);background:#fff8ec}
-#tp .tp-btn{font:inherit;font-weight:600;padding:.5rem 1rem;border:1px solid var(--acc);border-radius:99px;background:var(--acc);color:#fff;cursor:pointer;display:inline-block}
-#tp .tp-btn.ghost{background:#fff;color:var(--acc)}
-#tp .tp-btn:disabled{opacity:.4;cursor:default}
-#tp .note{font-size:.85rem;color:#5b6876;margin:.5rem 0 0}
-#tp .note.warn{color:#a8650a;font-weight:600}
-#tp .simu{background:#fff4e0;border:1px solid #f0c674;color:#7a4b00;border-radius:12px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.92rem}
-#tp .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
-#tp .chip{border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem;font-size:.82rem;color:#5b6876;background:#f6f7f9}
-#tp .chip b{color:#16202a;font-weight:600}
-#tp .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}
-@media (max-width:900px){#tp .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:460px){#tp .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#tp .tile{border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;background:#f6f7f9}
-#tp .tile .k,#tp .fing .k{font-size:.75rem;color:#5b6876}
-#tp .tile .v{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.7rem;line-height:1.1}
-#tp .tile .v small{font-family:Inter,sans-serif;font-size:.72rem;color:#5b6876;font-weight:400}
-#tp svg{width:100%;display:block;touch-action:manipulation;cursor:crosshair}
-#tp .readout{font-size:.8rem;color:#5b6876;min-height:1.3em;margin-top:.3rem}
-#tp .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.78rem;color:#5b6876;margin:.2rem 0 .5rem;align-items:center}
-#tp .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-#tp .legend i.zone{height:10px;background:rgba(44,111,183,.2)}
-#tp label.check{font-size:.85rem;color:#5b6876;display:inline-flex;gap:.35rem;align-items:center;margin-left:auto}
-#tp table{width:100%;border-collapse:collapse;font-size:.88rem}
-#tp th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#5b6876;border-bottom:1px solid var(--line);padding:.35rem .4rem}
-#tp td{border-bottom:1px solid #eef1f4;padding:.4rem .4rem}
-#tp #tp-rows tr{cursor:pointer}
-#tp #tp-rows tr:hover{background:#f6f7f9}
-#tp #tp-rows tr.on{background:#fff4e0}
-#tp .vb,#tp .eb{display:inline-block;border-radius:99px;padding:.08rem .55rem;font-size:.8rem;font-weight:600;color:#fff;background:var(--v,var(--e));white-space:nowrap}
-#tp .eb{background:transparent;color:var(--e);border:1.5px solid var(--e)}
-#tp .vb.big{font-size:1rem;padding:.2rem .8rem}
-#tp .shot-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.5rem}
-#tp .shot-n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:2.1rem;line-height:1}
-#tp .shot-n small{font-family:Inter,sans-serif;font-weight:400;font-size:.85rem;color:#5b6876;margin-left:.5rem}
-#tp .gh{margin:.9rem 0 .5rem;font-weight:600}
-#tp .fing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
-@media (max-width:620px){#tp .fing{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#tp .fing>div{border:1px solid var(--line);border-radius:10px;padding:.5rem .6rem;background:#f6f7f9;display:flex;flex-direction:column;gap:.2rem;align-items:flex-start}
-#tp .fv{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.5rem;line-height:1.1}
-#tp .fv small{font-family:Inter,sans-serif;font-size:.72rem;color:#5b6876;font-weight:400}
-#tp .scroll{overflow-x:auto}
-#tp details summary{cursor:pointer;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -101,38 +57,14 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div class="card"><span class="badge">En test</span><div class="kicker">Capteurs de détente et de crosse</div><h2 style="margin-top:.2rem">TriggerPressure</h2>
 <p>Ouvrez le fichier Excel de séance exporté par le logiciel TriggerPressure. On y voit, tir par tir, <b>quand l’index commence à appuyer</b> sur la queue de détente par rapport à la <b>montée du bras</b>, et si la <b>prise de la crosse</b> (paume, majeur, annulaire, auriculaire) reste constante avant le coup.</p>
 <p>La bonne technique : commencer à appuyer <b>pendant que le bras monte</b> vers la cible, et non une fois arrivé. La prise, elle, doit rester la même.</p>
+<p><a class="btn" href="triggerpressure-direct.html" style="text-decoration:none;display:inline-block">Brancher le capteur en direct</a> <small style="color:var(--mut)">Bluetooth, ou mode simulation sans capteur</small></p>
 <div id="tp" data-demo="docs/triggerpressure/exemple-seance-simulation.xlsx">
 <div class="drop-zone" id="tp-drop"><p style="margin:0 0 .7rem"><b>Déposez ici le fichier .xlsx de la séance</b>, ou</p>
 <label class="tp-btn">Choisir un fichier<input type="file" id="tp-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
 <button type="button" class="tp-btn ghost" id="tp-demo">Essayer avec un exemple</button>
 <p class="note">Le fichier est lu sur votre appareil : rien n’est envoyé.</p><p class="note" id="tp-msg" aria-live="polite"></p></div>
 
-<div id="tp-out" hidden style="margin-top:1rem">
-<div class="simu" id="tp-simu" hidden><b>Données simulées.</b> Ce fichier vient du simulateur du logiciel : ce ne sont pas les mesures d’un vrai tireur.</div>
-<div class="chips" id="tp-chips"></div>
-<div class="tiles" id="tp-tiles"></div>
-
-<div class="card" style="margin-top:1rem"><h3>La séance</h3>
-<div class="legend"><span><i style="background:#e5473d"></i>Index sur la détente</span><span><i style="background:#1b2430"></i>Angle du bras</span><span><i class="zone"></i>Montée du bras</span><span><i style="background:#e5473d;opacity:.5;height:0;border-top:2px dashed #e5473d"></i>Seuil de départ</span><label class="check"><input type="checkbox" id="tp-crosse" checked> Les 4 doigts de la crosse</label></div>
-<div class="legend" style="margin-top:0"><span><i style="background:#7656d6"></i>Paume</span><span><i style="background:#2c6fb7"></i>Majeur</span><span><i style="background:#12938a"></i>Annulaire</span><span><i style="background:#8a5f00"></i>Auriculaire</span></div>
-<svg id="tp-all" role="img" aria-label="Courbes de la séance : pression de l’index, prise de la crosse et angle du bras"></svg>
-<div class="readout" id="tp-all-r"></div></div>
-
-<div class="card"><h3>Les tirs</h3><div class="scroll"><table><thead><tr><th>Tir</th><th>Départ</th><th>Verdict</th><th>Pression à l’arrivée</th><th>Appui / montée</th><th>Pic</th><th>Prise</th></tr></thead><tbody id="tp-rows"></tbody></table></div>
-<p class="note">« Appui / montée » : début de l’appui moins début de la montée du bras. Négatif, l’appui commence avant le bras ; positif, après. Touchez un tir pour le voir en détail.</p></div>
-
-<div class="card" id="tp-shot"><div class="shot-head"><div class="shot-n" id="tp-shot-n"></div><div id="tp-shot-v"></div><div><button type="button" class="tp-btn ghost" id="tp-prev">← Précédent</button> <button type="button" class="tp-btn ghost" id="tp-next">Suivant →</button></div></div>
-<p id="tp-shot-t" style="margin:0 0 .6rem"></p>
-<svg id="tp-zoom" role="img" aria-label="Détail du tir : pression de l’index et angle du bras"></svg>
-<div class="readout" id="tp-zoom-r"></div>
-<div id="tp-grip"></div></div>
-
-<div class="card"><h3>Comment lire</h3>
-<p>Le verdict dépend de la <b>pression de l’index à l’arrivée du bras sur la cible</b>, en pourcentage du pic du tir (le rond sur le graphique du tir).</p>
-<p id="tp-rule"></p>
-<p class="note">Ces seuils sont des valeurs de départ que l’entraîneur peut ajuster dans le logiciel. Un autre réglage donnerait d’autres verdicts : gardez-les avec les résultats.</p>
-<details style="margin-top:.6rem"><summary>Les réglages utilisés pour ce fichier</summary><div class="scroll" id="tp-params" style="margin-top:.6rem"></div></details></div>
-</div></div></div>
+</div></div>
 <div class="tip"><b>Un avis, une idée, un bug ?</b> Écrivez-nous : <a href="mailto:contact@MonTirSportif.fr?subject=Prototype">contact@MonTirSportif.fr</a></div>
 </section>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/prototype.html</p></main>
@@ -293,7 +225,7 @@ document.getElementById('ck-yes').addEventListener('click',function(){save('yes'
 document.getElementById('ck-no').addEventListener('click',function(){save('no');});
 document.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();b.hidden=false;document.getElementById('ck-no').focus();}});})();</script>
 
-<script src="js/trigger-pressure.js?v=20261129"></script>
+<script src="js/trigger-pressure.js?v=20261129b"></script>
 <script src="js/share.js"></script>
 <script src="js/nav.js?v=20261126handi"></script>
 <script src="js/search.js" data-base=""></script>

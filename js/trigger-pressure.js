@@ -3,6 +3,8 @@
 'use strict';
 var root=document.getElementById('tp');if(!root)return;
 var $=function(id){return document.getElementById(id)};
+if(!$('tp-out'))root.insertAdjacentHTML('beforeend','<div id="tp-out" hidden style="margin-top:1rem"><div class="simu" id="tp-simu" hidden><b>Données simulées.</b> Ce fichier vient du simulateur du logiciel : ce ne sont pas les mesures d’un vrai tireur.</div><div class="chips" id="tp-chips"></div><div class="tiles" id="tp-tiles"></div><div class="card" style="margin-top:1rem"><h3>La séance</h3><div class="legend"><span><i style="background:#e5473d"></i>Index sur la détente</span><span><i style="background:#1b2430"></i>Angle du bras</span><span><i class="zone"></i>Montée du bras</span><span><i style="background:#e5473d;opacity:.5;height:0;border-top:2px dashed #e5473d"></i>Seuil de départ</span><label class="check"><input type="checkbox" id="tp-crosse" checked> Les 4 doigts de la crosse</label></div><div class="legend" style="margin-top:0"><span><i style="background:#7656d6"></i>Paume</span><span><i style="background:#2c6fb7"></i>Majeur</span><span><i style="background:#12938a"></i>Annulaire</span><span><i style="background:#8a5f00"></i>Auriculaire</span></div><svg id="tp-all" role="img" aria-label="Courbes de la séance : pression de l’index, prise de la crosse et angle du bras"></svg><div class="readout" id="tp-all-r"></div></div><div class="card"><h3>Les tirs</h3><div class="scroll"><table><thead><tr><th>Tir</th><th>Départ</th><th>Verdict</th><th>Pression à l’arrivée</th><th>Appui / montée</th><th>Pic</th><th>Prise</th></tr></thead><tbody id="tp-rows"></tbody></table></div><p class="note">« Appui / montée » : début de l’appui moins début de la montée du bras. Négatif, l’appui commence avant le bras ; positif, après. Touchez un tir pour le voir en détail.</p></div><div class="card" id="tp-shot"><div class="shot-head"><div class="shot-n" id="tp-shot-n"></div><div id="tp-shot-v"></div><div><button type="button" class="tp-btn ghost" id="tp-prev">← Précédent</button> <button type="button" class="tp-btn ghost" id="tp-next">Suivant →</button></div></div><p id="tp-shot-t" style="margin:0 0 .6rem"></p><svg id="tp-zoom" role="img" aria-label="Détail du tir : pression de l’index et angle du bras"></svg><div class="readout" id="tp-zoom-r"></div><div id="tp-grip"></div></div><div class="card"><h3>Comment lire</h3><p>Le verdict dépend de la <b>pression de l’index à l’arrivée du bras sur la cible</b>, en pourcentage du pic du tir (le rond sur le graphique du tir).</p><p id="tp-rule"></p><p class="note">Ces seuils sont des valeurs de départ que l’entraîneur peut ajuster dans le logiciel. Un autre réglage donnerait d’autres verdicts : gardez-les avec les résultats.</p><details style="margin-top:.6rem"><summary>Les réglages utilisés pour ce fichier</summary><div class="scroll" id="tp-params" style="margin-top:.6rem"></div></details></div></div>');
+if(!$('tp-msg'))root.insertAdjacentHTML('afterbegin','<p class="note" id="tp-msg" aria-live="polite"></p>');
 var NS='http://www.w3.org/2000/svg';
 
 /* ---------- Lecture d'un .xlsx sans bibliothèque ---------- */
@@ -113,12 +115,12 @@ function load(buf,name){
 }
 function msg(t,warn){var m=$('tp-msg');m.textContent=t||'';m.className='note'+(warn?' warn':'')}
 function openFile(f){if(!f)return;var r=new FileReader();r.onload=function(){load(r.result,f.name)};r.readAsArrayBuffer(f)}
-$('tp-file').addEventListener('change',function(){openFile(this.files[0]);this.value=''});
-var dz=$('tp-drop');
+if($('tp-file'))$('tp-file').addEventListener('change',function(){openFile(this.files[0]);this.value=''});
+var dz=$('tp-drop');if(dz){
 ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('over')})});
 ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('over')})});
-dz.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];openFile(f)});
-$('tp-demo').addEventListener('click',function(){
+dz.addEventListener('drop',function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];openFile(f)});}
+if($('tp-demo'))$('tp-demo').addEventListener('click',function(){
   msg('Chargement de l’exemple…');
   fetch(root.getAttribute('data-demo')).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){load(b,'Exemple (simulation)')}).catch(function(){msg('Impossible de charger l’exemple.',true)});
 });
@@ -262,5 +264,6 @@ function drawShot(){
       if(arr!=null&&pa!=null){el('circle',{cx:X(arr),cy:YP(pa),r:5,fill:'#fff',stroke:vcol(r.code_verdict),'stroke-width':3},g)}
     }});
 }
+window.TPReader={load:load};
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(S){drawAll();drawShot()}},150)});
 })();
