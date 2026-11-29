@@ -64,6 +64,7 @@
     'timer-match.html': ['Timer match', 'outils.html'],
     'ma-progression.html': ['Ma progression', 'outils.html'],
     'mon-plan-de-saison.html': ['Mon plan de saison', 'outils.html'],
+    'prototype.html': ['Prototype', 'outils.html'],
     'infos-pratiques.html': ['Sécurité', 'index.html'],
     'questions-frequentes.html': ['Questions fréquentes', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
