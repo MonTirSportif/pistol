@@ -66,7 +66,7 @@
     'mon-plan-de-saison.html': ['Mon plan de saison', 'outils.html'],
     'prototype.html': ['Prototype', 'outils.html'],
     'triggerpressure-direct.html': ['TriggerPressure en direct', 'prototype.html'],
-    'sequence-de-tir.html': ['Ma séquence', 'prototype.html'],
+    'sequence-de-tir.html': ['Ma séquence', 'outils.html'],
     'infos-pratiques.html': ['Sécurité', 'index.html'],
     'questions-frequentes.html': ['Questions fréquentes', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
