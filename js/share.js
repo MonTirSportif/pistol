@@ -19,13 +19,14 @@
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>',
     mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>',
     sms: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
     copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     device: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>'
   };
   function ico(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
   function badge(txt, col) { return '<b class="share-badge" style="background:' + col + '">' + txt + '</b>'; }
 
-  function build() {
+  function build(withPrint) {
     var url = location.href.split('#')[0];
     if (location.protocol === 'file:') url = 'https://pistol.montirsportif.com/';
     var title = document.title || 'MonTirSportif';
@@ -65,7 +66,13 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copiez ce lien :', url); });
       else prompt('Copiez ce lien :', url);
     });
-    menu.appendChild(cp); menu.appendChild(ok);
+    menu.appendChild(cp);
+    if (withPrint) {
+      var pr = document.createElement('button'); pr.type = 'button'; pr.innerHTML = '<i>' + ico('print') + '</i>Imprimer / PDF';
+      pr.addEventListener('click', function () { close(); setTimeout(function () { window.print(); }, 50); });
+      menu.appendChild(pr);
+    }
+    menu.appendChild(ok);
     function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function (e) {
       e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden));
@@ -78,7 +85,12 @@
 
   function init() {
     var pb = document.querySelector('.print-btn');
-    if (pb) { pb.parentNode.insertBefore(build(), pb.nextSibling); return; }
+    if (pb) {
+      var inShare = pb.hasAttribute('data-in-share');
+      pb.parentNode.insertBefore(build(inShare), pb.nextSibling);
+      if (inShare) { pb.hidden = true; pb.style.display = 'none'; }
+      return;
+    }
     var pills = document.querySelector('.hero .pills');
     if (pills) { var d = document.createElement('div'); d.className = 'share-home'; d.appendChild(build()); pills.parentNode.insertBefore(d, pills); }
   }
