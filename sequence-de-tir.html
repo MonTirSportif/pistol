@@ -91,6 +91,29 @@
 .sq-grid tbody th.st{text-transform:none;letter-spacing:normal;font-size:.85rem;color:inherit}
 .sq-hitem .in{padding:0 .7rem .7rem}
 @media (max-width:600px){.sq-list li{flex-wrap:wrap;row-gap:0}.sq-list .t,.sq-list textarea{flex:1 1 calc(100% - 2.6rem)}.sq-list li .ic[data-act=up]{margin-left:auto}.sq-list li .ic[data-act=ok]{margin-left:auto}}
+.sq-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .5rem;margin:.4rem 0}
+.sq-tab{flex:0 0 auto;font:inherit;font-weight:600;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:.35rem .7rem;cursor:pointer;min-height:44px;max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sq-tab small{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.sq-tab[aria-selected=true]{border:2px solid #8a5f00;background:rgba(138,95,0,.08)}
+.sq-tab.exo small{color:#2c6fb7}.sq-tab.seq small{color:#8a5f00}
+.sq-tab.add{border-style:dashed;color:#8a5f00}
+.sq-type{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.12rem .5rem;border-radius:99px;color:#fff;background:#8a5f00;vertical-align:middle}
+.sq-type.exo{background:#2c6fb7}
+.sq-lhead{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;margin:.6rem 0 .2rem}
+.sq-lhead h3{margin:0;overflow-wrap:anywhere}
+.sq-lbtns{display:flex;flex-wrap:wrap;gap:.2rem;margin-left:auto}
+.ic2{font:inherit;font-size:.82rem;border:0;background:transparent;color:#8a5f00;text-decoration:underline;cursor:pointer;padding:.4rem .4rem;min-height:36px}
+.ic2[hidden]{display:none}
+.sq-newlist{border:2px dashed #8a5f00;border-radius:12px;padding:.8rem;margin:.4rem 0 .8rem}
+.sq-newlist input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;margin-top:.5rem}
+.sq-nl-types{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sq-nl-types button{font:inherit;text-align:left;cursor:pointer;background:transparent;border:2px solid var(--line);border-radius:10px;padding:.5rem .6rem;color:inherit}
+.sq-nl-types small{display:block;color:var(--mut);font-size:.8rem}
+.sq-nl-types button[aria-checked=true]{border-color:#8a5f00;background:rgba(138,95,0,.08)}
+.sq-runname{text-align:center;font-weight:600;color:var(--mut);margin:0 0 .3rem}
+.sq-hitem summary .sq-type{flex:0 0 auto}
+.sq-msg{color:#3d8f2a;font-size:.9rem;min-height:1.2em;margin:.3rem 0 0}
+#sq-import{border:2px solid #8a5f00}
 @media print{.sq-b,.sq-nav,.sq-add,.sq-tools,.sq-list .ic,#sq-idle{display:none!important}}
 </style>
 </head>
@@ -105,27 +128,38 @@ m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
 
-<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="prototype.html">← Retour</a><div class="kicker">Préparation du tireur › Prototype</div><h1>Ma séquence de tir</h1><p class="lead">Écrivez votre séquence de tir étape par étape. À l’entraînement, notez après chaque tir si chaque étape était juste : vous verrez vite celles qui tiennent et celles qui lâchent.</p></div>
+<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="prototype.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">Préparation du tireur › Prototype</div><h1>Ma séquence de tir</h1><p class="lead">Écrivez votre séquence de tir ou vos exercices, étape par étape. À l’entraînement, notez après chaque tir si chaque étape était juste : vous verrez vite celles qui tiennent et celles qui lâchent.</p></div>
 <section class="first" id="sq">
-<div class="card" id="sq-edit"><span class="badge">En test</span><h2 style="margin-top:.2rem">1. Ma séquence</h2>
+<div class="card" id="sq-import" hidden></div>
+<div class="card" id="sq-edit"><span class="badge">En test</span><h2 style="margin-top:.2rem">1. Mes listes</h2>
+<p class="sq-help">Deux types de listes : une <b>séquence de tir</b> (votre routine, la même à chaque coup) ou un <b>exercice</b> (les consignes d’un exercice d’entraînement). Créez-en autant que vous voulez.</p>
+<div class="sq-tabs" id="sq-tabs" role="tablist" aria-label="Mes listes"></div>
+<form class="sq-newlist" id="sq-newlist" hidden><p style="margin:0 0 .5rem"><b>Nouvelle liste</b></p>
+<div class="sq-nl-types" role="radiogroup" aria-label="Type de liste"><button type="button" role="radio" data-type="seq" aria-checked="true"><b>Séquence de tir</b><small>Ma routine, étape par étape</small></button><button type="button" role="radio" data-type="exo" aria-checked="false"><b>Exercice</b><small>Les consignes d’un exercice</small></button></div>
+<input type="text" id="sq-nl-name" maxlength="80" placeholder="Nom, ex. : Lâcher sur carton blanc" aria-label="Nom de la liste">
+<p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Créer</button> <button type="button" class="sq-b ghost" id="sq-nl-cancel">Annuler</button></p></form>
+<div class="sq-lhead"><span class="sq-type" id="sq-ltype"></span><h3 id="sq-lname"></h3><span class="sq-lbtns"><button type="button" class="ic2" id="sq-rename">Renommer</button><button type="button" class="ic2" id="sq-retype" title="Passer de séquence à exercice ou l’inverse">Changer de type</button><button type="button" class="ic2" id="sq-dellist">Supprimer la liste</button></span></div>
 <p class="sq-help">Une étape = une phrase courte. Touchez une étape pour la modifier, utilisez ▲ ▼ (ou glissez-la) pour la déplacer.</p>
 <ol class="sq-list" id="sq-list"></ol>
 <p class="sq-empty" id="sq-empty">Aucune étape pour l’instant. Ajoutez la première ci-dessous, ou partez de l’exemple.</p>
+<p class="sq-msg" id="sq-msg" aria-live="polite"></p>
 <form class="sq-add" id="sq-add"><input type="text" id="sq-new" maxlength="200" placeholder="Nouvelle étape, ex. : Chausser la crosse" aria-label="Texte de la nouvelle étape"><button type="submit" class="sq-b">Ajouter</button></form>
-<p class="sq-tools"><button type="button" class="sq-b ghost" id="sq-example">Partir de l’exemple en 20 étapes</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager ma séquence</button> <button type="button" class="sq-b ghost" id="sq-example">Partir de l’exemple en 20 étapes</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
 </div>
 
 <div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Je m’entraîne</h2>
 <div class="sq-legend" aria-hidden="true"><span><i class="c-v">✓</i>Correcte</span><span><i class="c-o">~</i>Mitigée</span><span><i class="c-r">✗</i>Pas correcte</span><span><i class="c-n">?</i>Oubliée</span></div>
 <div id="sq-idle"><p>Après chaque tir, notez chaque étape d’un toucher. Toucher à nouveau la même couleur l’efface.</p><button type="button" class="sq-b" id="sq-start">Commencer une séance</button></div>
 <div id="sq-run" hidden>
+<p class="sq-runname" id="sq-runname"></p>
 <div class="sq-shothead"><button type="button" class="sq-nav" id="sq-prev" aria-label="Tir précédent">‹</button><h3 id="sq-shotn">Tir 1</h3><button type="button" class="sq-nav" id="sq-next" aria-label="Tir suivant">›</button></div>
 <p class="sq-note" id="sq-editing" hidden></p>
 <ol class="sq-rate" id="sq-rate"></ol>
 <p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-allok">Tout vert</button> <button type="button" class="sq-b" id="sq-newshot">Tir suivant ➜</button></p>
 <h3 style="margin-top:1.2rem">Bilan de la séance</h3>
 <div class="sq-gridwrap" id="sq-grid"></div>
-<p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-stop">Terminer la séance</button></p>
+<p class="sq-msg" id="sq-msg2" aria-live="polite"></p>
+<p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-sharerun">Partager la séance</button> <button type="button" class="sq-b ghost" id="sq-stop">Terminer la séance</button></p>
 </div>
 </div>
 
@@ -293,7 +327,7 @@ document.getElementById('ck-yes').addEventListener('click',function(){save('yes'
 document.getElementById('ck-no').addEventListener('click',function(){save('no');});
 document.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();b.hidden=false;document.getElementById('ck-no').focus();}});})();</script>
 
-<script src="js/sequence-de-tir.js?v=20261130"></script>
+<script src="js/sequence-de-tir.js?v=20261130c"></script>
 <script src="js/share.js"></script>
 <script src="js/nav.js?v=20261126handi"></script>
 <script src="js/search.js" data-base=""></script>
