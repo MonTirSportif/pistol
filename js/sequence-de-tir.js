@@ -1,4 +1,4 @@
-/* Ma séquence de tir — prototype MonTirSportif
+/* Ma séquence — prototype MonTirSportif
    Données dans localStorage ('mts-sequence') : rien n'est envoyé. */
 (function () {
   'use strict';
@@ -44,10 +44,10 @@
     if (!Array.isArray(D.sessions)) D.sessions = [];
     if (!Array.isArray(D.lists)) {
       D.lists = [];
-      if (Array.isArray(D.steps) && D.steps.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence de tir', steps: D.steps });
+      if (Array.isArray(D.steps) && D.steps.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence', steps: D.steps });
     }
     delete D.steps;
-    if (!D.lists.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence de tir', steps: [] });
+    if (!D.lists.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence', steps: [] });
     if (!D.lists.some(function (l) { return l.id === D.active; })) D.active = D.lists[0].id;
     if (D.cur === undefined) D.cur = null;
   }
@@ -268,7 +268,7 @@
     var j = Math.min(D.shot || 0, s.shots.length - 1), sh = s.shots[j], last = s.shots.length - 1;
     D.shot = j;
     $('sq-shotn').textContent = 'Tir ' + (j + 1);
-    $('sq-runname').textContent = (TYPES[s.type || 'seq']) + ' · ' + (s.name || 'Ma séquence de tir');
+    $('sq-runname').textContent = (TYPES[s.type || 'seq']) + ' · ' + (s.name || 'Ma séquence');
     $('sq-prev').disabled = j === 0; $('sq-next').disabled = j === last;
     var ed = $('sq-editing');
     ed.hidden = j === last; ed.textContent = 'Vous corrigez le tir ' + (j + 1) + '. « Tir suivant » revient au tir en cours.';
@@ -341,7 +341,7 @@
     box.innerHTML = D.sessions.map(function (s) {
       var c = stats(s), n = shotCount(s), live = s.id === D.cur;
       function w(k) { return c.tot ? (100 * c[k] / c.tot).toFixed(1) : 0; }
-      return '<details class="sq-hitem" data-id="' + s.id + '"><summary><span class="sq-type ' + (s.type || 'seq') + '">' + TYPES[s.type || 'seq'] + '</span><b>' + esc(s.name || 'Ma séquence de tir') + '</b><span>' + fmtDate(s.date) + '</span><span>' + n + ' tir' + (n > 1 ? 's' : '') + (live ? ' · en cours' : '') + '</span>' +
+      return '<details class="sq-hitem" data-id="' + s.id + '"><summary><span class="sq-type ' + (s.type || 'seq') + '">' + TYPES[s.type || 'seq'] + '</span><b>' + esc(s.name || 'Ma séquence') + '</b><span>' + fmtDate(s.date) + '</span><span>' + n + ' tir' + (n > 1 ? 's' : '') + (live ? ' · en cours' : '') + '</span>' +
         '<span class="sq-bar" title="' + c.v + ' ✓ · ' + c.o + ' ~ · ' + c.r + ' ✗ · ' + c.n + ' ?"><i class="c-v" style="width:' + w('v') + '%"></i><i class="c-o" style="width:' + w('o') + '%"></i><i class="c-r" style="width:' + w('r') + '%"></i><i class="c-n" style="width:' + w('n') + '%"></i></span>' +
         '<span>' + (c.tot ? Math.round(100 * c.v / c.tot) + ' % ✓' : '') + '</span></summary><div class="in">' +
         '<div class="sq-gridwrap">' + gridHTML(s, -1, false) + '</div>' +
@@ -405,7 +405,7 @@
   function sessionText(s0) {
     var s = { date: s0.date, steps: s0.steps, shots: s0.shots.filter(function (sh) { return Object.keys(sh).length; }) };
     var c = stats(s), n = s.shots.length;
-    var t = TYPES[s0.type || 'seq'] + ' « ' + (s0.name || 'Ma séquence de tir') + ' » – séance du ' + fmtDate(s.date) + '\n' + n + ' tir' + (n > 1 ? 's' : '') +
+    var t = TYPES[s0.type || 'seq'] + ' « ' + (s0.name || 'Ma séquence') + ' » – séance du ' + fmtDate(s.date) + '\n' + n + ' tir' + (n > 1 ? 's' : '') +
       (c.tot ? ' · ' + Math.round(100 * c.v / c.tot) + ' % des étapes correctes' : '') + '\n' +
       '🟩 correcte · 🟧 mitigée · 🟥 pas correcte · ⬛ oubliée\n';
     s.steps.forEach(function (st, i) {
