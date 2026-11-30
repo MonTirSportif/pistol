@@ -51,7 +51,7 @@
     if (!D.lists.some(function (l) { return l.id === D.active; })) D.active = D.lists[0].id;
     if (D.cur === undefined) D.cur = null;
   }
-  var TYPES = { seq: 'Séquence de tir', exo: 'Exercice' };
+  var TYPES = { seq: 'Liste', exo: 'Exercice' };
   function L(id) {
     if (id === undefined) id = D.active;
     for (var i = 0; i < D.lists.length; i++) if (D.lists[i].id === id) return D.lists[i];
@@ -194,7 +194,7 @@
     $('sq-ltype').textContent = TYPES[a.type]; $('sq-ltype').className = 'sq-type ' + a.type;
     $('sq-lname').textContent = a.name;
     $('sq-start').textContent = a.type === 'exo' ? 'Commencer l’exercice' : 'Commencer une séance';
-    $('sq-share').textContent = a.type === 'exo' ? 'Partager cet exercice' : 'Partager cette séquence';
+    $('sq-share').textContent = a.type === 'exo' ? 'Partager cet exercice' : 'Partager cette liste';
     $('sq-dellist').hidden = D.lists.length < 2;
   }
   function newList(type, name) {
@@ -210,7 +210,7 @@
     $('sq-newlist').addEventListener('submit', function (e) {
       e.preventDefault();
       var type = (document.querySelector('.sq-nl-types [aria-checked=true]') || {}).dataset.type || 'seq';
-      var name = $('sq-nl-name').value.trim() || (type === 'exo' ? 'Exercice ' : 'Séquence ') + (D.lists.filter(function (l) { return l.type === type; }).length + 1);
+      var name = $('sq-nl-name').value.trim() || (type === 'exo' ? 'Exercice ' : 'Liste ') + (D.lists.filter(function (l) { return l.type === type; }).length + 1);
       commitEdit(); newList(type, name); save(); $('sq-newlist').hidden = true; renderSteps(); $('sq-new').focus();
     });
     $('sq-newlist').addEventListener('click', function (e) {
@@ -356,7 +356,7 @@
         if (confirm('Supprimer la séance du ' + fmtDate(s.date) + ' ?')) { D.sessions = D.sessions.filter(function (x) { return x !== s; }); save(); renderHist(); }
       } else if (b.dataset.act === 'share') {
         var m = b.closest('.in').querySelector('.sq-msg'); if (!m) { m = document.createElement('p'); m.className = 'sq-msg'; m.id = 'sq-msg-' + s.id; b.parentNode.after(m); }
-        share('Ma séance – séquence de tir', sessionText(s), '', m.id);
+        share('Ma séance – Ma séquence', sessionText(s), '', m.id);
       } else {
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv(s)], { type: 'text/csv;charset=utf-8' }));
@@ -420,12 +420,12 @@
       if (!L().steps.length) return;
       share(L().name, seqText(L()) + '\n\nPour l’ouvrir dans l’application :', seqLink(L()), 'sq-msg');
     });
-    $('sq-sharerun').addEventListener('click', function () { var s = curSession(); if (s) share('Ma séance – séquence de tir', sessionText(s), '', 'sq-msg2'); });
+    $('sq-sharerun').addEventListener('click', function () { var s = curSession(); if (s) share('Ma séance – Ma séquence', sessionText(s), '', 'sq-msg2'); });
   }
   function checkImport() {
     var m = /[?&]seq=([^&#]+)/.exec(location.search); if (!m) return;
     var list;
-    var name = 'Séquence reçue', type = 'seq';
+    var name = 'Liste reçue', type = 'seq';
     try {
       list = JSON.parse(b64d(decodeURIComponent(m[1])));
       if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); if (list.y === 'exo') type = 'exo'; list = list.s; }
@@ -434,7 +434,7 @@
     if (!Array.isArray(list) || !list.length) { clean(); return; }
     list = list.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 100).map(function (x) { return x.trim().slice(0, 200); });
     var box = $('sq-import');
-    box.innerHTML = '<h2 style="margin-top:0">' + (type === 'exo' ? 'Exercice reçu' : 'Séquence reçue') + '</h2><p><span class="sq-type ' + type + '">' + TYPES[type] + '</span> <b>' + esc(name) + '</b> — ' + list.length + ' étape' + (list.length > 1 ? 's' : '') + ' :</p>' +
+    box.innerHTML = '<h2 style="margin-top:0">' + (type === 'exo' ? 'Exercice reçu' : 'Liste reçue') + '</h2><p><span class="sq-type ' + type + '">' + TYPES[type] + '</span> <b>' + esc(name) + '</b> — ' + list.length + ' étape' + (list.length > 1 ? 's' : '') + ' :</p>' +
       '<ol class="seq">' + list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
       '<p class="sq-help">Elle s’ajoutera à vos listes, sans rien effacer.</p>' +
       '<p class="sq-tools"><button type="button" class="sq-b" id="sq-imp-ok">Ajouter à mes listes</button> <button type="button" class="sq-b ghost" id="sq-imp-no">Ignorer</button></p>';

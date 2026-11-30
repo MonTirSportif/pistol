@@ -132,19 +132,19 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <section class="first" id="sq">
 <div class="card" id="sq-import" hidden></div>
 <div class="card" id="sq-edit"><span class="badge">En test</span><h2 style="margin-top:.2rem">1. Mes listes</h2>
-<p class="sq-help">Deux types de listes : une <b>séquence de tir</b> (votre routine, la même à chaque coup) ou un <b>exercice</b> (les consignes d’un exercice d’entraînement). Créez-en autant que vous voulez.</p>
+<p class="sq-help">Deux types de listes : une <b>liste</b> (par exemple votre séquence de tir, la même à chaque coup) ou un <b>exercice</b> (les consignes d’un exercice d’entraînement). Créez-en autant que vous voulez.</p>
 <div class="sq-tabs" id="sq-tabs" role="tablist" aria-label="Mes listes"></div>
 <form class="sq-newlist" id="sq-newlist" hidden><p style="margin:0 0 .5rem"><b>Nouvelle liste</b></p>
-<div class="sq-nl-types" role="radiogroup" aria-label="Type de liste"><button type="button" role="radio" data-type="seq" aria-checked="true"><b>Séquence de tir</b><small>Ma routine, étape par étape</small></button><button type="button" role="radio" data-type="exo" aria-checked="false"><b>Exercice</b><small>Les consignes d’un exercice</small></button></div>
+<div class="sq-nl-types" role="radiogroup" aria-label="Type de liste"><button type="button" role="radio" data-type="seq" aria-checked="true"><b>Liste</b><small>Ma séquence, étape par étape</small></button><button type="button" role="radio" data-type="exo" aria-checked="false"><b>Exercice</b><small>Les consignes d’un exercice</small></button></div>
 <input type="text" id="sq-nl-name" maxlength="80" placeholder="Nom, ex. : Lâcher sur carton blanc" aria-label="Nom de la liste">
 <p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Créer</button> <button type="button" class="sq-b ghost" id="sq-nl-cancel">Annuler</button></p></form>
-<div class="sq-lhead"><span class="sq-type" id="sq-ltype"></span><h3 id="sq-lname"></h3><span class="sq-lbtns"><button type="button" class="ic2" id="sq-rename">Renommer</button><button type="button" class="ic2" id="sq-retype" title="Passer de séquence à exercice ou l’inverse">Changer de type</button><button type="button" class="ic2" id="sq-dellist">Supprimer la liste</button></span></div>
+<div class="sq-lhead"><span class="sq-type" id="sq-ltype"></span><h3 id="sq-lname"></h3><span class="sq-lbtns"><button type="button" class="ic2" id="sq-rename">Renommer</button><button type="button" class="ic2" id="sq-retype" title="Passer de liste à exercice ou l’inverse">Changer de type</button><button type="button" class="ic2" id="sq-dellist">Supprimer la liste</button></span></div>
 <p class="sq-help">Une étape = une phrase courte. Touchez une étape pour la modifier, utilisez ▲ ▼ (ou glissez-la) pour la déplacer.</p>
 <ol class="sq-list" id="sq-list"></ol>
 <p class="sq-empty" id="sq-empty">Aucune étape pour l’instant. Ajoutez la première ci-dessous, ou partez de l’exemple.</p>
 <p class="sq-msg" id="sq-msg" aria-live="polite"></p>
 <form class="sq-add" id="sq-add"><input type="text" id="sq-new" maxlength="200" placeholder="Nouvelle étape, ex. : Chausser la crosse" aria-label="Texte de la nouvelle étape"><button type="submit" class="sq-b">Ajouter</button></form>
-<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager ma séquence</button> <button type="button" class="sq-b ghost" id="sq-example">Partir de l’exemple en 20 étapes</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager cette liste</button> <button type="button" class="sq-b ghost" id="sq-example">Partir de l’exemple en 20 étapes</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
 </div>
 
 <div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Je m’entraîne</h2>
@@ -327,7 +327,7 @@ document.getElementById('ck-yes').addEventListener('click',function(){save('yes'
 document.getElementById('ck-no').addEventListener('click',function(){save('no');});
 document.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();b.hidden=false;document.getElementById('ck-no').focus();}});})();</script>
 
-<script src="js/sequence-de-tir.js?v=20261130d"></script>
+<script src="js/sequence-de-tir.js?v=20261130e"></script>
 <script src="js/share.js"></script>
 <script src="js/nav.js?v=20261126handi"></script>
 <script src="js/search.js" data-base=""></script>
