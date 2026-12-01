@@ -1,0 +1,111 @@
+/* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
+   À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
+var VERSION = 'mts-pistol-2026-12-01a';
+var PRECACHE = [
+  "./",
+  "index.html",
+  "outils.html",
+  "timer-match.html",
+  "feuille-de-match.html",
+  "ma-progression.html",
+  "mon-plan-de-saison.html",
+  "planification-saison.html",
+  "sequence-de-tir.html",
+  "sequence-exercice.html",
+  "annonce.html",
+  "faire-le-point.html",
+  "fiche-evaluation.html",
+  "fiche-observation.html",
+  "journal-main-gauche.html",
+  "reglage-clics.html",
+  "analyse-match.html",
+  "imprimer-ses-cibles.html",
+  "infos-pratiques.html",
+  "preparation-technique.html",
+  "preparation-mentale.html",
+  "preparation-materielle.html",
+  "preparation-physique.html",
+  "preparation-tactique.html",
+  "disciplines.html",
+  "questions-frequentes.html",
+  "offline.html",
+  "css/site.css?v=20261124b",
+  "fonts/inter-latin-400-normal.woff2",
+  "img/app/icone-192.png",
+  "img/app/icone-512.png",
+  "img/coeur.png",
+  "img/fromage-suisse-tir.svg",
+  "img/fromage-suisse.svg",
+  "img/logo.png",
+  "img/picto-pistolet-fftir.png",
+  "img/sportquantum.png",
+  "js/analyse-match.js?v=20261128c",
+  "js/fiche-evaluation-data.js",
+  "js/fiche-evaluation.js",
+  "js/fiche-observation-data.js?v=20261125r",
+  "js/fiche-observation.js?v=20261125r",
+  "js/footer-commun.js",
+  "js/listen.js",
+  "js/nav.js",
+  "js/nav.js?v=20261201club",
+  "js/routes.js",
+  "js/search-index.js",
+  "js/search.js",
+  "js/sequence-de-tir.js?v=20261201c",
+  "js/share.js?v=20261201b",
+  "js/sq-analyse.js?v=20261128zoom",
+  "js/vendor/jspdf.plugin.autotable.min.js",
+  "js/vendor/jspdf.umd.min.js",
+  "manifest.webmanifest",
+  "fonts/barlow-condensed-latin-600-normal.woff2",
+  "fonts/barlow-condensed-latin-700-normal.woff2",
+  "fonts/inter-latin-500-normal.woff2",
+  "fonts/inter-latin-600-normal.woff2"
+];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(VERSION).then(function (c) {
+    return Promise.all(PRECACHE.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+    }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k.indexOf('mts-pistol-') === 0 && k !== VERSION; })
+      .map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+function fromCache(req) {
+  return caches.match(req).then(function (r) { return r || caches.match(req, { ignoreSearch: true }); });
+}
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== location.origin) return; /* Google, YouTube… : jamais interceptés */
+
+  /* Pages : réseau d'abord (pour avoir la dernière version), sinon la copie enregistrée */
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function (res) {
+      if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
+      return res;
+    }).catch(function () {
+      return fromCache(req).then(function (r) { return r || caches.match('offline.html'); });
+    }));
+    return;
+  }
+
+  /* Fichiers (CSS, JS, images, polices) : la copie enregistrée tout de suite, mise à jour en arrière-plan */
+  if (/\.(pdf|mp4)$/i.test(url.pathname)) return; /* gros documents : pas enregistrés */
+  e.respondWith(fromCache(req).then(function (cached) {
+    var net = fetch(req).then(function (res) {
+      if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
+      return res;
+    }).catch(function () { return cached; });
+    return cached || net;
+  }));
+});
