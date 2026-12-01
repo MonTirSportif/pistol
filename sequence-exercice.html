@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma séquence d’exercice – Pistolet ISSF – MonTirSportif</title>
+<meta name="description" content="Écrivez les consignes de vos exercices d’entraînement étape par étape, puis notez à chaque tir si chaque consigne a été correcte, mitigée, ratée ou oubliée.">
+<link rel="canonical" href="https://pistol.montirsportif.com/sequence-exercice.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonTirSportif">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ma séquence d’exercice – MonTirSportif">
+<meta property="og:description" content="Écrivez les consignes de vos exercices d’entraînement étape par étape, puis notez à chaque tir si chaque consigne a été correcte, mitigée, ratée ou oubliée.">
+<meta property="og:url" content="https://pistol.montirsportif.com/sequence-exercice.html">
+<meta property="og:image" content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ma séquence d’exercice">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="stylesheet" href="css/site.css?v=20261124b">
+<script src="js/routes.js" data-base=""></script>
+
+
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg">
+
+
+
+<style>
+#sq .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 1rem;min-width:0}
+#sq .badge{display:inline-block;background:#8a5f00;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px;margin-bottom:.5rem}
+#sq .sq-help,#sq .sq-empty,#sq .sq-note{color:var(--mut);font-size:.92rem}
+.sq-b{font:inherit;font-weight:600;border:1px solid #8a5f00;background:#8a5f00;color:#fff;border-radius:10px;padding:.5rem .9rem;cursor:pointer;min-height:44px}
+.sq-b.ghost{background:transparent;color:#8a5f00}
+.sq-b:disabled{opacity:.45;cursor:default}
+.sq-list{list-style:none;margin:.6rem 0;padding:0;counter-reset:sq}
+.sq-list li{counter-increment:sq;display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:10px;padding:.35rem .4rem .35rem .5rem;margin-bottom:.4rem;background:var(--bg,#fff)}
+.sq-list li::before{content:counter(sq);flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:#8a5f00;color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.sq-list li.drag{opacity:.4}
+.sq-list li.over{border-color:#8a5f00;box-shadow:0 -3px 0 #8a5f00}
+.sq-list .t{flex:1;min-width:0;cursor:text;padding:.3rem .2rem;overflow-wrap:anywhere}
+.sq-list textarea{flex:1;min-width:0;font:inherit;padding:.35rem;border:1px solid #8a5f00;border-radius:8px;resize:vertical;min-height:2.6rem}
+.sq-list .ic{flex:0 0 auto;font:inherit;border:0;background:transparent;color:var(--mut);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:1rem}
+.sq-list .ic:hover,.sq-list .ic:focus-visible{background:rgba(138,95,0,.12);color:#8a5f00}
+.sq-list .ic:disabled{visibility:hidden}
+.sq-list .grip{cursor:grab;touch-action:none}
+.sq-add{display:flex;gap:.5rem;margin:.6rem 0}
+.sq-add input{flex:1;min-width:0;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px}
+.sq-tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.sq-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;margin:.2rem 0 .8rem}
+.sq-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.sq-legend i,.sq-cell{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:6px;color:#fff;font-weight:700;font-size:.85rem}
+.c-v{background:#2e9d3a}.c-o{background:#e08a00}.c-r{background:#d1352b}.c-n{background:#1d1d1d}.c-x{background:#e6e6e6;color:#999!important}
+.sq-shothead{display:flex;align-items:center;justify-content:center;gap:1rem}
+.sq-shothead h3{margin:0;min-width:6rem;text-align:center}
+.sq-nav{font:inherit;font-size:1.5rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}
+.sq-nav:disabled{opacity:.3;cursor:default}
+.sq-rate{list-style:none;padding:0;margin:.8rem 0}
+.sq-rate li{border:1px solid var(--line);border-left:6px solid #ccc;border-radius:10px;padding:.5rem .6rem;margin-bottom:.45rem}
+.sq-rate li.v{border-left-color:#2e9d3a}.sq-rate li.o{border-left-color:#e08a00}.sq-rate li.r{border-left-color:#d1352b}.sq-rate li.n{border-left-color:#1d1d1d}
+.sq-rate .lbl{display:block;margin-bottom:.4rem;overflow-wrap:anywhere}
+.sq-rate .lbl b{color:#8a5f00;margin-right:.3rem}
+.sq-rate .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.sq-rate .btns button{font:inherit;font-size:.82rem;font-weight:600;min-height:44px;border-radius:9px;border:2px solid transparent;background:#f1f1f1;color:#333;cursor:pointer;padding:.2rem}
+.sq-rate .btns button span{display:block;font-size:1.05rem;line-height:1}
+.sq-rate .btns button.v[aria-pressed=true]{background:#2e9d3a;color:#fff}
+.sq-rate .btns button.o[aria-pressed=true]{background:#e08a00;color:#fff}
+.sq-rate .btns button.r[aria-pressed=true]{background:#d1352b;color:#fff}
+.sq-rate .btns button.n[aria-pressed=true]{background:#1d1d1d;color:#fff}
+.sq-rate .btns button.v{border-color:#2e9d3a}.sq-rate .btns button.o{border-color:#e08a00}.sq-rate .btns button.r{border-color:#d1352b}.sq-rate .btns button.n{border-color:#1d1d1d}
+.sq-actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+.sq-gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sq-grid{border-collapse:collapse;font-size:.85rem}
+.sq-grid th,.sq-grid td{padding:.15rem;text-align:center;white-space:nowrap}
+.sq-grid th.st{text-align:left;font-weight:400;max-width:min(14rem,38vw);overflow:hidden;text-overflow:ellipsis;position:sticky;left:0;background:var(--card);padding-right:.5rem}
+.sq-grid thead th button{font:inherit;font-size:.8rem;border:0;background:transparent;cursor:pointer;width:1.6rem;border-radius:6px;padding:.15rem 0}
+.sq-grid thead th button.cur{background:#8a5f00;color:#fff}
+.sq-grid td.pct{font-weight:700;padding-left:.6rem}
+.sq-hitem{border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem}
+.sq-hitem summary{cursor:pointer;padding:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center}
+.sq-hitem summary .sq-bar{flex:1 1 8rem;display:flex;height:.7rem;border-radius:99px;overflow:hidden;background:#eee;min-width:6rem}
+.sq-hitem summary .sq-bar i{display:block;height:100%}
+.sq-grid tbody th.st{text-transform:none;letter-spacing:normal;font-size:.85rem;color:inherit}
+.sq-hitem .in{padding:0 .7rem .7rem}
+@media (max-width:600px){.sq-list li{flex-wrap:wrap;row-gap:0}.sq-list .t,.sq-list textarea{flex:1 1 calc(100% - 2.6rem)}.sq-list li .ic[data-act=up]{margin-left:auto}.sq-list li .ic[data-act=ok]{margin-left:auto}}
+.sq-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .5rem;margin:.4rem 0}
+.sq-tab{flex:0 0 auto;font:inherit;font-weight:600;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:.35rem .7rem;cursor:pointer;min-height:44px;max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sq-tab small{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.sq-tab[aria-selected=true]{border:2px solid #8a5f00;background:rgba(138,95,0,.08)}
+.sq-tab.exo small{color:#2c6fb7}.sq-tab.seq small{color:#8a5f00}
+.sq-tab.add{border-style:dashed;color:#8a5f00}
+.sq-type{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.12rem .5rem;border-radius:99px;color:#fff;background:#8a5f00;vertical-align:middle}
+.sq-type.exo{background:#2c6fb7}
+.sq-lhead{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;margin:.6rem 0 .2rem}
+.sq-lhead h3{margin:0;overflow-wrap:anywhere}
+.sq-lbtns{display:flex;flex-wrap:wrap;gap:.2rem;margin-left:auto}
+.ic2{font:inherit;font-size:.82rem;border:0;background:transparent;color:#8a5f00;text-decoration:underline;cursor:pointer;padding:.4rem .4rem;min-height:36px}
+.ic2[hidden]{display:none}
+.sq-newlist{border:2px dashed #8a5f00;border-radius:12px;padding:.8rem;margin:.4rem 0 .8rem}
+.sq-newlist input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;margin-top:.5rem}
+.sq-nl-types{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sq-nl-types button{font:inherit;text-align:left;cursor:pointer;background:transparent;border:2px solid var(--line);border-radius:10px;padding:.5rem .6rem;color:inherit}
+.sq-nl-types small{display:block;color:var(--mut);font-size:.8rem}
+.sq-nl-types button[aria-checked=true]{border-color:#8a5f00;background:rgba(138,95,0,.08)}
+.sq-runname{text-align:center;font-weight:600;color:var(--mut);margin:0 0 .3rem}
+.sq-hitem summary .sq-type{flex:0 0 auto}
+.sq-msg{color:#3d8f2a;font-size:.9rem;min-height:1.2em;margin:.3rem 0 0}
+#sq-import{border:2px solid #8a5f00} .sq-info{display:block;margin:.4rem 0 .6rem} .sq-info b{display:block;font-size:.9rem;margin-bottom:.2rem} .sq-newlist input[type=text]#sq-impurl{font-size:.9rem} .sq-info input{width:100%;box-sizing:border-box;font:inherit;font-weight:600;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px} .sq-info textarea{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:3.2em} .sq-runinfo,.sq-hinfo{white-space:pre-line;font-size:.92rem;color:var(--mut);background:rgba(138,95,0,.06);border-left:3px solid #8a5f00;border-radius:6px;padding:.4rem .7rem;margin:0 0 .6rem}
+@media print{.sq-b,.sq-nav,.sq-add,.sq-tools,.sq-list .ic,#sq-idle{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="index.html" aria-label="MonTirSportif — accueil"><img src="img/logo.png" alt="MonTirSportif"></a>
+<nav id="nav"><a data-v="accueil" href="index.html" data-c="#e5473d">Accueil</a><a data-v="epreuves" href="disciplines.html" data-c="#2c6fb7">Disciplines</a><button type="button" id="prep-btn" aria-haspopup="true" aria-expanded="false" aria-controls="prep-menu">Préparation du tireur ▾</button><a data-v="infos" href="infos-pratiques.html" data-c="#5a6676">Sécurité</a><a data-v="faq" href="questions-frequentes.html" data-c="#44546a">Questions fréquentes</a><a data-v="a-propos" href="a-propos.html" data-c="#44546a">À propos</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button><div class="prep-menu" id="prep-menu" role="menu"><a role="menuitem" href="preparation-technique.html"><span style="background:#e0601f">1</span>Préparation technique</a><a role="menuitem" href="preparation-mentale.html"><span style="background:#7656d6">2</span>Préparation mentale</a><a role="menuitem" href="preparation-materielle.html"><span style="background:#12938a">3</span>Préparation matérielle</a><a role="menuitem" href="preparation-physique.html"><span style="background:#3d8f2a">4</span>Préparation physique</a><a role="menuitem" href="preparation-tactique.html"><span style="background:#8a5f00">5</span>Préparation tactique</a><a role="menuitem" class="sub" href="faire-le-point.html">Faire le point sur ma pratique</a><a role="menuitem" class="sub" href="outils.html">Mes outils : minuteries, carnet…</a><a role="menuitem" class="sub" href="annonce.html">Mon annonce</a><a role="menuitem" class="sub" href="timer-match.html">Timer match</a></div><script>(function(){var b=document.getElementById("prep-btn"),m=document.getElementById("prep-menu");if(!b||!m)return;
+function close(){m.classList.remove("open");b.setAttribute("aria-expanded","false");}
+function place(){var bar=m.parentNode.getBoundingClientRect(),r=b.getBoundingClientRect(),w=m.offsetWidth||260;var x=r.left-bar.left+r.width/2;x=Math.max(w/2+8,Math.min(bar.width-w/2-8,x));m.style.left=x+"px";}
+b.addEventListener("click",function(e){e.stopPropagation();var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");if(o)place();});
+window.addEventListener("resize",function(){if(m.classList.contains("open"))place();});
+m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
+document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
+
+<main class="view" id="sequence-exercice" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Retour</a><button type="button" class="print-btn" data-in-share onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">Préparation du tireur › Les outils</div><h1>Ma séquence d’exercice</h1><p class="lead">Écrivez les consignes de vos exercices d’entraînement, étape par étape. Pendant l’exercice, notez après chaque tir si chaque consigne a été respectée : vous verrez vite ce qui est acquis et ce qui reste à travailler.</p></div>
+<section class="first" id="sq" data-mode="exo">
+<div class="card" id="sq-import" hidden></div>
+<div class="card" id="sq-edit"><h2 style="margin-top:.2rem">1. Mes exercices</h2>
+<p class="sq-help">Un exercice = des consignes précises et ses conditions (distance, cible, nombre de tirs…). Créez-en autant que vous voulez.</p>
+<div class="sq-tabs" id="sq-tabs" role="tablist" aria-label="Mes exercices"></div>
+<form class="sq-newlist" id="sq-newlist" hidden><p style="margin:0 0 .5rem"><b>Nouvel exercice</b></p>
+<input type="text" id="sq-nl-name" maxlength="80" placeholder="Nom, ex. : Lâcher sur carton blanc" aria-label="Nom de l’exercice">
+<p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Créer</button> <button type="button" class="sq-b ghost" id="sq-nl-cancel">Annuler</button></p></form>
+<div class="sq-lhead"><span class="sq-lbtns"><button type="button" class="ic2" id="sq-retype">Déplacer vers Ma séquence de tir</button><button type="button" class="ic2" id="sq-dellist">Supprimer l’exercice</button></span></div>
+<label class="sq-info"><b>Nom de l’exercice</b><input type="text" id="sq-lname" maxlength="80" autocomplete="off"></label>
+<label class="sq-info"><b>Info</b><textarea id="sq-info" maxlength="600" rows="2" placeholder="Conditions de l’exercice : distance, cible, nombre de tirs, temps, matériel, objectif…"></textarea></label>
+<p class="sq-help">Une étape = une phrase courte, un geste simple, un critère de réussite clair. Touchez une étape pour la modifier, utilisez ▲ ▼ (ou glissez-la) pour la déplacer.</p>
+<ol class="sq-list" id="sq-list"></ol>
+<p class="sq-empty" id="sq-empty">Aucune étape pour l’instant. Ajoutez la première ci-dessous.</p>
+<p class="sq-msg" id="sq-msg" aria-live="polite"></p>
+<form class="sq-add" id="sq-add"><input type="text" id="sq-new" maxlength="200" placeholder="Nouvelle consigne, ex. : Tenir 3 s après le départ" aria-label="Texte de la nouvelle étape"><button type="submit" class="sq-b">Ajouter</button></form>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager cet exercice</button> <button type="button" class="sq-b ghost" id="sq-impbtn">Importer un exercice</button> <button type="button" class="sq-b ghost" id="sq-save2" title="Enregistrer toutes vos séquences, exercices et séances dans un fichier">Sauvegarder</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
+<form class="sq-newlist" id="sq-impform" hidden><p style="margin:0 0 .3rem"><b>Importer un exercice</b></p><p class="sq-help" style="margin:0">Collez le lien (ou tout le message) reçu par « Partager cet exercice ».</p><input type="text" id="sq-impurl" placeholder="https://pistol.montirsportif.com/sequence-exercice.html?seq=…" aria-label="Lien de partage" autocomplete="off"><p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Importer</button> <button type="button" class="sq-b ghost" id="sq-imp-cancel">Annuler</button></p><p class="sq-msg" id="sq-impmsg" aria-live="polite" style="color:#b3261e"></p></form>
+</div>
+
+<div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Je m’entraîne</h2>
+<div class="sq-legend" aria-hidden="true"><span><i class="c-v">✓</i>Correcte</span><span><i class="c-o">~</i>Mitigée</span><span><i class="c-r">✗</i>Pas correcte</span><span><i class="c-n">?</i>Oubliée</span></div>
+<div id="sq-idle"><p>Après chaque tir, notez chaque étape d’un toucher. Toucher à nouveau la même couleur l’efface.</p><button type="button" class="sq-b" id="sq-start">Commencer l’exercice</button></div>
+<div id="sq-run" hidden>
+<p class="sq-runname" id="sq-runname"></p>
+<p class="sq-runinfo" id="sq-runinfo" hidden></p>
+<div class="sq-shothead"><button type="button" class="sq-nav" id="sq-prev" aria-label="Tir précédent">‹</button><h3 id="sq-shotn">Tir 1</h3><button type="button" class="sq-nav" id="sq-next" aria-label="Tir suivant">›</button></div>
+<p class="sq-note" id="sq-editing" hidden></p>
+<ol class="sq-rate" id="sq-rate"></ol>
+<p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-allok">Tout vert</button> <button type="button" class="sq-b" id="sq-newshot">Tir suivant ➜</button></p>
+<h3 style="margin-top:1.2rem">Bilan de la séance</h3>
+<div class="sq-gridwrap" id="sq-grid"></div>
+<p class="sq-msg" id="sq-msg2" aria-live="polite"></p>
+<p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-sharerun">Partager la séance</button> <button type="button" class="sq-b ghost" id="sq-stop">Terminer la séance</button></p>
+</div>
+</div>
+
+<div class="card" id="sq-hist"><h2 style="margin-top:.2rem">3. Mes séances</h2>
+<div id="sq-histlist"></div>
+</div>
+
+<div class="card" id="sq-backup"><h2 style="margin-top:.2rem">4. Sauvegarde</h2>
+<p class="sq-help">Enregistrez toutes vos séquences de tir, vos exercices et vos séances dans un fichier, pour les garder à l’abri ou les retrouver sur un autre appareil (changement de téléphone, ordinateur du club…). La restauration ajoute ce qui manque, sans rien effacer.</p>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-save">Sauvegarder dans un fichier</button> <button type="button" class="sq-b ghost" id="sq-restore">Restaurer depuis un fichier</button><input type="file" id="sq-restfile" accept=".json,application/json" hidden></p>
+<p class="sq-msg" id="sq-bmsg" aria-live="polite"></p>
+</div>
+
+<div class="tip"><b>Pour votre routine de tir</b> (la même à chaque coup), utilisez <a href="sequence-de-tir.html">Ma séquence de tir</a>.</div>
+<div class="tip"><b>Vos données restent sur cet appareil</b> (dans le navigateur) : rien n’est envoyé. Un avis, une idée, un bug ? <a href="mailto:contact@MonTirSportif.fr?subject=Ma%20s%C3%A9quence%20d%E2%80%99exercice">contact@MonTirSportif.fr</a></div>
+</section>
+<p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/sequence-exercice.html</p></main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+  <img class="footlogo" src="img/logo.png" alt="MonTirSportif">
+  <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
+  <p class="foot-links"><a href="a-propos.html">À propos</a> · <a href="bensport.html">bensport</a> · <a href="questions-frequentes.html">Questions fréquentes</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="https://rifle.montirsportif.com/" target="_blank" rel="noopener">Site Carabine</a> · <a href="https://edt.montirsportif.com/" target="_blank" rel="noopener">Site École de tir</a> · <a href="https://thot.montirsportif.com/" target="_blank" rel="noopener">Site Thot</a> · <a href="https://handi.montirsportif.com/" target="_blank" rel="noopener">Site Handi</a> · <a href="https://club.montirsportif.com/" target="_blank" rel="noopener">Site Club</a> · <a href="https://sq.montirsportif.com/" target="_blank" rel="noopener">SQ</a> · <a href="videotheque.html">Vidéothèque</a> · <a href="c-est-nouveau.html">C'est nouveau</a> · <a href="hors-pistolet/index.html">Hors pistolet</a> · <a href="a-propos.html#cookies">Cookies</a> · 
+    <a href="https://www.montirsportif.fr/" target="_blank" rel="noopener">montirsportif.fr</a> ·
+    <a href="https://www.montirsportif.com/" target="_blank" rel="noopener">montirsportif.com</a> ·
+    <a href="https://entrainement.montirsportif.fr/" target="_blank" rel="noopener">entrainement.montirsportif.fr</a>
+  </p>
+  <p class="foot-links">
+    <a href="https://www.youtube.com/@montirsportif" target="_blank" rel="noopener">YouTube</a> ·
+    <a href="https://www.facebook.com/montirsportif" target="_blank" rel="noopener">Facebook</a> ·
+    <a href="https://www.instagram.com/montirsportif/" target="_blank" rel="noopener">Instagram</a> ·
+    <a href="https://www.tiktok.com/@montirsportif" target="_blank" rel="noopener">TikTok</a>
+  </p>
+  <p class="foot-sub"><a class="yt-sub" href="https://www.youtube.com/@montirsportif?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>S'abonner à la chaîne YouTube</a></p>
+  <p class="foot-partner">Partenaire principal<br><a href="https://sportquantum.com/" target="_blank" rel="noopener"><img src="img/sportquantum.png" alt="Sport Quantum"></a></p>
+  <p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l'encadrement d'un entraîneur diplômé. (<a href="entraineurs.html">Mon entraîneur</a>)</p>
+</footer>
+
+<script>
+  function openTab(id){
+    var panel=document.getElementById(id); if(!panel) return;
+    var sec=panel.closest('section');
+    sec.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on', x.dataset.p===id)});
+    sec.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('on', x===panel)});
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ openTab(b.dataset.p); }); });
+  document.querySelectorAll('[data-go]').forEach(function(a){ a.addEventListener('click',function(){ openTab(a.dataset.go); }); });
+
+  /* Navigation entre les thèmes */
+  var navLinks=[].slice.call(document.querySelectorAll('#nav a'));
+  function route(){
+    var fv=document.querySelector('.view');var h=(location.hash||'').slice(1)||(fv&&fv.id)||'accueil';
+    var el=null; try{ el=document.getElementById(h); }catch(e){}
+    if(!el) el=document.querySelector('.view');
+    var view=el.classList.contains('view')?el:el.closest('.view');
+    if(!view){ view=document.querySelector('.view'); el=view; }
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v===view); });
+    navLinks.forEach(function(a){
+      var parent={'dopage':'physique','scatt':'technique','sentrainer':'technique','cibles':'materiel','cible-electronique':'materiel','autres-disciplines':'epreuves','plan':'a-propos'};
+      var on=a.dataset.v===(parent[view.id]||view.id); a.classList.toggle('on',on);
+      if(on){ document.getElementById('nav').style.setProperty('--navc',a.dataset.c);
+        var n=document.getElementById('nav'); var x=a.offsetLeft-n.offsetLeft; if(x<n.scrollLeft||x+a.offsetWidth>n.scrollLeft+n.clientWidth) n.scrollLeft=a.offsetLeft-n.offsetLeft-20; }
+    });
+    if(el===view){ window.scrollTo({top:0,left:0,behavior:'instant'}); }
+    else { var p=el.closest('.panel'); if(p && !p.classList.contains('on')) openTab(p.id);
+           setTimeout(function(){ el.scrollIntoView({behavior:'auto',block:'start'}); },0); }
+  }
+  (function(){var _r=route;route=function(){_r();var v=document.querySelector('.view.on');var cols={technique:'#e0601f',mental:'#7656d6',materiel:'#12938a',physique:'#3d8f2a',tactique:'#8a5f00',dopage:'#3d8f2a',scatt:'#e0601f',sentrainer:'#e0601f',cibles:'#12938a','cible-electronique':'#12938a'};
+    var bt=document.getElementById('prep-btn');if(!bt||!v)return;var t=cols[v.id];bt.classList.toggle('on',!!t);if(t){document.getElementById('nav').style.setProperty('--navc',t);navLinks.forEach(function(a){a.classList.remove('on');});}};})();
+  window.addEventListener('hashchange',route);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    if(a.getAttribute('href')===location.hash){ e.preventDefault(); route(); }
+  });
+  route();
+
+  /* Bilan */
+  var labels={
+    position:['La position','trouver votre point naturel, sans forcer avec le bras','#position'],
+    prise:['La prise en main','une pression modérée et identique','#prise'],
+    visee:['La visée','la netteté sur le guidon, pas sur la cible','#visee'],
+    respiration:['La respiration','des visées plus courtes, dans une pause calme','#respiration'],
+    lacher:['Le lâcher','une pression continue, sans coup de doigt','#lacher'],
+    routine:['La routine','la même séquence à chaque coup','#routine'],
+    mental:['La préparation mentale','penser au geste, pas au score','#mental'],
+    reglages:['Le réglage de l’arme','centrer son groupement avec le cran de mire','#reglages'],
+    physique:['La préparation physique','renforcer la tenue et l’endurance du bras','#physique'],
+    tactique:['La préparation tactique','gérer son temps et ses émotions en match','#tactique']
+  };
+  var order=['position','prise','visee','respiration','lacher','routine','mental','reglages','physique','tactique'];
+  document.querySelectorAll('#bilan input').forEach(function(c){
+    c.addEventListener('change',function(){
+      var on={}; document.querySelectorAll('#bilan input:checked').forEach(function(x){on[x.dataset.s]=1});
+      var keys=order.filter(function(k){return on[k]});
+      var box=document.getElementById('reco');
+      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Cochez une ou plusieurs cases : les rubriques à travailler en priorité s’afficheront ici.</p>'; return; }
+      box.innerHTML='<p>Travaillez dans cet ordre :</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
+    });
+  });
+
+  /* FAQ */
+  (function(){
+    var cat='all', q=document.getElementById('faq-search'); if(!q) return;
+    function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+    function apply(){
+      var term=norm(q.value.trim()), any=false;
+      document.querySelectorAll('.faq-group').forEach(function(g){
+        var vis=0, okcat=(cat==='all'||g.dataset.cat===cat);
+        g.querySelectorAll('.faq-item').forEach(function(it){
+          var ok=okcat && (!term || norm(it.textContent).indexOf(term)>=0);
+          it.style.display=ok?'':'none'; if(ok){vis++; if(term) it.open=true;}
+        });
+        g.style.display=vis?'':'none'; if(vis) any=true;
+      });
+      document.getElementById('faq-empty').style.display=any?'none':'block';
+    }
+    q.addEventListener('input',apply);
+    document.querySelectorAll('.faq-cats button').forEach(function(b){
+      b.addEventListener('click',function(){ cat=b.dataset.cat;
+        document.querySelectorAll('.faq-cats button').forEach(function(x){x.classList.toggle('on',x===b)}); apply(); });
+    });
+  })();
+
+  /* Plan de match */
+  var btn=document.getElementById('copyplan');
+  if(btn) btn.addEventListener('click',function(){
+    var t='MON PLAN DE MATCH\n'; document.querySelectorAll('#planform label').forEach(function(l){
+      var f=l.querySelector('input,textarea'); if(f) t+='\n'+l.firstChild.textContent.trim()+' : '+(f.value.trim()||'—');
+    });
+    var msg=document.getElementById('copied');
+    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copié !';},function(){msg.textContent='Copie impossible ici : sélectionnez le texte à la main.';}); }
+    catch(e){ msg.textContent='Copie impossible ici : sélectionnez le texte à la main.'; }
+  });
+</script>
+<script>(function(){var n=0;window.addEventListener("hashchange",function(){n++;});
+document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
+if(n>0){e.preventDefault();history.back();return;}
+try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
+
+
+<script src="js/sequence-de-tir.js?v=20261201b"></script>
+<script src="js/share.js?v=20261201b"></script>
+<script src="js/nav.js?v=20261126handi"></script>
+<script src="js/search.js" data-base=""></script>
+<script src="js/listen.js"></script>
+</body>
+</html>

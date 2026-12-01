@@ -9,19 +9,19 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ma séquence de tir ou d’exercice – Pistolet ISSF – MonTirSportif</title>
+<title>Ma séquence de tir – Pistolet ISSF – MonTirSportif</title>
 <meta name="description" content="Écrivez votre séquence de tir étape par étape, puis notez à chaque tir si chaque étape était correcte, mitigée, ratée ou oubliée.">
 <link rel="canonical" href="https://pistol.montirsportif.com/sequence-de-tir.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonTirSportif">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Ma séquence de tir ou d’exercice – MonTirSportif">
+<meta property="og:title" content="Ma séquence de tir – MonTirSportif">
 <meta property="og:description" content="Écrivez votre séquence de tir étape par étape, puis notez à chaque tir si chaque étape était correcte, mitigée, ratée ou oubliée.">
 <meta property="og:url" content="https://pistol.montirsportif.com/sequence-de-tir.html">
 <meta property="og:image" content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ma séquence de tir ou d’exercice">
+<meta property="og:image:alt" content="Ma séquence de tir">
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="stylesheet" href="css/site.css?v=20261124b">
 <script src="js/routes.js" data-base=""></script>
@@ -127,26 +127,25 @@ m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
 
-<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Retour</a><button type="button" class="print-btn" data-in-share onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">Préparation du tireur › Les outils</div><h1>Ma séquence de tir ou d’exercice</h1><p class="lead">Écrivez votre séquence de tir ou vos exercices, étape par étape. À l’entraînement, notez après chaque tir si chaque étape était juste : vous verrez vite celles qui tiennent et celles qui lâchent.</p></div>
-<section class="first" id="sq">
+<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Retour</a><button type="button" class="print-btn" data-in-share onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">Préparation du tireur › Les outils</div><h1>Ma séquence de tir</h1><p class="lead">Écrivez votre séquence de tir, étape par étape : la même routine à chaque coup. À l’entraînement, notez après chaque tir si chaque étape était juste : vous verrez vite celles qui tiennent et celles qui lâchent.</p></div>
+<section class="first" id="sq" data-mode="seq">
 <div class="card" id="sq-import" hidden></div>
-<div class="card" id="sq-edit"><h2 style="margin-top:.2rem">1. Mes listes</h2>
-<p class="sq-help">Deux types de listes : une <b>liste</b> (par exemple votre séquence de tir, la même à chaque coup) ou un <b>exercice</b> (les consignes d’un exercice d’entraînement). Créez-en autant que vous voulez.</p>
-<div class="sq-tabs" id="sq-tabs" role="tablist" aria-label="Mes listes"></div>
-<form class="sq-newlist" id="sq-newlist" hidden><p style="margin:0 0 .5rem"><b>Nouvelle liste</b></p>
-<div class="sq-nl-types" role="radiogroup" aria-label="Type de liste"><button type="button" role="radio" data-type="seq" aria-checked="true"><b>Liste</b><small>Ma séquence, étape par étape</small></button><button type="button" role="radio" data-type="exo" aria-checked="false"><b>Exercice</b><small>Les consignes d’un exercice</small></button></div>
-<input type="text" id="sq-nl-name" maxlength="80" placeholder="Nom, ex. : Lâcher sur carton blanc" aria-label="Nom de la liste">
+<div class="card" id="sq-edit"><h2 style="margin-top:.2rem">1. Mes séquences</h2>
+<p class="sq-help">Votre routine de tir, de la prise en main jusqu’à la tenue. Créez-en autant que vous voulez (par discipline, par arme…).</p>
+<div class="sq-tabs" id="sq-tabs" role="tablist" aria-label="Mes séquences"></div>
+<form class="sq-newlist" id="sq-newlist" hidden><p style="margin:0 0 .5rem"><b>Nouvelle séquence</b></p>
+<input type="text" id="sq-nl-name" maxlength="80" placeholder="Nom, ex. : Séquence 10 m" aria-label="Nom de la séquence">
 <p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Créer</button> <button type="button" class="sq-b ghost" id="sq-nl-cancel">Annuler</button></p></form>
-<div class="sq-lhead"><span class="sq-type" id="sq-ltype"></span><span class="sq-lbtns"><button type="button" class="ic2" id="sq-retype" title="Passer de liste à exercice ou l’inverse">Changer de type</button><button type="button" class="ic2" id="sq-dellist">Supprimer la liste</button></span></div>
-<label class="sq-info"><b>Nom de la liste</b><input type="text" id="sq-lname" maxlength="80" autocomplete="off"></label>
-<label class="sq-info"><b>Info</b><textarea id="sq-info" maxlength="600" rows="2"></textarea></label>
+<div class="sq-lhead"><span class="sq-lbtns"><button type="button" class="ic2" id="sq-retype">Déplacer vers Ma séquence d’exercice</button><button type="button" class="ic2" id="sq-dellist">Supprimer la séquence</button></span></div>
+<label class="sq-info"><b>Nom de la séquence</b><input type="text" id="sq-lname" maxlength="80" autocomplete="off"></label>
+<label class="sq-info"><b>Info</b><textarea id="sq-info" maxlength="600" rows="2" placeholder="Contexte de la séquence : discipline, position, moment où l’utiliser, points d’attention…"></textarea></label>
 <p class="sq-help">Une étape = une phrase courte, un geste simple, un critère de réussite clair. Touchez une étape pour la modifier, utilisez ▲ ▼ (ou glissez-la) pour la déplacer.</p>
 <ol class="sq-list" id="sq-list"></ol>
 <p class="sq-empty" id="sq-empty">Aucune étape pour l’instant. Ajoutez la première ci-dessous.</p>
 <p class="sq-msg" id="sq-msg" aria-live="polite"></p>
 <form class="sq-add" id="sq-add"><input type="text" id="sq-new" maxlength="200" placeholder="Nouvelle étape, ex. : Chausser la crosse" aria-label="Texte de la nouvelle étape"><button type="submit" class="sq-b">Ajouter</button></form>
-<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager cette liste</button> <button type="button" class="sq-b ghost" id="sq-impbtn">Importer une liste</button> <button type="button" class="sq-b ghost" id="sq-save2" title="Enregistrer toutes vos listes et séances dans un fichier">Sauvegarder</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
-<form class="sq-newlist" id="sq-impform" hidden><p style="margin:0 0 .3rem"><b>Importer une liste</b></p><p class="sq-help" style="margin:0">Collez le lien (ou tout le message) reçu par « Partager cette liste ».</p><input type="text" id="sq-impurl" placeholder="https://pistol.montirsportif.com/sequence-de-tir.html?seq=…" aria-label="Lien de partage" autocomplete="off"><p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Importer</button> <button type="button" class="sq-b ghost" id="sq-imp-cancel">Annuler</button></p><p class="sq-msg" id="sq-impmsg" aria-live="polite" style="color:#b3261e"></p></form>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager cette séquence</button> <button type="button" class="sq-b ghost" id="sq-impbtn">Importer une séquence</button> <button type="button" class="sq-b ghost" id="sq-save2" title="Enregistrer toutes vos séquences, exercices et séances dans un fichier">Sauvegarder</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
+<form class="sq-newlist" id="sq-impform" hidden><p style="margin:0 0 .3rem"><b>Importer une séquence</b></p><p class="sq-help" style="margin:0">Collez le lien (ou tout le message) reçu par « Partager cette séquence ».</p><input type="text" id="sq-impurl" placeholder="https://pistol.montirsportif.com/sequence-de-tir.html?seq=…" aria-label="Lien de partage" autocomplete="off"><p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Importer</button> <button type="button" class="sq-b ghost" id="sq-imp-cancel">Annuler</button></p><p class="sq-msg" id="sq-impmsg" aria-live="polite" style="color:#b3261e"></p></form>
 </div>
 
 <div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Je m’entraîne</h2>
@@ -171,12 +170,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 
 <div class="card" id="sq-backup"><h2 style="margin-top:.2rem">4. Sauvegarde</h2>
-<p class="sq-help">Enregistrez toutes vos listes et séances dans un fichier, pour les garder à l’abri ou les retrouver sur un autre appareil (changement de téléphone, ordinateur du club…). La restauration ajoute ce qui manque, sans rien effacer.</p>
+<p class="sq-help">Enregistrez toutes vos séquences de tir, vos exercices et vos séances dans un fichier, pour les garder à l’abri ou les retrouver sur un autre appareil (changement de téléphone, ordinateur du club…). La restauration ajoute ce qui manque, sans rien effacer.</p>
 <p class="sq-tools"><button type="button" class="sq-b" id="sq-save">Sauvegarder dans un fichier</button> <button type="button" class="sq-b ghost" id="sq-restore">Restaurer depuis un fichier</button><input type="file" id="sq-restfile" accept=".json,application/json" hidden></p>
 <p class="sq-msg" id="sq-bmsg" aria-live="polite"></p>
 </div>
 
-<div class="tip"><b>Vos données restent sur cet appareil</b> (dans le navigateur) : rien n’est envoyé. Un avis, une idée, un bug ? <a href="mailto:contact@MonTirSportif.fr?subject=Ma%20s%C3%A9quence">contact@MonTirSportif.fr</a></div>
+<div class="tip"><b>Pour un exercice d’entraînement</b> (consignes, conditions, critères de réussite), utilisez <a href="sequence-exercice.html">Ma séquence d’exercice</a>.</div>
+<div class="tip"><b>Vos données restent sur cet appareil</b> (dans le navigateur) : rien n’est envoyé. Un avis, une idée, un bug ? <a href="mailto:contact@MonTirSportif.fr?subject=Ma%20s%C3%A9quence%20de%20tir">contact@MonTirSportif.fr</a></div>
 </section>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/sequence-de-tir.html</p></main>
 
@@ -326,7 +326,7 @@ if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 
 
-<script src="js/sequence-de-tir.js?v=20261130e"></script>
+<script src="js/sequence-de-tir.js?v=20261201b"></script>
 <script src="js/share.js?v=20261201b"></script>
 <script src="js/nav.js?v=20261126handi"></script>
 <script src="js/search.js" data-base=""></script>

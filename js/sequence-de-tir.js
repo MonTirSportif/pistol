@@ -1,4 +1,5 @@
-/* Ma séquence — prototype MonTirSportif
+/* Ma séquence de tir / Ma séquence d’exercice — MonTirSportif
+   Une seule page de code, deux applications : <section id="sq" data-mode="seq|exo">.
    Données dans localStorage ('mts-sequence') : rien n'est envoyé. */
 (function () {
   'use strict';
@@ -15,30 +16,52 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
+  var SQEL = document.getElementById('sq');
+  var MODE = SQEL && SQEL.getAttribute('data-mode') === 'exo' ? 'exo' : 'seq';
+  var OTHER = MODE === 'exo' ? 'seq' : 'exo';
+  var PAGES = { seq: 'sequence-de-tir.html', exo: 'sequence-exercice.html' };
+  var APPS = { seq: 'Ma séquence de tir', exo: 'Ma séquence d’exercice' };
+  var W = MODE === 'exo'
+    ? { one: 'exercice', the: 'l’exercice', my: 'mes exercices', def: 'Mon exercice', num: 'Exercice ', recv: 'Exercice reçu', added: 'Exercice ajouté ✓', willAdd: 'Il s’ajoutera à vos exercices, sans rien effacer.' }
+    : { one: 'séquence', the: 'la séquence', my: 'mes séquences', def: 'Ma séquence de tir', num: 'Séquence ', recv: 'Séquence reçue', added: 'Séquence ajoutée ✓', willAdd: 'Elle s’ajoutera à vos séquences, sans rien effacer.' };
+  var TYPES = { seq: 'Séquence de tir', exo: 'Exercice' };
+
   var D;
+  function ML() { return D.lists.filter(function (l) { return l.type === MODE; }); }
   function load() {
     try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { D = null; }
     if (!D || typeof D !== 'object') D = {};
     if (!Array.isArray(D.sessions)) D.sessions = [];
     if (!Array.isArray(D.lists)) {
       D.lists = [];
-      if (Array.isArray(D.steps) && D.steps.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence', steps: D.steps });
+      if (Array.isArray(D.steps) && D.steps.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence de tir', steps: D.steps });
     }
     delete D.steps;
-    if (!D.lists.length) D.lists.push({ id: uid(), type: 'seq', name: 'Ma séquence', steps: [] });
-    if (!D.lists.some(function (l) { return l.id === D.active; })) D.active = D.lists[0].id;
-    if (D.cur === undefined) D.cur = null;
+    D.lists.forEach(function (l) { if (l.type !== 'exo') l.type = 'seq'; });
+    if (!D.act || typeof D.act !== 'object') {
+      D.act = {};
+      var old = D.lists.filter(function (l) { return l.id === D.active; })[0];
+      if (old) D.act[old.type] = old.id;
+    }
+    if (!D.curs || typeof D.curs !== 'object') {
+      D.curs = {};
+      var cs = D.cur && D.sessions.filter(function (x) { return x.id === D.cur; })[0];
+      if (cs) D.curs[cs.type === 'exo' ? 'exo' : 'seq'] = cs.id;
+    }
+    delete D.active; delete D.cur;
+    if (!ML().length) D.lists.push({ id: uid(), type: MODE, name: W.def, steps: [] });
+    if (!ML().some(function (l) { return l.id === D.act[MODE]; })) D.act[MODE] = ML()[0].id;
+    if (!D.shots || typeof D.shots !== 'object') D.shots = {};
   }
-  var TYPES = { seq: 'Liste', exo: 'Exercice' };
   function L(id) {
-    if (id === undefined) id = D.active;
+    if (id === undefined) id = D.act[MODE];
     for (var i = 0; i < D.lists.length; i++) if (D.lists[i].id === id) return D.lists[i];
-    return id === D.active && D.lists[0] || null;
+    return ML()[0] || null;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
   function curSession() {
-    if (!D.cur) return null;
-    for (var i = 0; i < D.sessions.length; i++) if (D.sessions[i].id === D.cur) return D.sessions[i];
+    var id = D.curs[MODE]; if (!id) return null;
+    for (var i = 0; i < D.sessions.length; i++) if (D.sessions[i].id === id) return D.sessions[i];
     return null;
   }
 
@@ -161,41 +184,29 @@
   /* ---------- Listes : séquences de tir et exercices ---------- */
   function renderLists() {
     var a = L();
-    $('sq-tabs').innerHTML = D.lists.map(function (l) {
-      return '<button type="button" role="tab" data-list="' + l.id + '" aria-selected="' + (l.id === a.id) + '" class="sq-tab ' + l.type + '">' +
-        '<small>' + TYPES[l.type] + '</small>' + esc(l.name) + '</button>';
-    }).join('') + '<button type="button" class="sq-tab add" id="sq-addlist">+ Nouvelle liste</button>';
-    $('sq-ltype').textContent = TYPES[a.type]; $('sq-ltype').className = 'sq-type ' + a.type;
+    $('sq-tabs').innerHTML = ML().map(function (l) {
+      return '<button type="button" role="tab" data-list="' + l.id + '" aria-selected="' + (l.id === a.id) + '" class="sq-tab ' + l.type + '">' + esc(l.name) + '</button>';
+    }).join('') + '<button type="button" class="sq-tab add" id="sq-addlist">+ ' + (MODE === 'exo' ? 'Nouvel exercice' : 'Nouvelle séquence') + '</button>';
     if (document.activeElement !== $('sq-lname')) $('sq-lname').value = a.name;
     var inf = $('sq-info');
     if (document.activeElement !== inf) inf.value = a.info || '';
-    inf.placeholder = a.type === 'exo'
-      ? 'Conditions de l’exercice : distance, cible, nombre de tirs, temps, matériel, objectif…'
-      : 'Contexte de la séquence : discipline, position, moment où l’utiliser, points d’attention…';
-    $('sq-start').textContent = a.type === 'exo' ? 'Commencer l’exercice' : 'Commencer une séance';
-    $('sq-share').textContent = a.type === 'exo' ? 'Partager cet exercice' : 'Partager cette liste';
-    $('sq-dellist').hidden = D.lists.length < 2;
+    $('sq-dellist').hidden = ML().length < 2;
   }
   function newList(type, name) {
     var l = { id: uid(), type: type, name: name, steps: [] };
-    D.lists.push(l); D.active = l.id; return l;
+    D.lists.push(l); D.act[type] = l.id; return l;
   }
   function initLists() {
     $('sq-tabs').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.id === 'sq-addlist') { $('sq-newlist').hidden = false; $('sq-nl-name').value = ''; $('sq-nl-name').focus(); return; }
-      commitEdit(); D.active = b.dataset.list; save(); renderSteps();
+      commitEdit(); D.act[MODE] = b.dataset.list; save(); renderSteps();
     });
     $('sq-newlist').addEventListener('submit', function (e) {
       e.preventDefault();
-      var type = (document.querySelector('.sq-nl-types [aria-checked=true]') || {}).dataset.type || 'seq';
-      var name = $('sq-nl-name').value.trim() || (type === 'exo' ? 'Exercice ' : 'Liste ') + (D.lists.filter(function (l) { return l.type === type; }).length + 1);
+      var type = MODE;
+      var name = $('sq-nl-name').value.trim() || W.num + (ML().length + 1);
       commitEdit(); newList(type, name); save(); $('sq-newlist').hidden = true; renderSteps(); $('sq-new').focus();
-    });
-    $('sq-newlist').addEventListener('click', function (e) {
-      var b = e.target.closest('.sq-nl-types button'); if (!b) return;
-      [].forEach.call(document.querySelectorAll('.sq-nl-types button'), function (x) { x.setAttribute('aria-checked', String(x === b)); });
-      $('sq-nl-name').focus();
     });
     $('sq-info').addEventListener('input', function () {
       var a = L(), v = this.value.slice(0, 600);
@@ -209,12 +220,17 @@
     });
     $('sq-lname').addEventListener('change', function () { this.value = L().name; });
     $('sq-retype').addEventListener('click', function () {
-      var a = L(); a.type = a.type === 'seq' ? 'exo' : 'seq'; save(); renderSteps();
+      var a = L();
+      if (!confirm('Déplacer « ' + a.name + ' » vers « ' + APPS[OTHER] + ' » ?\nElle n’apparaîtra plus ici.')) return;
+      commitEdit(); a.type = OTHER; D.act[OTHER] = a.id;
+      if (!ML().length) D.lists.push({ id: uid(), type: MODE, name: W.def, steps: [] });
+      D.act[MODE] = ML()[0].id; editingId = null; save(); renderSteps();
+      msg('sq-msg', 'Déplacée vers « ' + APPS[OTHER] + ' » ✓');
     });
     $('sq-dellist').addEventListener('click', function () {
-      var a = L(); if (D.lists.length < 2) return;
-      if (!confirm('Supprimer la liste « ' + a.name + ' » (' + a.steps.length + ' étapes) ?\nLes séances déjà enregistrées sont conservées.')) return;
-      D.lists = D.lists.filter(function (l) { return l !== a; }); D.active = D.lists[0].id; editingId = null; save(); renderSteps();
+      var a = L(); if (ML().length < 2) return;
+      if (!confirm('Supprimer ' + W.the + ' « ' + a.name + ' » (' + a.steps.length + ' étapes) ?\nLes séances déjà enregistrées sont conservées.')) return;
+      D.lists = D.lists.filter(function (l) { return l !== a; }); D.act[MODE] = ML()[0].id; editingId = null; save(); renderSteps();
     });
   }
 
@@ -249,10 +265,10 @@
     var s = curSession();
     $('sq-idle').hidden = !!s; $('sq-run').hidden = !s;
     if (!s) return;
-    var j = Math.min(D.shot || 0, s.shots.length - 1), sh = s.shots[j], last = s.shots.length - 1;
-    D.shot = j;
+    var j = Math.min(D.shots[MODE] || 0, s.shots.length - 1), sh = s.shots[j], last = s.shots.length - 1;
+    D.shots[MODE] = j;
     $('sq-shotn').textContent = 'Tir ' + (j + 1);
-    $('sq-runname').textContent = (TYPES[s.type || 'seq']) + ' · ' + (s.name || 'Ma séquence');
+    $('sq-runname').textContent = s.name || W.def;
     $('sq-runinfo').textContent = s.info || ''; $('sq-runinfo').hidden = !s.info;
     $('sq-prev').disabled = j === 0; $('sq-next').disabled = j === last;
     var ed = $('sq-editing');
@@ -271,33 +287,33 @@
       commitEdit();
       if (!L().steps.length) return;
       var s = { id: uid(), date: new Date().toISOString(), name: L().name, type: L().type, info: (L().info || '').trim(), steps: L().steps.map(function (x) { return { id: x.id, t: x.t }; }), shots: [{}] };
-      D.sessions.unshift(s); D.cur = s.id; D.shot = 0; save(); renderSteps(); renderTrain(); renderHist();
+      D.sessions.unshift(s); D.curs[MODE] = s.id; D.shots[MODE] = 0; save(); renderSteps(); renderTrain(); renderHist();
       $('sq-train').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('sq-rate').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-k]'); if (!b) return;
-      var s = curSession(), sh = s.shots[D.shot], id = b.closest('li').dataset.id, k = b.dataset.k;
+      var s = curSession(), sh = s.shots[D.shots[MODE]], id = b.closest('li').dataset.id, k = b.dataset.k;
       if (sh[id] === k) delete sh[id]; else sh[id] = k;
       save(); renderTrain(); renderHist();
     });
     $('sq-allok').addEventListener('click', function () {
-      var s = curSession(), sh = s.shots[D.shot];
+      var s = curSession(), sh = s.shots[D.shots[MODE]];
       s.steps.forEach(function (st) { if (!sh[st.id]) sh[st.id] = 'v'; });
       save(); renderTrain(); renderHist();
     });
     $('sq-newshot').addEventListener('click', function () {
       var s = curSession(), last = s.shots.length - 1;
-      if (D.shot < last) D.shot = last;
-      else if (Object.keys(s.shots[last]).length) { s.shots.push({}); D.shot = last + 1; }
+      if (D.shots[MODE] < last) D.shots[MODE] = last;
+      else if (Object.keys(s.shots[last]).length) { s.shots.push({}); D.shots[MODE] = last + 1; }
       else { alert('Notez au moins une étape avant de passer au tir suivant.'); return; }
       save(); renderTrain(); renderHist();
       $('sq-run').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    $('sq-prev').addEventListener('click', function () { D.shot--; save(); renderTrain(); });
-    $('sq-next').addEventListener('click', function () { D.shot++; save(); renderTrain(); });
+    $('sq-prev').addEventListener('click', function () { D.shots[MODE]--; save(); renderTrain(); });
+    $('sq-next').addEventListener('click', function () { D.shots[MODE]++; save(); renderTrain(); });
     $('sq-grid').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-shot]'); if (!b) return;
-      D.shot = +b.dataset.shot; save(); renderTrain();
+      D.shots[MODE] = +b.dataset.shot; save(); renderTrain();
       $('sq-run').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('sq-stop').addEventListener('click', function () {
@@ -305,7 +321,7 @@
       if (!confirm('Terminer la séance ?')) return;
       if (!Object.keys(s.shots[s.shots.length - 1]).length) s.shots.pop();
       if (!s.shots.length) D.sessions = D.sessions.filter(function (x) { return x !== s; });
-      D.cur = null; D.shot = 0; save(); renderTrain(); renderHist();
+      delete D.curs[MODE]; D.shots[MODE] = 0; save(); renderTrain(); renderHist();
     });
   }
 
@@ -322,11 +338,12 @@
   }
   function renderHist() {
     var box = $('sq-histlist');
-    if (!D.sessions.length) { box.innerHTML = '<p class="sq-help">Vos séances terminées apparaîtront ici.</p>'; return; }
-    box.innerHTML = D.sessions.map(function (s) {
-      var c = stats(s), n = shotCount(s), live = s.id === D.cur;
+    var ss = D.sessions.filter(function (s) { return (s.type === 'exo' ? 'exo' : 'seq') === MODE; });
+    if (!ss.length) { box.innerHTML = '<p class="sq-help">Vos séances terminées apparaîtront ici.</p>'; return; }
+    box.innerHTML = ss.map(function (s) {
+      var c = stats(s), n = shotCount(s), live = s.id === D.curs[MODE];
       function w(k) { return c.tot ? (100 * c[k] / c.tot).toFixed(1) : 0; }
-      return '<details class="sq-hitem" data-id="' + s.id + '"><summary><span class="sq-type ' + (s.type || 'seq') + '">' + TYPES[s.type || 'seq'] + '</span><b>' + esc(s.name || 'Ma séquence') + '</b><span>' + fmtDate(s.date) + '</span><span>' + n + ' tir' + (n > 1 ? 's' : '') + (live ? ' · en cours' : '') + '</span>' +
+      return '<details class="sq-hitem" data-id="' + s.id + '"><summary><b>' + esc(s.name || W.def) + '</b><span>' + fmtDate(s.date) + '</span><span>' + n + ' tir' + (n > 1 ? 's' : '') + (live ? ' · en cours' : '') + '</span>' +
         '<span class="sq-bar" title="' + c.v + ' ✓ · ' + c.o + ' ~ · ' + c.r + ' ✗ · ' + c.n + ' ?"><i class="c-v" style="width:' + w('v') + '%"></i><i class="c-o" style="width:' + w('o') + '%"></i><i class="c-r" style="width:' + w('r') + '%"></i><i class="c-n" style="width:' + w('n') + '%"></i></span>' +
         '<span>' + (c.tot ? Math.round(100 * c.v / c.tot) + ' % ✓' : '') + '</span></summary><div class="in">' +
         (s.info ? '<p class="sq-hinfo"><b>Info :</b> ' + esc(s.info) + '</p>' : '') + '<div class="sq-gridwrap">' + gridHTML(s, -1, false) + '</div>' +
@@ -341,7 +358,7 @@
         if (confirm('Supprimer la séance du ' + fmtDate(s.date) + ' ?')) { D.sessions = D.sessions.filter(function (x) { return x !== s; }); save(); renderHist(); }
       } else if (b.dataset.act === 'share') {
         var m = b.closest('.in').querySelector('.sq-msg'); if (!m) { m = document.createElement('p'); m.className = 'sq-msg'; m.id = 'sq-msg-' + s.id; b.parentNode.after(m); }
-        share('Ma séance – Ma séquence', sessionText(s), '', m.id);
+        share('Ma séance – ' + APPS[MODE], sessionText(s), '', m.id);
       } else {
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv(s)], { type: 'text/csv;charset=utf-8' }));
@@ -365,8 +382,9 @@
     for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(b);
   }
-  function pageUrl() {
-    return location.protocol === 'file:' ? 'https://pistol.montirsportif.com/sequence-de-tir.html' : location.origin + location.pathname;
+  function pageUrl(t) {
+    var page = PAGES[t || MODE];
+    return location.protocol === 'file:' ? 'https://pistol.montirsportif.com/' + page : location.origin + location.pathname.replace(/[^\/]*$/, page);
   }
   function msg(id, t) { var m = $(id); if (!m) return; m.textContent = t; clearTimeout(m._t); m._t = setTimeout(function () { m.textContent = ''; }, 4000); }
   function share(title, text, url, msgId) {
@@ -387,11 +405,11 @@
       (l.info && l.info.trim() ? 'Info : ' + l.info.trim() + '\n' : '') +
       steps.map(function (st, i) { return (i + 1) + '. ' + st.t; }).join('\n');
   }
-  function seqLink(l) { return pageUrl() + '?seq=' + b64e(JSON.stringify({ n: l.name, y: l.type, i: (l.info || '').trim() || undefined, s: l.steps.map(function (x) { return x.t; }) })); }
+  function seqLink(l) { return pageUrl(l.type) + '?seq=' + b64e(JSON.stringify({ n: l.name, y: l.type, i: (l.info || '').trim() || undefined, s: l.steps.map(function (x) { return x.t; }) })); }
   function sessionText(s0) {
     var s = { date: s0.date, steps: s0.steps, shots: s0.shots.filter(function (sh) { return Object.keys(sh).length; }) };
     var c = stats(s), n = s.shots.length;
-    var t = TYPES[s0.type || 'seq'] + ' « ' + (s0.name || 'Ma séquence') + ' » – séance du ' + fmtDate(s.date) + '\n' + n + ' tir' + (n > 1 ? 's' : '') +
+    var t = TYPES[s0.type || 'seq'] + ' « ' + (s0.name || W.def) + ' » – séance du ' + fmtDate(s.date) + '\n' + n + ' tir' + (n > 1 ? 's' : '') +
       (c.tot ? ' · ' + Math.round(100 * c.v / c.tot) + ' % des étapes correctes' : '') + '\n' +
       (s0.info ? 'Info : ' + s0.info + '\n' : '') +
       '🟩 correcte · 🟧 mitigée · 🟥 pas correcte · ⬛ oubliée\n';
@@ -407,14 +425,14 @@
       if (!L().steps.length) return;
       share(L().name, seqText(L()) + '\n\nPour l’ouvrir dans l’application :', seqLink(L()), 'sq-msg');
     });
-    $('sq-sharerun').addEventListener('click', function () { var s = curSession(); if (s) share('Ma séance – Ma séquence', sessionText(s), '', 'sq-msg2'); });
+    $('sq-sharerun').addEventListener('click', function () { var s = curSession(); if (s) share('Ma séance – ' + APPS[MODE], sessionText(s), '', 'sq-msg2'); });
   }
   function clean() { try { if (/[?&]seq=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
   function parseSeq(code) {
-    var list, name = 'Liste reçue', type = 'seq', info = '';
+    var list, name = W.recv, type = MODE, info = '';
     try {
       list = JSON.parse(b64d(decodeURIComponent(code)));
-      if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); if (list.y === 'exo') type = 'exo'; if (typeof list.i === 'string') info = list.i.trim().slice(0, 600); list = list.s; }
+      if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); type = list.y === 'exo' ? 'exo' : 'seq'; if (typeof list.i === 'string') info = list.i.trim().slice(0, 600); list = list.s; }
     } catch (e) { list = null; }
     if (!Array.isArray(list)) return null;
     list = list.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 100).map(function (x) { return x.trim().slice(0, 200); });
@@ -422,25 +440,26 @@
   }
   function showImport(r) {
     var box = $('sq-import'), list = r.steps, type = r.type, name = r.name, info = r.info;
-    box.innerHTML = '<h2 style="margin-top:0">' + (type === 'exo' ? 'Exercice reçu' : 'Liste reçue') + '</h2><p><span class="sq-type ' + type + '">' + TYPES[type] + '</span> <b>' + esc(name) + '</b> — ' + list.length + ' étape' + (list.length > 1 ? 's' : '') + ' :</p>' +
+    box.innerHTML = '<h2 style="margin-top:0">' + W.recv + '</h2><p><b>' + esc(name) + '</b> — ' + list.length + ' étape' + (list.length > 1 ? 's' : '') + ' :</p>' +
       (info ? '<p class="sq-hinfo"><b>Info :</b> ' + esc(info) + '</p>' : '') +
       '<ol class="seq">' + list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sq-help">Elle s’ajoutera à vos listes, sans rien effacer.</p>' +
-      '<p class="sq-tools"><button type="button" class="sq-b" id="sq-imp-ok">Ajouter à mes listes</button> <button type="button" class="sq-b ghost" id="sq-imp-no">Ignorer</button></p>';
+      '<p class="sq-help">' + W.willAdd + '</p>' +
+      '<p class="sq-tools"><button type="button" class="sq-b" id="sq-imp-ok">Ajouter à ' + W.my + '</button> <button type="button" class="sq-b ghost" id="sq-imp-no">Ignorer</button></p>';
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('sq-imp-ok').addEventListener('click', function () {
       var a = L();
-      var l = (!a.steps.length && D.lists.length === 1) ? a : newList(type, name);
-      l.type = type; l.name = name; if (info) l.info = info; else delete l.info; l.steps = list.map(function (t) { return { id: uid(), t: t }; });
-      D.active = l.id; editingId = null; save(); renderSteps(); box.hidden = true; clean();
-      msg('sq-msg', 'Liste ajoutée ✓');
+      var l = (!a.steps.length && !a.info && ML().length === 1) ? a : newList(MODE, name);
+      l.type = MODE; l.name = name; if (info) l.info = info; else delete l.info; l.steps = list.map(function (t) { return { id: uid(), t: t }; });
+      D.act[MODE] = l.id; editingId = null; save(); renderSteps(); box.hidden = true; clean();
+      msg('sq-msg', W.added);
     });
     $('sq-imp-no').addEventListener('click', function () { box.hidden = true; clean(); });
   }
   function checkImport() {
     var m = /[?&]seq=([^&#]+)/.exec(location.search); if (!m) return;
     var r = parseSeq(m[1]);
+    if (r && r.type !== MODE) { location.replace(pageUrl(r.type) + location.search + location.hash); return; }
     if (r) showImport(r); else clean();
   }
   function initImport() {
@@ -452,8 +471,10 @@
     $('sq-impform').addEventListener('submit', function (e) {
       e.preventDefault();
       var v = $('sq-impurl').value, m = /[?&]seq=([A-Za-z0-9_%\-]+)/.exec(v), r = m && parseSeq(m[1]);
-      if (!r) { $('sq-impmsg').textContent = 'Lien non reconnu. Copiez le lien complet reçu avec la liste (il contient « ?seq= »).'; return; }
-      $('sq-impform').hidden = true; showImport(r);
+      if (!r) { $('sq-impmsg').textContent = 'Lien non reconnu. Copiez le lien complet reçu avec ' + W.the + ' (il contient « ?seq= »).'; return; }
+      $('sq-impform').hidden = true;
+      if (r.type !== MODE) { location.href = pageUrl(r.type) + '?seq=' + m[1]; return; }
+      showImport(r);
     });
   }
 
@@ -467,7 +488,7 @@
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
       a.download = 'ma-sequence-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-      msg('sq-bmsg', 'Fichier enregistré ✓ (' + D.lists.length + ' liste' + (D.lists.length > 1 ? 's' : '') + ', ' + D.sessions.length + ' séance' + (D.sessions.length > 1 ? 's' : '') + ')');
+      msg('sq-bmsg', 'Fichier enregistré ✓ (' + D.lists.length + ' séquence' + (D.lists.length > 1 ? 's' : '') + ' ou exercice' + (D.lists.length > 1 ? 's' : '') + ', ' + D.sessions.length + ' séance' + (D.sessions.length > 1 ? 's' : '') + ')');
     });
     $('sq-restore').addEventListener('click', function () { $('sq-restfile').value = ''; $('sq-restfile').click(); });
     $('sq-restfile').addEventListener('change', function () {
@@ -475,26 +496,27 @@
       var rd = new FileReader();
       rd.onload = function () {
         var d; try { d = JSON.parse(rd.result); } catch (e) { d = null; }
-        if (!d || d.app !== 'mts-sequence' || !Array.isArray(d.lists)) { alert('Ce fichier n’est pas une sauvegarde de « Ma séquence de tir ou d’exercice ».'); return; }
+        if (!d || d.app !== 'mts-sequence' || !Array.isArray(d.lists)) { alert('Ce fichier n’est pas une sauvegarde de « Ma séquence de tir » ou « Ma séquence d’exercice ».'); return; }
         var have = {}, nl = 0, ns = 0;
         D.lists.forEach(function (l) { have[l.id] = 1; });
-        var onlyEmpty = D.lists.length === 1 && !D.lists[0].steps.length && !D.lists[0].info;
+        var empties = D.lists.filter(function (l) { return !l.steps.length && !l.info; });
         d.lists.forEach(function (l) {
           if (!l || typeof l.name !== 'string' || !Array.isArray(l.steps) || have[l.id]) return;
           var x = { id: l.id || uid(), type: l.type === 'exo' ? 'exo' : 'seq', name: l.name.slice(0, 80), steps: l.steps.filter(function (st) { return st && typeof st.t === 'string'; }).map(function (st) { return { id: st.id || uid(), t: st.t.slice(0, 200) }; }) };
           if (typeof l.info === 'string' && l.info.trim()) x.info = l.info.slice(0, 600);
           D.lists.push(x); have[x.id] = 1; nl++;
         });
-        if (onlyEmpty && nl) D.lists.shift();
+        if (nl) D.lists = D.lists.filter(function (l) { return empties.indexOf(l) < 0 || !D.lists.some(function (x) { return x !== l && x.type === l.type && empties.indexOf(x) < 0; }); });
         var hs = {}; D.sessions.forEach(function (s) { hs[s.id] = 1; });
         (Array.isArray(d.sessions) ? d.sessions : []).forEach(function (s) {
           if (!s || !s.id || hs[s.id] || !Array.isArray(s.steps) || !Array.isArray(s.shots)) return;
           D.sessions.push(s); hs[s.id] = 1; ns++;
         });
         D.sessions.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-        if (!D.lists.some(function (l) { return l.id === D.active; })) D.active = D.lists[0].id;
+        if (!ML().length) D.lists.push({ id: uid(), type: MODE, name: W.def, steps: [] });
+        if (!ML().some(function (l) { return l.id === D.act[MODE]; })) D.act[MODE] = ML()[0].id;
         editingId = null; save(); renderSteps(); renderTrain(); renderHist();
-        msg('sq-bmsg', (nl || ns) ? 'Restauré ✓ ' + nl + ' liste' + (nl > 1 ? 's' : '') + ' et ' + ns + ' séance' + (ns > 1 ? 's' : '') + ' ajoutée' + (nl + ns > 1 ? 's' : '') : 'Rien de nouveau : tout était déjà présent.');
+        msg('sq-bmsg', (nl || ns) ? 'Restauré ✓ ' + nl + ' séquence' + (nl > 1 ? 's' : '') + ' ou exercice' + (nl > 1 ? 's' : '') + ' et ' + ns + ' séance' + (ns > 1 ? 's' : '') + ' ajoutée' + (nl + ns > 1 ? 's' : '') : 'Rien de nouveau : tout était déjà présent.');
       };
       rd.readAsText(f);
     });
