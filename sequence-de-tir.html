@@ -112,7 +112,7 @@
 .sq-runname{text-align:center;font-weight:600;color:var(--mut);margin:0 0 .3rem}
 .sq-hitem summary .sq-type{flex:0 0 auto}
 .sq-msg{color:#3d8f2a;font-size:.9rem;min-height:1.2em;margin:.3rem 0 0}
-#sq-import{border:2px solid #8a5f00} .sq-info{display:block;margin:.4rem 0 .6rem} .sq-info b{display:block;font-size:.9rem;margin-bottom:.2rem} .sq-newlist input[type=text]#sq-impurl{font-size:.9rem} .sq-info input{width:100%;box-sizing:border-box;font:inherit;font-weight:600;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px} .sq-info textarea{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:3.2em} .sq-runinfo,.sq-hinfo{white-space:pre-line;font-size:.92rem;color:var(--mut);background:rgba(138,95,0,.06);border-left:3px solid #8a5f00;border-radius:6px;padding:.4rem .7rem;margin:0 0 .6rem}
+#sq-import{border:2px solid #8a5f00} .sq-notes{border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;margin:.8rem 0} .sq-notes summary{cursor:pointer;color:#8a5f00} .sq-notes .sq-fgrid label span{display:block;font-size:.85rem;font-weight:600;margin-bottom:.15rem} .sq-notes .sq-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem .7rem} .sq-notes input{width:100%;box-sizing:border-box;font:inherit;padding:.5rem .65rem;border:1px solid var(--line);border-radius:10px} .sq-hnotes{font-size:.92rem;margin:0 0 .6rem;padding-left:1.1rem} .sq-info{display:block;margin:.4rem 0 .6rem} .sq-info b{display:block;font-size:.9rem;margin-bottom:.2rem} .sq-newlist input[type=text]#sq-impurl{font-size:.9rem} .sq-info input{width:100%;box-sizing:border-box;font:inherit;font-weight:600;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px} .sq-info textarea{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:3.2em} .sq-runinfo,.sq-hinfo{white-space:pre-line;font-size:.92rem;color:var(--mut);background:rgba(138,95,0,.06);border-left:3px solid #8a5f00;border-radius:6px;padding:.4rem .7rem;margin:0 0 .6rem}
 @media print{.sq-b,.sq-nav,.sq-add,.sq-tools,.sq-list .ic,#sq-idle{display:none!important}}
 </style>
 </head>
@@ -160,6 +160,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-allok">Tout vert</button> <button type="button" class="sq-b" id="sq-newshot">Tir suivant ➜</button></p>
 <h3 style="margin-top:1.2rem">Bilan de la séance</h3>
 <div class="sq-gridwrap" id="sq-grid"></div>
+<details class="sq-notes" id="sq-notes" open><summary><b>Mes notes de séance</b></summary>
+<div class="sq-fgrid" style="margin-top:.5rem">
+<label><span>Forme du jour</span><input type="text" data-b="forme" maxlength="160" placeholder="Sommeil, fatigue, stress…"></label>
+<label><span>Ce qui a marché</span><input type="text" data-b="ok" maxlength="200"></label>
+<label><span>Ce qui a lâché</span><input type="text" data-b="ko" maxlength="200"></label>
+<label><span>À garder pour la prochaine fois</span><input type="text" data-b="next" maxlength="200"></label>
+</div></details>
 <p class="sq-msg" id="sq-msg2" aria-live="polite"></p>
 <p class="sq-actions"><button type="button" class="sq-b ghost" id="sq-sharerun">Partager la séance</button> <button type="button" class="sq-b ghost" id="sq-stop">Terminer la séance</button></p>
 </div>
@@ -326,7 +333,7 @@ if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 
 
-<script src="js/sequence-de-tir.js?v=20261201b"></script>
+<script src="js/sequence-de-tir.js?v=20261201c"></script>
 <script src="js/share.js?v=20261201b"></script>
 <script src="js/nav.js?v=20261201club"></script>
 <script src="js/search.js" data-base=""></script>

@@ -25,6 +25,32 @@
     ? { one: 'exercice', the: 'l’exercice', my: 'mes exercices', def: 'Mon exercice', num: 'Exercice ', recv: 'Exercice reçu', added: 'Exercice ajouté ✓', willAdd: 'Il s’ajoutera à vos exercices, sans rien effacer.' }
     : { one: 'séquence', the: 'la séquence', my: 'mes séquences', def: 'Ma séquence de tir', num: 'Séquence ', recv: 'Séquence reçue', added: 'Séquence ajoutée ✓', willAdd: 'Elle s’ajoutera à vos séquences, sans rien effacer.' };
   var TYPES = { seq: 'Séquence de tir', exo: 'Exercice' };
+  /* Fiche d’exercice : objectif, conditions, critère de réussite, évolution */
+  var FK = [['obj', 'Objectif'], ['disc', 'Discipline et arme'], ['cible', 'Distance et cible'], ['vol', 'Volume'], ['temps', 'Temps'], ['mat', 'Matériel, contraintes'], ['moment', 'Moment de la séance'], ['recup', 'Récupération'], ['crit', 'Autre critère'], ['plus', 'Plus difficile, une fois acquis'], ['moins', 'Plus facile, si ça bloque']];
+  var BK = [['forme', 'Forme du jour'], ['ok', 'Ce qui a marché'], ['ko', 'Ce qui a lâché'], ['next', 'À garder pour la prochaine fois']];
+  function seuil(f) { var v = f && +f.seuil; return v >= 10 && v <= 100 ? v : 80; }
+  function nses(f) { var v = f && +f.nses; return v >= 1 && v <= 10 ? Math.round(v) : 2; }
+  function cleanF(f) {
+    var o = {}; if (!f || typeof f !== 'object') return o;
+    FK.forEach(function (k) { if (typeof f[k[0]] === 'string' && f[k[0]].trim()) o[k[0]] = f[k[0]].trim().slice(0, 200); });
+    if (+f.seuil) o.seuil = seuil(f); if (+f.nses) o.nses = nses(f);
+    return o;
+  }
+  /* Lignes « Libellé : valeur » de la fiche (exercices) + Info */
+  function ficheLines(f, info, keys) {
+    var out = [];
+    FK.forEach(function (k) { if ((!keys || keys.indexOf(k[0]) >= 0) && f && f[k[0]]) out.push([k[1], f[k[0]]]); });
+    if (MODE === 'exo' && (!keys || keys.indexOf('seuil') >= 0) && f) out.push(['Validé si', seuil(f) + ' % de consignes vertes sur ' + nses(f) + ' séance' + (nses(f) > 1 ? 's' : '') + ' de suite']);
+    if (info) out.push([MODE === 'exo' ? 'Autres précisions' : 'Info', info]);
+    return out;
+  }
+  function ficheHTML(lines) { return lines.length ? '<ul class="sq-hinfo" style="list-style:none">' + lines.map(function (x) { return '<li><b>' + esc(x[0]) + ' :</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' : ''; }
+  function ficheText(lines) { return lines.map(function (x) { return x[0] + ' : ' + x[1]; }).join('\n'); }
+  function pctOk(s) { var c = stats(s); return c.tot ? Math.round(100 * c.v / c.tot) : null; }
+  function isValid(s) { var p = pctOk(s); return p !== null && p >= seuil(s.f); }
+  function listSessions(l) {
+    return D.sessions.filter(function (s) { return s.type === MODE && (s.lid ? s.lid === l.id : s.name === l.name) && pctOk(s) !== null; });
+  }
 
   var D;
   function ML() { return D.lists.filter(function (l) { return l.type === MODE; }); }
@@ -191,6 +217,24 @@
     var inf = $('sq-info');
     if (document.activeElement !== inf) inf.value = a.info || '';
     $('sq-dellist').hidden = ML().length < 2;
+    var f = a.f || {};
+    [].forEach.call(document.querySelectorAll('[data-f]'), function (el) {
+      if (document.activeElement === el) return;
+      el.value = el.dataset.f === 'seuil' ? seuil(f) : el.dataset.f === 'nses' ? nses(f) : (f[el.dataset.f] || '');
+    });
+    renderStatus();
+  }
+  function renderStatus() {
+    var st = $('sq-status'); if (!st) return;
+    var a = L(), ss = listSessions(a).filter(function (s) { return s.id !== D.curs[MODE]; });
+    if (!ss.length) { st.hidden = true; return; }
+    var f = a.f || {}, n = nses(f), run = 0;
+    for (var i = 0; i < ss.length && isValid(ss[i]); i++) run++;
+    var p = pctOk(ss[0]), ok = run >= n;
+    st.hidden = false; st.className = 'sq-status' + (ok ? ' ok' : '');
+    st.textContent = 'Dernière séance : ' + p + ' % de consignes vertes' + (isValid(ss[0]) ? ' — validée ✓' : ' (objectif ' + seuil(f) + ' %)') + '. ' +
+      (ok ? 'Exercice acquis ✓ (' + n + ' séance' + (n > 1 ? 's' : '') + ' de suite). ' + (f.plus ? 'Passez à la version plus difficile : ' + f.plus : 'Pensez à le rendre plus difficile.')
+          : run + '/' + n + ' séance' + (n > 1 ? 's' : '') + ' validée' + (run > 1 ? 's' : '') + ' de suite.' + (!run && f.moins && ss.length >= 2 && !isValid(ss[1]) ? ' Si ça bloque : ' + f.moins : ''));
   }
   function newList(type, name) {
     var l = { id: uid(), type: type, name: name, steps: [] };
@@ -207,6 +251,16 @@
       var type = MODE;
       var name = $('sq-nl-name').value.trim() || W.num + (ML().length + 1);
       commitEdit(); newList(type, name); save(); $('sq-newlist').hidden = true; renderSteps(); $('sq-new').focus();
+    });
+    [].forEach.call(document.querySelectorAll('[data-f]'), function (el) {
+      el.addEventListener('input', function () {
+        var a = L(), k = el.dataset.f, v = el.value; a.f = a.f || {};
+        if (k === 'seuil' || k === 'nses') { if (v === '') return; a.f[k] = +v; a.f = cleanF(a.f); renderStatus(); }
+        else { v = v.slice(0, 200); if (v.trim()) a.f[k] = v; else delete a.f[k]; }
+        if (!Object.keys(a.f).length) delete a.f;
+        save();
+      });
+      el.addEventListener('change', function () { renderLists(); });
     });
     $('sq-info').addEventListener('input', function () {
       var a = L(), v = this.value.slice(0, 600);
@@ -244,7 +298,7 @@
   }
 
   function gridHTML(s, cur, clickable) {
-    var h = '<table class="sq-grid"><thead><tr><th class="st">Étape</th>';
+    var h = '<table class="sq-grid"><thead><tr><th class="st">' + (MODE === 'exo' ? 'Consigne' : 'Étape') + '</th>';
     s.shots.forEach(function (sh, j) {
       h += '<th>' + (clickable ? '<button type="button" data-shot="' + j + '"' + (j === cur ? ' class="cur"' : '') + ' title="Revoir le tir ' + (j + 1) + '">' + (j + 1) + '</button>' : (j + 1)) + '</th>';
     });
@@ -269,7 +323,10 @@
     D.shots[MODE] = j;
     $('sq-shotn').textContent = 'Tir ' + (j + 1);
     $('sq-runname').textContent = s.name || W.def;
-    $('sq-runinfo').textContent = s.info || ''; $('sq-runinfo').hidden = !s.info;
+    var rl = ficheLines(s.f, s.info, ['obj', 'disc', 'cible', 'vol', 'temps', 'mat', 'recup', 'crit', 'seuil']);
+    $('sq-runinfo').innerHTML = rl.map(function (x) { return '<b>' + esc(x[0]) + ' :</b> ' + esc(x[1]); }).join('<br>'); $('sq-runinfo').hidden = !rl.length;
+    s.bilan = s.bilan || {};
+    [].forEach.call(document.querySelectorAll('[data-b]'), function (el) { if (document.activeElement !== el) el.value = s.bilan[el.dataset.b] || ''; });
     $('sq-prev').disabled = j === 0; $('sq-next').disabled = j === last;
     var ed = $('sq-editing');
     ed.hidden = j === last; ed.textContent = 'Vous corrigez le tir ' + (j + 1) + '. « Tir suivant » revient au tir en cours.';
@@ -283,10 +340,18 @@
   }
 
   function initTrain() {
+    [].forEach.call(document.querySelectorAll('[data-b]'), function (el) {
+      el.addEventListener('input', function () {
+        var s = curSession(); if (!s) return; s.bilan = s.bilan || {};
+        var v = el.value.slice(0, 200); if (v.trim()) s.bilan[el.dataset.b] = v; else delete s.bilan[el.dataset.b];
+        save();
+      });
+      el.addEventListener('change', function () { renderHist(); });
+    });
     $('sq-start').addEventListener('click', function () {
       commitEdit();
       if (!L().steps.length) return;
-      var s = { id: uid(), date: new Date().toISOString(), name: L().name, type: L().type, info: (L().info || '').trim(), steps: L().steps.map(function (x) { return { id: x.id, t: x.t }; }), shots: [{}] };
+      var s = { id: uid(), date: new Date().toISOString(), name: L().name, type: L().type, lid: L().id, f: cleanF(L().f), bilan: {}, info: (L().info || '').trim(), steps: L().steps.map(function (x) { return { id: x.id, t: x.t }; }), shots: [{}] };
       D.sessions.unshift(s); D.curs[MODE] = s.id; D.shots[MODE] = 0; save(); renderSteps(); renderTrain(); renderHist();
       $('sq-train').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -321,7 +386,7 @@
       if (!confirm('Terminer la séance ?')) return;
       if (!Object.keys(s.shots[s.shots.length - 1]).length) s.shots.pop();
       if (!s.shots.length) D.sessions = D.sessions.filter(function (x) { return x !== s; });
-      delete D.curs[MODE]; D.shots[MODE] = 0; save(); renderTrain(); renderHist();
+      delete D.curs[MODE]; D.shots[MODE] = 0; save(); renderTrain(); renderHist(); renderStatus();
     });
   }
 
@@ -336,6 +401,10 @@
     s.steps.forEach(function (st, i) { rows.push([(i + 1) + '. ' + st.t].concat(s.shots.map(function (sh) { return L[sh[st.id]] || ''; }))); });
     return '﻿' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
   }
+  function bilanHTML(b) {
+    var l = BK.filter(function (k) { return b && b[k[0]]; });
+    return l.length ? '<ul class="sq-hnotes">' + l.map(function (k) { return '<li><b>' + k[1] + ' :</b> ' + esc(b[k[0]]) + '</li>'; }).join('') + '</ul>' : '';
+  }
   function renderHist() {
     var box = $('sq-histlist');
     var ss = D.sessions.filter(function (s) { return (s.type === 'exo' ? 'exo' : 'seq') === MODE; });
@@ -345,8 +414,8 @@
       function w(k) { return c.tot ? (100 * c[k] / c.tot).toFixed(1) : 0; }
       return '<details class="sq-hitem" data-id="' + s.id + '"><summary><b>' + esc(s.name || W.def) + '</b><span>' + fmtDate(s.date) + '</span><span>' + n + ' tir' + (n > 1 ? 's' : '') + (live ? ' · en cours' : '') + '</span>' +
         '<span class="sq-bar" title="' + c.v + ' ✓ · ' + c.o + ' ~ · ' + c.r + ' ✗ · ' + c.n + ' ?"><i class="c-v" style="width:' + w('v') + '%"></i><i class="c-o" style="width:' + w('o') + '%"></i><i class="c-r" style="width:' + w('r') + '%"></i><i class="c-n" style="width:' + w('n') + '%"></i></span>' +
-        '<span>' + (c.tot ? Math.round(100 * c.v / c.tot) + ' % ✓' : '') + '</span></summary><div class="in">' +
-        (s.info ? '<p class="sq-hinfo"><b>Info :</b> ' + esc(s.info) + '</p>' : '') + '<div class="sq-gridwrap">' + gridHTML(s, -1, false) + '</div>' +
+        '<span>' + (c.tot ? Math.round(100 * c.v / c.tot) + ' % ✓' : '') + (MODE === 'exo' && s.f && isValid(s) ? ' <span class="sq-ok">validée</span>' : '') + '</span></summary><div class="in">' +
+        ficheHTML(ficheLines(s.f, s.info)) + bilanHTML(s.bilan) + '<div class="sq-gridwrap">' + gridHTML(s, -1, false) + '</div>' +
         '<p class="sq-actions"><button type="button" class="sq-b" data-act="share">Partager</button> <button type="button" class="sq-b ghost" data-act="csv">Exporter (CSV)</button>' + (live ? '' : ' <button type="button" class="sq-b ghost" data-act="del">Supprimer</button>') + '</p></div></details>';
     }).join('');
   }
@@ -401,17 +470,19 @@
   }
   function seqText(l) {
     var steps = l.steps;
-    return TYPES[l.type] + ' : ' + l.name + ' (' + steps.length + ' étape' + (steps.length > 1 ? 's' : '') + ')\n' +
-      (l.info && l.info.trim() ? 'Info : ' + l.info.trim() + '\n' : '') +
-      steps.map(function (st, i) { return (i + 1) + '. ' + st.t; }).join('\n');
+    return TYPES[l.type] + ' : ' + l.name + ' (' + steps.length + (MODE === 'exo' ? ' consigne' : ' étape') + (steps.length > 1 ? 's' : '') + ')\n' +
+      (function () { var t = ficheText(ficheLines(l.f, (l.info || '').trim())); return t ? t + '\n' : ''; })() +
+      (MODE === 'exo' ? 'Consignes :\n' : '') + steps.map(function (st, i) { return (i + 1) + '. ' + st.t; }).join('\n');
   }
-  function seqLink(l) { return pageUrl(l.type) + '?seq=' + b64e(JSON.stringify({ n: l.name, y: l.type, i: (l.info || '').trim() || undefined, s: l.steps.map(function (x) { return x.t; }) })); }
+  function seqLink(l) { return pageUrl(l.type) + '?seq=' + b64e(JSON.stringify({ n: l.name, y: l.type, i: (l.info || '').trim() || undefined, f: (l.f && Object.keys(cleanF(l.f)).length) ? cleanF(l.f) : undefined, s: l.steps.map(function (x) { return x.t; }) })); }
   function sessionText(s0) {
     var s = { date: s0.date, steps: s0.steps, shots: s0.shots.filter(function (sh) { return Object.keys(sh).length; }) };
     var c = stats(s), n = s.shots.length;
     var t = TYPES[s0.type || 'seq'] + ' « ' + (s0.name || W.def) + ' » – séance du ' + fmtDate(s.date) + '\n' + n + ' tir' + (n > 1 ? 's' : '') +
-      (c.tot ? ' · ' + Math.round(100 * c.v / c.tot) + ' % des étapes correctes' : '') + '\n' +
-      (s0.info ? 'Info : ' + s0.info + '\n' : '') +
+      (c.tot ? ' · ' + Math.round(100 * c.v / c.tot) + (MODE === 'exo' ? ' % des consignes correctes' : ' % des étapes correctes') : '') + '\n' +
+      (MODE === 'exo' && s0.f && c.tot ? (isValid(s0) ? 'Séance validée ✓ (objectif ' + seuil(s0.f) + ' %)\n' : 'Séance non validée (objectif ' + seuil(s0.f) + ' %)\n') : '') +
+      (function () { var t = ficheText(ficheLines(s0.f, s0.info, ['obj', 'disc', 'cible', 'vol', 'temps', 'mat'])); return t ? t + '\n' : ''; })() +
+      (function () { var b = s0.bilan || {}, t = BK.filter(function (k) { return b[k[0]]; }).map(function (k) { return k[1] + ' : ' + b[k[0]]; }).join('\n'); return t ? t + '\n' : ''; })() +
       '🟩 correcte · 🟧 mitigée · 🟥 pas correcte · ⬛ oubliée\n';
     s.steps.forEach(function (st, i) {
       var ok = 0, rated = 0, strip = s.shots.map(function (sh) { var k = sh[st.id]; if (k) { rated++; if (k === 'v') ok++; } return k ? SQ[k] : '⬜'; }).join('');
@@ -429,19 +500,19 @@
   }
   function clean() { try { if (/[?&]seq=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
   function parseSeq(code) {
-    var list, name = W.recv, type = MODE, info = '';
+    var list, name = W.recv, type = MODE, info = '', fiche = {};
     try {
       list = JSON.parse(b64d(decodeURIComponent(code)));
-      if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); type = list.y === 'exo' ? 'exo' : 'seq'; if (typeof list.i === 'string') info = list.i.trim().slice(0, 600); list = list.s; }
+      if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); type = list.y === 'exo' ? 'exo' : 'seq'; if (typeof list.i === 'string') info = list.i.trim().slice(0, 600); fiche = cleanF(list.f); list = list.s; }
     } catch (e) { list = null; }
     if (!Array.isArray(list)) return null;
     list = list.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 100).map(function (x) { return x.trim().slice(0, 200); });
-    return list.length ? { name: name, type: type, info: info, steps: list } : null;
+    return list.length ? { name: name, type: type, info: info, f: fiche, steps: list } : null;
   }
   function showImport(r) {
     var box = $('sq-import'), list = r.steps, type = r.type, name = r.name, info = r.info;
     box.innerHTML = '<h2 style="margin-top:0">' + W.recv + '</h2><p><b>' + esc(name) + '</b> — ' + list.length + ' étape' + (list.length > 1 ? 's' : '') + ' :</p>' +
-      (info ? '<p class="sq-hinfo"><b>Info :</b> ' + esc(info) + '</p>' : '') +
+      ficheHTML(ficheLines(Object.keys(r.f || {}).length ? r.f : null, info)) +
       '<ol class="seq">' + list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
       '<p class="sq-help">' + W.willAdd + '</p>' +
       '<p class="sq-tools"><button type="button" class="sq-b" id="sq-imp-ok">Ajouter à ' + W.my + '</button> <button type="button" class="sq-b ghost" id="sq-imp-no">Ignorer</button></p>';
@@ -450,7 +521,7 @@
     $('sq-imp-ok').addEventListener('click', function () {
       var a = L();
       var l = (!a.steps.length && !a.info && ML().length === 1) ? a : newList(MODE, name);
-      l.type = MODE; l.name = name; if (info) l.info = info; else delete l.info; l.steps = list.map(function (t) { return { id: uid(), t: t }; });
+      l.type = MODE; l.name = name; if (info) l.info = info; else delete l.info; if (r.f && Object.keys(r.f).length) l.f = r.f; else delete l.f; l.steps = list.map(function (t) { return { id: uid(), t: t }; });
       D.act[MODE] = l.id; editingId = null; save(); renderSteps(); box.hidden = true; clean();
       msg('sq-msg', W.added);
     });
@@ -504,6 +575,7 @@
           if (!l || typeof l.name !== 'string' || !Array.isArray(l.steps) || have[l.id]) return;
           var x = { id: l.id || uid(), type: l.type === 'exo' ? 'exo' : 'seq', name: l.name.slice(0, 80), steps: l.steps.filter(function (st) { return st && typeof st.t === 'string'; }).map(function (st) { return { id: st.id || uid(), t: st.t.slice(0, 200) }; }) };
           if (typeof l.info === 'string' && l.info.trim()) x.info = l.info.slice(0, 600);
+          if (l.f && Object.keys(cleanF(l.f)).length) x.f = cleanF(l.f);
           D.lists.push(x); have[x.id] = 1; nl++;
         });
         if (nl) D.lists = D.lists.filter(function (l) { return empties.indexOf(l) < 0 || !D.lists.some(function (x) { return x !== l && x.type === l.type && empties.indexOf(x) < 0; }); });
