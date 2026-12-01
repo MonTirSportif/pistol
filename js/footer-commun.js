@@ -21,7 +21,8 @@
 
   var LEGAL = [
     [BASE + 'mentions-legales.html', 'Mentions légales'],
-    [BASE + 'confidentialite.html', 'Confidentialité et cookies']
+    [BASE + 'confidentialite.html', 'Confidentialité et cookies'],
+    [BASE + 'installer-appli.html', '📲 Installer l’appli']
   ];
 
   var DOMAINES = [
