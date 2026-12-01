@@ -71,6 +71,8 @@
     'infos-pratiques.html': ['Sécurité', 'index.html'],
     'questions-frequentes.html': ['Questions fréquentes', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
+    'mentions-legales.html': ['Mentions légales', 'index.html'],
+    'confidentialite.html': ['Confidentialité et cookies', 'index.html'],
     'plan-du-site.html': ['Plan du site', 'navigation.html'],
     'navigation.html': ['Naviguer dans le site', 'index.html'],
     'videotheque.html': ['La vidéothèque', 'index.html'],
