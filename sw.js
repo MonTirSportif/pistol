@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-01b';
+var VERSION = 'mts-pistol-2026-12-01c';
 var PRECACHE = [
   "./",
   "index.html",
@@ -102,11 +102,14 @@ self.addEventListener('fetch', function (e) {
 
   /* Fichiers (CSS, JS, images, polices) : la copie enregistrée tout de suite, mise à jour en arrière-plan */
   if (/\.(pdf|mp4)$/i.test(url.pathname)) return; /* gros documents : pas enregistrés */
-  e.respondWith(fromCache(req).then(function (cached) {
+  /* Une adresse exacte déjà enregistrée sert tout de suite. Une nouvelle adresse (ex. site.css?v=nouvelle)
+     passe par le réseau : changer le ?v= d'un fichier le met donc à jour immédiatement. */
+  e.respondWith(caches.match(req).then(function (cached) {
     var net = fetch(req).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
-    }).catch(function () { return cached; });
-    return cached || net;
+    });
+    if (cached) { net.catch(function () {}); return cached; }
+    return net.catch(function () { return caches.match(req, { ignoreSearch: true }); });
   }));
 });
