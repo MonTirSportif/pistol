@@ -166,7 +166,7 @@
         '<small>' + TYPES[l.type] + '</small>' + esc(l.name) + '</button>';
     }).join('') + '<button type="button" class="sq-tab add" id="sq-addlist">+ Nouvelle liste</button>';
     $('sq-ltype').textContent = TYPES[a.type]; $('sq-ltype').className = 'sq-type ' + a.type;
-    $('sq-lname').textContent = a.name;
+    if (document.activeElement !== $('sq-lname')) $('sq-lname').value = a.name;
     var inf = $('sq-info');
     if (document.activeElement !== inf) inf.value = a.info || '';
     inf.placeholder = a.type === 'exo'
@@ -203,11 +203,11 @@
       save();
     });
     $('sq-nl-cancel').addEventListener('click', function () { $('sq-newlist').hidden = true; });
-    $('sq-rename').addEventListener('click', function () {
-      var a = L(), v = prompt('Nouveau nom :', a.name); if (v === null) return;
-      v = v.trim().slice(0, 80); if (!v) return;
-      a.name = v; save(); renderLists();
+    $('sq-lname').addEventListener('input', function () {
+      var v = this.value.slice(0, 80).trim(); if (!v) return;
+      L().name = v; save(); renderLists();
     });
+    $('sq-lname').addEventListener('change', function () { this.value = L().name; });
     $('sq-retype').addEventListener('click', function () {
       var a = L(); a.type = a.type === 'seq' ? 'exo' : 'seq'; save(); renderSteps();
     });
