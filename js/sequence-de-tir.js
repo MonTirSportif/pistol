@@ -594,6 +594,41 @@
     });
   }
 
-  load(); initEdit(); initTrain(); initHist(); initShare(); initLists(); initImport(); initBackup();
+  /* ---------- Bibliothèque d’exercices (js/exercices-biblio.js) ---------- */
+  function initLib() {
+    var LIB = window.MTS_EXO_LIB, box = $('sq-liblist'); if (!box || !LIB) return;
+    var ths = []; LIB.forEach(function (x) { if (ths.indexOf(x.th) < 0) ths.push(x.th); });
+    var cur = '';
+    function draw() {
+      $('sq-libf').innerHTML = [''].concat(ths).map(function (t) { return '<button type="button" data-th="' + esc(t) + '" aria-pressed="' + (t === cur) + '">' + (t ? esc(t) : 'Tous (' + LIB.length + ')') + '</button>'; }).join('');
+      box.innerHTML = LIB.filter(function (x) { return !cur || x.th === cur; }).map(function (x) {
+        var f = cleanF(x.f);
+        return '<details class="sq-libi" id="lib-' + x.id + '"><summary><span class="th">' + esc(x.th) + '</span><b>' + esc(x.n) + '</b><small>' + esc(f.obj || '') + '</small></summary><div class="in">' +
+          ficheHTML(ficheLines(f, '').filter(function (l) { return l[0] !== 'Objectif'; })) +
+          '<p style="margin:.2rem 0"><b>Consignes :</b></p><ol>' + x.s.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+          '<p class="sq-tools" style="margin:0"><button type="button" class="sq-b" data-lib="' + x.id + '">Ajouter à mes exercices</button> <a class="sq-b ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="s-entrainer.html#' + x.src + '">Voir sur S’entraîner</a></p></div></details>';
+      }).join('');
+    }
+    draw();
+    $('sq-libf').addEventListener('click', function (e) { var b = e.target.closest('button[data-th]'); if (!b) return; cur = b.dataset.th; draw(); });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-lib]'); if (!b) return;
+      var x = LIB.filter(function (y) { return y.id === b.dataset.lib; })[0]; if (!x) return;
+      if (ML().some(function (l) { return l.name === x.n; }) && !confirm('« ' + x.n + ' » est déjà dans vos exercices.\nL’ajouter une deuxième fois ?')) return;
+      commitEdit();
+      var a = L(), l = (!a.steps.length && !a.info && !a.f && ML().length === 1) ? a : newList(MODE, x.n);
+      l.name = x.n; l.f = cleanF(x.f); l.steps = x.s.map(function (t) { return { id: uid(), t: t }; }); D.act[MODE] = l.id; editingId = null;
+      save(); renderSteps();
+      $('sq-edit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      msg('sq-msg', 'Exercice ajouté ✓ Adaptez-le à votre niveau.');
+    });
+    var m = /[?&]lib=([\w-]+)/.exec(location.search), h = /^#lib-([\w-]+)$/.exec(location.hash), id = (m && m[1]) || (h && h[1]);
+    if (id && $('lib-' + id)) {
+      $('bibliotheque').open = true; $('lib-' + id).open = true;
+      setTimeout(function () { $('lib-' + id).scrollIntoView({ block: 'start' }); }, 50);
+    }
+  }
+
+  load(); initEdit(); initTrain(); initHist(); initShare(); initLists(); initImport(); initBackup(); initLib();
   renderSteps(); renderTrain(); renderHist(); checkImport();
 })();
