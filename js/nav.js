@@ -57,6 +57,7 @@
     'autres-disciplines.html': ['Autres disciplines', 'disciplines.html'],
     'faire-le-point.html': ['Faire le point', 'index.html'],
     'outils.html': ['Mes outils', 'index.html'],
+    'installer-appli.html': ['Installer l’appli', 'outils.html'],
     'feuille-de-match.html': ['Ma feuille de match', 'outils.html'],
     'reglage-clics.html': ['Mes clics de réglage', 'outils.html'],
     'annonce.html': ['Mon annonce', 'outils.html'],
