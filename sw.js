@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-01g';
+var VERSION = 'mts-pistol-2026-12-01h';
 var PRECACHE = [
   "./",
   "index.html",
@@ -48,7 +48,7 @@ var PRECACHE = [
   "js/footer-commun.js",
   "js/listen.js",
   "js/nav.js",
-  "js/nav.js?v=20261201ios",
+  "js/nav.js?v=20261201lien",
   "js/routes.js",
   "js/search-index.js",
   "js/search.js",
