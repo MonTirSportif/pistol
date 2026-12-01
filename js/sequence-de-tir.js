@@ -333,7 +333,7 @@
     $('sq-rate').innerHTML = s.steps.map(function (st, i) {
       var k = sh[st.id] || '';
       return '<li class="' + k + '" data-id="' + st.id + '"><span class="lbl"><b>' + (i + 1) + '.</b>' + esc(st.t) + '</span><span class="btns">' +
-        CODES.map(function (c) { return '<button type="button" class="' + c[0] + '" data-k="' + c[0] + '" aria-pressed="' + (k === c[0]) + '"><span>' + c[1] + '</span>' + c[2] + '</button>'; }).join('') +
+        CODES.map(function (c) { return '<button type="button" class="' + c[0] + '" data-k="' + c[0] + '" aria-pressed="' + (k === c[0]) + '" aria-label="' + c[2] + '" title="' + c[2] + '"><span aria-hidden="true">' + c[1] + '</span></button>'; }).join('') +
         '</span></li>';
     }).join('');
     $('sq-grid').innerHTML = gridHTML(s, j, true);
