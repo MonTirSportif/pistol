@@ -296,7 +296,7 @@ $('psIcs').addEventListener('click',function(){if(!C.length){$('psMsg').textCont
   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Dans une semaine : '+c.name+' (affûtage)'),'TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Demain : '+c.name+' (préparer le sac)'),'TRIGGER:-PT12H','END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='mes-competitions.ics';document.body.appendChild(a);a.click();a.remove();$('psMsg').textContent='Fichier agenda téléchargé : ouvrez-le pour ajouter vos compétitions à venir, avec un rappel une semaine avant et la veille.'});
 list();})();</script>
-<script src="js/share.js?v=20261201"></script>
+<script src="js/share.js?v=20261201b"></script>
 <script src="js/nav.js?v=20261126handi"></script>
 <script src="js/search.js" data-base=""></script>
 <script src="js/listen.js"></script>
