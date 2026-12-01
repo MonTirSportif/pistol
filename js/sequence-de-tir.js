@@ -459,6 +459,7 @@
 
   /* ---------- 4. Sauvegarde / restauration ---------- */
   function initBackup() {
+    $('sq-save2').addEventListener('click', function () { $('sq-save').click(); var m = $('sq-bmsg').textContent; if (m) msg('sq-msg', m); });
     $('sq-save').addEventListener('click', function () {
       commitEdit(); save();
       var data = { app: 'mts-sequence', version: 1, date: new Date().toISOString(), lists: D.lists, sessions: D.sessions };
