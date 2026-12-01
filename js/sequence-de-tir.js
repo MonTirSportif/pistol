@@ -10,28 +10,6 @@
     ['n', '?', 'Oubliée']
   ];
   var SYM = { v: '✓', o: '~', r: '✗', n: '?' };
-  var EXAMPLE = [
-    'Prendre le canon de la main gauche et chausser fermement la crosse de la main droite.',
-    'Placer la main gauche dans la ceinture ou la poche, bras gauche relâché.',
-    'Se placer face à la ligne de tir, dans l’axe de la cible.',
-    'Pieds à peu près parallèles, écartés comme les épaules.',
-    'Vérifier en regardant ses pieds.',
-    'Genoux légèrement en arrière, fessiers serrés : le bassin est verrouillé.',
-    'Rechercher le tassement en restant droit.',
-    'Vérifier le relâchement du bras gauche.',
-    'Armer le bras : la pente du canon suit celle du bras, le regard est sur la cible.',
-    'En regardant la cible, inspirer pour monter l’arme à hauteur d’épaule.',
-    'Bloquer l’inspiration, marquer un temps d’arrêt, puis expirer lentement : l’arme descend dans l’axe vertical de la cible.',
-    'Si l’arme descend bien dans l’axe, inspirer légèrement pour remonter sur le visuel, puis bloquer.',
-    'Effacer la précourse de la détente et monter en pression jusqu’au point de transition.',
-    'Vider lentement les poumons : les épaules et l’arme descendent.',
-    'Arriver dans la zone de mouvement acceptable et augmenter progressivement la pression.',
-    'Le coup part dans la zone : légère surprise.',
-    'Faire la tenue : garder la pression de l’index et la visée.',
-    'Pendant la tenue, annoncer son impact.',
-    'Reposer le bras en expirant.',
-    'Terminer l’analyse du coup.'
-  ];
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -71,7 +49,6 @@
     var ol = $('sq-list'), n = L().steps.length;
     $('sq-empty').hidden = n > 0;
     $('sq-clear').hidden = n === 0;
-    $('sq-example').hidden = n > 0 || L().type !== 'seq';
     renderLists();
     ol.innerHTML = L().steps.map(function (s, i) {
       var body = s.id === editingId
@@ -174,9 +151,6 @@
     $('sq-add').addEventListener('submit', function (e) {
       e.preventDefault(); var inp = $('sq-new'), v = inp.value.trim(); if (!v) return;
       commitEdit(); L().steps.push({ id: uid(), t: v }); inp.value = ''; save(); renderSteps(); inp.focus();
-    });
-    $('sq-example').addEventListener('click', function () {
-      L().steps = EXAMPLE.map(function (t) { return { id: uid(), t: t }; }); save(); renderSteps();
     });
     $('sq-clear').addEventListener('click', function () {
       if (confirm('Effacer toutes les étapes de « ' + L().name + ' » ?\n(Les séances déjà enregistrées sont conservées.)')) { L().steps = []; editingId = null; save(); renderSteps(); }
