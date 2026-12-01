@@ -112,7 +112,7 @@
 .sq-runname{text-align:center;font-weight:600;color:var(--mut);margin:0 0 .3rem}
 .sq-hitem summary .sq-type{flex:0 0 auto}
 .sq-msg{color:#3d8f2a;font-size:.9rem;min-height:1.2em;margin:.3rem 0 0}
-#sq-import{border:2px solid #8a5f00} .sq-info{display:block;margin:.4rem 0 .6rem} .sq-info b{display:block;font-size:.9rem;margin-bottom:.2rem} .sq-info input{width:100%;box-sizing:border-box;font:inherit;font-weight:600;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px} .sq-info textarea{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:3.2em} .sq-runinfo,.sq-hinfo{white-space:pre-line;font-size:.92rem;color:var(--mut);background:rgba(138,95,0,.06);border-left:3px solid #8a5f00;border-radius:6px;padding:.4rem .7rem;margin:0 0 .6rem}
+#sq-import{border:2px solid #8a5f00} .sq-info{display:block;margin:.4rem 0 .6rem} .sq-info b{display:block;font-size:.9rem;margin-bottom:.2rem} .sq-newlist input[type=text]#sq-impurl{font-size:.9rem} .sq-info input{width:100%;box-sizing:border-box;font:inherit;font-weight:600;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px} .sq-info textarea{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:3.2em} .sq-runinfo,.sq-hinfo{white-space:pre-line;font-size:.92rem;color:var(--mut);background:rgba(138,95,0,.06);border-left:3px solid #8a5f00;border-radius:6px;padding:.4rem .7rem;margin:0 0 .6rem}
 @media print{.sq-b,.sq-nav,.sq-add,.sq-tools,.sq-list .ic,#sq-idle{display:none!important}}
 </style>
 </head>
@@ -145,7 +145,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="sq-empty" id="sq-empty">Aucune étape pour l’instant. Ajoutez la première ci-dessous.</p>
 <p class="sq-msg" id="sq-msg" aria-live="polite"></p>
 <form class="sq-add" id="sq-add"><input type="text" id="sq-new" maxlength="200" placeholder="Nouvelle étape, ex. : Chausser la crosse" aria-label="Texte de la nouvelle étape"><button type="submit" class="sq-b">Ajouter</button></form>
-<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager cette liste</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-share">Partager cette liste</button> <button type="button" class="sq-b ghost" id="sq-impbtn">Importer une liste</button> <button type="button" class="sq-b ghost" id="sq-clear">Tout effacer</button></p>
+<form class="sq-newlist" id="sq-impform" hidden><p style="margin:0 0 .3rem"><b>Importer une liste</b></p><p class="sq-help" style="margin:0">Collez le lien (ou tout le message) reçu par « Partager cette liste ».</p><input type="text" id="sq-impurl" placeholder="https://pistol.montirsportif.com/sequence-de-tir.html?seq=…" aria-label="Lien de partage" autocomplete="off"><p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Importer</button> <button type="button" class="sq-b ghost" id="sq-imp-cancel">Annuler</button></p><p class="sq-msg" id="sq-impmsg" aria-live="polite" style="color:#b3261e"></p></form>
 </div>
 
 <div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Je m’entraîne</h2>
@@ -167,6 +168,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 
 <div class="card" id="sq-hist"><h2 style="margin-top:.2rem">3. Mes séances</h2>
 <div id="sq-histlist"></div>
+</div>
+
+<div class="card" id="sq-backup"><h2 style="margin-top:.2rem">4. Sauvegarde</h2>
+<p class="sq-help">Enregistrez toutes vos listes et séances dans un fichier, pour les garder à l’abri ou les retrouver sur un autre appareil (changement de téléphone, ordinateur du club…). La restauration ajoute ce qui manque, sans rien effacer.</p>
+<p class="sq-tools"><button type="button" class="sq-b" id="sq-save">Sauvegarder dans un fichier</button> <button type="button" class="sq-b ghost" id="sq-restore">Restaurer depuis un fichier</button><input type="file" id="sq-restfile" accept=".json,application/json" hidden></p>
+<p class="sq-msg" id="sq-bmsg" aria-live="polite"></p>
 </div>
 
 <div class="tip"><b>Vos données restent sur cet appareil</b> (dans le navigateur) : rien n’est envoyé. Un avis, une idée, un bug ? <a href="mailto:contact@MonTirSportif.fr?subject=Ma%20s%C3%A9quence">contact@MonTirSportif.fr</a></div>
