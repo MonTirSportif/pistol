@@ -599,6 +599,7 @@
     var LIB = window.MTS_EXO_LIB, box = $('sq-liblist'); if (!box || !LIB) return;
     var ths = []; LIB.forEach(function (x) { if (ths.indexOf(x.th) < 0) ths.push(x.th); });
     var cur = '';
+    var PGN = { 's-entrainer.html': 'S’entraîner', 'ma-cible-electronique.html': 'Ma cible électronique', 'preparation-physique.html': 'Préparation physique' };
     function draw() {
       $('sq-libf').innerHTML = [''].concat(ths).map(function (t) { return '<button type="button" data-th="' + esc(t) + '" aria-pressed="' + (t === cur) + '">' + (t ? esc(t) : 'Tous (' + LIB.length + ')') + '</button>'; }).join('');
       box.innerHTML = LIB.filter(function (x) { return !cur || x.th === cur; }).map(function (x) {
@@ -606,7 +607,7 @@
         return '<details class="sq-libi" id="lib-' + x.id + '"><summary><span class="th">' + esc(x.th) + '</span><b>' + esc(x.n) + '</b><small>' + esc(f.obj || '') + '</small></summary><div class="in">' +
           ficheHTML(ficheLines(f, '').filter(function (l) { return l[0] !== 'Objectif'; })) +
           '<p style="margin:.2rem 0"><b>Consignes :</b></p><ol>' + x.s.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
-          '<p class="sq-tools" style="margin:0"><button type="button" class="sq-b" data-lib="' + x.id + '">Ajouter à mes exercices</button> <a class="sq-b ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="s-entrainer.html#' + x.src + '">Voir sur S’entraîner</a></p></div></details>';
+          '<p class="sq-tools" style="margin:0"><button type="button" class="sq-b" data-lib="' + x.id + '">Ajouter à mes exercices</button> <a class="sq-b ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="' + (x.pg || 's-entrainer.html') + '#' + x.src + '">Voir sur ' + (PGN[x.pg || 's-entrainer.html'] || 'le site') + '</a></p></div></details>';
       }).join('');
     }
     draw();
