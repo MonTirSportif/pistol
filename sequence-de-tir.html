@@ -112,7 +112,7 @@
 .sq-runname{text-align:center;font-weight:600;color:var(--mut);margin:0 0 .3rem}
 .sq-hitem summary .sq-type{flex:0 0 auto}
 .sq-msg{color:#3d8f2a;font-size:.9rem;min-height:1.2em;margin:.3rem 0 0}
-#sq-import{border:2px solid #8a5f00}
+#sq-import{border:2px solid #8a5f00} .sq-info{display:block;margin:.4rem 0 .6rem} .sq-info b{display:block;font-size:.9rem;margin-bottom:.2rem} .sq-info textarea{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:3.2em} .sq-runinfo,.sq-hinfo{white-space:pre-line;font-size:.92rem;color:var(--mut);background:rgba(138,95,0,.06);border-left:3px solid #8a5f00;border-radius:6px;padding:.4rem .7rem;margin:0 0 .6rem}
 @media print{.sq-b,.sq-nav,.sq-add,.sq-tools,.sq-list .ic,#sq-idle{display:none!important}}
 </style>
 </head>
@@ -138,6 +138,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <input type="text" id="sq-nl-name" maxlength="80" placeholder="Nom, ex. : Lâcher sur carton blanc" aria-label="Nom de la liste">
 <p class="sq-tools" style="margin:.5rem 0 0"><button type="submit" class="sq-b">Créer</button> <button type="button" class="sq-b ghost" id="sq-nl-cancel">Annuler</button></p></form>
 <div class="sq-lhead"><span class="sq-type" id="sq-ltype"></span><h3 id="sq-lname"></h3><span class="sq-lbtns"><button type="button" class="ic2" id="sq-rename">Renommer</button><button type="button" class="ic2" id="sq-retype" title="Passer de liste à exercice ou l’inverse">Changer de type</button><button type="button" class="ic2" id="sq-dellist">Supprimer la liste</button></span></div>
+<label class="sq-info"><b>Info</b><textarea id="sq-info" maxlength="600" rows="2"></textarea></label>
 <p class="sq-help">Une étape = une phrase courte. Touchez une étape pour la modifier, utilisez ▲ ▼ (ou glissez-la) pour la déplacer.</p>
 <ol class="sq-list" id="sq-list"></ol>
 <p class="sq-empty" id="sq-empty">Aucune étape pour l’instant. Ajoutez la première ci-dessous.</p>
@@ -151,6 +152,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div id="sq-idle"><p>Après chaque tir, notez chaque étape d’un toucher. Toucher à nouveau la même couleur l’efface.</p><button type="button" class="sq-b" id="sq-start">Commencer une séance</button></div>
 <div id="sq-run" hidden>
 <p class="sq-runname" id="sq-runname"></p>
+<p class="sq-runinfo" id="sq-runinfo" hidden></p>
 <div class="sq-shothead"><button type="button" class="sq-nav" id="sq-prev" aria-label="Tir précédent">‹</button><h3 id="sq-shotn">Tir 1</h3><button type="button" class="sq-nav" id="sq-next" aria-label="Tir suivant">›</button></div>
 <p class="sq-note" id="sq-editing" hidden></p>
 <ol class="sq-rate" id="sq-rate"></ol>

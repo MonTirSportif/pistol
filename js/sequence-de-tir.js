@@ -167,6 +167,11 @@
     }).join('') + '<button type="button" class="sq-tab add" id="sq-addlist">+ Nouvelle liste</button>';
     $('sq-ltype').textContent = TYPES[a.type]; $('sq-ltype').className = 'sq-type ' + a.type;
     $('sq-lname').textContent = a.name;
+    var inf = $('sq-info');
+    if (document.activeElement !== inf) inf.value = a.info || '';
+    inf.placeholder = a.type === 'exo'
+      ? 'Conditions de l’exercice : distance, cible, nombre de tirs, temps, matériel, objectif…'
+      : 'Contexte de la séquence : discipline, position, moment où l’utiliser, points d’attention…';
     $('sq-start').textContent = a.type === 'exo' ? 'Commencer l’exercice' : 'Commencer une séance';
     $('sq-share').textContent = a.type === 'exo' ? 'Partager cet exercice' : 'Partager cette liste';
     $('sq-dellist').hidden = D.lists.length < 2;
@@ -191,6 +196,11 @@
       var b = e.target.closest('.sq-nl-types button'); if (!b) return;
       [].forEach.call(document.querySelectorAll('.sq-nl-types button'), function (x) { x.setAttribute('aria-checked', String(x === b)); });
       $('sq-nl-name').focus();
+    });
+    $('sq-info').addEventListener('input', function () {
+      var a = L(), v = this.value.slice(0, 600);
+      if (v.trim()) a.info = v; else delete a.info;
+      save();
     });
     $('sq-nl-cancel').addEventListener('click', function () { $('sq-newlist').hidden = true; });
     $('sq-rename').addEventListener('click', function () {
@@ -243,6 +253,7 @@
     D.shot = j;
     $('sq-shotn').textContent = 'Tir ' + (j + 1);
     $('sq-runname').textContent = (TYPES[s.type || 'seq']) + ' · ' + (s.name || 'Ma séquence');
+    $('sq-runinfo').textContent = s.info || ''; $('sq-runinfo').hidden = !s.info;
     $('sq-prev').disabled = j === 0; $('sq-next').disabled = j === last;
     var ed = $('sq-editing');
     ed.hidden = j === last; ed.textContent = 'Vous corrigez le tir ' + (j + 1) + '. « Tir suivant » revient au tir en cours.';
@@ -259,7 +270,7 @@
     $('sq-start').addEventListener('click', function () {
       commitEdit();
       if (!L().steps.length) return;
-      var s = { id: uid(), date: new Date().toISOString(), name: L().name, type: L().type, steps: L().steps.map(function (x) { return { id: x.id, t: x.t }; }), shots: [{}] };
+      var s = { id: uid(), date: new Date().toISOString(), name: L().name, type: L().type, info: (L().info || '').trim(), steps: L().steps.map(function (x) { return { id: x.id, t: x.t }; }), shots: [{}] };
       D.sessions.unshift(s); D.cur = s.id; D.shot = 0; save(); renderSteps(); renderTrain(); renderHist();
       $('sq-train').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -318,7 +329,7 @@
       return '<details class="sq-hitem" data-id="' + s.id + '"><summary><span class="sq-type ' + (s.type || 'seq') + '">' + TYPES[s.type || 'seq'] + '</span><b>' + esc(s.name || 'Ma séquence') + '</b><span>' + fmtDate(s.date) + '</span><span>' + n + ' tir' + (n > 1 ? 's' : '') + (live ? ' · en cours' : '') + '</span>' +
         '<span class="sq-bar" title="' + c.v + ' ✓ · ' + c.o + ' ~ · ' + c.r + ' ✗ · ' + c.n + ' ?"><i class="c-v" style="width:' + w('v') + '%"></i><i class="c-o" style="width:' + w('o') + '%"></i><i class="c-r" style="width:' + w('r') + '%"></i><i class="c-n" style="width:' + w('n') + '%"></i></span>' +
         '<span>' + (c.tot ? Math.round(100 * c.v / c.tot) + ' % ✓' : '') + '</span></summary><div class="in">' +
-        '<div class="sq-gridwrap">' + gridHTML(s, -1, false) + '</div>' +
+        (s.info ? '<p class="sq-hinfo"><b>Info :</b> ' + esc(s.info) + '</p>' : '') + '<div class="sq-gridwrap">' + gridHTML(s, -1, false) + '</div>' +
         '<p class="sq-actions"><button type="button" class="sq-b" data-act="share">Partager</button> <button type="button" class="sq-b ghost" data-act="csv">Exporter (CSV)</button>' + (live ? '' : ' <button type="button" class="sq-b ghost" data-act="del">Supprimer</button>') + '</p></div></details>';
     }).join('');
   }
@@ -373,14 +384,16 @@
   function seqText(l) {
     var steps = l.steps;
     return TYPES[l.type] + ' : ' + l.name + ' (' + steps.length + ' étape' + (steps.length > 1 ? 's' : '') + ')\n' +
+      (l.info && l.info.trim() ? 'Info : ' + l.info.trim() + '\n' : '') +
       steps.map(function (st, i) { return (i + 1) + '. ' + st.t; }).join('\n');
   }
-  function seqLink(l) { return pageUrl() + '?seq=' + b64e(JSON.stringify({ n: l.name, y: l.type, s: l.steps.map(function (x) { return x.t; }) })); }
+  function seqLink(l) { return pageUrl() + '?seq=' + b64e(JSON.stringify({ n: l.name, y: l.type, i: (l.info || '').trim() || undefined, s: l.steps.map(function (x) { return x.t; }) })); }
   function sessionText(s0) {
     var s = { date: s0.date, steps: s0.steps, shots: s0.shots.filter(function (sh) { return Object.keys(sh).length; }) };
     var c = stats(s), n = s.shots.length;
     var t = TYPES[s0.type || 'seq'] + ' « ' + (s0.name || 'Ma séquence') + ' » – séance du ' + fmtDate(s.date) + '\n' + n + ' tir' + (n > 1 ? 's' : '') +
       (c.tot ? ' · ' + Math.round(100 * c.v / c.tot) + ' % des étapes correctes' : '') + '\n' +
+      (s0.info ? 'Info : ' + s0.info + '\n' : '') +
       '🟩 correcte · 🟧 mitigée · 🟥 pas correcte · ⬛ oubliée\n';
     s.steps.forEach(function (st, i) {
       var ok = 0, rated = 0, strip = s.shots.map(function (sh) { var k = sh[st.id]; if (k) { rated++; if (k === 'v') ok++; } return k ? SQ[k] : '⬜'; }).join('');
@@ -399,16 +412,17 @@
   function checkImport() {
     var m = /[?&]seq=([^&#]+)/.exec(location.search); if (!m) return;
     var list;
-    var name = 'Liste reçue', type = 'seq';
+    var name = 'Liste reçue', type = 'seq', info = '';
     try {
       list = JSON.parse(b64d(decodeURIComponent(m[1])));
-      if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); if (list.y === 'exo') type = 'exo'; list = list.s; }
+      if (list && !Array.isArray(list)) { if (typeof list.n === 'string' && list.n.trim()) name = list.n.trim().slice(0, 80); if (list.y === 'exo') type = 'exo'; if (typeof list.i === 'string') info = list.i.trim().slice(0, 600); list = list.s; }
     } catch (e) { list = null; }
     function clean() { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
     if (!Array.isArray(list) || !list.length) { clean(); return; }
     list = list.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 100).map(function (x) { return x.trim().slice(0, 200); });
     var box = $('sq-import');
     box.innerHTML = '<h2 style="margin-top:0">' + (type === 'exo' ? 'Exercice reçu' : 'Liste reçue') + '</h2><p><span class="sq-type ' + type + '">' + TYPES[type] + '</span> <b>' + esc(name) + '</b> — ' + list.length + ' étape' + (list.length > 1 ? 's' : '') + ' :</p>' +
+      (info ? '<p class="sq-hinfo"><b>Info :</b> ' + esc(info) + '</p>' : '') +
       '<ol class="seq">' + list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
       '<p class="sq-help">Elle s’ajoutera à vos listes, sans rien effacer.</p>' +
       '<p class="sq-tools"><button type="button" class="sq-b" id="sq-imp-ok">Ajouter à mes listes</button> <button type="button" class="sq-b ghost" id="sq-imp-no">Ignorer</button></p>';
@@ -416,7 +430,7 @@
     $('sq-imp-ok').addEventListener('click', function () {
       var a = L();
       var l = (!a.steps.length && D.lists.length === 1) ? a : newList(type, name);
-      l.type = type; l.name = name; l.steps = list.map(function (t) { return { id: uid(), t: t }; });
+      l.type = type; l.name = name; if (info) l.info = info; else delete l.info; l.steps = list.map(function (t) { return { id: uid(), t: t }; });
       D.active = l.id; save(); renderSteps(); box.hidden = true; clean();
       msg('sq-msg', 'Liste ajoutée ✓');
     });
