@@ -255,7 +255,140 @@ function render() {
       $('an-time').innerHTML = g;
     }
   }
+  infos(); extra(P);
   $('an-upd').textContent = 'Mis à jour ' + new Date(A.at || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · se met à jour quand vous modifiez la feuille de match.';
+}
+
+/* ---------- Trame de débriefing : compléments (informations, répartition, régularité, dispersion,
+   secteurs d'erreur, longues attentes, plan d'action, remarques de l'entraîneur) ---------- */
+const NK = 'mts-analyse-notes', MK = 'mts-analyse-main';
+const matchId = () => (A.sqv && A.sqv.start) ? 'sq' + A.sqv.start : [A.date, A.name, A.disc, A.shots.length].join('|');
+function notesAll() { try { return JSON.parse(localStorage.getItem(NK) || '{}'); } catch (e) { return {}; } }
+function notesGet() { return notesAll()[matchId()] || {}; }
+function notesSet(k, v) { const all = notesAll(), id = matchId(); all[id] = Object.assign(all[id] || {}, { [k]: v, at: Date.now() });
+  const ids = Object.keys(all).sort((a, b) => (all[b].at || 0) - (all[a].at || 0)); ids.slice(60).forEach(x => delete all[x]);
+  try { localStorage.setItem(NK, JSON.stringify(all)); } catch (e) {} }
+function main() { try { return localStorage.getItem(MK) === 'g' ? 'g' : 'd'; } catch (e) { return 'd'; } }
+function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+function infos() {
+  const n = notesGet(), box = $('an'); if (!box) return;
+  const def = { tireur: '', seance: '', arme: '', lieu: A.place || '' };
+  box.querySelectorAll('[data-n]').forEach(f => {
+    const k = f.dataset.n; f.value = n[k] != null ? n[k] : (def[k] || '');
+    if (!f.dataset.on) { f.dataset.on = 1; f.addEventListener('input', () => { notesSet(k, f.value); if (f.tagName === 'TEXTAREA') grow(f); if (k === 'seance') extra(prepare()); }); }
+    if (f.tagName === 'TEXTAREA') grow(f);
+  });
+}
+
+function zones(sh) { const c = { 10: 0, 9: 0, 8: 0, 7: 0, low: 0 }; sh.forEach(s => { const k = A.dec ? Math.floor(s.v + 1e-9) : Math.round(s.v); if (k >= 7) c[Math.min(k, 10)]++; else c.low++; }); return c; }
+const compo = c => `${c[10]}×10, ${c[9]}×9, ${c[8]}×8, ${c[7]}×7${c.low ? `, ${c.low}×≤6` : ''}`;
+
+function extra(P) {
+  const { ser, shots, dec } = P, f = v => virg(v, dec ? 1 : 0), full = ser.filter(s => s.full);
+  const mainG = main() === 'g';
+  /* ---- Score : répartition, bilan décimal par série, régularité ---- */
+  let h = '';
+  if (!P.hit) {
+    const z = zones(shots);
+    h += '<h3>Répartition des impacts</h3>' + tiles([['10', z[10]], ['9', z[9]], ['8', z[8]], ['7', z[7]], ['6 et moins', z.low]]);
+    const decOk = P.hasPos && !dec;
+    h += `<h3>Bilan des séries</h3><div class="an-tw"><table class="an-sm"><thead><tr><th>Série</th><th>Score</th>${decOk ? '<th>Décimal</th>' : ''}<th class="l">Composition des impacts</th></tr></thead><tbody>` +
+      ser.map(s => `<tr><td>${s.name}</td><td class="b">${f(s.tot)}</td>${decOk ? `<td>${virg(sum(s.shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(s.shots))}</td></tr>`).join('') +
+      `<tr class="tot"><td>Total</td><td class="b">${f(sum(shots.map(s => s.v)))}</td>${decOk ? `<td class="b">${virg(sum(shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(shots))}</td></tr></tbody></table></div>`;
+  }
+  if (full.length >= 2 && full.length % 2 === 0) {
+    const half = full.length / 2, a = full.slice(0, half), b = full.slice(half), sa = sum(a.map(s => s.tot)), sb = sum(b.map(s => s.tot)), d = sb - sa;
+    const lo = full.reduce((m, s) => s.tot < m.tot ? s : m);
+    h += `<h3>Régularité</h3><p class="an-n" style="margin-top:0">Première moitié (${a[0].name} à ${a[a.length - 1].name}) : <b>${f(sa)}</b> · seconde moitié (${b[0].name} à ${b[b.length - 1].name}) : <b>${f(sb)}</b>, soit un écart de <b class="${d < 0 ? 'neg' : d > 0 ? 'pos' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${virg(Math.abs(d), dec ? 1 : 0)}</b>. ` +
+      (Math.abs(d) < (dec ? 3 : 3) ? 'Match régulier d’une moitié à l’autre.' : d < 0 ? `Baisse de régime en seconde partie de match (point bas : ${lo.name}).` : 'Fin de match plus forte que le début.') + '</p>';
+  }
+  $('an-score2').innerHTML = h;
+
+  /* ---- Groupement : barycentre X / Y et dispersion ---- */
+  h = '';
+  const pp = shots.filter(s => s.px != null);
+  const disp = sh => { const p = sh.filter(s => s.px != null); if (p.length < 2) return null;
+    return { n: p.length, x: mean(p.map(s => s.px)), y: -mean(p.map(s => s.py)), sx: sdev(p.map(s => s.px)), sy: sdev(p.map(s => s.py)) }; };
+  const D = disp(shots);
+  if (D) {
+    const r = D.sy / D.sx;
+    const rl = r > 1.15 ? 'dominance des écarts verticaux' : r < 0.87 ? 'dominance des écarts horizontaux' : r > 1.03 ? 'équilibre global, légère dominance verticale' : r < 0.97 ? 'équilibre global, légère dominance horizontale' : 'équilibre entre écarts horizontaux et verticaux';
+    const sx = v => `${v >= 0 ? '+' : '−'}${virg(Math.abs(v), 2)}`;
+    h += '<h3>Barycentre et dispersion</h3>' + tiles([
+      ['Barycentre X', `${sx(D.x)} <small>mm</small>`, Math.abs(D.x) < 1 ? 'bien centré en largeur' : D.x < 0 ? 'décalage à gauche' : 'décalage à droite'],
+      ['Barycentre Y', `${sx(D.y)} <small>mm</small>`, Math.abs(D.y) < 1 ? 'bien centré en hauteur' : D.y < 0 ? 'décalage vers le bas' : 'décalage vers le haut'],
+      ['Écart type horizontal', `${virg(D.sx, 1)} <small>mm</small>`],
+      ['Écart type vertical', `${virg(D.sy, 1)} <small>mm</small>`],
+      ['Rapport vertical / horizontal', virg(r, 2), rl],
+    ]);
+    const rows = ser.map(s => ({ s, d: disp(s.shots) })).filter(x => x.d);
+    let moves = '';
+    if (rows.length >= 2) { const xs = rows.map(x => x.d.x), mx = Math.max(...xs), mn = Math.min(...xs);
+      const iMx = rows[xs.indexOf(mx)].s.name, iMn = rows[xs.indexOf(mn)].s.name;
+      if (mx - mn >= 5) moves = `Le point moyen se déplace nettement d’une série à l’autre en largeur : de ${sx(mn)} mm (${iMn}) à ${sx(mx)} mm (${iMx}).`; }
+    h += `<div class="an-tw"><table class="an-sm"><thead><tr><th>Série</th><th>X</th><th>Y</th><th class="l">Position</th><th>Écart type H</th><th>Écart type V</th></tr></thead><tbody>` +
+      rows.map(({ s, d }) => `<tr><td>${s.name}</td><td>${sx(d.x)} mm</td><td>${sx(d.y)} mm</td><td class="l">${Math.hypot(d.x, d.y) < 1.5 ? 'centré' : dirTxt(d.x, -d.y)}</td><td>${virg(d.sx, 1)} mm</td><td>${virg(d.sy, 1)} mm</td></tr>`).join('') +
+      '</tbody></table></div>' + `<p class="an-n">X : positif à droite, négatif à gauche · Y : positif en haut, négatif en bas (mm, depuis le centre de la cible).${moves ? ' ' + moves : ''}</p>`;
+  }
+  $('an-group2').innerHTML = h;
+
+  /* ---- Secteurs d'erreur ---- */
+  const SEC = [
+    { id: 'bas', when: s => -s.py <= -14, h: '6 h · bas', t: 'Coup de doigt, précipitation au départ', m: 'impacts à 14 mm ou plus sous le centre' },
+    { id: mainG ? 'droite' : 'gauche', when: s => mainG ? s.px >= 15 : s.px <= -15, h: mainG ? '3 h · droite' : '9 h · gauche', t: 'Crochetage, placement de l’index sur la détente', m: `impacts à 15 mm ou plus à ${mainG ? 'droite' : 'gauche'}` },
+    { id: 'haut', when: s => -s.py >= 15, h: '12 h · haut', t: 'Visée trop longue, maintien prolongé', m: 'impacts à 15 mm ou plus au-dessus du centre' },
+    { id: mainG ? 'gauche' : 'droite', when: s => mainG ? s.px <= -15 : s.px >= 15, h: mainG ? '9 h · gauche' : '3 h · droite', t: 'Prise de crosse, pression de la main', m: `impacts à 15 mm ou plus à ${mainG ? 'gauche' : 'droite'}` },
+  ];
+  const sel = `<p class="an-n" style="margin-top:0"><label>Je tire de la main <select id="an-main"><option value="d"${mainG ? '' : ' selected'}>droite</option><option value="g"${mainG ? ' selected' : ''}>gauche</option></select></label> (les secteurs gauche et droite s’inversent pour un gaucher).</p>`;
+  const found = {};
+  if (!pp.length) $('an-sect').innerHTML = '<p class="an-n">Disponible pour un match importé d’une cible SQ (positions des impacts).</p>';
+  else {
+    const fmtShot = s => `coup n°${s.i + 1} (${f(s.v)} à ${virg(Math.hypot(s.px, s.py), 1)} mm)`;
+    h = sel + `<div class="an-sec">` + SEC.map(c => {
+      const l = pp.filter(c.when).sort((a, b) => Math.hypot(b.px, b.py) - Math.hypot(a.px, a.py)); found[c.id] = l.length;
+      return `<div class="an-tile${l.length >= 3 ? ' hot' : ''}"><div class="k">${c.h}</div><div class="v">${l.length} <small>impact${l.length > 1 ? 's' : ''}</small></div><div class="s"><b>${c.t}</b> · ${c.m}${l.length ? `<br>Ex. : ${l.slice(0, 3).map(fmtShot).join(', ')}` : ''}</div></div>`;
+    }).join('') + '</div><p class="an-n">Ce sont des pistes de lecture fréquentes, pas un diagnostic : un même écart peut avoir plusieurs causes. Vérifiez-les avec votre entraîneur, à l’entraînement ou au SCATT.</p>';
+    $('an-sect').innerHTML = h;
+    $('an-main').addEventListener('change', e => { try { localStorage.setItem(MK, e.target.value); } catch (x) {} extra(prepare()); });
+  }
+
+  /* ---- Longues attentes avant un coup ---- */
+  let waits = [], avgT = null;
+  if (P.hasT) {
+    const ev = shots.filter(s => s.t).map(s => ({ t: s.t, s })).concat(P.ess.filter(p => p.t).map(p => ({ t: p.t, s: null }))).sort((a, b) => a.t - b.t);
+    const gaps = [];
+    for (let i = 1; i < ev.length; i++) if (ev[i].s) gaps.push({ s: ev[i].s, g: ev[i].t - ev[i - 1].t });
+    const mt = shots.filter(s => s.t).map(s => s.t); avgT = mt.length > 1 ? (Math.max(...mt) - Math.min(...mt)) / (mt.length - 1) : null;
+    const med = median(gaps.map(x => x.g));
+    const lim = Math.max(90000, med * 1.45);
+    waits = gaps.filter(x => x.g >= lim).sort((a, b) => b.g - a.g);
+    const dirS = s => s.px == null ? '' : ' · ' + (Math.hypot(s.px, s.py) < 6 ? 'centre' : dirTxt(s.px, s.py).replace(/[\d,]+ mm (à |en )/g, ''));
+    h = `<h3>Coups tirés après une longue attente</h3>` + (waits.length
+      ? `<p class="an-n" style="margin-top:0">Intervalle habituel entre deux coups : <b>${dur(med)}</b>. Coups partis après ${dur(lim)} ou plus :</p><ul class="an-msg">` +
+        waits.slice(0, 8).map(x => `<li>Coup n°${x.s.i + 1} : <b>${f(x.s.v)}</b>${dirS(x.s)}, tiré après <b>${dur(x.g)}</b>${x.s.v < (dec ? 9.5 : 9) ? ' <span class="neg">· coup faible</span>' : ''}</li>`).join('') + '</ul>' +
+        (waits.some(x => x.s.v < (dec ? 9.5 : 9)) ? '<p class="an-n">Une attente prolongée au bras, ou trop de réflexion avant la prise de visée, use le bras et la concentration : les coups qui suivent sortent souvent du groupement.</p>' : '')
+      : `<p class="an-n" style="margin-top:0">Aucun coup tiré après une attente inhabituelle (intervalle habituel : ${dur(med)}).</p>`);
+    $('an-time2').innerHTML = h;
+  } else $('an-time2').innerHTML = '';
+
+  /* ---- Plan d'action ---- */
+  const plan = [];
+  if (full.length >= 4 && full.length % 2 === 0) {
+    const half = full.length / 2, d = sum(full.slice(half).map(s => s.tot)) - sum(full.slice(0, half).map(s => s.tot));
+    if (d <= -5) plan.push(['Gestion de la mi-match', `Baisse de ${virg(-d, dec ? 1 : 0)} points en seconde moitié : prévoir une vraie pause de 3 à 5 minutes au milieu du match (après la ${half * A.per}e balle) pour casser la baisse de régime.`]);
+  }
+  if (waits.some(x => x.s.v < (dec ? 9.5 : 9))) plan.push(['Discipline du refus de tir', 'Poser le bras si le coup n’est pas parti après 6 à 8 secondes de tenue stable dans la zone de visée, plutôt que de forcer un départ tardif.']);
+  if ((found.gauche && !mainG && found.gauche >= 3) || (found.droite && mainG && found.droite >= 3) || (D && (mainG ? D.x >= 3 : D.x <= -3)))
+    plan.push(['Travail du lâcher et placement de l’index', `Exercices sur cible effacée ou carton retourné pour soigner la pression sur la détente et supprimer le crochetage vers la ${mainG ? 'droite' : 'gauche'}.`]);
+  if (found.bas >= 3) plan.push(['Départ du coup', 'Coups bas répétés : travailler un départ progressif, sans anticipation (tir à sec, « surprise » du départ).']);
+  if (found.haut >= 2) plan.push(['Durée de visée', 'Coups hauts : raccourcir la tenue, partir dans la bonne fenêtre de stabilité ou reposer.']);
+  if (D && ser.length >= 4) { const r = ser.map(s => disp(s.shots)).filter(Boolean); if (r.length >= 4) { const a = mean(r.slice(0, r.length >> 1).map(d => d.x)), b = mean(r.slice(r.length >> 1).map(d => d.x));
+    if (Math.abs(b - a) >= 3) plan.push(['Stabilité posturale', `Le point moyen glisse vers la ${b < a ? 'gauche' : 'droite'} en fin de match (${virg(Math.abs(b - a), 1)} mm) : vérifier le placement du bassin et l’ancrage des pieds, qui bougent souvent avec la fatigue.`]); } }
+  if (avgT && avgT > 75000) plan.push(['Rythme', `Temps moyen de ${dur(avgT)} par coup : un rythme plus soutenu et régulier évite d’accumuler la fatigue.`]);
+  $('an-plan').innerHTML = plan.length
+    ? `<ol class="an-plan">${plan.map(([t, x]) => `<li><b>${t}.</b> ${x}</li>`).join('')}</ol><p class="an-n">Pistes proposées automatiquement à partir des chiffres de ce match : à discuter avec votre entraîneur.</p>`
+    : '<p class="an-n" style="margin-top:0">Aucun signal marquant dans ce match : rien ne ressort nettement des chiffres. Notez vos impressions ci-dessous avec votre entraîneur.</p>';
 }
 
 /* ---------- Zoom sur une cible ---------- */

@@ -1085,7 +1085,7 @@ $('#shareM').addEventListener('click',async()=>{
 });
 /* ---------- L'analyse (nouvelle fenêtre, mise à jour en direct) ---------- */
 let anaOn=false;
-function anaPayload(){const D=d();return{v:1,name:M.name||'',date:M.date||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
+function anaPayload(){const D=d();return{v:1,name:M.name||'',date:M.date||'',place:M.place||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
 $('#anaM').addEventListener('click',()=>{
   if(!M.shots.length){flash('Saisissez au moins un coup avant d’ouvrir l’analyse.');return}
   anaOn=true;store.set('mts-analyse-match',anaPayload());

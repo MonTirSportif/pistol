@@ -106,6 +106,8 @@ html.an-lock{overflow:hidden}
 #an-zoom .an-zl li span{color:#5b6876;font-size:.75rem}
 #an-zoom .an-zl li small{color:#5b6876;font-size:.72rem}
 @media print{#an .an-b{display:none}#an .card{break-inside:avoid}}
+
+#an .an-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem .9rem;margin-top:.6rem}#an .an-form.one{grid-template-columns:1fr}#an .an-form label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:#5b6876;font-weight:600}#an .an-form input,#an .an-form select,#an .an-form textarea{font:inherit;font-size:.95rem;font-weight:400;color:#16202a;border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;background:#fff;width:100%;box-sizing:border-box}#an .an-form textarea{resize:vertical;min-height:4.5em;overflow:hidden}#an table.an-sm{min-width:420px}#an tr.tot td{border-top:2px solid var(--line);font-weight:600}#an .an-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}#an .an-sec .an-tile.hot{border-color:#e0601f;background:#fff4ee}#an .an-plan{margin:.4rem 0 0;padding-left:1.3rem}#an .an-plan li{margin-bottom:.5rem}#an select#an-main{font:inherit;padding:.1rem .3rem;border-radius:6px;border:1px solid var(--line)}@media print{#an .an-form input,#an .an-form select,#an .an-form textarea{border:none;border-bottom:1px solid #999;border-radius:0;padding:.15rem 0;-webkit-appearance:none;appearance:none}#an select#an-main{border:none;-webkit-appearance:none;appearance:none}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -125,10 +127,14 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div id="an-empty" class="card" hidden><p style="margin:0">Aucun match à analyser. Ouvrez <a href="feuille-de-match.html">Ma feuille de match</a>, saisissez ou importez un match, puis touchez <b>L’analyse</b>.</p></div>
 <div id="an-app" hidden>
 <div class="card"><div class="top"><div><p class="who" id="an-who">—</p><div class="chips" id="an-meta"></div></div><button type="button" class="an-b" id="an-print">Imprimer</button></div><p class="an-n" id="an-note"></p></div>
-<div class="card"><h2>1. Le score</h2><p class="an-n" style="margin-top:0">Statistiques de base, globalement puis série par série.</p><div id="an-score"></div></div>
-<div class="card"><h2>2. Le groupement sur la cible</h2><p class="an-n" style="margin-top:0">Où partent les coups : point moyen, diamètre du groupement, mouches et répartition des points.</p><div id="an-group"></div></div>
+<div class="card" id="an-info"><h2>Informations de la séance</h2><p class="an-n" style="margin-top:0">À compléter : enregistré sur cet appareil avec ce match, et repris à l’impression.</p><div class="an-form"><label>Tireur<input type="text" data-n="tireur" autocomplete="name"></label><label>Type de séance<select data-n="seance"><option value="">—</option><option>Entraînement</option><option>Qualification</option><option>Compétition</option></select></label><label>Lieu<input type="text" data-n="lieu"></label><label>Arme · plombs · pression<input type="text" data-n="arme" placeholder="ex. Steyr Evo · RWS R10 4,50 · 200 bar"></label></div></div>
+<div class="card"><h2>1. Le score</h2><p class="an-n" style="margin-top:0">Statistiques de base, globalement puis série par série.</p><div id="an-score"></div><div id="an-score2"></div></div>
+<div class="card"><h2>2. Le groupement sur la cible</h2><p class="an-n" style="margin-top:0">Où partent les coups : point moyen, diamètre du groupement, mouches et répartition des points.</p><div id="an-group"></div><div id="an-group2"></div></div>
 <div class="card"><h2>3. La progression</h2><p class="an-n" style="margin-top:0">Le score de chaque série dans l’ordre du match.</p><div id="an-prog"></div></div>
-<div class="card"><h2>4. La gestion du temps</h2><p class="an-n" style="margin-top:0">Comparez la durée de chaque série : une série tirée beaucoup plus vite ou plus lentement que les autres va souvent avec une baisse de score.</p><div id="an-time"></div></div>
+<div class="card"><h2>4. La gestion du temps</h2><p class="an-n" style="margin-top:0">Comparez la durée de chaque série : une série tirée beaucoup plus vite ou plus lentement que les autres va souvent avec une baisse de score.</p><div id="an-time"></div><div id="an-time2"></div></div>
+<div class="card"><h2>5. Les erreurs par secteur</h2><p class="an-n" style="margin-top:0">Les impacts nettement décentrés, classés par direction, avec la cause la plus fréquente de chaque écart.</p><div id="an-sect"></div></div>
+<div class="card"><h2>6. Plan d’action</h2><p class="an-n" style="margin-top:0">Les axes de travail qui ressortent de ce match.</p><div id="an-plan"></div></div>
+<div class="card"><h2>7. Remarques de l’entraîneur</h2><p class="an-n" style="margin-top:0">À remplir pendant le débriefing : enregistré sur cet appareil avec ce match.</p><div class="an-form one"><label>Observations complémentaires<textarea data-n="obs" rows="3"></textarea></label><label>Exercices recommandés pour la prochaine séance<textarea data-n="exos" rows="3"></textarea></label><label>Prochain rendez-vous de suivi<input type="text" data-n="rdv" placeholder="ex. samedi 12 décembre, 10 h, au club"></label></div></div>
 <p class="foot" id="an-upd"></p>
 <p class="foot">Touchez une cible pour l’agrandir : numéros des coups, zoom sur le groupement ou la zone noire, série précédente ou suivante (flèches ← →). Écart type : dispersion autour de la moyenne (plus il est petit, plus c’est régulier). Point moyen : centre du groupement, à corriger avec le cran de mire s’il reste décalé d’un match à l’autre. Diamètre : la plus grande distance entre deux impacts, centre à centre.</p>
 </div>
@@ -276,6 +282,6 @@ try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.
 <script src="js/nav.js?v=20261202hdr"></script>
 <script src="js/search.js?v=20261202" data-base=""></script>
 <script src="js/listen.js"></script>
-<script src="js/analyse-match.js?v=20261128c"></script>
+<script src="js/analyse-match.js?v=20261202trame"></script>
 </body>
 </html>
