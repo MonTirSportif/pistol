@@ -673,6 +673,7 @@
       }
     }
     $('sq-privload').addEventListener('click', function () { $('sq-privfile').value = ''; $('sq-privfile').click(); });
+    $('sq-privreload').addEventListener('click', function () { $('sq-privfile').value = ''; $('sq-privfile').click(); });
     $('sq-privfile').addEventListener('change', function () {
       var f = this.files && this.files[0]; if (!f) return;
       var rd = new FileReader();
