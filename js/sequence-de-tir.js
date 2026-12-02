@@ -615,6 +615,7 @@
             ficheHTML(ficheLines(f, '').filter(function (l) { return l[0] !== 'Objectif' || l[1] !== x.n; })) +
             '<p style="margin:.2rem 0"><b>Consignes :</b></p><ol>' + x.s.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' + link +
             '<p class="sq-tools" style="margin:0"><button type="button" class="sq-b" data-lib="' + x.id + '">Ajouter à mes exercices</button>' +
+            (o.priv ? ' <button type="button" class="sq-b ghost" data-libshare="' + x.id + '">Partager</button>' : '') +
             (o.priv ? '' : ' <a class="sq-b ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="' + (x.pg || 's-entrainer.html') + '#' + x.src + '">Voir sur ' + (PGN[x.pg || 's-entrainer.html'] || 'le site') + '</a>') +
             '</p></div></details>';
         }).join('') +
@@ -625,6 +626,10 @@
     if (o.search) o.search.addEventListener('input', function () { q = this.value; max = 40; draw(); });
     o.list.addEventListener('click', function (e) {
       if (e.target.closest('button[data-more]')) { max += 40; draw(); return; }
+      var sb = e.target.closest('button[data-libshare]');
+      if (sb) { var y = LIB.filter(function (z) { return z.id === sb.dataset.libshare; })[0]; if (!y) return;
+        var l = { name: y.n, type: 'exo', info: '', f: cleanF(y.f), steps: y.s.map(function (t) { return { t: t }; }) };
+        share(y.n, seqText(l) + '\n\nPour l’ouvrir dans l’application :', seqLink(l), 'sq-privmsg'); return; }
       var b = e.target.closest('button[data-lib]'); if (!b) return;
       var x = LIB.filter(function (y) { return y.id === b.dataset.lib; })[0]; if (!x) return;
       if (ML().some(function (l) { return l.name === x.n; }) && !confirm('« ' + x.n + ' » est déjà dans vos exercices.\nL’ajouter une deuxième fois ?')) return;
@@ -685,6 +690,24 @@
         show(); $('biblio-privee').open = true; msg('sq-privmsg', 'Bibliothèque chargée ✓ ' + P.items.length + ' exercices, sur cet appareil uniquement.');
       };
       rd.readAsText(f);
+    });
+    var ex = $('sq-privexp');
+    if (ex) ex.addEventListener('click', function () {
+      if (!valid(P) || !P.items.length) return;
+      var data = { app: 'mts-biblio', version: 1, name: P.name, date: new Date().toISOString().slice(0, 10), items: P.items };
+      var slug = P.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'bibliotheque';
+      var name = slug + '-' + data.date + '.json', json = JSON.stringify(data, null, 1);
+      var txt = 'Bibliothèque d’exercices « ' + P.name + ' » (' + P.items.length + ' exercices). Pour l’utiliser : ouvrez ' + pageUrl('exo') + ' , puis « Ma bibliothèque privée » → « Charger un fichier de bibliothèque » et choisissez ce fichier.';
+      function download() {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        msg('sq-privmsg', 'Fichier « ' + name + ' » enregistré ✓ Envoyez-le (e-mail, messagerie…) : la personne le charge avec « Charger un fichier de bibliothèque ».');
+      }
+      var file = null; try { file = new File([json], name, { type: 'application/json' }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: P.name, text: txt }).then(function () { msg('sq-privmsg', 'Bibliothèque partagée ✓'); }, function (e) { if (!e || e.name !== 'AbortError') download(); });
+      } else download();
     });
     $('sq-privdel').addEventListener('click', function () {
       if (!confirm('Retirer la bibliothèque privée de cet appareil ?\nVos exercices déjà ajoutés sont conservés. Gardez le fichier pour la recharger plus tard.')) return;
