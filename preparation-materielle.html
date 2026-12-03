@@ -204,6 +204,48 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </ul>
 <div class="tip" style="margin-top:.6rem"><b>Pour adapter la crosse :</b> un vide sous l’une de ces zones se comble (pâte, résine) ; un point dur se ponce. Retouchez une zone à la fois et tirez quelques séries avant la suivante.</div></div>
 </div>
+<figure class="fig" style="margin-top:1rem"><div style="max-width:600px;margin:0 auto">
+<svg viewBox="-50 0 610 330" style="max-width:600px" role="img" aria-label="Crosse de pistolet vue du côté gauche, pour un droitier : en vert la zone de l'éminence thénar sur le flanc de la crosse sous le repose-pouce, en bleu la zone de l'éminence hypothénar à l'arrière de la crosse et sur le repose-paume, en orange les trois doigts inférieurs sur l'avant de la crosse. L'index reste libre devant la détente.">
+  <defs>
+    <clipPath id="cxGrip"><path d="M204 72 L210 128 C198 140 202 154 213 160 C201 172 204 186 215 192 C203 204 206 218 217 224 L221 254 L221 270 L326 270 C340 268 342 252 330 248 L300 244 C294 214 293 176 297 150 C300 122 310 104 330 90 L346 74 Z"/></clipPath>
+  </defs>
+  <!-- carcasse et canon -->
+  <path d="M18 42 H350 V72 H18 Z" fill="#4a5058"/>
+  <path d="M26 42 V32 H36 V42 Z M300 42 V30 H322 V42 Z" fill="#4a5058"/>
+  <path d="M18 50 H350" stroke="#6b737c" stroke-width="2"/>
+  <!-- pontet et détente -->
+  <path d="M138 72 C136 122 168 126 206 112" fill="none" stroke="#4a5058" stroke-width="7" stroke-linecap="round"/>
+  <path d="M176 73 C168 88 167 100 174 110" fill="none" stroke="#2b3036" stroke-width="6" stroke-linecap="round"/>
+  <!-- crosse -->
+  <path d="M204 72 L210 128 C198 140 202 154 213 160 C201 172 204 186 215 192 C203 204 206 218 217 224 L221 254 L221 270 L326 270 C340 268 342 252 330 248 L300 244 C294 214 293 176 297 150 C300 122 310 104 330 90 L346 74 Z" fill="#b98557" stroke="#6e4a2b" stroke-width="2" stroke-linejoin="round"/>
+  <g clip-path="url(#cxGrip)">
+    <path d="M190 130 H236 V262 H190 Z" fill="#e0601f" fill-opacity=".6"/>
+    <ellipse cx="256" cy="180" rx="28" ry="44" fill="#12938a" fill-opacity=".65"/>
+    <path d="M282 140 C296 140 312 150 312 170 V246 L336 250 V272 H262 V252 L284 246 Z" fill="#2c6fb7" fill-opacity=".6"/>
+  </g>
+  <!-- repose-pouce -->
+  <path d="M214 120 C246 106 280 106 298 114 L298 126 C276 120 246 122 216 133 Z" fill="#8f6038" stroke="#6e4a2b" stroke-width="1.5"/>
+  <!-- index libre (pointillé) -->
+  <rect x="172" y="88" width="40" height="15" rx="7.5" transform="rotate(-6 192 95)" fill="#f3e3d3" fill-opacity=".6" stroke="#8a7766" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- numéros -->
+  <g font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#fff">
+    <circle cx="256" cy="182" r="12" fill="#0d6f68"/><text x="256" y="187">1</text>
+    <circle cx="303" cy="222" r="12" fill="#1f528a"/><text x="303" y="227">2</text>
+    <circle cx="222" cy="205" r="12" fill="#a8461a"/><text x="222" y="210">3</text>
+  </g>
+  <!-- légendes -->
+  <g font-family="Inter,system-ui,sans-serif" font-size="12" fill="#3d4652">
+    <path d="M330 86 L372 96" stroke="#8a95a3" fill="none"/><text x="376" y="92">Creux pouce-index :</text><text x="376" y="106" fill="#5a6676">le plus haut possible</text>
+    <path d="M292 118 L372 132" stroke="#8a95a3" fill="none"/><text x="376" y="130">Repose-pouce :</text><text x="376" y="144" fill="#5a6676">pouce posé, relâché</text>
+    <path d="M280 180 L372 176" stroke="#8a95a3" fill="none"/><text x="376" y="172" fill="#0d6f68" font-weight="600">① Éminence thénar</text><text x="376" y="186" fill="#5a6676">flanc de la crosse</text>
+    <path d="M318 230 L372 222" stroke="#8a95a3" fill="none"/><text x="376" y="218" fill="#1f528a" font-weight="600">② Éminence hypothénar</text><text x="376" y="232" fill="#5a6676">arrière et repose-paume</text>
+    <path d="M206 236 L150 250" stroke="#8a95a3" fill="none"/><text x="146" y="246" text-anchor="end" fill="#a8461a" font-weight="600">③ Majeur, annulaire,</text><text x="146" y="260" text-anchor="end" fill="#a8461a" font-weight="600">auriculaire</text><text x="146" y="274" text-anchor="end" fill="#5a6676">tirent d'avant en arrière</text>
+    <path d="M180 92 L120 150" stroke="#8a95a3" fill="none"/><text x="116" y="160" text-anchor="end">Index libre :</text><text x="116" y="174" text-anchor="end" fill="#5a6676">seule la 1re phalange</text><text x="116" y="188" text-anchor="end" fill="#5a6676">touche la détente</text>
+  </g>
+  <text x="260" y="318" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#5a6676" text-anchor="middle">Repose-paume</text>
+  <path d="M288 272 L276 306" stroke="#8a95a3"/>
+</svg>
+</div><figcaption>La crosse vue du côté gauche, pour un droitier : où chaque zone de la main prend appui. Mêmes couleurs et mêmes numéros que le schéma de la main.</figcaption></figure>
 <div class="grid2" style="margin-top:1rem">
   <div class="card"><h3>Une crosse bien adaptée, c'est…</h3><ul class="check">
     <li>Une ligne de mire alignée dès qu'on chausse l'arme, les yeux fermés puis ouverts.</li>
