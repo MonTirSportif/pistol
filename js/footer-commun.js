@@ -5,24 +5,27 @@
    et l'affiche dans <div id="mts-footer-commun"> (le contenu de secours de ce bloc reste visible si le script ne se charge pas). */
 (function () {
   var BASE = 'https://pistol.montirsportif.com/';
+  /* Pages en anglais (<html lang="en">, par exemple sq.montirsportif.com/en/) : pied de page en anglais */
+  var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+  function L(fr, en) { return EN ? en : fr; }
 
   /* [sous-domaine, libellé] – dans l'ordre d'affichage */
   var SITES = [
-    ['pistol', 'Site Pistolet'],
-    ['rifle', 'Site Carabine'],
-    ['edt', 'Site École de tir'],
+    ['pistol', L('Site Pistolet', 'Pistol site')],
+    ['rifle', L('Site Carabine', 'Rifle site')],
+    ['edt', L('Site École de tir', 'Shooting School site')],
     ['sq', 'SQ'],
-    ['thot', 'Site Thot'],
-    ['tar', 'Site TAR'],
-    ['handi', 'Site Handi'],
-    ['club', 'Site Club'],
-    ['actu', 'Site Actu']
+    ['thot', L('Site Thot', 'Thot site')],
+    ['tar', L('Site TAR', 'TAR site')],
+    ['handi', L('Site Handi', 'Handi site')],
+    ['club', L('Site Club', 'Club site')],
+    ['actu', L('Site Actu', 'Actu site')]
   ];
 
   var LEGAL = [
-    [BASE + 'mentions-legales.html', 'Mentions légales'],
-    [BASE + 'confidentialite.html', 'Confidentialité et cookies'],
-    [BASE + 'installer-appli.html', '📲 Installer l’appli']
+    [BASE + 'mentions-legales.html', L('Mentions légales', 'Legal notice (in French)')],
+    [BASE + 'confidentialite.html', L('Confidentialité et cookies', 'Privacy and cookies (in French)')],
+    [BASE + 'installer-appli.html', L('📲 Installer l’appli', '📲 Install the app (in French)')]
   ];
 
   var DOMAINES = [
@@ -65,9 +68,10 @@
       row(sites) +
       row(legal.concat(dom)) +
       row(res) +
-      '<p class="foot-sub"><a class="yt-sub" href="https://www.youtube.com/@montirsportif?sub_confirmation=1" target="_blank" rel="noopener">' + YT_ICO + 'S\'abonner à la chaîne YouTube</a></p>' +
-      '<p class="foot-partner">Partenaire principal<br>' + ext('https://sportquantum.com/', '<img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum">') + '</p>' +
-      '<p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l\'encadrement d\'un entraîneur diplômé. (<a href="' + BASE + 'entraineurs.html">Mon entraîneur</a>)</p>';
+      '<p class="foot-sub"><a class="yt-sub" href="https://www.youtube.com/@montirsportif?sub_confirmation=1" target="_blank" rel="noopener">' + YT_ICO + L('S\'abonner à la chaîne YouTube', 'Subscribe to the YouTube channel') + '</a></p>' +
+      '<p class="foot-partner">' + L('Partenaire principal', 'Main partner') + '<br>' + ext('https://sportquantum.com/', '<img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum">') + '</p>' +
+      L('<p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l\'encadrement d\'un entraîneur diplômé. (<a href="' + BASE + 'entraineurs.html">Mon entraîneur</a>)</p>',
+        '<p style="margin-top:1rem">This site is a learning resource: it does not replace guidance from a qualified coach. (<a href="' + BASE + 'entraineurs.html">My coach, in French</a>)</p>');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
