@@ -1,6 +1,8 @@
 /* Mon lecteur SCATT – MonTirSportif. Lit les fichiers .scatt dans le navigateur (rien n'est envoyé). */
 // Lecture des anciens fichiers SCATT (.scatt) : conteneur OLE + flux "Contents".
 // Format reconstitué à partir de séances réelles, vérifié contre des rapports SCATT Expert.
+const EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+const Lg = (f, e) => EN ? e : f;
 const SCATT = (() => {
   const GUID_TRACE = [0x94,0x37,0xa3,0x5f,0x43,0xe9,0xd3,0x11,0xbd,0xf4,0x00,0x80,0x48,0x9e,0x46,0x1b];
   const GUID_HEAD  = [0x92,0x37,0xa3,0x5f,0x43,0xe9,0xd3,0x11,0xbd,0xf4,0x00,0x80,0x48,0x9e,0x46,0x1b];
@@ -9,7 +11,7 @@ const SCATT = (() => {
   function readCFB(buf) {
     const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
     const sig = [0xd0,0xcf,0x11,0xe0,0xa1,0xb1,0x1a,0xe1];
-    for (let i = 0; i < 8; i++) if (buf[i] !== sig[i]) throw new Error("Ce fichier n'est pas un fichier SCATT (.scatt) de l'ancien format.");
+    for (let i = 0; i < 8; i++) if (buf[i] !== sig[i]) throw new Error(Lg("Ce fichier n'est pas un fichier SCATT (.scatt) de l'ancien format.", "This is not an old-format SCATT (.scatt) file."));
     const ssz = 1 << dv.getUint16(0x1e, true), mssz = 1 << dv.getUint16(0x20, true);
     const dirStart = dv.getUint32(0x30, true), cutoff = dv.getUint32(0x38, true);
     const miniFatStart = dv.getUint32(0x3c, true), difatStart = dv.getUint32(0x44, true);
@@ -39,7 +41,7 @@ const SCATT = (() => {
     }
     const root = entries[0];
     const ent = entries.find(e => e.name === "Contents" && e.type === 2);
-    if (!ent) throw new Error("Flux « Contents » introuvable : ce n'est pas une séance SCATT.");
+    if (!ent) throw new Error(Lg("Flux « Contents » introuvable : ce n'est pas une séance SCATT.", "“Contents” stream not found: this is not a SCATT session."));
     if (ent.size >= cutoff) return readChain(ent.start, ent.size);
     const mini = readChain(root.start, root.size);
     const mfRaw = readChain(miniFatStart), mfdv = new DataView(mfRaw.buffer), minifat = [];
@@ -88,7 +90,7 @@ const SCATT = (() => {
       }
       const n = dv.getUint32(L + 24, true);
       const [v, p] = runs(d, dv, L + 29);
-      if (v.length !== 2 * n) throw new Error(`Coup ${shots.length + 1} : données de trace incomplètes (${v.length}/${2 * n}).`);
+      if (v.length !== 2 * n) throw new Error(Lg(`Coup ${shots.length + 1} : données de trace incomplètes (${v.length}/${2 * n}).`, `Shot ${shots.length + 1}: incomplete trace data (${v.length}/${2 * n}).`));
       const vx = v.slice(0, n), vy = v.slice(n);
       for (const vv of [vx, vy]) // 2e valeur parfois enregistrée en position absolue (arme levée hors champ)
         if (n > 1 && Math.abs(vv[0]) > 20000 && Math.abs(vv[1]) > 20000 && Math.abs(vv[1] - vv[0]) < Math.abs(vv[0]) / 2) vv[1] -= vv[0];
@@ -106,12 +108,12 @@ const SCATT = (() => {
 
   // ---------- Cibles ISSF (mm) ----------
   const TARGETS = {
-    AP10:  { label: "Pistolet 10 m",                 r10: 5.75, w: 8,   cal: 4.5, black: 7, dist: 10 },
-    AR10:  { label: "Carabine 10 m",                 r10: 0.25, w: 2.5, cal: 4.5, black: 4, dist: 10 },
-    SBP50: { label: "Pistolet 50 m / précision 25 m", r10: 25,   w: 25,  cal: 5.6, black: 7, dist: 50 },
-    SBR50: { label: "Carabine 50 m",                 r10: 5.2,  w: 8,   cal: 5.6, black: 3, dist: 50 },
+    AP10:  { label: Lg("Pistolet 10 m", "10 m pistol"),                 r10: 5.75, w: 8,   cal: 4.5, black: 7, dist: 10 },
+    AR10:  { label: Lg("Carabine 10 m", "10 m rifle"),                 r10: 0.25, w: 2.5, cal: 4.5, black: 4, dist: 10 },
+    SBP50: { label: Lg("Pistolet 50 m / précision 25 m", "50 m pistol / 25 m precision"), r10: 25,   w: 25,  cal: 5.6, black: 7, dist: 50 },
+    SBR50: { label: Lg("Carabine 50 m", "50 m rifle"),                 r10: 5.2,  w: 8,   cal: 5.6, black: 3, dist: 50 },
   };
-  const target = code => TARGETS[code] || Object.assign({ unknown: true }, TARGETS.AP10, { label: `Discipline ${code || "inconnue"}` });
+  const target = code => TARGETS[code] || Object.assign({ unknown: true }, TARGETS.AP10, { label: Lg(`Discipline ${code || "inconnue"}`, `Event ${code || "unknown"}`) });
 
   // Valeur décimale estimée (troncature au dixième, 10,9 au maximum)
   function scoreAt(r, t) {
@@ -148,7 +150,7 @@ const SCATT = (() => {
 "use strict";
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-const fmt = (v, d = 1) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v, d = 1) => v.toLocaleString(EN ? "en-GB" : "fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pad = n => String(n).padStart(2, "0");
 const dateFr = t => t ? `${pad(t.getUTCDate())}.${pad(t.getUTCMonth() + 1)}.${t.getUTCFullYear()} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}` : "";
 let S = null, view = "group", sel = 0, TG = null;
@@ -163,7 +165,7 @@ function load(buf) {
     s.shots.forEach(sh => {
       sh.a = SCATT.analyse(sh, t);
       sh.counts = sh.match && !sh.deleted;
-      sh.label = sh.counts ? String(++m) : (sh.deleted ? "Suppr." : "E" + (++k));
+      sh.label = sh.counts ? String(++m) : (sh.deleted ? Lg("Suppr.", "Del.") : Lg("E", "S") + (++k));
       sh.serie = sh.counts ? Math.ceil(m / 10) : null;
     });
     S = { ...s, t };
@@ -171,22 +173,22 @@ function load(buf) {
     $("ls-app").hidden = false; $("ls-empty").hidden = true;
     render();
   } catch (e) {
-    $("ls-err").textContent = "Lecture impossible : " + e.message;
+    $("ls-err").textContent = Lg("Lecture impossible : ", "Cannot read the file: ") + e.message;
     $("ls-err").style.display = "block";
   }
 }
 
 function render() {
   const { t } = S, M = S.shots.filter(x => x.counts);
-  $("ls-who").textContent = S.name || "Tireur inconnu";
-  const chips = [["", dateFr(S.shots[0]?.time || S.time)], ["", t.label], ["", t.dist + " m"], ["Calibre", t.cal + " mm"],
-    ["Mesures", (S.rate || "?") + "/s"], ["Ballistic ratio", S.br ?? "?"]];
-  if (S.comment) chips.push(["Note", S.comment]);
+  $("ls-who").textContent = S.name || Lg("Tireur inconnu", "Unknown shooter");
+  const chips = [["", dateFr(S.shots[0]?.time || S.time)], ["", t.label], ["", t.dist + " m"], [Lg("Calibre", "Calibre"), t.cal + " mm"],
+    [Lg("Mesures", "Samples"), (S.rate || "?") + "/s"], ["Ballistic ratio", S.br ?? "?"]];
+  if (S.comment) chips.push([Lg("Note", "Note"), S.comment]);
   $("ls-chips").innerHTML = chips.map(([k, v]) => `<span class="chip">${k ? k + " " : ""}<b>${esc(String(v))}</b></span>`).join("");
   const sighters = S.shots.filter(x => !x.match).length, del = S.shots.filter(x => x.deleted).length;
   $("ls-note").className = "note" + (t.unknown ? " warn" : "");
-  $("ls-note").textContent = `${M.length} coups de match` + (sighters ? `, ${sighters} d'essai` : "") + (del ? `, ${del} supprimé${del > 1 ? "s" : ""}` : "") + "." +
-    (t.unknown ? " Discipline non reconnue : cible du pistolet 10 m utilisée par défaut, valeurs à prendre avec prudence." : "");
+  $("ls-note").textContent = Lg(`${M.length} coups de match`, `${M.length} match shots`) + (sighters ? Lg(`, ${sighters} d'essai`, `, ${sighters} sighter${sighters > 1 ? "s" : ""}`) : "") + (del ? Lg(`, ${del} supprimé${del > 1 ? "s" : ""}`, `, ${del} deleted`) : "") + "." +
+    (t.unknown ? Lg(" Discipline non reconnue : cible du pistolet 10 m utilisée par défaut, valeurs à prendre avec prudence.", " Event not recognised: 10 m pistol target used by default, treat the values with caution.") : "");
 
   // Synthèse
   const tot = M.reduce((a, s) => a + s.a.score, 0), totI = M.reduce((a, s) => a + Math.floor(s.a.score), 0);
@@ -194,14 +196,14 @@ function render() {
   const cx = avg(M, s => s.a.ix), cy = avg(M, s => s.a.iy);
   const times = M.map(s => s.time.getTime()).sort((a, b) => a - b);
   const dur = times.length > 1 ? (times[times.length - 1] - times[0]) / 60000 : 0;
-  const tiles = [["Total décimal*", fmt(tot)], ["Total entier*", totI], ["Moyenne*", fmt(M.length ? tot / M.length : 0, 2)],
-    ["Groupement", fmt(grp) + " <small>mm</small>"], ["Centre du groupe", fmt(Math.hypot(cx, cy)) + " <small>mm</small>"],
-    ["Vitesse moyenne", fmt(avg(M, s => s.a.speed)) + " <small>mm/s</small>"],
-    ["Temps de visée", fmt(avg(M, s => s.a.aim)) + " <small>s</small>"], ["Tenue dans le 10", Math.round(100 * avg(M, s => s.a.hold10)) + " <small>%</small>"],
-    ["Durée", Math.round(dur) + " <small>min</small>"]];
+  const tiles = [[Lg("Total décimal*", "Decimal total*"), fmt(tot)], [Lg("Total entier*", "Whole total*"), totI], [Lg("Moyenne*", "Average*"), fmt(M.length ? tot / M.length : 0, 2)],
+    [Lg("Groupement", "Group"), fmt(grp) + " <small>mm</small>"], [Lg("Centre du groupe", "Group centre"), fmt(Math.hypot(cx, cy)) + " <small>mm</small>"],
+    [Lg("Vitesse moyenne", "Average speed"), fmt(avg(M, s => s.a.speed)) + " <small>mm/s</small>"],
+    [Lg("Temps de visée", "Aiming time"), fmt(avg(M, s => s.a.aim)) + " <small>s</small>"], [Lg("Tenue dans le 10", "Hold in the 10"), Math.round(100 * avg(M, s => s.a.hold10)) + " <small>%</small>"],
+    [Lg("Durée", "Duration"), Math.round(dur) + " <small>min</small>"]];
   $("ls-tiles").innerHTML = tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
   const ser = {}; M.forEach(s => { (ser[s.serie] ||= []).push(s.a.score); });
-  $("ls-series").innerHTML = Object.entries(ser).map(([n, a]) => `<div class="s">Série ${n}<b>${fmt(a.reduce((x, y) => x + y, 0))}</b>${a.reduce((x, y) => x + Math.floor(y), 0)} pts</div>`).join("");
+  $("ls-series").innerHTML = Object.entries(ser).map(([n, a]) => `<div class="s">${Lg("Série", "Series")} ${n}<b>${fmt(a.reduce((x, y) => x + y, 0))}</b>${a.reduce((x, y) => x + Math.floor(y), 0)} pts</div>`).join("");
 
   // Tableau
   $("ls-rows").innerHTML = S.shots.map((s, i) => {
@@ -221,21 +223,21 @@ function select(i, scroll = true) {
   document.querySelectorAll("#ls-rows tr").forEach(tr => tr.classList.toggle("sel", +tr.dataset.i === sel));
   if (scroll) document.querySelector(`#ls-rows tr[data-i="${sel}"]`)?.scrollIntoView({ block: "nearest" });
   const s = S.shots[sel], a = s.a;
-  const tag = s.deleted ? `<span class="pill del">Supprimé</span>` : !s.match ? `<span class="pill sighter">Coup d'essai</span>` : `<span class="pill">Série ${s.serie}</span>`;
+  const tag = s.deleted ? `<span class="pill del">${Lg("Supprimé", "Deleted")}</span>` : !s.match ? `<span class="pill sighter">${Lg("Coup d'essai", "Sighter")}</span>` : `<span class="pill">${Lg("Série", "Series")} ${s.serie}</span>`;
   $("ls-shot").innerHTML = `
-    <div class="head"><div class="num">${s.counts ? "Coup " + s.label : s.label}<small>${dateFr(s.time).slice(-5)}</small></div>
+    <div class="head"><div class="num">${s.counts ? Lg("Coup ", "Shot ") + s.label : s.label}<small>${dateFr(s.time).slice(-5)}</small></div>
       <div style="display:flex;gap:6px;align-items:center">${tag}
-      <button class="ls-btn ghost" type="button" data-step="-1" aria-label="Coup précédent">←</button>
-      <button class="ls-btn ghost" type="button" data-step="1" aria-label="Coup suivant">→</button></div></div>
+      <button class="ls-btn ghost" type="button" data-step="-1" aria-label="${Lg("Coup précédent", "Previous shot")}">←</button>
+      <button class="ls-btn ghost" type="button" data-step="1" aria-label="${Lg("Coup suivant", "Next shot")}">→</button></div></div>
     <dl class="kv">
-      <div><dt>Valeur estimée*</dt><dd>${fmt(a.score)}</dd></div>
+      <div><dt>${Lg("Valeur estimée*", "Estimated score*")}</dt><dd>${fmt(a.score)}</dd></div>
       <div><dt>Direction</dt><dd>${arrow(a)} ${fmt(a.r)} mm</dd></div>
-      <div><dt>Temps de visée</dt><dd>${fmt(a.aim)} s</dd></div>
-      <div><dt>Tenue dans le 10</dt><dd>${Math.round(a.hold10 * 100)} %</dd></div>
-      <div><dt>Vitesse 1 s</dt><dd>${fmt(a.speed)} mm/s</dd></div>
-      <div><dt>Vitesse 250 ms</dt><dd>${fmt(a.speed250)} mm/s</dd></div>
-      <div><dt>Écart visée moyenne – impact</dt><dd>${fmt(a.dist)} mm</dd></div>
-      <div><dt>Trace enregistrée</dt><dd>${fmt(s.n / (s.rate || 100))} s</dd></div>
+      <div><dt>${Lg("Temps de visée", "Aiming time")}</dt><dd>${fmt(a.aim)} s</dd></div>
+      <div><dt>${Lg("Tenue dans le 10", "Hold in the 10")}</dt><dd>${Math.round(a.hold10 * 100)} %</dd></div>
+      <div><dt>${Lg("Vitesse 1 s", "Speed 1 s")}</dt><dd>${fmt(a.speed)} mm/s</dd></div>
+      <div><dt>${Lg("Vitesse 250 ms", "Speed 250 ms")}</dt><dd>${fmt(a.speed250)} mm/s</dd></div>
+      <div><dt>${Lg("Écart visée moyenne – impact", "Average aim – shot distance")}</dt><dd>${fmt(a.dist)} mm</dd></div>
+      <div><dt>${Lg("Trace enregistrée", "Recorded trace")}</dt><dd>${fmt(s.n / (s.rate || 100))} s</dd></div>
     </dl>`;
   if (P.on) P.pos = 0; else P.pos = null;
   drawTarget();
@@ -295,10 +297,10 @@ function rings(svg, V, u) {
 // ---------- Les 4 phases de la trace, chacune sur sa propre cible ----------
 // Vert : jusqu'à 1 s avant le coup ; jaune : de 1 s à 0,2 s ; bleu : les 0,2 dernières s (le lâcher) ; rouge : après le coup.
 const PHASES = [
-  { c: "#2e9e44", t: "Vert", d: "jusqu’à 1 s avant", w: 1.6, r: (o, R, b) => [0, o - R] },
-  { c: "#e3b60b", t: "Jaune", d: "de 1 s à 0,2 s", w: 2.2, r: (o, R, b) => [o - R, o - b] },
-  { c: "#2f6fd6", t: "Bleu", d: "0,2 dernière s (lâcher)", w: 2.6, r: (o, R, b) => [o - b, o] },
-  { c: "#d63a2f", t: "Rouge", d: "après le coup", w: 2.2, r: (o, R, b, end) => [o, end] }
+  { c: "#2e9e44", t: Lg("Vert", "Green"), d: Lg("jusqu’à 1 s avant", "up to 1 s before"), w: 1.6, r: (o, R, b) => [0, o - R] },
+  { c: "#e3b60b", t: Lg("Jaune", "Yellow"), d: Lg("de 1 s à 0,2 s", "from 1 s to 0.2 s"), w: 2.2, r: (o, R, b) => [o - R, o - b] },
+  { c: "#2f6fd6", t: Lg("Bleu", "Blue"), d: Lg("0,2 dernière s (lâcher)", "last 0.2 s (release)"), w: 2.6, r: (o, R, b) => [o - b, o] },
+  { c: "#d63a2f", t: Lg("Rouge", "Red"), d: Lg("après le coup", "after the shot"), w: 2.2, r: (o, R, b, end) => [o, end] }
 ];
 let PH = null;
 function phaseBox() {
@@ -326,9 +328,9 @@ function phaseBox() {
 #ls .phz-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--mut2)}
 html.phz-on{overflow:hidden}`;
   document.head.appendChild(st);
-  const t = document.createElement("p"); t.className = "phases-t"; t.textContent = "La trace en 4 temps : chaque couleur sur sa cible (zoom propre à chaque phase)";
+  const t = document.createElement("p"); t.className = "phases-t"; t.textContent = Lg("La trace en 4 temps : chaque couleur sur sa cible (zoom propre à chaque phase)", "The trace in 4 phases: each colour on its own target (each phase has its own zoom)");
   box = document.createElement("div"); box.className = "phases"; box.id = "ls-phases";
-  box.innerHTML = PHASES.map((p, i) => `<figure tabindex="0" role="button" aria-label="Agrandir la trace ${p.t.toLowerCase()}" data-phi="${i}"><svg role="img" aria-label="Trace ${p.t.toLowerCase()} : ${p.d}" data-ph="${i}"></svg><figcaption><b><i style="background:${p.c}"></i>${p.t}</b>${p.d}<span class="ph-st"></span></figcaption></figure>`).join("");
+  box.innerHTML = PHASES.map((p, i) => `<figure tabindex="0" role="button" aria-label="${Lg("Agrandir la trace", "Enlarge the trace:")} ${p.t.toLowerCase()}" data-phi="${i}"><svg role="img" aria-label="${Lg("Trace", "Trace")} ${p.t.toLowerCase()}: ${p.d}" data-ph="${i}"></svg><figcaption><b><i style="background:${p.c}"></i>${p.t}</b>${p.d}<span class="ph-st"></span></figcaption></figure>`).join("");
   const leg = document.querySelector("#ls .legend");
   leg.after(t); t.after(box);
   box.addEventListener("click", e => { const f = e.target.closest("[data-phi]"); if (f) phzOpen(+f.dataset.phi); });
@@ -341,7 +343,7 @@ function phzEl() {
   let o = $("ls-phz");
   if (o) return o;
   o = document.createElement("div"); o.id = "ls-phz"; o.className = "phz"; o.hidden = true;
-  o.innerHTML = `<div class="phz-box" role="dialog" aria-modal="true" aria-labelledby="ls-phz-t"><div class="phz-head"><div><b id="ls-phz-t"></b><div class="phz-sub" id="ls-phz-s"></div></div><button type="button" data-phz="close" aria-label="Fermer">✕</button></div><svg id="ls-phz-svg" role="img"></svg><div class="phz-nav"><button type="button" data-phz="-1" aria-label="Phase précédente">◀</button><span>Lecture ▶ et ← → (coups) restent actifs</span><button type="button" data-phz="1" aria-label="Phase suivante">▶</button></div></div>`;
+  o.innerHTML = `<div class="phz-box" role="dialog" aria-modal="true" aria-labelledby="ls-phz-t"><div class="phz-head"><div><b id="ls-phz-t"></b><div class="phz-sub" id="ls-phz-s"></div></div><button type="button" data-phz="close" aria-label="${Lg("Fermer", "Close")}">✕</button></div><svg id="ls-phz-svg" role="img"></svg><div class="phz-nav"><button type="button" data-phz="-1" aria-label="${Lg("Phase précédente", "Previous phase")}">◀</button><span>${Lg("Lecture ▶ et ← → (coups) restent actifs", "Play ▶ and ← → (shots) stay active")}</span><button type="button" data-phz="1" aria-label="${Lg("Phase suivante", "Next phase")}">▶</button></div></div>`;
   document.getElementById("ls").appendChild(o);
   o.addEventListener("click", e => {
     if (e.target === o) return phzClose();
@@ -358,7 +360,7 @@ function drawPhaseZoom() {
   if (PZ == null || !PH) return;
   const ph = PH[PZ], p = ph.p, svg = $("ls-phz-svg"), V = ph.Vz, u = V / 260;
   $("ls-phz-t").innerHTML = `<i style="background:${p.c}"></i>${p.t} · ${p.d}`;
-  $("ls-phz-s").innerHTML = (S.shots[sel].counts ? "Coup " + S.shots[sel].label : S.shots[sel].label) + " · " + ph.st;
+  $("ls-phz-s").innerHTML = (S.shots[sel].counts ? Lg("Coup ", "Shot ") + S.shots[sel].label : S.shots[sel].label) + " · " + ph.st;
   svg.setAttribute("aria-label", `Trace ${p.t.toLowerCase()} agrandie`);
   svg.setAttribute("viewBox", `${-V} ${-V} ${2 * V} ${2 * V}`); svg.replaceChildren();
   rings(svg, V, u);
@@ -376,7 +378,7 @@ function drawPhaseTargets() {
     svg.setAttribute("viewBox", `${-V} ${-V} ${2 * V} ${2 * V}`); svg.replaceChildren();
     rings(svg, V, u);
     const g = document.createElementNS(NS, "g"); svg.appendChild(g);
-    const sec = (to - from) / R, st = to > from ? `${fmt(sec, sec < 1 ? 2 : 1)} s · ${fmt(L / sec)} mm/s` : "pas de trace";
+    const sec = (to - from) / R, st = to > from ? `${fmt(sec, sec < 1 ? 2 : 1)} s · ${fmt(L / sec)} mm/s` : (EN ? "no trace" : "pas de trace");
     svg.closest("figure").querySelector(".ph-st").innerHTML = "<br>" + st;
     return { g, u, from, to, p, V, st, Vz: Math.min(V, Math.max(m * 1.2, t.r10 * 1.25, t.cal * 2.5)) };
   });
@@ -483,8 +485,8 @@ function updatePlayer() {
   if (!S) return;
   const s = S.shots[sel], { o, R, end } = bounds(s), k = curIdx(), rel = (k - o) / R;
   const sk = $("ls-seek"); sk.max = end; sk.value = k;
-  $("ls-clock").innerHTML = Math.abs(rel) < 0.005 ? "<b>départ du coup</b>" : `<b>${rel > 0 ? "+" : "−"}${fmt(Math.abs(rel), 2)} s</b> ${rel > 0 ? "après" : "avant"} le coup`;
-  const b = $("ls-play"); b.textContent = P.on ? "❚❚" : "▶"; b.setAttribute("aria-label", P.on ? "Mettre en pause" : "Lire la trace");
+  $("ls-clock").innerHTML = Math.abs(rel) < 0.005 ? Lg("<b>départ du coup</b>", "<b>shot</b>") : `<b>${rel > 0 ? "+" : "−"}${fmt(Math.abs(rel), 2)} s</b> ${rel > 0 ? Lg("après", "after") : Lg("avant", "before")} ${Lg("le coup", "the shot")}`;
+  const b = $("ls-play"); b.textContent = P.on ? "❚❚" : "▶"; b.setAttribute("aria-label", P.on ? Lg("Mettre en pause", "Pause") : Lg("Lire la trace", "Play the trace"));
   drawCurve();
 }
 function refresh() { drawTrace(); updatePlayer(); }

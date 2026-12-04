@@ -199,9 +199,9 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 
-<script src="js/share.js?v=20261201b"></script>
-<script src="js/nav.js?v=20261202hdr"></script>
-<script src="js/search.js?v=20261202" data-base=""></script>
+<script src="js/share.js?v=20261204en"></script>
+<script src="js/nav.js?v=20261204en"></script>
+<script src="js/search.js?v=20261204en" data-base=""></script>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vidéo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
 <script>(function(){var q=document.getElementById('vt-q'),f='all',n=document.getElementById('vt-n');
 function run(){var t=(q.value||'').toLowerCase().trim(),c=0;
@@ -211,6 +211,6 @@ document.querySelectorAll('.vt-theme').forEach(function(g){g.hidden=!g.querySele
 q.addEventListener('input',run);
 document.querySelectorAll('.vt-chips button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.vt-chips button').forEach(function(x){x.classList.toggle('on',x===b)});f=b.dataset.f;run();});});})();</script>
 <script>(function(){var fs=document.querySelectorAll('#videotheque figure.vt');var ids={};fs.forEach(function(f){var y=f.querySelector('.yt');if(y)ids[y.dataset.id]=1;});var u=Object.keys(ids).length;var n=document.getElementById('vt-n');if(n)n.textContent=u;var lead=document.querySelector('#videotheque .lead');if(lead)lead.innerHTML=lead.innerHTML.replace(/Les \d+ vidéos/,'Les '+u+' vidéos');document.querySelectorAll('#videotheque .somm a[href^="#vt-"]').forEach(function(a){var s=document.querySelector(a.getAttribute('href'));var sp=a.nextElementSibling;if(s&&sp)sp.textContent=' — '+s.querySelectorAll('figure.vt').length+' vidéos';});})();</script>
-<script src="js/listen.js"></script>
+<script src="js/listen.js?v=20261204en"></script>
 </body>
 </html>

@@ -12,6 +12,9 @@
 <title>Mes clics de réglage – Pistolet ISSF – MonTirSportif</title>
 <meta name="description" content="Calculer les clics de réglage de la hausse et de la dérive : touchez le centre de votre groupement sur la cible, l’outil donne le nombre de clics et le sens.">
 <link rel="canonical" href="https://pistol.montirsportif.com/reglage-clics.html">
+<link rel="alternate" hreflang="fr" href="https://pistol.montirsportif.com/reglage-clics.html">
+<link rel="alternate" hreflang="en" href="https://pistol.montirsportif.com/en/reglage-clics.html">
+<link rel="alternate" hreflang="x-default" href="https://pistol.montirsportif.com/reglage-clics.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonTirSportif">
 <meta property="og:locale" content="fr_FR">
@@ -259,9 +262,9 @@ t.addEventListener('change',function(){set('mts-clics-t',t.value);X.value=0;Y.va
 $('rcReset').addEventListener('click',function(){X.value=0;Y.value=0;draw();calc()});
 $('rcCalc').addEventListener('click',function(){var n=num($('rcCn')),d=num($('rcCd'));if(!n||!d){$('rcCd').focus();return}var cv=Math.round(d/n*100)/100;v.value=String(cv).replace('.',',');clicks[t.value]=cv;set('mts-clics',clicks);calc()});
 load();})();</script>
-<script src="js/share.js?v=20261201b"></script>
-<script src="js/nav.js?v=20261202hdr"></script>
-<script src="js/search.js?v=20261202" data-base=""></script>
-<script src="js/listen.js"></script>
+<script src="js/share.js?v=20261204en"></script>
+<script src="js/nav.js?v=20261204en"></script>
+<script src="js/search.js?v=20261204en" data-base=""></script>
+<script src="js/listen.js?v=20261204en"></script>
 </body>
 </html>
