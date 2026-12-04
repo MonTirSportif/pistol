@@ -22,6 +22,27 @@
   var T = {
     'index.html': ['Accueil', null],
     'index.html#themes': ['Préparation du tireur', 'index.html'],
+    'preparation-technique.html': ['Préparation technique', PREP],
+    'preparation-mentale.html': ['Préparation mentale', PREP],
+    'preparation-mentale-performance.html': ['Préparation mentale et performance', 'preparation-mentale.html'],
+    'preparation-materielle.html': ['Préparation matérielle', PREP],
+    'preparation-physique.html': ['Préparation physique', PREP],
+    'preparation-tactique.html': ['Préparation tactique', PREP],
+    'planification-saison.html': ['Planifier sa saison', 'preparation-tactique.html'],
+    'preparation-technique-approfondir.html': ['Approfondir', 'preparation-technique.html'],
+    'scatt.html': ['SCATT', 'preparation-technique.html'],
+    'le-lacher.html': ['Le lâcher', 'preparation-technique.html'],
+    'progression-pedagogique.html': ['La progression pédagogique', 'preparation-technique.html'],
+    'observation-du-tireur.html': ['L’observation du tireur', 'preparation-technique.html'],
+    'fiche-observation.html': ['Fiche d’observation', 'observation-du-tireur.html'],
+    'fiche-evaluation.html': ['Fiche d’évaluation', 'observation-du-tireur.html'],
+    'scatt-presentation.html': ['SCATT : présentation', 'scatt.html'],
+    's-entrainer.html': ["S'entraîner", 'preparation-technique.html'],
+    'journal-main-gauche.html': ['Changer de main', 'preparation-technique.html'],
+    'imprimer-ses-cibles.html': ['Imprimer ses cibles', 'preparation-materielle.html'],
+    'ma-cible-electronique.html': ['Ma cible électronique SQ Air', 'preparation-materielle.html'],
+    'dopage.html': ['Le dopage', 'preparation-physique.html'],
+    'tir-et-sante.html': ['Tir et santé', 'preparation-physique.html'],
     'disciplines.html': ['Disciplines', 'index.html'],
     'epreuves/pistolet-10m.html': ['Pistolet 10 m', 'disciplines.html'],
     'epreuves/pistolet-vitesse-10m.html': ['Pistolet vitesse 10 m', 'disciplines.html'],
@@ -100,7 +121,7 @@
     d.className = 'crumbs'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', "Fil d'Ariane");
     /* site où l'on est + changement de site */
     var sw = document.createElement('span'); sw.className = 'site-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Changer de site');
-    sw.innerHTML = '<span class="on" aria-current="true" title="Vous êtes sur le site Pistolet"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">Site Pistolet</span><a href="https://prep.montirsportif.com/" title="Aller sur le site Préparation du tireur"><img class="sw-ico" src="' + rel('img/picto-prep.png') + '" alt="">Préparation</a><a href="https://rifle.montirsportif.com/" title="Aller sur le site Carabine"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">Carabine</a><a href="https://edt.montirsportif.com/" title="Aller sur le site École de tir"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">École de tir</a><a href="https://sq.montirsportif.com/" title="Aller sur SQ (cible électronique Sport Quantum)"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</a><a href="https://thot.montirsportif.com/" title="Aller sur le site Thot"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="Aller sur le site TAR (Tir aux Armes Réglementaires)"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://handi.montirsportif.com/" title="Aller sur le site Handi (handi-tir et para-tir)"><img class="sw-ico" src="' + rel('img/picto-handy.png') + '" alt="">Handi</a><a href="https://club.montirsportif.com/" title="Aller sur le site Club (la vie du club)"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="Aller sur le site Actu (l’actualité du tir sportif)"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
+    sw.innerHTML = '<span class="on" aria-current="true" title="Vous êtes sur le site Pistolet"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">Site Pistolet</span><a href="https://rifle.montirsportif.com/" title="Aller sur le site Carabine"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">Carabine</a><a href="https://edt.montirsportif.com/" title="Aller sur le site École de tir"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">École de tir</a><a href="https://sq.montirsportif.com/" title="Aller sur SQ (cible électronique Sport Quantum)"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</a><a href="https://thot.montirsportif.com/" title="Aller sur le site Thot"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="Aller sur le site TAR (Tir aux Armes Réglementaires)"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://handi.montirsportif.com/" title="Aller sur le site Handi (handi-tir et para-tir)"><img class="sw-ico" src="' + rel('img/picto-handy.png') + '" alt="">Handi</a><a href="https://club.montirsportif.com/" title="Aller sur le site Club (la vie du club)"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="Aller sur le site Actu (l’actualité du tir sportif)"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
     d.appendChild(sw);
     var s0 = document.createElement('span'); s0.className = 'sep'; s0.textContent = '›'; d.appendChild(s0);
     chain.forEach(function (c, i) {
@@ -154,7 +175,6 @@
     add(rel('plan-du-site.html'), ico('map') + 'Plan du site');
     add(rel('videotheque.html'), ico('play') + 'La vidéothèque');
     h('Aussi chez MonTirSportif');
-    var rq = add('https://prep.montirsportif.com/', 'Le site Préparation ↗'); rq.target = '_blank'; rq.rel = 'noopener';
     var rc = add('https://rifle.montirsportif.com/', 'Le site Carabine ↗'); rc.target = '_blank'; rc.rel = 'noopener';
     var rh = add('https://handi.montirsportif.com/', 'Le site Handi ↗'); rh.target = '_blank'; rh.rel = 'noopener';
     var rc = add('https://club.montirsportif.com/', 'Le site Club ↗'); rc.target = '_blank'; rc.rel = 'noopener';
@@ -268,7 +288,6 @@
   var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
   var S = [
     ['pistol', 'Pistolet', 'Pistolet ISSF', 'picto-pistolet-fftir.png'],
-    ['prep', 'Préparation', 'La préparation du tireur', 'picto-prep.png'],
     ['rifle', 'Carabine', 'Carabine ISSF', 'picto-carabine-fftir.png'],
     ['edt', 'École de tir', 'Les jeunes de 7 à 14 ans', 'fftir-ecole-de-tir.png'],
     ['sq', 'SQ', 'Cible électronique Sport Quantum', 'picto-sq.png'],
@@ -302,7 +321,7 @@
     for (var i = 0; i < S.length; i++) if (S[i][0] === h) return S[i][0];
     var t = (sw.querySelector('.on') || sw).textContent || '';
     for (var j = 0; j < S.length; j++) if (t.indexOf(S[j][1]) >= 0) return S[j][0];
-    var m = location.pathname.match(/\/(pistol|prep|rifle|edt|sq|thot|tar|handi|club|actu)\//); return m ? m[1] : 'pistol';
+    var m = location.pathname.match(/\/(pistol|rifle|edt|sq|thot|tar|handi|club)\//); return m ? m[1] : 'pistol';
   }
   function build() {
     var sw = document.querySelector('.crumbs .site-sw');
