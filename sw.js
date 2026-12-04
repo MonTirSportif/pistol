@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-02d';
+var VERSION = 'mts-pistol-2026-12-04prep';
 var PRECACHE = [
   "./",
   "index.html",
@@ -9,23 +9,13 @@ var PRECACHE = [
   "feuille-de-match.html",
   "ma-progression.html",
   "mon-plan-de-saison.html",
-  "planification-saison.html",
   "sequence-de-tir.html",
   "sequence-exercice.html",
   "annonce.html",
   "faire-le-point.html",
-  "fiche-evaluation.html",
-  "fiche-observation.html",
-  "journal-main-gauche.html",
   "reglage-clics.html",
   "analyse-match.html",
-  "imprimer-ses-cibles.html",
   "infos-pratiques.html",
-  "preparation-technique.html",
-  "preparation-mentale.html",
-  "preparation-materielle.html",
-  "preparation-physique.html",
-  "preparation-tactique.html",
   "disciplines.html",
   "questions-frequentes.html",
   "installer-appli.html",
@@ -41,8 +31,6 @@ var PRECACHE = [
   "img/picto-pistolet-fftir.png",
   "img/sportquantum.png",
   "js/analyse-match.js?v=20261202trame",
-  "js/fiche-evaluation-data.js",
-  "js/fiche-evaluation.js",
   "js/fiche-observation-data.js?v=20261125r",
   "js/fiche-observation.js?v=20261125r",
   "js/footer-commun.js",
