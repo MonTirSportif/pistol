@@ -596,7 +596,7 @@
 
   /* ---------- Bibliothèque d’exercices (js/exercices-biblio.js) ---------- */
   /* Rend une bibliothèque (publique ou privée) : filtres par thème, recherche, ajout à mes exercices */
-  var PGN = { 's-entrainer.html': 'S’entraîner', 'ma-cible-electronique.html': 'Ma cible électronique', 'preparation-physique.html': 'Préparation physique' };
+  var PGN = { 'https://prep.montirsportif.com/s-entrainer.html': 'S’entraîner', 'https://prep.montirsportif.com/ma-cible-electronique.html': 'Ma cible électronique', 'https://prep.montirsportif.com/preparation-physique.html': 'Préparation physique' };
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function makeLib(o) {
     var LIB = o.items, cur = '', q = '', max = 40;
@@ -616,7 +616,7 @@
             '<p style="margin:.2rem 0"><b>Consignes :</b></p><ol>' + x.s.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' + link +
             '<p class="sq-tools" style="margin:0"><button type="button" class="sq-b" data-lib="' + x.id + '">Ajouter à mes exercices</button>' +
             (o.priv ? ' <button type="button" class="sq-b ghost" data-libshare="' + x.id + '">Partager</button>' : '') +
-            (o.priv ? '' : ' <a class="sq-b ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="' + (x.pg || 's-entrainer.html') + '#' + x.src + '">Voir sur ' + (PGN[x.pg || 's-entrainer.html'] || 'le site') + '</a>') +
+            (o.priv ? '' : ' <a class="sq-b ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="' + (x.pg || 'https://prep.montirsportif.com/s-entrainer.html') + '#' + x.src + '">Voir sur ' + (PGN[x.pg || 'https://prep.montirsportif.com/s-entrainer.html'] || 'le site') + '</a>') +
             '</p></div></details>';
         }).join('') +
         (res.length > max ? '<p class="sq-tools"><button type="button" class="sq-b ghost" data-more="1">Afficher ' + Math.min(40, res.length - max) + ' de plus (' + (res.length - max) + ' restants)</button></p>' : '');

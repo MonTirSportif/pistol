@@ -12,6 +12,7 @@
   /* [sous-domaine, libellé] – dans l'ordre d'affichage */
   var SITES = [
     ['pistol', L('Site Pistolet', 'Pistol site')],
+    ['prep', L('Site Préparation', 'Preparation site')],
     ['rifle', L('Site Carabine', 'Rifle site')],
     ['edt', L('Site École de tir', 'Shooting School site')],
     ['sq', 'SQ'],
