@@ -214,7 +214,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Import a match from an SQ target (block 1): the Targets, Series, Shot positions and Time tabs are added here.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
-<div class="blkhead" style="margin-top:8px"><h2>My matches</h2><a class="btn2 btnlink" href="../ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>My progress</span></a></div>
+<div class="blkhead" style="margin-top:8px"><h2>My matches</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>My progress</span></a></div>
 <svg aria-label="Progress of the totals" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="hist"></div>
 </div>
@@ -226,31 +226,31 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 const $=s=>document.querySelector(s);const FM=document.getElementById('fm');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DISC={
-  std10:{label:'Pistolet Standard 10 m',n:8,shots:5,max:10,dec:false,mouche:true,kind:'int'},
-  vit10:{label:'Pistolet Vitesse 10 m',n:8,shots:5,max:1,dec:false,mouche:false,kind:'hit'},
-  v37:{label:'Pistolet vitesse 3/7 10 m',n:6,shots:5,max:10,dec:false,mouche:false,kind:'int'},
-  c3x20:{label:'Carabine 3 positions 10 m (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Genou','Genou','Prone','Prone','Debout','Debout']},
+  std10:{label:'10 m standard pistol',n:8,shots:5,max:10,dec:false,mouche:true,kind:'int'},
+  vit10:{label:'10 m rapid fire pistol',n:8,shots:5,max:1,dec:false,mouche:false,kind:'hit'},
+  v37:{label:'10 m 3/7 rapid fire pistol',n:6,shots:5,max:10,dec:false,mouche:false,kind:'int'},
+  c3x20:{label:'10 m 3-position rifle (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Genou','Genou','Prone','Prone','Debout','Debout']},
   cm10:{label:'10 m running target',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Lent','Lent','Rapide','Rapide']},
   p10:{label:'10 m air pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'},
   c10:{label:'10 m air rifle',prec:true,n:6,shots:10,max:10.9,dec:true,mouche:false,kind:'dec'},
   p25:{label:'25 m pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
-  pc25:{label:'Pistolet 25 m percussion centrale',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
+  pc25:{label:'25 m centre-fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
   vo25:{label:'25 m rapid fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',targets:true,ph:['8 s','8 s','6 s','6 s','4 s','4 s','8 s','8 s','6 s','6 s','4 s','4 s']},
   std25:{label:'25 m standard pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['150 s','150 s','150 s','150 s','20 s','20 s','20 s','20 s','10 s','10 s','10 s','10 s']},
   t830:{label:'TAR Pistol / revolver, modern service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
   t831:{label:'TAR Service rapid fire',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['20 s','20 s','10 s','10 s']},
-  t832:{label:'TAR Pistolet / revolver authentiques',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
+  t832:{label:'TAR Pistol / revolver, historical service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
   t810:{label:'TAR Bolt-action rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
   t811:{label:'TAR Modified rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
   t812:{label:'TAR Modified rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t813:{label:'TAR Fusil tout type assis',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t815:{label:'TAR Fusil semi-automatique gros calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t816:{label:'TAR Fusil semi-automatique petit calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t813:{label:'TAR Any rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t815:{label:'TAR Semi-automatic rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t816:{label:'TAR Semi-automatic rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
   t820:{label:'TAR Military training rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t821:{label:'TAR Carabine semi-automatique .22 LR',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t821:{label:'TAR Semi-automatic .22 LR rifle',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
   t822:{label:'TAR Training rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
   t823:{label:'TAR Military match rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  p50:{label:'Pistolet 50 m',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'}
+  p50:{label:'50 m pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'}
 };
 const today=()=>new Date().toISOString().slice(0,10);
 const SAMPLE=[10,9,9,8,10, 9,{v:10,x:1},8,9,9, 10,9,8,9,7, 9,9,10,8,9, {v:10,x:1},9,9,10,8, 8,9,9,9,10, 9,8,10,9,9, 9,10,9,8].map(s=>typeof s==='number'?{v:s,x:0}:s);
@@ -365,7 +365,7 @@ function render(){
   const D=d(),S=stats(M),per=D.shots,n=M.shots.length;
   // série en cours
   const curSer=sel!==null?Math.floor(sel/per):Math.min(D.n-1,Math.floor(n/per));
-  $('#serTitle').textContent=S.complete&&sel===null?'Match complet':`Series ${curSer+1} of ${D.n}`;
+  $('#serTitle').textContent=S.complete&&sel===null?'Complete match':`Series ${curSer+1} of ${D.n}`;
   const ct=S.ser[curSer];
   $('#serInfo').textContent=sel!==null?`Correcting shot ${sel%per+1}`:`${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} shots · ${fmt(ct.tot,D.dec)} pts`;
   $('#clearSel').hidden=sel===null;
@@ -377,8 +377,8 @@ function render(){
   $('#tTotSub').textContent=`points from ${n} shot${n>1?'s':''} / ${N()} · maximum ${fmt(totMax(D),D.dec)}`;
   $('#tAvg').textContent=S.avg!==null?(D.kind==='hit'?Math.round(S.avg*100)+' %':S.avg.toFixed(2).replace('.',',')):'–';
   $('#tProj').textContent=S.complete?fmt(S.tot,D.dec):S.proj!==null?(D.dec?S.proj.toFixed(1):Math.round(S.proj)).toString().replace('.',','):'–';
-  $('#tProjSub').textContent=S.complete?'Total final':'Projected total at this pace';
-  $('#tMo').textContent=D.mouche?S.mo:'–';$('#tMoSub').textContent=D.mouche?'Inner tens':'Mouches (sans objet)';
+  $('#tProjSub').textContent=S.complete?'Final total':'Projected total at this pace';
+  $('#tMo').textContent=D.mouche?S.mo:'–';$('#tMoSub').textContent=D.mouche?'Inner tens':'Inner tens (not applicable)';
   $('#tBest').textContent=S.best?fmt(S.best.tot,D.dec):'–';$('#tBestSub').textContent=S.best?`Best series · S${S.best.i+1}`:'Best series';
   $('#tWorst').textContent=S.worst?fmt(S.worst.tot,D.dec):'–';$('#tWorstSub').textContent=S.worst?`Worst series · S${S.worst.i+1}`:'Worst series';
   $('#tReg').textContent=S.best&&S.worst?fmt(S.best.tot-S.worst.tot,D.dec):'–';
@@ -629,7 +629,7 @@ async function sqLinkImport(link){
   shots.sort((a,c)=>a.ord-c.ord);
   sqApply(shots,'','the SQ link',all,start);
 }
-$('#sqLinkBtn').addEventListener('click',()=>{const v=$('#sqLink').value;if(!v.trim()){flash('Paste the SQ link in the field first.');return}sqLinkImport(v).then(()=>{$('#sqLink').value=''}).catch(()=>flash('Import impossible : lien SQ illisible.'))});
+$('#sqLinkBtn').addEventListener('click',()=>{const v=$('#sqLink').value;if(!v.trim()){flash('Paste the SQ link in the field first.');return}sqLinkImport(v).then(()=>{$('#sqLink').value=''}).catch(()=>flash('Import failed: SQ link unreadable.'))});
 /* ---------- Scanner le QR code de la SQ (appareil photo) ---------- */
 let scanStream=null,scanRaf=0,scanDet=null,jsqrP=null;
 function loadJsQR(){if(window.jsQR)return Promise.resolve();if(jsqrP)return jsqrP;
@@ -660,7 +660,7 @@ function scanFound(txt){
   if(!/sqm\.app/i.test(txt)){$('#scanInfo').textContent='This QR code is not an SQ share link (sqm.app). Point at the SQ target’s QR code.';return}
   scanStop();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
   $('#sqLink').value=txt;flash('SQ QR code read: importing…');
-  sqLinkImport(txt).then(()=>{$('#sqLink').value='';$('#blkShow').scrollIntoView({behavior:'smooth',block:'start'})}).catch(()=>flash('Import impossible : lien SQ illisible.'));
+  sqLinkImport(txt).then(()=>{$('#sqLink').value='';$('#blkShow').scrollIntoView({behavior:'smooth',block:'start'})}).catch(()=>flash('Import failed: SQ link unreadable.'));
 }
 $('#sqScan').addEventListener('click',()=>{if(scanStream){scanStop();return}scanStart()});
 $('#scanClose').addEventListener('click',scanStop);
@@ -669,7 +669,7 @@ $('#sqLinkTog').addEventListener('click',()=>{const r=$('#sqLinkRow'),on=r.hidde
 $('#sqLink').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#sqLinkBtn').click()}});
 
 $('#sqImp').addEventListener('click',()=>$('#sqFile').click());
-$('#sqFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{sqImport(String(rd.result))}catch(err){flash('Import impossible : fichier SQ illisible.')}e.target.value=''};rd.readAsText(f,'utf-8')});
+$('#sqFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{sqImport(String(rd.result))}catch(err){flash('Import failed: SQ file unreadable.')}e.target.value=''};rd.readAsText(f,'utf-8')});
 function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter(p=>p.e).slice().sort((a,b)=>(a.t||0)-(b.t||0)||a.o-b.o)}
 function summary(){
   const D=d(),S=stats(M);
@@ -819,7 +819,7 @@ async function buildPDF(){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('My score sheet',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
-  const meta=[['Match or session',M.name||'-'],['Category',CATN[M.cat||'S1']],['Date',M.date?new Date(M.date).toLocaleDateString('fr-FR'):'-'],['Format',`${N()} shots · ${D.n} series of ${per}`]];
+  const meta=[['Match or session',M.name||'-'],['Category',CATN[M.cat||'S1']],['Date',M.date?new Date(M.date).toLocaleDateString('en-GB'):'-'],['Format',`${N()} shots · ${D.n} series of ${per}`]];
   const colW=cw/4;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
   y+=15;doc.setFontSize(9);doc.setTextColor(110,120,135);doc.text('Shooter:',mL,y);doc.text('Club :',mL+cw/2,y);doc.setDrawColor(190,198,210);doc.line(mL+14,y+0.6,mL+cw/2-6,y+0.6);doc.line(mL+cw/2+11,y+0.6,mL+cw,y+0.6);
   y+=8;
