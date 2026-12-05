@@ -1132,7 +1132,74 @@ let jspdfP=null;
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
   jspdfP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='js/jspdf.umd.min.js';s.onload=()=>ok();s.onerror=()=>{jspdfP=null;ko(new Error('jsPDF'))};document.head.appendChild(s)});return jspdfP}
 function imgData(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:im.naturalWidth,h:im.naturalHeight})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
-const pdfTxt=s=>String(s??'').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
+const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'moy. ').replace(/σ ?/g,'écart type ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
+function svgPng(svg,px){
+  return new Promise(ok=>{try{let s=new XMLSerializer().serializeToString(svg);if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+    const vb=(svg.getAttribute('viewBox')||'0 0 100 60').trim().split(/[\s,]+/).map(Number),r=vb[3]/vb[2];
+    const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*r);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);ok({d:c.toDataURL('image/jpeg',0.92),r})}catch(e){ok(null)}};
+    im.onerror=()=>ok(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}catch(e){ok(null)}})}
+async function pdfSq(doc,P){
+  const v=M.sqv;if(!(window.SQA&&v&&SQA.ok(v)))return;
+  const dec=!!sqaDec,mL=P.mL,cw=P.cw,parse=html=>new DOMParser().parseFromString(`<div>${html}</div>`,'text/html').body.firstChild;
+  const txt=(e)=>pdfTxt((e&&e.textContent||'').replace(/\s+/g,' ').trim());
+  const put=async(svg,w,x,px)=>{const im=await svgPng(svg,px||1400);if(!im)return 0;const hh=w*im.r;doc.addImage(im.d,'JPEG',x==null?mL+(cw-w)/2:x,P.y,w,hh);return hh};
+  const note=(t)=>{if(!t)return;doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,120,135);const ls=doc.splitTextToSize(pdfTxt(t),cw);P.ensure(ls.length*3.4+2);doc.text(ls,mL,P.y+3);P.y+=ls.length*3.4+2};
+  const cardBlock=async(c)=>{const h3=c.querySelector('h3'),svg=c.querySelector('svg'),legs=[...c.querySelectorAll('.sqa-leg')].map(txt).filter(Boolean);
+    let hh=0;if(svg){const vb=(svg.getAttribute('viewBox')||'0 0 100 60').trim().split(/[\s,]+/).map(Number);hh=cw*vb[3]/vb[2]}
+    P.ensure(hh+14);if(h3){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(60,70,85);doc.text(txt(h3),mL+cw/2,P.y+3,{align:'center'});P.y+=6}
+    legs.forEach(l=>{doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,120,135);const ls=doc.splitTextToSize(l,cw);doc.text(ls,mL+cw/2,P.y+2.5,{align:'center'});P.y+=ls.length*3.4+1});
+    if(svg)P.y+=await put(svg,cw)+2;c.querySelectorAll('.sqa-note').forEach(n=>note(n.textContent));P.y+=3};
+  doc.addPage();P.y=16;
+  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(27,36,48);doc.text('Analyse de la cible SQ',mL,P.y+4);P.y+=8;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Points ${dec?'en décimal':'au point entier'} · * : 10 intérieur (mouche)`),mL,P.y+2);P.y+=6;
+  // Cibles
+  const C=parse(SQA.cibles(v,dec)),top=C.querySelector('.sqa-top');
+  if(top){P.head('Cibles',90);const w=78,y0=P.y;const hh=await put(top.querySelector('svg'),w,mL,1200);const x=mL+w+8;let yy=y0+4;
+    const inf=top.querySelector('.sqa-info');doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(110,120,135);doc.splitTextToSize(pdfTxt([...inf.querySelector('.sqa-cn').childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' · ')),cw-w-8).forEach(l=>{doc.text(l,x,yy);yy+=4.5});
+    doc.setFont('helvetica','bold');doc.setFontSize(26);doc.setTextColor(27,36,48);doc.text(txt(inf.querySelector('.sqa-big')).replace('✱','*'),x,yy+9);yy+=16;
+    doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(60,70,85);doc.text([...inf.querySelectorAll('.sqa-sers span')].map(txt).join('  |  '),x,yy);yy+=6;
+    doc.setFontSize(9);doc.setTextColor(110,120,135);doc.splitTextToSize(txt(inf.querySelector('.sqa-avg')),cw-w-8).forEach(l=>{doc.text(l,x,yy);yy+=4.5});
+    P.y=Math.max(y0+hh,yy)+6}
+  const sers=[...C.querySelectorAll('.sqa-mini')],LG=(SQA.last&&SQA.last())||{groups:[]};const colN=3,gw=cw/colN,tw=gw-8;
+  for(let i=0;i<sers.length;i+=colN){const row=sers.slice(i,i+colN);const rowH=tw+34;P.ensure(rowH);const y0=P.y;let mx=0;
+    for(let k=0;k<row.length;k++){const sv=row[k],x=mL+k*gw+4;P.y=y0;const sum=sv.querySelector('.sqa-mh'),g=LG.groups[i+k]||{shots:[]};
+      doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(27,36,48);doc.text(pdfTxt(`${txt(sum.querySelector('.t'))} : ${txt(sum.querySelector('.v'))}`),x,P.y+3);
+      doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,120,135);doc.setFontSize(7);doc.text(pdfTxt(txt(sum.querySelector('.m'))),x,P.y+7);P.y+=9;
+      const hh=await put(sv.querySelector('svg'),tw,x,700);P.y+=hh+3;
+      const li=g.shots.map(p=>`#${p.o}  ${(Math.round(p.sd*10)/10).toFixed(1).replace('.',',')}${p.x10?' *':''}`);
+      const half=Math.ceil(li.length/2);doc.setFontSize(7.5);doc.setTextColor(60,70,85);
+      li.forEach((l,j)=>{const cx=x+(j<half?0:tw/2),cy=P.y+2.5+(j%half)*3.6;doc.text(l,cx,cy)});P.y+=half*3.6+4;mx=Math.max(mx,P.y)}
+    P.y=mx+2}
+  note('* : 10 intérieur (mouche). Les numéros sur les cibles sont l’ordre de tir.');
+  // Évolution
+  P.head('Évolution des coups',70);for(const c of parse(SQA.evolution(v)).querySelectorAll('.sqa-card'))await cardBlock(c);
+  // Séries
+  P.head('Séries',70);for(const c of parse(SQA.series(v,dec)).querySelectorAll('.sqa-card'))await cardBlock(c);
+  // Position des impacts
+  {const Pd=parse(SQA.position(v,dec,{zoom:'groupe',impacts:true})),cards=Pd.querySelectorAll('.sqa-card');P.head('Position des impacts',110);
+   const y0=P.y,w=cw*0.55,inf=cards[0];const hh=await put(cards[1].querySelector('svg'),w,mL,1200);
+   const x=mL+w+6,iw=cw-w-6;let yy=y0+2;const pts=[...inf.querySelectorAll('.sqa-pt')],rows=[...inf.querySelectorAll('.sqa-prow')];
+   pts.forEach((p,k)=>{doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(27,36,48);doc.text(txt(p),x+iw/2,yy+4,{align:'center'});yy+=7;
+     const a=rows[k*2],b=rows[k*2+1];const l=[...a.querySelectorAll('span')].map(txt),pc=[...b.querySelectorAll('span')].map(txt);const v1=parseFloat(pc[0])/100||0;
+     doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(l[0],x,yy+2);doc.text(l[1],x+iw,yy+2,{align:'right'});yy+=3.5;
+     doc.setFillColor(47,211,184);doc.rect(x,yy,iw*v1,3.5,'F');doc.setFillColor(107,118,132);doc.rect(x+iw*v1,yy,iw*(1-v1),3.5,'F');yy+=7;doc.text(pc[0],x,yy);doc.text(pc[1],x+iw,yy,{align:'right'});yy+=6});
+   doc.setFontSize(7.5);const ls=doc.splitTextToSize(txt(inf.querySelector('.sqa-note')),iw);doc.text(ls,x,yy+2);yy+=ls.length*3.4+2;
+   doc.setFontSize(7);doc.text('Vue zoomée sur le groupement, avec la carte de chaleur et les impacts numérotés.',mL,y0+hh+3.5);
+   P.y=Math.max(y0+hh+6,yy)+4}
+  // Temps
+  {const T=parse(SQA.timings(v,dec)),tiles=[...T.querySelectorAll('.sqa-tile')];P.head('Temps',60);
+   if(tiles.length){const n=Math.min(4,tiles.length),w=cw/n;tiles.forEach((t,i)=>{const c=i%n;if(c===0&&i)P.y+=19;P.ensure(18);
+     doc.setDrawColor(211,217,225);doc.roundedRect(mL+c*w+1,P.y,w-2,16,2,2,'S');doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(27,36,48);doc.text(txt(t.querySelector('b')),mL+c*w+w/2,P.y+6.5,{align:'center'});
+     doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(110,120,135);doc.text(doc.splitTextToSize(txt(t.querySelector('span')),w-5).slice(0,2),mL+c*w+w/2,P.y+10.5,{align:'center'})});P.y+=21}
+   [...T.children].filter(e=>e.matches('p.sqa-note')).forEach(n=>note(n.textContent));
+   const tb=T.querySelector('table');if(tb){const hd=[...tb.querySelectorAll('thead th')].map(txt),nC=hd.length,cwd=cw/nC;P.ensure(10+tb.querySelectorAll('tbody tr').length*6.5);
+     doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(60,70,85);doc.text('Temps par série',mL+cw/2,P.y+3,{align:'center'});P.y+=6;
+     doc.setFillColor(27,36,48);doc.rect(mL,P.y,cw,7.5,'F');doc.setTextColor(255,255,255);doc.setFontSize(7);hd.forEach((c,k)=>doc.text(doc.splitTextToSize(c,cwd-2),mL+k*cwd+cwd/2,P.y+3,{align:'center'}));P.y+=7.5;
+     [...tb.querySelectorAll('tbody tr, tfoot tr')].forEach((tr,i)=>{P.ensure(6.5);const foot=tr.parentNode.tagName==='TFOOT';if(i%2&&!foot){doc.setFillColor(242,244,247);doc.rect(mL,P.y,cw,6.5,'F')}
+       doc.setFont('helvetica',foot?'bold':tr.classList.contains('e')?'italic':'normal');doc.setFontSize(8.5);doc.setTextColor(27,36,48);[...tr.children].forEach((td,k)=>doc.text(txt(td),mL+k*cwd+cwd/2,P.y+4.5,{align:'center'}));
+       doc.setDrawColor(225,229,235);doc.line(mL,P.y+6.5,mL+cw,P.y+6.5);P.y+=6.5});P.y+=2;tb.closest('.sqa-card').querySelectorAll('.sqa-note').forEach(n=>note(n.textContent));P.y+=3}
+   const ch=[...T.querySelectorAll('.sqa-card')].filter(c=>c.querySelector('svg'));for(const c of ch)await cardBlock(c)}
+}
 async function buildPDF(){
   await loadJsPDF();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
   const D=d(),S=stats(M),per=D.shots,W=210,mL=14,mR=14,cw=W-mL-mR;let y=16;
@@ -1150,6 +1217,11 @@ async function buildPDF(){
   doc.setFillColor(27,36,48);doc.rect(mL,y,cw,7,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);
   doc.text('Série',mL+2,y+4.8);for(let k=0;k<per;k++)doc.text(D.kind==='hit'?`C${k+1}`:String(k+1),mL+labW+k*cellW+cellW/2,y+4.8,{align:'center'});doc.text('Total',mL+cw-totW/2,y+4.8,{align:'center'});
   y+=7;
+  {const es=sqEssais();for(let r=0;r<es.length;r+=per){const part=es.slice(r,r+per);doc.setFillColor(236,238,242);doc.rect(mL,y,cw,rh,'F');doc.setDrawColor(211,217,225);doc.line(mL,y+rh,mL+cw,y+rh);
+    doc.setTextColor(110,120,135);doc.setFont('helvetica','bolditalic');doc.setFontSize(8.5);if(!r)doc.text('Essais',mL+2,y+5.2);doc.setFont('helvetica','italic');doc.setFontSize(9.5);
+    part.forEach((p,k)=>doc.text(D.dec?fmt(Math.round(p.sd*10)/10,true):String(Math.floor(p.sd+1e-9))+(p.x10?'*':''),mL+labW+k*cellW+cellW/2,y+5.8,{align:'center'}));
+    doc.text(fmt(Math.round(part.reduce((a,p)=>a+(D.dec?p.sd:Math.floor(p.sd+1e-9)),0)*10)/10,D.dec),mL+cw-totW/2,y+5.8,{align:'center'});y+=rh}
+    if(es.length){doc.setFont('helvetica','italic');doc.setFontSize(6.5);doc.setTextColor(110,120,135);doc.text('Essais non comptés dans le total.'.replace(/é/g,'é'),mL+cw,y+3,{align:'right'});y+=4}}
   S.ser.forEach((s,i)=>{
     if(y>270){doc.addPage();y=16}
     if(i%2)doc.setFillColor(242,244,247),doc.rect(mL,y,cw,rh,'F');
@@ -1203,14 +1275,14 @@ async function buildPDF(){
     bars(rv,rs.map((r,k)=>byT?`C${k+1}`:`${k+1}`),{min:hit?0:null,fmt:v=>hit?String(v):v.toFixed(2).replace('.',','),color:v=>v===rmx&&rmx!==rmn?[61,143,42]:(v===rmn&&rmx!==rmn?[229,71,61]:[44,111,183])});
     // détail par série
     head('Détail par série',22);
-    const cols=['Série','Total','Moy./coup',D.kind==='hit'?'Touchés':`10${D.mouche?' (X)':''}`,'Plus faible','Écart'],cwd=cw/cols.length;
+    const cols=['Série','Total','Moy./coup','Écart type',D.kind==='hit'?'Touchés':`10${D.mouche?' (X)':''}`,'Plus faible','Écart'],cwd=cw/cols.length;
     ensure(7);doc.setFillColor(27,36,48);doc.rect(mL,y,cw,6.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);cols.forEach((c,i)=>doc.text(pdfTxt(c),mL+i*cwd+cwd/2,y+4.4,{align:'center'}));y+=6.5;
     doc.setFont('helvetica','normal');
     S.ser.forEach((s,i)=>{ensure(6.5);if(i%2){doc.setFillColor(242,244,247);doc.rect(mL,y,cw,6.5,'F')}doc.setTextColor(27,36,48);doc.setFontSize(8.5);
       if(!s.shots.length){doc.text(`S${i+1}`,mL+cwd/2,y+4.5,{align:'center'});doc.text('-',mL+cwd*1.5,y+4.5,{align:'center'});y+=6.5;return}
       const v=s.shots.map(x=>x.v),mn=Math.min(...v),n10=D.kind==='hit'?v.filter(x=>x>=1).length:v.filter(x=>x>=10).length,nx=s.shots.filter(x=>x.x).length,diff=s.full&&avgSer!==null?s.tot-avgSer:null;
-      const row=[`S${i+1}${s.full?'':` (${s.shots.length})`}`,fmt(s.tot,D.dec),D.kind==='hit'?'-':(s.tot/s.shots.length).toFixed(2).replace('.',','),`${n10}${D.mouche&&nx?` (${nx})`:''}`,D.kind==='hit'?'-':fmt(mn,D.dec),diff===null?'-':(diff>0?'+':'')+fmt(Math.round(diff*10)/10,D.dec)];
-      row.forEach((c,k)=>{if(k===5&&diff!==null)doc.setTextColor(diff>=0?20:200,diff>=0?120:50,diff>=0?110:40);else doc.setTextColor(27,36,48);doc.text(pdfTxt(c),mL+k*cwd+cwd/2,y+4.5,{align:'center'})});y+=6.5});
+      const row=[`S${i+1}${s.full?'':` (${s.shots.length})`}`,fmt(s.tot,D.dec),D.kind==='hit'?'-':(s.tot/s.shots.length).toFixed(2).replace('.',','),D.kind==='hit'?'-':f2(sdev(v)),`${n10}${D.mouche&&nx?` (${nx})`:''}`,D.kind==='hit'?'-':fmt(mn,D.dec),diff===null?'-':(diff>0?'+':'')+fmt(Math.round(diff*10)/10,D.dec)];
+      row.forEach((c,k)=>{if(k===6&&diff!==null)doc.setTextColor(diff>=0?20:200,diff>=0?120:50,diff>=0?110:40);else doc.setTextColor(27,36,48);doc.text(pdfTxt(c),mL+k*cwd+cwd/2,y+4.5,{align:'center'})});y+=6.5});
     doc.setFontSize(7);doc.setTextColor(110,120,135);ensure(6);doc.text('Écart : différence avec la moyenne des séries complètes.',mL,y+3.5);y+=9;
     // répartition
     let bins;
@@ -1220,7 +1292,16 @@ async function buildPDF(){
     const counts=bins.map(b=>M.shots.filter(b.f).length);
     head(D.kind==='hit'?'Touchés et manqués':'Répartition des coups');
     bars(counts,bins.map(b=>b.l),{min:0,h:32,fmt:v=>`${v} · ${Math.round(v/S.n*100)} %`,color:(v,i)=>i===0?[27,36,48]:[110,120,135]});
+    // répartition par série
+    {const rows=[];for(let i=0;i<D.n;i++){if(kindAt(D,i)==='gong')continue;const sh=M.shots.slice(i*per,i*per+per).filter(s=>!s.g);if(sh.length)rows.push({i,sh})}
+     if(rows.length){head('Répartition des coups par série',14+rows.length*6.5);const cwd=cw/(bins.length+1);
+      doc.setFillColor(27,36,48);doc.rect(mL,y,cw,6.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Série',mL+cwd/2,y+4.4,{align:'center'});bins.forEach((b,k)=>doc.text(pdfTxt(b.l),mL+(k+1)*cwd+cwd/2,y+4.4,{align:'center'}));y+=6.5;
+      rows.forEach(r=>{ensure(6.5);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(27,36,48);doc.text(`S${r.i+1}`,mL+cwd/2,y+4.5,{align:'center'});
+        bins.forEach((b,k)=>{const c=r.sh.filter(b.f).length,a=c/per;if(c){const g=Math.round(255-a*150);doc.setFillColor(g,g,Math.min(255,g+6));doc.rect(mL+(k+1)*cwd+0.4,y+0.4,cwd-0.8,5.7,'F')}
+          doc.setFont('helvetica',c?'bold':'normal');doc.setTextColor(c?27:150,c?36:160,c?48:170);doc.text(String(c),mL+(k+1)*cwd+cwd/2,y+4.5,{align:'center'})});
+        doc.setDrawColor(225,229,235);doc.line(mL,y+6.5,mL+cw,y+6.5);y+=6.5});y+=6}}
   }
+  await pdfSq(doc,{mL,cw,W,get y(){return y},set y(v){y=v},ensure,head});
   const np=doc.getNumberOfPages();for(let pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(140,150,165);doc.text(pdfTxt(`MonTirSportif · pistol.montirsportif.com/feuille-de-match.html · ${new Date().toLocaleDateString('fr-FR')}${np>1?` · page ${pg}/${np}`:''}`),W/2,290,{align:'center'})}
   const fname=`feuille-de-match-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
   return{doc,fname};
