@@ -70,6 +70,15 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'hors-pistolet/competitions.html': ['Compétitions et quiz', 'hors-pistolet/index.html']
   };
   if (EN) T = {
+    'faire-le-point.html': ['Take stock', 'index.html'],
+    'mentions-legales.html': ['Legal notice', 'index.html'],
+    'confidentialite.html': ['Privacy and cookies', 'index.html'],
+    'autres-disciplines.html': ['Other disciplines', 'disciplines.html'],
+    'ecole-de-tir.html': ['The shooting school', 'disciplines.html'],
+    'pourquoi-le-tir.html': ['Why sport shooting?', 'index.html'],
+    'entraineurs.html': ['The coaches we know', 'infos-pratiques.html'],
+    'hors-pistolet/index.html': ['Beyond pistol', 'index.html'],
+    'infos-pratiques.html': ['Safety', 'index.html'],
     'index.html': ['Home', null],
     'disciplines.html': ['Events', 'index.html'],
     'epreuves/pistolet-10m.html': ['10 m air pistol', 'disciplines.html'],
@@ -183,7 +192,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
       if (!/^(Accueil|Home)$/.test(a.textContent.trim())) add(a.getAttribute('href'), a.innerHTML);
     });
-    add(rel0('hors-pistolet/index.html'), MTS_L('Hors pistolet', 'Beyond pistol (in French)'));
+    add(rel('hors-pistolet/index.html'), MTS_L('Hors pistolet', 'Beyond pistol'));
     h(MTS_L('Se repérer', 'Find your way'));
     add(rel('navigation.html'), ico('compass') + MTS_L('Naviguer dans le site', 'Find your way around'));
     add(rel('plan-du-site.html'), ico('map') + MTS_L('Plan du site', 'Site map'));
