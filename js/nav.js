@@ -70,6 +70,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'hors-pistolet/competitions.html': ['Compétitions et quiz', 'hors-pistolet/index.html']
   };
   if (EN) T = {
+    'videotheque.html': ['The video library', 'index.html'],
     'ma-progression.html': ['My progress', 'outils.html'],
     'mon-plan-de-saison.html': ['My season plan', 'outils.html'],
     'arbitrage.html': ['Refereeing', 'disciplines.html'],
@@ -201,7 +202,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     h(MTS_L('Se repérer', 'Find your way'));
     add(rel('navigation.html'), ico('compass') + MTS_L('Naviguer dans le site', 'Find your way around'));
     add(rel('plan-du-site.html'), ico('map') + MTS_L('Plan du site', 'Site map'));
-    add(rel0('videotheque.html'), ico('play') + MTS_L('La vidéothèque', 'The video library (in French)'));
+    add(rel('videotheque.html'), ico('play') + MTS_L('La vidéothèque', 'The video library'));
     h(MTS_L('Aussi chez MonTirSportif', 'More from MonTirSportif'));
     var rq = add('https://prep.montirsportif.com/', MTS_L('Le site Préparation ↗', 'The Preparation site (in French) ↗')); rq.target = '_blank'; rq.rel = 'noopener';
     var rc = add('https://rifle.montirsportif.com/' + (EN ? 'en/' : ''), MTS_L('Le site Carabine ↗', 'The Rifle site ↗')); rc.target = '_blank'; rc.rel = 'noopener';
