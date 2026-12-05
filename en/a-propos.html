@@ -170,16 +170,16 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 
   /* Bilan */
   var labels={
-    position:['La position','trouver votre point naturel, sans forcer avec le bras','#position'],
-    prise:['La prise en main','une pression modérée et identique','#prise'],
-    visee:['La visée','la netteté sur le guidon, pas sur la cible','#visee'],
-    respiration:['La respiration','des visées plus courtes, dans une pause calme','#respiration'],
-    lacher:['Le lâcher','une pression continue, sans coup de doigt','#lacher'],
-    routine:['La routine','la même séquence à chaque coup','#routine'],
-    mental:['La préparation mentale','penser au geste, pas au score','#mental'],
-    reglages:['Le réglage de l’arme','centrer son groupement avec le cran de mire','#reglages'],
-    physique:['La préparation physique','renforcer la tenue et l’endurance du bras','#physique'],
-    tactique:['La préparation tactique','gérer son temps et ses émotions en match','#tactique']
+    position:['The position','find your natural point of aim, without forcing with the arm','#position'],
+    prise:['The grip','moderate, consistent pressure','#prise'],
+    visee:['Aiming','focus on the front sight, not the target','#visee'],
+    respiration:['Breathing','shorter aiming, in a calm pause','#respiration'],
+    lacher:['The trigger release','continuous pressure, no trigger jerk','#lacher'],
+    routine:['The routine','the same sequence for every shot','#routine'],
+    mental:['Mental preparation','think about the technique, not the score','#mental'],
+    reglages:['Adjusting the pistol','centre your group with the rear sight','#reglages'],
+    physique:['Physical preparation','strengthen your hold and arm endurance','#physique'],
+    tactique:['Tactical preparation','manage your time and emotions in a match','#tactique']
   };
   var order=['position','prise','visee','respiration','lacher','routine','mental','reglages','physique','tactique'];
   document.querySelectorAll('#bilan input').forEach(function(c){
@@ -187,8 +187,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
       var on={}; document.querySelectorAll('#bilan input:checked').forEach(function(x){on[x.dataset.s]=1});
       var keys=order.filter(function(k){return on[k]});
       var box=document.getElementById('reco');
-      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Cochez une ou plusieurs cases : les rubriques à travailler en priorité s’afficheront ici.</p>'; return; }
-      box.innerHTML='<p>Travaillez dans cet ordre :</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
+      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Tick one or more boxes: the sections to work on first will appear here.</p>'; return; }
+      box.innerHTML='<p>Work in this order:</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
     });
   });
 
@@ -218,12 +218,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
   /* Plan de match */
   var btn=document.getElementById('copyplan');
   if(btn) btn.addEventListener('click',function(){
-    var t='MON PLAN DE MATCH\n'; document.querySelectorAll('#planform label').forEach(function(l){
+    var t='MY MATCH PLAN\n'; document.querySelectorAll('#planform label').forEach(function(l){
       var f=l.querySelector('input,textarea'); if(f) t+='\n'+l.firstChild.textContent.trim()+' : '+(f.value.trim()||'—');
     });
     var msg=document.getElementById('copied');
-    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copié !';},function(){msg.textContent='Copie impossible ici : sélectionnez le texte à la main.';}); }
-    catch(e){ msg.textContent='Copie impossible ici : sélectionnez le texte à la main.'; }
+    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied!';},function(){msg.textContent='Copying is not possible here: select the text by hand.';}); }
+    catch(e){ msg.textContent='Copying is not possible here: select the text by hand.'; }
   });
 </script>
 <script>(function(){var n=0;window.addEventListener("hashchange",function(){n++;});

@@ -70,6 +70,9 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'hors-pistolet/competitions.html': ['Compétitions et quiz', 'hors-pistolet/index.html']
   };
   if (EN) T = {
+    'arbitrage.html': ['Refereeing', 'disciplines.html'],
+    'installer-appli.html': ['Install the app', 'outils.html'],
+    'feuille-de-match.html': ['My score sheet', 'outils.html'],
     'faire-le-point.html': ['Take stock', 'index.html'],
     'mentions-legales.html': ['Legal notice', 'index.html'],
     'confidentialite.html': ['Privacy and cookies', 'index.html'],
@@ -554,7 +557,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     });
   }
 
-  var GUIDE = 'https://pistol.montirsportif.com/installer-appli.html';
+  var GUIDE = 'https://pistol.montirsportif.com/' + (window.MTS_EN ? 'en/' : '') + 'installer-appli.html';
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   /* Dans une appli installée : les liens vers un AUTRE site MonTirSportif s'ouvrent toujours dans le navigateur,
      pour garder l'appli intacte et avoir un comportement prévisible. */
@@ -606,7 +609,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
       '<li>Scroll down and tap <b>Add to Home Screen</b>.</li>' +
       '<li>Tap <b>Add</b>: the <b>' + nom + '</b> icon appears on your home screen.</li></ol>' +
       '<p class="ia-n">No Share button? Open this page in Safari.</p>' +
-      '<p class="ia-n"><a href="' + GUIDE + '#iphone" target="_blank" rel="noopener">Full instructions (in French) ↗</a></p></div>' :
+      '<p class="ia-n"><a href="' + GUIDE + '#iphone" target="_blank" rel="noopener">Full instructions ↗</a></p></div>' :
       '<div class="ia-box"><button type="button" class="ia-x" aria-label="Fermer">×</button>' +
       '<h2 id="mts-inst-t">Installer l’appli ' + nom + '</h2>' +
       '<ol><li>Touchez le bouton <b>Partager</b> ' + share + ' de Safari (en bas de l’écran sur iPhone, en haut sur iPad).</li>' +
