@@ -11,7 +11,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  function rel(p) { return (/^(img|css|js|fonts)\//.test(p) || p === 'c-est-nouveau.html' ? root : base) + p; }
+  function rel(p) { return (/^(img|css|js|fonts)\//.test(p) ? root : base) + p; }
   function rel0(p) { return root + p; }
 
   var P = {
@@ -70,6 +70,8 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'hors-pistolet/competitions.html': ['Compétitions et quiz', 'hors-pistolet/index.html']
   };
   if (EN) T = {
+    'bensport.html': ['bensport', 'index.html'],
+    'c-est-nouveau.html': ['What’s new', 'index.html'],
     'videotheque.html': ['The video library', 'index.html'],
     'ma-progression.html': ['My progress', 'outils.html'],
     'mon-plan-de-saison.html': ['My season plan', 'outils.html'],

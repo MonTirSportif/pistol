@@ -24,9 +24,9 @@
   ];
 
   var LEGAL = [
-    [BASE + 'mentions-legales.html', L('Mentions légales', 'Legal notice (in French)')],
-    [BASE + 'confidentialite.html', L('Confidentialité et cookies', 'Privacy and cookies (in French)')],
-    [BASE + 'installer-appli.html', L('📲 Installer l’appli', '📲 Install the app (in French)')]
+    [BASE + (EN ? 'en/' : '') + 'mentions-legales.html', L('Mentions légales', 'Legal notice')],
+    [BASE + (EN ? 'en/' : '') + 'confidentialite.html', L('Confidentialité et cookies', 'Privacy and cookies')],
+    [BASE + (EN ? 'en/' : '') + 'installer-appli.html', L('📲 Installer l’appli', '📲 Install the app')]
   ];
 
   var DOMAINES = [
