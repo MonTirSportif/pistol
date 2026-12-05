@@ -70,6 +70,8 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     'hors-pistolet/competitions.html': ['Compétitions et quiz', 'hors-pistolet/index.html']
   };
   if (EN) T = {
+    'sequence-de-tir.html': ['My shot sequence', 'outils.html'],
+    'sequence-exercice.html': ['My exercise sequence', 'outils.html'],
     'bensport.html': ['bensport', 'index.html'],
     'c-est-nouveau.html': ['What’s new', 'index.html'],
     'videotheque.html': ['The video library', 'index.html'],
