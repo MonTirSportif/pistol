@@ -6,7 +6,7 @@
 (function () {
   var BASE = 'https://pistol.montirsportif.com/';
   /* Pages en anglais (<html lang="en">, par exemple sq.montirsportif.com/en/) : pied de page en anglais */
-  var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var EN = /^(en|es)\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(fr, en) { return EN ? en : fr; }
 
   /* [sous-domaine, libellé] – dans l'ordre d'affichage */

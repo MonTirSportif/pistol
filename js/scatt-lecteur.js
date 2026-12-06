@@ -1,7 +1,7 @@
 /* Mon lecteur SCATT – MonTirSportif. Lit les fichiers .scatt dans le navigateur (rien n'est envoyé). */
 // Lecture des anciens fichiers SCATT (.scatt) : conteneur OLE + flux "Contents".
 // Format reconstitué à partir de séances réelles, vérifié contre des rapports SCATT Expert.
-const EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+const EN = /^(en|es)\b/i.test(document.documentElement.getAttribute('lang') || '');
 const Lg = (f, e) => EN ? e : f;
 const SCATT = (() => {
   const GUID_TRACE = [0x94,0x37,0xa3,0x5f,0x43,0xe9,0xd3,0x11,0xbd,0xf4,0x00,0x80,0x48,0x9e,0x46,0x1b];
