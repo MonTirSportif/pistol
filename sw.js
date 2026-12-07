@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-07pt-seo-qqfl-pq-qqfl7-carte-ptprep';
+var VERSION = 'mts-pistol-2026-12-07pt-seo-qqfl-pq-qqfl7-carte-ptprep-it';
 var PRECACHE = [
   "./",
   "index.html",
@@ -21,6 +21,7 @@ var PRECACHE = [
   "installer-appli.html",
   "offline.html",
   "en/offline.html",
+  "it/offline.html",
   "de/offline.html",
   "es/offline.html",
   "pt/offline.html",
@@ -87,7 +88,7 @@ self.addEventListener('fetch', function (e) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () {
-      return fromCache(req).then(function (r) { return r || caches.match(url.pathname.indexOf('/es/') >= 0 ? 'es/offline.html' : url.pathname.indexOf('/de/') >= 0 ? 'de/offline.html' : url.pathname.indexOf('/pt/') >= 0 ? 'pt/offline.html' : url.pathname.indexOf('/en/') >= 0 ? 'en/offline.html' : 'offline.html'); });
+      return fromCache(req).then(function (r) { return r || caches.match(url.pathname.indexOf('/it/') >= 0 ? 'it/offline.html' : url.pathname.indexOf('/es/') >= 0 ? 'es/offline.html' : url.pathname.indexOf('/de/') >= 0 ? 'de/offline.html' : url.pathname.indexOf('/pt/') >= 0 ? 'pt/offline.html' : url.pathname.indexOf('/en/') >= 0 ? 'en/offline.html' : 'offline.html'); });
     }));
     return;
   }
