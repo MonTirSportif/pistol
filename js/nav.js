@@ -2,7 +2,7 @@
 window.MTS_LANG = ((/^(en|es|de|pt|it)\b/i.exec(document.documentElement.getAttribute('lang') || '') || [''])[0] || 'fr').toLowerCase();
 window.MTS_ES = window.MTS_LANG === 'es';
 window.MTS_IT = window.MTS_LANG === 'it';
-window.MTS_IT_SITES = /^(sq|rifle|pistol)$/;
+window.MTS_IT_SITES = /^(sq|rifle|pistol|prep)$/;
 function MTS_SD(s) { return !window.MTS_EN ? '' : (window.MTS_IT && !window.MTS_IT_SITES.test(s)) ? 'en/' : window.MTS_DIR; }
 window.MTS_DE = window.MTS_LANG === 'de';
 window.MTS_PT = window.MTS_LANG === 'pt';
