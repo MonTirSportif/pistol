@@ -237,6 +237,20 @@ html.mts-big #tm .next{font-size:1.1rem}
 </table></div>
 <p class="muted">At 25 m, each series follows the same sequence: “LOAD”, 1 minute of preparation, “ATTENTION” (red light), 7 seconds later the green light, then “UNLOAD” at the end of the series. Competition schedules and refereeing instructions: <a href="arbitrage.html">refereeing</a>. For a single series: <a href="outils.html#minuteries">the shooting timers</a>.</p>
 </div>
+  <div class="card" id="tm-sans-reseau">
+    <h2>No network at the range</h2>
+    <p class="muted" id="tmNet" aria-live="polite"></p>
+    <p>Many ranges have neither mobile data nor wifi. The Match timer then works very well, as long as you prepare it <b>before</b> you go, while you still have a connection.</p>
+    <ol class="seq">
+      <li><b>Open this page once at home</b>, with a connection: it is saved on your phone. Even better, <a href="installer-appli.html">install the MonTirSportif app</a> on your home screen: it then opens without a connection.</li>
+      <li><b>Choose a voice installed on the device.</b> Voices marked “(online)” in the list need the Internet and go silent without a network. On Android: Settings › Text-to-speech › Google engine › Install voice data › English. On iPhone: Settings › Accessibility › Spoken Content › Voices › English, then download a voice. Without a network, the timer automatically picks an installed voice if it finds one.</li>
+      <li><b>Try it in airplane mode</b> before match day: open the page (or the app), start “Discovery (× 10)” mode and check that the voice and the beeps work.</li>
+      <li><b>At the range:</b> airplane mode doesn’t stop anything and avoids calls and notifications during the match. The beeps, the display and the red and green lamp never need a network.</li>
+      <li><b>Think about the battery</b>: the screen stays on for the whole match (over 2 hours at 50 m on paper targets). Arrive fully charged or plug in a power bank, and don’t close the tab during the match.</li>
+    </ol>
+    <p class="muted">If the voice doesn’t speak, nothing is lost: each command stays displayed in large letters, with the countdown and the beeps at the start and end of firing.</p>
+  </div>
+
 </div>
 </section><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/en/timer-match.html</p></main>
 <footer>
@@ -450,7 +464,11 @@ function syncForm(){$('tmD').value=cfg.d;fillParts();$('tmC').value=cfg.c;$('tmB
 var voice=null;
 /* Les voix disponibles dépendent du téléphone ou de l'ordinateur : les voix françaises d'abord, puis les autres */
 function pickVoice(){if(!('speechSynthesis' in window))return;var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en/i.test(x.lang)});
-  voice=(cfg.vx&&all.filter(function(x){return x.voiceURI===cfg.vx})[0])||v.filter(function(x){return /en[-_]GB/i.test(x.lang)})[0]||v[0]||null;fillVoices(all);}
+  voice=(cfg.vx&&all.filter(function(x){return x.voiceURI===cfg.vx})[0])||v.filter(function(x){return /en[-_]GB/i.test(x.lang)})[0]||v[0]||null;
+  if(navigator.onLine===false&&voice&&voice.localService===false){var loc=v.filter(function(x){return x.localService!==false});voice=loc[0]||voice;}
+  fillVoices(all);netInfo();}
+function netInfo(){var el=$('tmNet');if(!el)return;if(navigator.onLine===false){el.textContent='You are offline: the timer works'+(voice?(voice.localService===false?', but the selected voice needs the Internet: choose a voice without “(online)”.':' with the voice “{v}”, installed on the device.'.replace('{v}',voice.name)):'.');}else{el.textContent='You are online. Remember to prepare the timer for a range with no network:';}}
+window.addEventListener('online',function(){pickVoice();netInfo()});window.addEventListener('offline',function(){pickVoice();netInfo()});
 function fillVoices(all){var sel=$('tmVx');if(!sel)return;var fr=all.filter(function(x){return /^en/i.test(x.lang)}),ot=all.filter(function(x){return !/^en/i.test(x.lang)});
   var reg={'en-GB':'UK','en-US':'US','en-AU':'Australia','en-IE':'Ireland','en-IN':'India','en-ZA':'South Africa','en-CA':'Canada'};
   function opt(x){return '<option value="'+x.voiceURI.replace(/"/g,'&quot;')+'">'+x.name.replace(/</g,'&lt;')+' · '+(reg[x.lang.replace('_','-')]||x.lang)+(x.localService===false?' (online)':'')+'</option>'}
@@ -460,6 +478,7 @@ function fillVoices(all){var sel=$('tmVx');if(!sel)return;var fr=all.filter(func
   if(!all.length)h='<option value="">No voice available on this device</option>';
   sel.innerHTML=h;sel.value=cfg.vx&&all.some(function(x){return x.voiceURI===cfg.vx})?cfg.vx:'';sel.disabled=!all.length;}
 if('speechSynthesis' in window){setTimeout(pickVoice,0);speechSynthesis.onvoiceschanged=pickVoice;}
+netInfo();if($('tmVx'))$('tmVx').addEventListener('change',function(){setTimeout(netInfo,0)});
 var lastSaid='';
 function say(t){if(!t)return;lastSaid=t;if(!cfg.voice||!('speechSynthesis' in window))return;
   try{var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=0.95;u.volume=Math.max(0,Math.min(1,cfg.vol/100));speechSynthesis.speak(u)}catch(e){}}
