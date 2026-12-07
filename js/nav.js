@@ -58,6 +58,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'feuille-de-match.html': ['Ma feuille de match', 'outils.html'],
     'reglage-clics.html': ['Mes clics de réglage', 'outils.html'],
     'annonce.html': ['Mon annonce', 'outils.html'],
+    'lexique.html': ['Lexique du pistolier', 'infos-pratiques.html'],
     'lecteur-scatt.html': ['Mon lecteur SCATT', 'outils.html'],
     'timer-match.html': ['Timer match', 'outils.html'],
     'ma-progression.html': ['Ma progression', 'outils.html'],
