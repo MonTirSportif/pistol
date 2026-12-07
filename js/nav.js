@@ -306,7 +306,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
         return '<li><a href="' + root + (x[0] === 'fr' ? '' : x[0] + '/') + page + '" hreflang="' + x[0] + '" lang="' + x[0] + '" title="' + x[2] + '">' + inner + '</a></li>';
       }).join('') + '</ul>';
     var btn = d.querySelector('button'), menu = d.querySelector('ul');
-    var setOpen = function (o) { menu.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    var setOpen = function (o) { menu.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { menu.style.left = ''; menu.style.right = ''; if (menu.getBoundingClientRect().left < 8) { menu.style.right = 'auto'; menu.style.left = '0'; } } };
     btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(menu.hidden); if (!menu.hidden) { var f = menu.querySelector('a:not([aria-current])'); if (f) f.focus(); } });
     document.addEventListener('click', function (e) { if (!d.contains(e.target)) setOpen(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
