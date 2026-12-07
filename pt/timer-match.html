@@ -462,7 +462,7 @@ function fillVoices(all){var sel=$('tmVx');if(!sel)return;var fr=all.filter(func
   sel.innerHTML=h;sel.value=cfg.vx&&all.some(function(x){return x.voiceURI===cfg.vx})?cfg.vx:'';sel.disabled=!all.length;}
 if('speechSynthesis' in window){setTimeout(pickVoice,0);speechSynthesis.onvoiceschanged=pickVoice;}
 var lastSaid='';
-function say(t){if(!t)return;lastSaid=t;if(!cfg.voice||!('speechSynthesis' in window))return;
+function say(t){if(!t)return;if(window.MTS_PTD)t=window.MTS_PTD(t);lastSaid=t;if(!cfg.voice||!('speechSynthesis' in window))return;
   try{var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'pt-PT';if(voice)u.voice=voice;u.rate=0.95;u.volume=Math.max(0,Math.min(1,cfg.vol/100));speechSynthesis.speak(u)}catch(e){}}
 var ac=null;
 function beep(f,dur){if(!cfg.bip)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
