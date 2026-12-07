@@ -6,7 +6,8 @@
 (function () {
   var BASE = 'https://pistol.montirsportif.com/';
   /* Pages en anglais (<html lang="en">, par exemple sq.montirsportif.com/en/) : pied de page en anglais */
-  var EN = /^(en|es)\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var EN = /^(en|es|pt)\b/i.test(document.documentElement.getAttribute('lang') || '');
+  var LD = /^pt\b/i.test(document.documentElement.getAttribute('lang') || '') ? 'pt/' : 'en/';
   function L(fr, en) { return EN ? en : fr; }
 
   /* [sous-domaine, libellé] – dans l'ordre d'affichage */
@@ -24,9 +25,9 @@
   ];
 
   var LEGAL = [
-    [BASE + (EN ? 'en/' : '') + 'mentions-legales.html', L('Mentions légales', 'Legal notice')],
-    [BASE + (EN ? 'en/' : '') + 'confidentialite.html', L('Confidentialité et cookies', 'Privacy and cookies')],
-    [BASE + (EN ? 'en/' : '') + 'installer-appli.html', L('📲 Installer l’appli', '📲 Install the app')]
+    [BASE + (EN ? LD : '') + 'mentions-legales.html', L('Mentions légales', 'Legal notice')],
+    [BASE + (EN ? LD : '') + 'confidentialite.html', L('Confidentialité et cookies', 'Privacy and cookies')],
+    [BASE + (EN ? LD : '') + 'installer-appli.html', L('📲 Installer l’appli', '📲 Install the app')]
   ];
 
   var DOMAINES = [

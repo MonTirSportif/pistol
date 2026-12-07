@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-04en-fl-es-de-trad-seo';
+var VERSION = 'mts-pistol-2026-12-07pt-seo';
 var PRECACHE = [
   "./",
   "index.html",
@@ -23,6 +23,7 @@ var PRECACHE = [
   "en/offline.html",
   "de/offline.html",
   "es/offline.html",
+  "pt/offline.html",
   "css/site.css?v=20261124b",
   "fonts/inter-latin-400-normal.woff2",
   "img/app/icone-192-v2.png",
@@ -37,14 +38,14 @@ var PRECACHE = [
   "js/fiche-observation-data.js?v=20261125r",
   "js/fiche-observation.js?v=20261125r",
   "js/footer-commun.js",
-  "js/listen.js?v=20261204en",
+  "js/listen.js?v=20261207pt",
   "js/nav.js",
-  "js/nav.js?v=20261205fl",
+  "js/nav.js?v=20261207pt",
   "js/routes.js",
   "js/search-index.js",
-  "js/search.js?v=20261204en",
+  "js/search.js?v=20261207pt",
   "js/sequence-de-tir.js?v=20261202exp",
-  "js/share.js?v=20261204en",
+  "js/share.js?v=20261207pt",
   "js/sq-analyse.js?v=20261128zoom",
   "js/vendor/jspdf.plugin.autotable.min.js",
   "js/vendor/jspdf.umd.min.js",
@@ -86,7 +87,7 @@ self.addEventListener('fetch', function (e) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () {
-      return fromCache(req).then(function (r) { return r || caches.match(url.pathname.indexOf('/es/') >= 0 ? 'es/offline.html' : url.pathname.indexOf('/de/') >= 0 ? 'de/offline.html' : url.pathname.indexOf('/en/') >= 0 ? 'en/offline.html' : 'offline.html'); });
+      return fromCache(req).then(function (r) { return r || caches.match(url.pathname.indexOf('/es/') >= 0 ? 'es/offline.html' : url.pathname.indexOf('/de/') >= 0 ? 'de/offline.html' : url.pathname.indexOf('/pt/') >= 0 ? 'pt/offline.html' : url.pathname.indexOf('/en/') >= 0 ? 'en/offline.html' : 'offline.html'); });
     }));
     return;
   }
