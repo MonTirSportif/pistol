@@ -197,7 +197,7 @@ html.mts-big #tm .next{font-size:1.1rem}
 <label for="tmVol">Volume <b id="tmVolV">100 %</b>
 <input id="tmVol" max="100" min="0" step="5" style="width:100%;accent-color:var(--acc)" type="range" value="100"/></label>
 <label for="tmVx">Voce
-          <select id="tmVx"><option value="">Voce inglese predefinita</option></select></label>
+          <select id="tmVx"><option value="">Voce italiana predefinita</option></select></label>
 </div>
 </div>
 <p class="muted" id="tmSum"></p>
@@ -368,7 +368,7 @@ html.mts-big #tm .next{font-size:1.1rem}
   /* Plan de match */
   var btn=document.getElementById('copyplan');
   if(btn) btn.addEventListener('click',function(){
-    var t='MY MATCH PLAN\n'; document.querySelectorAll('#planform label').forEach(function(l){
+    var t='IL MIO PIANO DI GARA\n'; document.querySelectorAll('#planform label').forEach(function(l){
       var f=l.querySelector('input,textarea'); if(f) t+='\n'+l.firstChild.textContent.trim()+' : '+(f.value.trim()||'—');
     });
     var msg=document.getElementById('copied');
@@ -418,15 +418,15 @@ function precSteps(M,d){var L=[],m=M*60;install(L,10);
   return L;}
 function prep(L,ph){L.push({ph:ph,c:'IL PERIODO DI PREPARAZIONE INIZIA ORA',v:'Il periodo di preparazione inizia ora.',d:180,s:'3 minuti'});
   L.push({ph:ph,c:'FINE DELLA PREPARAZIONE… STOP',v:'Fine della preparazione. Stop.',d:15});}
-function pause(L,ph,br){L.push({ph:ph,c:'UNLOAD',v:'Scaricate.',d:br||null,s:br?'Pausa prima della serie successiva':'Annota i tuoi punteggi, poi “Passo successivo”',pause:1});}
+function pause(L,ph,br){L.push({ph:ph,c:'SCARICATE',v:'Scaricate.',d:br||null,s:br?'Pausa prima della serie successiva':'Annota i tuoi punteggi, poi “Passo successivo”',pause:1});}
 /* une série 25 m : chargez (1 min), attention (7 s rouge), tir */
 function serie(L,ph,load,vload,fire,br,last){
   L.push({ph:ph,c:load,v:vload,d:60,s:'1 minuto di preparazione'});
-  L.push({ph:ph,c:'ATTENTION',v:'Attenzione.',d:7,lamp:'red',s:'Luce rossa · bersagli nascosti'});
+  L.push({ph:ph,c:'ATTENZIONE',v:'Attenzione.',d:7,lamp:'red',s:'Luce rossa · bersagli nascosti'});
   fire.forEach(function(f){L.push(f)});
-  if(last){L.push({ph:ph,c:'UNLOAD',v:'Scaricate.',d:20});}
+  if(last){L.push({ph:ph,c:'SCARICATE',v:'Scaricate.',d:20});}
   else pause(L,ph,br);}
-function tir(sec,lab){return {ph:'',c:'FIRE',v:'',d:sec,lamp:'green',beep:1,s:lab}}
+function tir(sec,lab){return {ph:'',c:'FUOCO',v:'',d:sec,lamp:'green',beep:1,s:lab}}
 function rap37(){var a=[];for(var i=1;i<=5;i++){a.push({ph:'',c:'FUOCO · COLPO '+i,v:'',d:3,lamp:'green',beep:1,s:'3 secondi'});if(i<5)a.push({ph:'',c:'BERSAGLIO NASCOSTO',v:'',d:7,lamp:'red',s:'7 secondi'});}return a}
 function p25Pass(L,kind,br,lastOfMatch){
   var prec=kind==='prec',ph=prec?'Fase di precisione':'Fase di velocità';
@@ -440,7 +440,7 @@ function p25Pass(L,kind,br,lastOfMatch){
 function voPass(L,n,br,lastOfMatch){var ph='Livello '+n;
   prep(L,ph);
   serie(L,ph+' · prova','SERIE DI PROVA IN 8 SECONDI… CARICATE','Serie di prova in 8 secondi. Caricate.',[tir(8,'5 colpi in 8 secondi')],br);
-  [8,8,6,6,4,4].forEach(function(s,i){serie(L,ph+' · serie '+(i+1)+'/6',s+' SECONDI… CARICATE',s+' secondi. Caricate.',[tir(s,'5 colpi in '+s+' seconds')],br,i===5&&lastOfMatch);
+  [8,8,6,6,4,4].forEach(function(s,i){serie(L,ph+' · serie '+(i+1)+'/6',s+' SECONDI… CARICATE',s+' secondi. Caricate.',[tir(s,'5 colpi in '+s+' secondi')],br,i===5&&lastOfMatch);
     if(i===5&&!lastOfMatch)L.push({ph:ph,c:'FINE DELLA PRIMA FASE',v:'Fine della prima fase.',d:null,s:'“Passo successivo” per iniziare la seconda fase',pause:1});});
 }
 /* Pistolet 10 m « 5 coups » (standard et vitesse) : mémento 10 m FFTir et règlement ISSF 5 coups */
@@ -448,9 +448,9 @@ function p5Steps(br,n,vit){var L=[];install(L,6);
   L.push({ph:'Preparazione',c:'INIZIA LA PREPARAZIONE',v:'Inizia la preparazione.',d:180,s:vit?'3 minuti · tiri di regolazione consentiti':'3 minuti · tiri di regolazione non consentiti'});
   L.push({ph:'Preparazione',c:'STOP',v:'Stop.',d:60,s:'Fine della preparazione'});
   for(var i=0;i<=n;i++){var ph=i?'Series '+i+'/'+n:'Serie di prova',last=i===n;
-    L.push({ph:ph,c:i?'LOAD':'SERIE DI PROVA… CARICATE',v:i?'Caricate.':'Serie di prova. Caricate.',d:60,s:'1 minuto di preparazione'});
-    L.push({ph:ph,c:'ATTENTION',v:'Attenzione.',d:7,lamp:'red',s:vit?'Luce rossa · bersagli bloccati':'Luce rossa · bersaglio nascosto'});
-    L.push({ph:ph,c:'FIRE',v:'',d:10,lamp:'green',beep:1,s:'5 colpi in 10 secondi'});
+    L.push({ph:ph,c:i?'CARICATE':'SERIE DI PROVA… CARICATE',v:i?'Caricate.':'Serie di prova. Caricate.',d:60,s:'1 minuto di preparazione'});
+    L.push({ph:ph,c:'ATTENZIONE',v:'Attenzione.',d:7,lamp:'red',s:vit?'Luce rossa · bersagli bloccati':'Luce rossa · bersaglio nascosto'});
+    L.push({ph:ph,c:'FUOCO',v:'',d:10,lamp:'green',beep:1,s:'5 colpi in 10 secondi'});
     if(last)L.push({ph:'Fine della gara',c:'STOP… SCARICATE',v:'Stop. Scaricate.',d:20});
     else L.push({ph:ph,c:'STOP',v:'Stop.',d:br||null,s:br?(vit?'Conteggio dei bersagli colpiti':'Conteggio della serie'):'Annota i tuoi punteggi, poi “Passo successivo”',pause:1});}
   return L;}
@@ -458,7 +458,7 @@ function stdSteps(br){var L=[],ph='Standard';install(L,4);
   prep(L,ph);
   serie(L,ph+' · prova','SERIE DI PROVA IN 150 SECONDI… CARICATE','Serie di prova in 150 secondi. Caricate.',[tir(150,'5 colpi in 150 secondi')],br);
   var k=0;[150,20,10].forEach(function(s){for(var i=0;i<4;i++){k++;
-    serie(L,ph+' · '+s+' s · serie '+(i+1)+'/4',s+' SECONDI… CARICATE',s+' secondi. Caricate.',[tir(s,'5 colpi in '+s+' seconds')],br,k===12);}});
+    serie(L,ph+' · '+s+' s · serie '+(i+1)+'/4',s+' SECONDI… CARICATE',s+' secondi. Caricate.',[tir(s,'5 colpi in '+s+' secondi')],br,k===12);}});
   return L;}
 function build(){var d=D[cfg.d],br=+cfg.b||0,L=[];
   if(d.kind==='prec'){L=precSteps(cfg.c==='p'?d.p:d.e,d);}
@@ -483,18 +483,18 @@ function syncForm(){$('tmD').value=cfg.d;fillParts();$('tmC').value=cfg.c;$('tmB
 /* ---------- Voix et bips ---------- */
 var voice=null;
 /* Les voix disponibles dépendent du téléphone ou de l'computer: le voci italiane d'abord, puis les autres */
-function pickVoice(){if(!('speechSynthesis' in window))return;var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en/i.test(x.lang)});
-  voice=(cfg.vx&&all.filter(function(x){return x.voiceURI===cfg.vx})[0])||v.filter(function(x){return /en[-_]GB/i.test(x.lang)})[0]||v[0]||null;
+function pickVoice(){if(!('speechSynthesis' in window))return;var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^it/i.test(x.lang)});
+  voice=(cfg.vx&&all.filter(function(x){return x.voiceURI===cfg.vx})[0])||v.filter(function(x){return /it[-_]IT/i.test(x.lang)})[0]||v[0]||null;
   if(navigator.onLine===false&&voice&&voice.localService===false){var loc=v.filter(function(x){return x.localService!==false});voice=loc[0]||voice;}
   fillVoices(all);netInfo();}
 function netInfo(){var el=$('tmNet');if(!el)return;if(navigator.onLine===false){el.textContent='Siete offline: il timer funziona'+(voice?(voice.localService===false?', ma la voce scelta ha bisogno di Internet: scegliete una voce senza «(online)».':' con la voce «{v}», installata sul dispositivo.'.replace('{v}',voice.name)):'.');}else{el.textContent='Siete connessi. Ricordatevi di preparare il timer per un poligono senza rete:';}}
 window.addEventListener('online',function(){pickVoice();netInfo()});window.addEventListener('offline',function(){pickVoice();netInfo()});
-function fillVoices(all){var sel=$('tmVx');if(!sel)return;var fr=all.filter(function(x){return /^en/i.test(x.lang)}),ot=all.filter(function(x){return !/^en/i.test(x.lang)});
-  var reg={'it-IT':'UK','it-IT':'US','en-AU':'Australia','en-IE':'Irlanda','en-IN':'India','en-ZA':'Sudafrica','en-CA':'Canada'};
+function fillVoices(all){var sel=$('tmVx');if(!sel)return;var fr=all.filter(function(x){return /^it/i.test(x.lang)}),ot=all.filter(function(x){return !/^it/i.test(x.lang)});
+  var reg={'it-IT':'Italia','it-CH':'Svizzera'};
   function opt(x){return '<option value="'+x.voiceURI.replace(/"/g,'&quot;')+'">'+x.name.replace(/</g,'&lt;')+' · '+(reg[x.lang.replace('_','-')]||x.lang)+(x.localService===false?' (online)':'')+'</option>'}
-  var h='<option value="">Voce inglese predefinita</option>';
-  if(fr.length)h+='<optgroup label="English voices ('+fr.length+')">'+fr.map(opt).join('')+'</optgroup>';
-  if(ot.length)h+='<optgroup label="Other languages (foreign accent)">'+ot.map(opt).join('')+'</optgroup>';
+  var h='<option value="">Voce italiana predefinita</option>';
+  if(fr.length)h+='<optgroup label="Voci italiane ('+fr.length+')">'+fr.map(opt).join('')+'</optgroup>';
+  if(ot.length)h+='<optgroup label="Altre lingue (accento straniero)">'+ot.map(opt).join('')+'</optgroup>';
   if(!all.length)h='<option value="">Nessuna voce disponibile su questo dispositivo</option>';
   sel.innerHTML=h;sel.value=cfg.vx&&all.some(function(x){return x.voiceURI===cfg.vx})?cfg.vx:'';sel.disabled=!all.length;}
 if('speechSynthesis' in window){setTimeout(pickVoice,0);speechSynthesis.onvoiceschanged=pickVoice;}
@@ -540,7 +540,7 @@ function draw(full){var s=steps[cur];
   $('tmPhase').textContent=s.ph+(s.s?' · '+s.s:'');
   $('tmCmd').textContent=(flashTxt&&performance.now()-flashT<6000/Math.min(speed(),3))?flashTxt:s.c;
   $('tmClock').textContent=left==null?'—:—':fmt(left);
-  $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'TIR':(s.lamp==='red'?'':'');
+  $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'FUOCO':(s.lamp==='red'?'':'');
   $('tmBar').style.width=(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0))+'%';progUI(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0),left);
   var nx=steps[cur+1];$('tmNext').textContent=nx?'Prossimo: '+nx.c+(s.d==null?' (premi “Passo successivo”)':''):'';
   var rest=total(cur+1)+(left==null?0:left);

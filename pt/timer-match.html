@@ -320,16 +320,16 @@ html.mts-big #tm .next{font-size:1.1rem}
 
   /* Bilan */
   var labels={
-    position:['The position','find your natural point of aim, without forcing with the arm','#position'],
+    position:['The position','encontrar o ponto natural de pontaria, sem forçar com o braço','#position'],
     prise:['The grip','moderate, consistent pressure','#prise'],
-    visee:['Aiming','focus on the front sight, not the target','#visee'],
-    respiration:['Breathing','shorter aiming, in a calm pause','#respiration'],
+    visee:['Aiming','focar o ponto de mira, não o alvo','#visee'],
+    respiration:['Breathing','pontaria mais curta, numa pausa calma','#respiration'],
     lacher:['The trigger release','continuous pressure, no trigger jerk','#lacher'],
-    routine:['The routine','the same sequence for every shot','#routine'],
-    mental:['Mental preparation','think about the technique, not the score','#mental'],
-    reglages:['Adjusting the pistol','centre your group with the rear sight','#reglages'],
-    physique:['Physical preparation','strengthen your hold and arm endurance','#physique'],
-    tactique:['Tactical preparation','manage your time and emotions in a match','#tactique']
+    routine:['The routine','a mesma sequência em cada tiro','#routine'],
+    mental:['Mental preparation','pensar na técnica, não no resultado','#mental'],
+    reglages:['Regular a pistola','centrar o agrupamento com a alça','#reglages'],
+    physique:['Physical preparation','reforçar a tenue e a resistência do braço','#physique'],
+    tactique:['Tactical preparation','gerir o tempo e as emoções em prova','#tactique']
   };
   var order=['position','prise','visee','respiration','lacher','routine','mental','reglages','physique','tactique'];
   document.querySelectorAll('#bilan input').forEach(function(c){
@@ -337,8 +337,8 @@ html.mts-big #tm .next{font-size:1.1rem}
       var on={}; document.querySelectorAll('#bilan input:checked').forEach(function(x){on[x.dataset.s]=1});
       var keys=order.filter(function(k){return on[k]});
       var box=document.getElementById('reco');
-      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Tick one or more boxes: the sections to work on first will appear here.</p>'; return; }
-      box.innerHTML='<p>Work in this order:</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
+      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Assinale uma ou mais caixas: as secções a trabalhar primeiro aparecerão aqui.</p>'; return; }
+      box.innerHTML='<p>Trabalhe por esta ordem:</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
     });
   });
 
@@ -368,12 +368,12 @@ html.mts-big #tm .next{font-size:1.1rem}
   /* Plan de match */
   var btn=document.getElementById('copyplan');
   if(btn) btn.addEventListener('click',function(){
-    var t='MY MATCH PLAN\n'; document.querySelectorAll('#planform label').forEach(function(l){
+    var t='O MEU PLANO DE PROVA\n'; document.querySelectorAll('#planform label').forEach(function(l){
       var f=l.querySelector('input,textarea'); if(f) t+='\n'+l.firstChild.textContent.trim()+' : '+(f.value.trim()||'—');
     });
     var msg=document.getElementById('copied');
-    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied!';},function(){msg.textContent='Copying is not possible here: select the text by hand.';}); }
-    catch(e){ msg.textContent='Copying is not possible here: select the text by hand.'; }
+    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied!';},function(){msg.textContent='Não é possível copiar aqui: selecione o texto à mão.';}); }
+    catch(e){ msg.textContent='Não é possível copiar aqui: selecione o texto à mão.'; }
   });
 </script>
 <script>(function(){var n=0;window.addEventListener("hashchange",function(){n++;});
@@ -389,76 +389,76 @@ function set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
 
 /* ---------- Disciplines (règles ISSF 2026, commandements en français) ---------- */
 var D={
-  p10:{n:'10 m air pistol · 60 shots',kind:'prec',e:75,p:90},
-  p10j:{n:'10 m air pistol · 40 shots (juniors)',kind:'prec',e:50,p:60,shots:40},
-  p50:{n:'50 m pistol · 60 shots',kind:'prec',e:90,p:105},
-  p25:{n:'25 m pistol',kind:'p25',parts:[['all','Full match (precision then rapid fire)'],['prec','Precision stage (30 shots)'],['rap','3/7 rapid-fire stage (30 shots)']]},
-  pc:{n:'25 m centre-fire pistol',kind:'p25',parts:[['all','Full match (precision then rapid fire)'],['prec','Precision stage (30 shots)'],['rap','3/7 rapid-fire stage (30 shots)']]},
-  vo:{n:'25 m rapid fire pistol',kind:'vo',parts:[['all','Full match (2 stages of 30 shots)'],['one','One stage (30 shots)']]},
-  std:{n:'25 m standard pistol',kind:'std',parts:[['all','Full match (60 shots)']]},
-  s10:{n:'10 m standard pistol · 5 shots',kind:'p5',parts:[['8','8 series of 5 shots (40 shots)'],['6','6 series of 5 shots (30 shots, ISSF women)']]},
-  v10:{n:'10 m rapid fire pistol · 5 targets',kind:'p5',parts:[['8','8 series of 5 shots (40 shots)'],['6','6 series of 5 shots (30 shots, ISSF women)']]},
-  c10:{n:'10 m air rifle · 60 shots',kind:'prec',e:75,p:90},
-  c10j:{n:'10 m air rifle · 40 shots (juniors)',kind:'prec',e:50,p:60,shots:40},
-  c3p:{n:'50 m rifle 3 positions · 3 × 20 shots',kind:'prec',e:90,p:120,sub:'Kneeling, then prone, then standing'},
-  c50:{n:'50 m rifle prone · 60 shots',kind:'prec',e:50,p:60}
+  p10:{n:'Pistola de ar 10 m · 60 tiros',kind:'prec',e:75,p:90},
+  p10j:{n:'Pistola de ar 10 m · 40 tiros (juniores)',kind:'prec',e:50,p:60,shots:40},
+  p50:{n:'Pistola 50 m · 60 tiros',kind:'prec',e:90,p:105},
+  p25:{n:'25 m pistol',kind:'p25',parts:[['all','Full match (precision then rapid fire)'],['prec','Fase de precisão (30 tiros)'],['rap','Fase de tiro rápido 3/7 (30 tiros)']]},
+  pc:{n:'25 m centre-fire pistol',kind:'p25',parts:[['all','Full match (precision then rapid fire)'],['prec','Fase de precisão (30 tiros)'],['rap','Fase de tiro rápido 3/7 (30 tiros)']]},
+  vo:{n:'25 m rapid fire pistol',kind:'vo',parts:[['all','Prova completa (2 fases de 30 tiros)'],['one','Uma fase (30 tiros)']]},
+  std:{n:'25 m standard pistol',kind:'std',parts:[['all','Prova completa (60 tiros)']]},
+  s10:{n:'Pistola standard 10 m · 5 tiros',kind:'p5',parts:[['8','8 séries de 5 tiros (40 tiros)'],['6','6 séries de 5 tiros (30 tiros, senhoras ISSF)']]},
+  v10:{n:'Pistola tiro rápido 10 m · 5 alvos',kind:'p5',parts:[['8','8 séries de 5 tiros (40 tiros)'],['6','6 séries de 5 tiros (30 tiros, senhoras ISSF)']]},
+  c10:{n:'Carabina de ar 10 m · 60 tiros',kind:'prec',e:75,p:90},
+  c10j:{n:'Carabina de ar 10 m · 40 tiros (juniores)',kind:'prec',e:50,p:60,shots:40},
+  c3p:{n:'Carabina 50 m 3 posições · 3 × 20 tiros',kind:'prec',e:90,p:120,sub:'De joelhos, depois deitado, depois de pé'},
+  c50:{n:'Carabina 50 m deitado · 60 tiros',kind:'prec',e:50,p:60}
 };
 var ORD=['FIRST','SECOND','THIRD','FOURTH','FIFTH','SIXTH'];
 
 /* Installation au poste (mémentos d'arbitrage FFTir) : 10 m et 50 m H-25 → H-15 ; 25 m P22/PC H-18 → H-11 ; standard H-13 → H-9 ; vitesse H-13 → H-7 */
-function install(L,min){L.push({ph:'Setting up at the firing point',c:'ATHLETES… TO THE LINE',v:'Athletes to the line. You may take out your firearms, dry fire and aim.',d:min*60,
-  at:[[min*60-60,'1 MINUTE','One minute before the start of preparation.']],s:'Taking out firearms, dry firing and aiming · equipment checks by the officials'});}
+function install(L,min){L.push({ph:'Instalação no posto de tiro',c:'ATLETAS… AOS VOSSOS POSTOS',v:'Atletas aos vossos postos. Podem retirar as armas, fazer tiro em seco e apontar.',d:min*60,
+  at:[[min*60-60,'1 MINUTE','Um minuto antes do início da preparação.']],s:'Retirada das armas, tiro em seco e pontaria · controlo do material pelos árbitros'});}
 /* Une étape : {ph:phase, c:commandement écrit, v:texte dit, d:durée en s (null = attendre), lamp, beep, at:[[t,écrit,dit]], s:sous-titre} */
 function precSteps(M,d){var L=[],m=M*60;install(L,10);
-  L.push({ph:'Preparation and sighting',c:'PREPARATION AND SIGHTING TIME… START',v:'Preparation and sighting time. Start.',d:900,at:[[870,'30 SECONDS','30 seconds']],s:'Unlimited sighting shots'});
-  L.push({ph:'End of sighting',c:'STOP',v:'Stop.',d:30,s:'The targets switch to match mode'});
-  L.push({ph:'Match firing',c:'MATCH FIRING… START',v:'Match firing. Start.',d:m,at:[[m-600,'10 MINUTES','10 minutes remaining'],[m-300,'5 MINUTES','5 minutes remaining']],s:(d.sub?d.sub+' · ':'')+(d.shots||60)+' shots'});
-  L.push({ph:'End of match',c:'STOP… UNLOAD',v:'Stop. Unload.',d:20});
-  L.push({ph:'End of match',c:'CHECK AND PUT AWAY YOUR FIREARMS',v:'Check and put away your firearms.',d:0,end:1});
+  L.push({ph:'Preparação e ensaios',c:'TEMPO DE PREPARAÇÃO E ENSAIOS… COMEÇAR',v:'Tempo de preparação e ensaios. Começar.',d:900,at:[[870,'30 SEGUNDOS','30 segundos']],s:'Ensaios ilimitados'});
+  L.push({ph:'Fim dos ensaios',c:'ALTO',v:'Alto.',d:30,s:'Os alvos passam ao modo prova'});
+  L.push({ph:'Tiros de prova',c:'TIROS DE PROVA… COMEÇAR',v:'Tiros de prova. Começar.',d:m,at:[[m-600,'10 MINUTOS','Faltam 10 minutos'],[m-300,'5 MINUTOS','Faltam 5 minutos']],s:(d.sub?d.sub+' · ':'')+(d.shots||60)+' tiros'});
+  L.push({ph:'Fim da prova',c:'ALTO… DESCARREGAR',v:'Alto. Descarregar.',d:20});
+  L.push({ph:'Fim da prova',c:'VERIFIQUEM E GUARDEM AS ARMAS',v:'Verifiquem e guardem as armas.',d:0,end:1});
   return L;}
-function prep(L,ph){L.push({ph:ph,c:'THE PREPARATION PERIOD STARTS NOW',v:'The preparation period starts now.',d:180,s:'3 minutes'});
-  L.push({ph:ph,c:'END OF PREPARATION… STOP',v:'End of preparation. Stop.',d:15});}
-function pause(L,ph,br){L.push({ph:ph,c:'UNLOAD',v:'Unload.',d:br||null,s:br?'Break before the next series':'Write down your scores, then “Next step”',pause:1});}
+function prep(L,ph){L.push({ph:ph,c:'O TEMPO DE PREPARAÇÃO COMEÇA AGORA',v:'The preparation period starts now.',d:180,s:'3 minutos'});
+  L.push({ph:ph,c:'FIM DA PREPARAÇÃO… ALTO',v:'Fim da preparação. Alto.',d:15});}
+function pause(L,ph,br){L.push({ph:ph,c:'DESCARREGAR',v:'Descarregar.',d:br||null,s:br?'Pausa antes da série seguinte':'Anote os seus pontos, depois «Etapa seguinte»',pause:1});}
 /* une série 25 m : chargez (1 min), attention (7 s rouge), tir */
 function serie(L,ph,load,vload,fire,br,last){
-  L.push({ph:ph,c:load,v:vload,d:60,s:'1 minute of preparation'});
-  L.push({ph:ph,c:'ATTENTION',v:'Attention.',d:7,lamp:'red',s:'Red light · targets hidden'});
+  L.push({ph:ph,c:load,v:vload,d:60,s:'1 minuto de preparação'});
+  L.push({ph:ph,c:'ATENÇÃO',v:'Atenção.',d:7,lamp:'red',s:'Luz vermelha · alvos escondidos'});
   fire.forEach(function(f){L.push(f)});
-  if(last){L.push({ph:ph,c:'UNLOAD',v:'Unload.',d:20});}
+  if(last){L.push({ph:ph,c:'DESCARREGAR',v:'Descarregar.',d:20});}
   else pause(L,ph,br);}
-function tir(sec,lab){return {ph:'',c:'FIRE',v:'',d:sec,lamp:'green',beep:1,s:lab}}
-function rap37(){var a=[];for(var i=1;i<=5;i++){a.push({ph:'',c:'FIRE · SHOT '+i,v:'',d:3,lamp:'green',beep:1,s:'3 seconds'});if(i<5)a.push({ph:'',c:'TARGET HIDDEN',v:'',d:7,lamp:'red',s:'7 seconds'});}return a}
+function tir(sec,lab){return {ph:'',c:'FOGO',v:'',d:sec,lamp:'green',beep:1,s:lab}}
+function rap37(){var a=[];for(var i=1;i<=5;i++){a.push({ph:'',c:'FOGO · TIRO '+i,v:'',d:3,lamp:'green',beep:1,s:'3 segundos'});if(i<5)a.push({ph:'',c:'ALVO ESCONDIDO',v:'',d:7,lamp:'red',s:'7 segundos'});}return a}
 function p25Pass(L,kind,br,lastOfMatch){
-  var prec=kind==='prec',ph=prec?'Precision stage':'Rapid-fire stage';
+  var prec=kind==='prec',ph=prec?'Fase de precisão':'Fase de tiro rápido';
   prep(L,ph);
-  var fire=function(){return prec?[tir(240,'5 shots in 4 minutes')]:rap37()};
-  serie(L,ph+' · sighting','FOR THE SIGHTING SERIES… LOAD','For the sighting series. Load.',fire(),br);
-  for(var i=0;i<6;i++){var t=i?'FOR THE NEXT SERIES… LOAD':'FOR THE FIRST COMPETITION SERIES… LOAD',vt=i?'For the next series. Load.':'For the first competition series. Load.';
-    serie(L,ph+' · series '+(i+1)+'/6',t,vt,fire(),br,i===5&&lastOfMatch);
-    if(i===5&&!lastOfMatch)L.push({ph:ph,c:'END OF THE PRECISION STAGE',v:'End of the precision stage.',d:br||null,s:'All athletes finish precision before rapid fire',pause:1});}
+  var fire=function(){return prec?[tir(240,'5 tiros em 4 minutos')]:rap37()};
+  serie(L,ph+' · ensaio','PARA A SÉRIE DE ENSAIO… CARREGAR','Para a série de ensaio. Carregar.',fire(),br);
+  for(var i=0;i<6;i++){var t=i?'PARA A SÉRIE SEGUINTE… CARREGAR':'PARA A PRIMEIRA SÉRIE DE PROVA… CARREGAR',vt=i?'Para a série seguinte. Carregar.':'Para a primeira série de prova. Carregar.';
+    serie(L,ph+' · série '+(i+1)+'/6',t,vt,fire(),br,i===5&&lastOfMatch);
+    if(i===5&&!lastOfMatch)L.push({ph:ph,c:'FIM DA FASE DE PRECISÃO',v:'Fim da fase de precisão.',d:br||null,s:'All athletes finish precision before rapid fire',pause:1});}
 }
-function voPass(L,n,br,lastOfMatch){var ph='Stage '+n;
+function voPass(L,n,br,lastOfMatch){var ph='Fase '+n;
   prep(L,ph);
-  serie(L,ph+' · sighting','8-SECOND SIGHTING SERIES… LOAD','8-second sighting series. Load.',[tir(8,'5 shots in 8 seconds')],br);
-  [8,8,6,6,4,4].forEach(function(s,i){serie(L,ph+' · series '+(i+1)+'/6',s+'-SECOND SERIES… LOAD',s+'-second series. Load.',[tir(s,'5 shots in '+s+' seconds')],br,i===5&&lastOfMatch);
-    if(i===5&&!lastOfMatch)L.push({ph:ph,c:'END OF THE FIRST STAGE',v:'End of the first stage.',d:null,s:'“Next step” to start the second stage',pause:1});});
+  serie(L,ph+' · ensaio','SÉRIE DE ENSAIO EM 8 SEGUNDOS… CARREGAR','Série de ensaio em 8 segundos. Carregar.',[tir(8,'5 tiros em 8 segundos')],br);
+  [8,8,6,6,4,4].forEach(function(s,i){serie(L,ph+' · série '+(i+1)+'/6','SÉRIE EM '+s+' SEGUNDOS… CARREGAR','Série em '+s+' segundos. Carregar.',[tir(s,'5 tiros em '+s+' segundos')],br,i===5&&lastOfMatch);
+    if(i===5&&!lastOfMatch)L.push({ph:ph,c:'FIM DA PRIMEIRA FASE',v:'Fim da primeira fase.',d:null,s:'«Etapa seguinte» para começar a segunda fase',pause:1});});
 }
 /* Pistolet 10 m « 5 coups » (standard et vitesse) : mémento 10 m FFTir et règlement ISSF 5 coups */
 function p5Steps(br,n,vit){var L=[];install(L,6);
-  L.push({ph:'Preparation',c:'PREPARATION STARTS',v:'Preparation starts.',d:180,s:vit?'3 minutes · zeroing shots allowed':'3 minutes · zeroing shots not allowed'});
-  L.push({ph:'Preparation',c:'STOP',v:'Stop.',d:60,s:'End of preparation'});
-  for(var i=0;i<=n;i++){var ph=i?'Series '+i+'/'+n:'Sighting series',last=i===n;
-    L.push({ph:ph,c:i?'LOAD':'SIGHTING SERIES… LOAD',v:i?'Load.':'Sighting series. Load.',d:60,s:'1 minute of preparation'});
-    L.push({ph:ph,c:'ATTENTION',v:'Attention.',d:7,lamp:'red',s:vit?'Red light · targets locked':'Red light · target hidden'});
-    L.push({ph:ph,c:'FIRE',v:'',d:10,lamp:'green',beep:1,s:'5 shots in 10 seconds'});
-    if(last)L.push({ph:'End of match',c:'STOP… UNLOAD',v:'Stop. Unload.',d:20});
-    else L.push({ph:ph,c:'STOP',v:'Stop.',d:br||null,s:br?(vit?'Counting targets hit':'Scoring the series'):'Write down your scores, then “Next step”',pause:1});}
+  L.push({ph:'Preparação',c:'INÍCIO DA PREPARAÇÃO',v:'Início da preparação.',d:180,s:vit?'3 minutos · tiros de regulação permitidos':'3 minutos · tiros de regulação proibidos'});
+  L.push({ph:'Preparação',c:'ALTO',v:'Alto.',d:60,s:'Fim da preparação'});
+  for(var i=0;i<=n;i++){var ph=i?'Series '+i+'/'+n:'Série de ensaio',last=i===n;
+    L.push({ph:ph,c:i?'CARREGAR':'SÉRIE DE ENSAIO… CARREGAR',v:i?'Carregar.':'Série de ensaio. Carregar.',d:60,s:'1 minuto de preparação'});
+    L.push({ph:ph,c:'ATENÇÃO',v:'Atenção.',d:7,lamp:'red',s:vit?'Luz vermelha · alvos bloqueados':'Luz vermelha · alvo escondido'});
+    L.push({ph:ph,c:'FOGO',v:'',d:10,lamp:'green',beep:1,s:'5 tiros em 10 segundos'});
+    if(last)L.push({ph:'Fim da prova',c:'ALTO… DESCARREGAR',v:'Alto. Descarregar.',d:20});
+    else L.push({ph:ph,c:'ALTO',v:'Alto.',d:br||null,s:br?(vit?'Contagem dos alvos atingidos':'Contagem da série'):'Anote os seus pontos, depois «Etapa seguinte»',pause:1});}
   return L;}
 function stdSteps(br){var L=[],ph='Standard';install(L,4);
   prep(L,ph);
-  serie(L,ph+' · sighting','150-SECOND SIGHTING SERIES… LOAD','150-second sighting series. Load.',[tir(150,'5 shots in 150 seconds')],br);
+  serie(L,ph+' · ensaio','SÉRIE DE ENSAIO EM 150 SEGUNDOS… CARREGAR','Série de ensaio em 150 segundos. Carregar.',[tir(150,'5 tiros em 150 segundos')],br);
   var k=0;[150,20,10].forEach(function(s){for(var i=0;i<4;i++){k++;
-    serie(L,ph+' · '+s+' s · series '+(i+1)+'/4',s+'-SECOND SERIES… LOAD',s+'-second series. Load.',[tir(s,'5 shots in '+s+' seconds')],br,k===12);}});
+    serie(L,ph+' · '+s+' s · série '+(i+1)+'/4','SÉRIE EM '+s+' SEGUNDOS… CARREGAR','Série em '+s+' segundos. Carregar.',[tir(s,'5 tiros em '+s+' segundos')],br,k===12);}});
   return L;}
 function build(){var d=D[cfg.d],br=+cfg.b||0,L=[];
   if(d.kind==='prec'){L=precSteps(cfg.c==='p'?d.p:d.e,d);}
@@ -466,7 +466,7 @@ function build(){var d=D[cfg.d],br=+cfg.b||0,L=[];
   else if(d.kind==='vo'){install(L,6);if(cfg.p==='all'){voPass(L,1,br,false);voPass(L,2,br,true)}else voPass(L,'',br,true)}
   else if(d.kind==='p5')L=p5Steps(br,+cfg.p||8,cfg.d==='v10');
   else L=stdSteps(br);
-  if(d.kind!=='prec')L.push({ph:'End of match',c:'CHECK AND PUT AWAY YOUR PISTOLS',v:'End of the match. Check and put away your pistols.',d:0,end:1});
+  if(d.kind!=='prec')L.push({ph:'Fim da prova',c:'VERIFIQUEM E GUARDEM AS PISTOLAS',v:'Fim da prova. Verifiquem e guardem as pistolas.',d:0,end:1});
   /* les étapes de tir héritent de la phase précédente */
   L.forEach(function(s,i){if(!s.ph&&i)s.ph=L[i-1].ph});
   return L;}
@@ -508,7 +508,7 @@ function beep(f,dur){if(!cfg.bip)return;try{ac=ac||new (window.AudioContext||win
 
 /* ---------- Moteur ---------- */
 var IC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',fs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>',fsx:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>'};
-function setGo(st){var b=$('tmGo'),lab=st==='pause'?'Pause':(st==='resume'?'Resume':'Start');b.innerHTML=st==='pause'?IC.pause:IC.play;b.classList.toggle('pause',st==='pause');b.setAttribute('aria-label',lab);b.title=lab+' (space bar)';$('tmCap').textContent=st==='pause'?'En cours':(st==='resume'?'En pause':'Démarrer');}
+function setGo(st){var b=$('tmGo'),lab=st==='pause'?'Pause':(st==='resume'?'Retomar':'Iniciar');b.innerHTML=st==='pause'?IC.pause:IC.play;b.classList.toggle('pause',st==='pause');b.setAttribute('aria-label',lab);b.title=lab+' (space bar)';$('tmCap').textContent=st==='pause'?'En cours':(st==='resume'?'En pause':'Démarrer');}
 
 var steps=[],cur=-1,run=false,t0=0,acc=0,fired={},tick=null,wake=null;
 function speed(){return +cfg.s||1}
@@ -526,7 +526,7 @@ function enter(i,silent,carry){
 }
 function finish(atEnd){run=false;clearInterval(tick);tick=null;releaseWake();
   setGo('start');
-  if(atEnd){$('tmClock').textContent='00:00';$('tmBar').style.width='100%';$('tmNext').textContent='Match over.';}
+  if(atEnd){$('tmClock').textContent='00:00';$('tmBar').style.width='100%';$('tmNext').textContent='Prova terminada.';}
 }
 function loop(){if(!run)return;var s=steps[cur];if(!s)return;var e=elapsed();
   (s.at||[]).forEach(function(a,k){if(!fired[k]&&e>=a[0]){fired[k]=1;say(a[2]);flash(a[1])}});
@@ -542,7 +542,7 @@ function draw(full){var s=steps[cur];
   $('tmClock').textContent=left==null?'—:—':fmt(left);
   $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'TIR':(s.lamp==='red'?'':'');
   $('tmBar').style.width=(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0))+'%';progUI(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0),left);
-  var nx=steps[cur+1];$('tmNext').textContent=nx?'Next: '+nx.c+(s.d==null?' (press “Next step”)':''):'';
+  var nx=steps[cur+1];$('tmNext').textContent=nx?'A seguir: '+nx.c+(s.d==null?' (carregue em «Etapa seguinte»)':''):'';
   var rest=total(cur+1)+(left==null?0:left);
   $('tmLeft').textContent=fmt(rest);$('tmStep').textContent=(cur+1)+' / '+steps.length;
   $('tmEnd').textContent=run&&speed()===1?new Date(Date.now()+rest*1000).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'—';
@@ -566,19 +566,19 @@ function pauseIt(){acc=elapsed();run=false;clearInterval(tick);tick=null;release
 function reset(){run=false;clearInterval(tick);tick=null;releaseWake();if('speechSynthesis' in window)speechSynthesis.cancel();
   steps=build();cur=-1;acc=0;
   setGo('start');
-  $('tmPhase').textContent=D[cfg.d].n;$('tmCmd').textContent='Press “Start”';$('tmClock').textContent=fmt(total(0));
+  $('tmPhase').textContent=D[cfg.d].n;$('tmCmd').textContent='Carregue em «Iniciar»';$('tmClock').textContent=fmt(total(0));
   $('tmLamp').className='lamp';$('tmLamp').textContent='';$('tmBar').style.width='0';progUI(0,null);$('tmNext').textContent='First command: '+steps[0].c;
   $('tmLeft').textContent=fmt(total(0));$('tmStep').textContent='— / '+steps.length;$('tmEnd').textContent='—';
   var nm=steps.filter(function(s){return s.d==null}).length;
-  $('tmSum').textContent=D[cfg.d].n+': total duration '+fmtD(total(0))+(nm?' (not counting the pauses where you press “Next step”)':'')+'.';
+  $('tmSum').textContent=D[cfg.d].n+': total duration '+fmtD(total(0))+(nm?' (sem contar as pausas em que carrega em «Etapa seguinte»)':'')+'.';
   list();}
 $('tmGo').addEventListener('click',function(){run?pauseIt():start()});
 $('tmSkip').addEventListener('click',function(){if(cur<0){start();return}if(cur<steps.length-1){if('speechSynthesis' in window)speechSynthesis.cancel();enter(cur+1);if(!run){acc=0}}});
 $('tmPrev').addEventListener('click',function(){if(cur<=0)return;if('speechSynthesis' in window)speechSynthesis.cancel();enter(cur-1,false);if(!run)acc=0});
-$('tmVx').addEventListener('change',function(){cfg.vx=this.value;set('mts-timer-match-en',cfg);pickVoice();if('speechSynthesis' in window)speechSynthesis.cancel();var v=cfg.voice;cfg.voice=true;say('Match firing. Start.');cfg.voice=v});
+$('tmVx').addEventListener('change',function(){cfg.vx=this.value;set('mts-timer-match-en',cfg);pickVoice();if('speechSynthesis' in window)speechSynthesis.cancel();var v=cfg.voice;cfg.voice=true;say('Tiros de prova. Começar.');cfg.voice=v});
 $('tmVol').addEventListener('input',function(){cfg.vol=+this.value;$('tmVolV').textContent=cfg.vol+' %';set('mts-timer-match-en',cfg)});
 $('tmVol').addEventListener('change',function(){beep(660,.15);var v=cfg.voice;cfg.voice=true;say('Volume '+cfg.vol+' percent');cfg.voice=v});
-$('tmReset').addEventListener('click',function(){if(run&&!confirm('Stop the match and go back to the start?'))return;reset()});
+$('tmReset').addEventListener('click',function(){if(run&&!confirm('Parar a prova e voltar ao início?'))return;reset()});
 $('tmSay').addEventListener('click',function(){var t=lastSaid;if(cur>=0&&steps[cur]&&steps[cur].v)t=steps[cur].v;var v=cfg.voice;cfg.voice=true;say(t);cfg.voice=v});
 $('tmList').addEventListener('click',function(e){var li=e.target.closest('li');if(!li)return;var i=+li.dataset.i;if('speechSynthesis' in window)speechSynthesis.cancel();
   if(cur<0&&!run){run=true;setGo('pause');clearInterval(tick);tick=setInterval(loop,40);wakeOn();}
@@ -595,7 +595,7 @@ $('tmFull').addEventListener('click',function(){setFocus(!focusOn)});
 ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!(document.fullscreenElement||document.webkitFullscreenElement)&&focusOn&&realFs){realFs=false;setFocus(false)}})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&focusOn)setFocus(false)});
 function change(){var nd=$('tmD').value;if(nd!==cfg.d){cfg.d=nd;fillParts()}else cfg.p=$('tmP').value;cfg.c=$('tmC').value;cfg.b=$('tmB').value;cfg.s=$('tmS').value;cfg.voice=$('tmV').checked;cfg.bip=$('tmBip').checked;set('mts-timer-match-en',cfg)}
-['tmD','tmP','tmC','tmB'].forEach(function(id){$(id).addEventListener('change',function(){if(run&&!confirm('Changing this setting stops the current match. Continue?')){syncForm();return}change();reset()})});
+['tmD','tmP','tmC','tmB'].forEach(function(id){$(id).addEventListener('change',function(){if(run&&!confirm('Mudar esta regulação para a prova em curso. Continuar?')){syncForm();return}change();reset()})});
 ['tmS','tmV','tmBip'].forEach(function(id){$(id).addEventListener('change',function(){if(id==='tmS'&&run){acc=elapsed();t0=performance.now()}change()})});
 document.addEventListener('keydown',function(e){if(e.target.closest('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();run?pauseIt():start()}});
 syncForm();reset();
