@@ -102,6 +102,25 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 #tm .steps li:hover{background:var(--bg2)}
 #tm .steps li.done{color:var(--mut)}
 #tm .steps li.cur{background:var(--acc);color:#fff;font-weight:700}
+#tm .lampw{position:relative;display:grid;place-items:center;padding:12px}
+#tm .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+#tm .ring circle{fill:none;stroke-width:5}
+#tm .ring .rt{stroke:rgba(255,255,255,.12)}
+#tm .ring .rp{stroke:#8fbfe0;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+#tm .frise{display:flex;gap:3px;height:22px;margin:0 0 6px}
+#tm .frise b{position:relative;overflow:hidden;border-radius:4px;background:#e4e9ee;cursor:pointer;min-width:4px}
+#tm .frise b.done{background:#9cc9b8}
+#tm .frise b.cur{background:#dbe8f3;outline:2px solid #8fb4d6;outline-offset:-2px}
+#tm .frise b i{position:absolute;inset:0 auto 0 0;width:0;background:#8fb4d6}
+#tm .frise-l{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--mut);margin:0 0 10px}
+#tm .frise-l b{color:var(--txt)}
+#tm .steps li{position:relative}
+#tm .steps li.cur{background:#e8f0f7;color:var(--txt)}
+#tm .steps li.done{color:var(--mut)}
+#tm .steps li.done .t::before{content:"✓ ";color:#5f9e88}
+#tm .steps li .lf{position:absolute;left:0;bottom:0;height:4px;width:0;background:#8fb4d6;border-radius:0 2px 2px 0}
+html.tm-focus #tm .lampw{padding:14px}
+
 #tm .steps .t{font-variant-numeric:tabular-nums;color:inherit;opacity:.8}
 #tm .steps .d{font-variant-numeric:tabular-nums;font-size:.82rem;opacity:.8}
 #tm .steps .c{text-transform:uppercase;font-weight:600}
@@ -188,7 +207,7 @@ html.mts-big #tm .next{font-size:1.1rem}
   </div>
 
   <div class="screen" id="tmScreen" aria-live="polite">
-    <div class="lamp" id="tmLamp" aria-hidden="true"></div>
+    <div class="lampw"><div class="lamp" id="tmLamp" aria-hidden="true"></div><svg class="ring" id="tmRing" viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="47"/><circle class="rp" id="tmRingP" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
     <div>
       <div class="phase" id="tmPhase">Prêt</div>
       <div class="cmd" id="tmCmd">Appuyez sur « Démarrer »</div>
@@ -217,7 +236,7 @@ html.mts-big #tm .next{font-size:1.1rem}
   <div class="card">
     <h2>Le déroulement</h2>
     <p class="muted">Touchez une étape pour y aller directement.</p>
-    <ol class="steps" id="tmList"></ol>
+    <div class="frise" id="tmFrise" role="group" aria-label="Match"></div><div class="frise-l"><span id="tmFriseS"></span><b id="tmFriseP"></b></div><ol class="steps" id="tmList"></ol>
   </div>
 
   <div class="card" id="tm-help">
@@ -559,15 +578,18 @@ function draw(full){var s=steps[cur];
   $('tmCmd').textContent=(flashTxt&&performance.now()-flashT<6000/Math.min(speed(),3))?flashTxt:s.c;
   $('tmClock').textContent=left==null?'—:—':fmt(left);
   $('tmLamp').className='lamp'+(s.lamp?' '+s.lamp:'');$('tmLamp').textContent=s.lamp==='green'?'TIR':(s.lamp==='red'?'':'');
-  $('tmBar').style.width=(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0))+'%';
+  $('tmBar').style.width=(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0))+'%';progUI(s.d?Math.min(100,100*e/s.d):(s.d===0?100:0),left);
   var nx=steps[cur+1];$('tmNext').textContent=nx?'Ensuite : '+nx.c+(s.d==null?' (appuyez sur « Étape suivante »)':''):'';
   var rest=total(cur+1)+(left==null?0:left);
   $('tmLeft').textContent=fmt(rest);$('tmStep').textContent=(cur+1)+' / '+steps.length;
   $('tmEnd').textContent=run&&speed()===1?new Date(Date.now()+rest*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—';
   if(full)list();}
+
+function progUI(pc,left){pc=pc||0;var rp=document.getElementById('tmRingP');if(rp)rp.style.strokeDashoffset=String(100-pc);var fi=document.querySelector('#tmFrise b.cur i');if(fi)fi.style.width=pc+'%';var lf=document.querySelector('#tmList li.cur .lf');if(lf)lf.style.width=pc+'%';var T=total(0),done=cur<0?0:(T-total(cur+1)-(left==null?0:left)),mp=T?Math.max(0,Math.min(100,Math.round(100*done/T))):0;var fp=document.getElementById('tmFriseP');if(fp)fp.textContent='Match : '+mp+' %';var fs=document.getElementById('tmFriseS');if(fs)fs.textContent=cur<0?'':'Étape '+(cur+1)+' / '+steps.length;}
+document.getElementById('tmFrise').addEventListener('click',function(e){var b=e.target.closest('b[data-i]');if(!b)return;var li=document.querySelector('#tmList li[data-i="'+b.dataset.i+'"]');if(li)li.click();});
 function list(){var h='',t=0;steps.forEach(function(s,i){
   h+='<li data-i="'+i+'" class="'+(i<cur?'done':(i===cur?'cur':''))+'"><span class="t">'+fmt(t)+'</span><span class="c">'+s.c+(s.ph?'<span class="s">'+s.ph+(s.s?' · '+s.s:'')+'</span>':'')+'</span><span class="d">'+(s.d==null?'à votre rythme':(s.d?fmtD(s.d):''))+'</span></li>';t+=s.d||0});
-  var L=$('tmList');L.innerHTML=h;var c=L.querySelector('.cur');if(c){var top=c.offsetTop-L.offsetTop-L.clientHeight/3;L.scrollTop=Math.max(0,top)}}
+  var L=$('tmList');L.innerHTML=h;var cl=L.querySelector('.cur');if(cl){var lf=document.createElement('i');lf.className='lf';cl.appendChild(lf)}var FT=total(0)||1,fh='';steps.forEach(function(s,i){var w=s.d==null?FT*0.02:Math.max(s.d,FT*0.006);fh+='<b data-i="'+i+'" style="flex:'+w+'" class="'+(i<cur?'done':(i===cur?'cur':''))+'" title="'+String(s.c).replace(/"/g,'&quot;')+'">'+(i===cur?'<i></i>':'')+'</b>'});$('tmFrise').innerHTML=fh;progUI();var c=L.querySelector('.cur');if(c){var top=c.offsetTop-L.offsetTop-L.clientHeight/3;L.scrollTop=Math.max(0,top)}}
 function wakeOn(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(function(w){wake=w;w.addEventListener('release',function(){wake=null})}).catch(function(){})}catch(e){}}
 function releaseWake(){try{if(wake)wake.release()}catch(e){}wake=null}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&run)wakeOn()});
@@ -582,7 +604,7 @@ function reset(){run=false;clearInterval(tick);tick=null;releaseWake();if('speec
   steps=build();cur=-1;acc=0;
   setGo('start');
   $('tmPhase').textContent=D[cfg.d].n;$('tmCmd').textContent='Appuyez sur « Démarrer »';$('tmClock').textContent=fmt(total(0));
-  $('tmLamp').className='lamp';$('tmLamp').textContent='';$('tmBar').style.width='0';$('tmNext').textContent='Premier commandement : '+steps[0].c;
+  $('tmLamp').className='lamp';$('tmLamp').textContent='';$('tmBar').style.width='0';progUI(0,null);$('tmNext').textContent='Premier commandement : '+steps[0].c;
   $('tmLeft').textContent=fmt(total(0));$('tmStep').textContent='— / '+steps.length;$('tmEnd').textContent='—';
   var nm=steps.filter(function(s){return s.d==null}).length;
   $('tmSum').textContent=D[cfg.d].n+' : durée totale '+fmtD(total(0))+(nm?' (sans compter les pauses où vous appuyez sur « Étape suivante »)':'')+'.';
