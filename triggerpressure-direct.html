@@ -51,30 +51,30 @@ m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
 
-<main class="view" id="triggerpressure-direct" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="prototype.html">← Retour</a><div class="kicker">Les outils › Prototype</div><h1>TriggerPressure en direct</h1><p class="lead">Branchez le capteur en Bluetooth : pression de l’index sur la détente, prise de la crosse et angle du bras, en direct. Enregistrez une séance, elle est analysée tir par tir et vous pouvez la télécharger en Excel.</p></div>
+<main class="view" id="triggerpressure-direct" style="--acc:#8a5f00"><div class="theme-head"><img class="th-illus" src="img/illus/scatt-8a5f00.svg" alt="" width="400" height="300"><a class="back" href="prototype.html">← Retour</a><div class="kicker">Les outils › Prototype</div><h1>TriggerPressure en direct</h1><p class="lead">Branchez le capteur en Bluetooth : pression de l’index sur la détente, prise de la crosse et angle du bras, en direct. Enregistrez une séance, elle est analysée tir par tir et vous pouvez la télécharger en Excel.</p></div>
 <section class="first" id="tpd">
 <div class="note warn" id="tpd-nobt" hidden style="margin:0 0 1rem">Ce navigateur ne gère pas le Bluetooth web : utilisez Chrome ou Edge sur ordinateur ou Android. Sur iPhone et iPad, l’application gratuite Bluefy permet d’ouvrir cette page. Le mode simulation marche partout.</div>
 
-<div class="card"><h3>1. Le capteur</h3>
+<div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>1. Le capteur</h3>
 <div class="row"><span id="tpd-state"></span><span class="chip">Batterie : <b id="tpd-batt">—</b></span><span class="chip">Réception : <b id="tpd-hz">—</b></span></div>
 <div class="row" style="margin-top:.8rem"><button type="button" class="tp-btn" id="tpd-connect">Connecter le capteur</button><button type="button" class="tp-btn ghost" id="tpd-sim">Mode simulation (sans capteur)</button><button type="button" class="tp-btn ghost" id="tpd-stop" hidden>Déconnecter</button>
 <label class="f" style="flex-direction:row;align-items:center;gap:.4rem;font-weight:400;margin-left:auto">Fréquence <select id="tpd-freq"><option value="100">100 mesures/s</option><option value="200">200 mesures/s</option><option value="400">400 mesures/s</option></select></label></div>
 <p class="note" id="tpd-msg" aria-live="polite"></p>
 <p class="note" id="tpd-simnote" hidden>Simulation : des mesures inventées, avec des tirs de tous les types, pour essayer la page. Le zéro, l’étalonnage et le réglage du bras demandent le vrai capteur.</p></div>
 
-<div class="card" id="tpd-live" hidden><h3>2. En direct</h3>
+<div class="card" id="tpd-live" hidden><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>2. En direct</h3>
 <div class="vals" id="tpd-vals"></div>
 <canvas id="tpd-cv" aria-label="Courbes en direct : pressions et angle du bras"></canvas>
 <div class="row" style="margin-top:.8rem"><button type="button" class="tp-btn" id="tpd-rec" disabled>● Démarrer une séance</button><a class="tp-btn ghost" id="tpd-dl" hidden>Télécharger l’Excel</a></div>
 <div class="rinfo" id="tpd-rinfo" aria-live="polite"></div></div>
 
 <div class="grid">
-<div class="card"><h3>Le zéro</h3><p style="margin:.2rem 0 .6rem">Posez l’arme et ne touchez aucun capteur, puis faites le zéro. À refaire à chaque séance.</p><button type="button" class="tp-btn tpd-ble" id="tpd-tare" disabled>Faire le zéro</button></div>
-<div class="card"><h3>L’étalonnage</h3><p style="margin:.2rem 0 .6rem">Pour chaque capteur, posez un poids connu bien à plat sur la pastille et mesurez. Deux ou trois poids (par exemple 100, 300 et 600 g) donnent de bonnes mesures.</p>
+<div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>Le zéro</h3><p style="margin:.2rem 0 .6rem">Posez l’arme et ne touchez aucun capteur, puis faites le zéro. À refaire à chaque séance.</p><button type="button" class="tp-btn tpd-ble" id="tpd-tare" disabled>Faire le zéro</button></div>
+<div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>L’étalonnage</h3><p style="margin:.2rem 0 .6rem">Pour chaque capteur, posez un poids connu bien à plat sur la pastille et mesurez. Deux ou trois poids (par exemple 100, 300 et 600 g) donnent de bonnes mesures.</p>
 <div class="row"><label class="f">Capteur <select id="tpd-cap"></select></label><label class="f">Poids posé (g) <input type="text" id="tpd-poids" inputmode="decimal" placeholder="ex. 200" style="width:7rem"></label></div>
 <div class="row" style="margin-top:.6rem"><button type="button" class="tp-btn tpd-ble" id="tpd-addpt" disabled>Mesurer ce point</button><button type="button" class="tp-btn ghost" id="tpd-reset">Effacer ce capteur</button></div>
 <ul id="tpd-pts"></ul><div class="chips" id="tpd-calstate"></div></div>
-<div class="card"><h3>Le bras</h3><p style="margin:.2rem 0 .6rem">Pour que l’angle du bras soit juste quelle que soit la place de la carte : visez à l’horizontale, touchez « 1 », puis baissez le bras, détendu, et touchez « 2 ».</p>
+<div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>Le bras</h3><p style="margin:.2rem 0 .6rem">Pour que l’angle du bras soit juste quelle que soit la place de la carte : visez à l’horizontale, touchez « 1 », puis baissez le bras, détendu, et touchez « 2 ».</p>
 <div class="row"><button type="button" class="tp-btn tpd-ble" id="tpd-b1" disabled>1. Bras à l’horizontale</button><button type="button" class="tp-btn tpd-ble" id="tpd-b2" disabled>2. Bras baissé</button></div>
 <p class="note" id="tpd-brasstate"></p><button type="button" class="lnk" id="tpd-b0" style="color:var(--mut);padding:0">Revenir au réglage par défaut</button></div>
 </div>
@@ -88,7 +88,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p>Câblage de chaque capteur : une patte vers 3V3, l’autre vers l’entrée analogique, et 10 kΩ entre l’entrée et GND. A0 = index, A1 = paume, A2 = majeur, A3 = annulaire, A4 = auriculaire.</p>
 <p><a href="triggerpressure/firmware/TriggerPressure/TriggerPressure.ino" download>Télécharger le programme de la carte (.ino)</a> · <a href="triggerpressure/firmware/LISEZ-MOI.txt">Mode d’emploi</a></p></details></div>
 
-<div class="card"><h3>3. L’analyse de la séance</h3><p style="margin:0">Quand vous arrêtez une séance, elle s’affiche ici, tir par tir.</p>
+<div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>3. L’analyse de la séance</h3><p style="margin:0">Quand vous arrêtez une séance, elle s’affiche ici, tir par tir.</p>
 <div id="tp" style="margin-top:.6rem"></div></div>
 </section>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/triggerpressure-direct.html</p></main>

@@ -78,9 +78,9 @@ m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
 
-<main class="view" id="mon-plan-de-saison" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Retour</a><div class="kicker">Préparation du tireur › Les outils</div><h1>Mon plan de saison</h1><p class="lead">Notez vos compétitions de la saison : pour chacune, l’outil place les étapes de préparation, de six semaines avant jusqu’au bilan, avec la liste du sac de match à cocher. Les données restent dans ce navigateur.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#saison">Mon plan de saison</a></li></ul></nav></div>
+<main class="view" id="mon-plan-de-saison" style="--acc:#8a5f00"><div class="theme-head"><img class="th-illus" src="img/illus/calendar-8a5f00.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Retour</a><div class="kicker">Préparation du tireur › Les outils</div><h1>Mon plan de saison</h1><p class="lead">Notez vos compétitions de la saison : pour chacune, l’outil place les étapes de préparation, de six semaines avant jusqu’au bilan, avec la liste du sac de match à cocher. Les données restent dans ce navigateur.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#saison">Mon plan de saison</a></li></ul></nav></div>
 <section class="first" id="saison"><div id="ps">
-<div class="card noprint"><h3>Ajouter une compétition</h3><div class="row">
+<div class="card noprint"><h3><svg class="h3i" aria-hidden="true"><use href="img/icones.svg#i-target"/></svg>Ajouter une compétition</h3><div class="row">
 <label>Nom<input id="psN" placeholder="ex. Championnat départemental 10 m" maxlength="80"></label>
 <label>Date<input id="psD" type="date"></label>
 <label>Lieu<input id="psL" placeholder="ex. Marseille" maxlength="60"></label>

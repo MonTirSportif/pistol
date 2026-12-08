@@ -1,8 +1,9 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-09-videotheque-volets';
+var VERSION = 'mts-pistol-2026-12-09-videotheque-volets-visuels';
 var PRECACHE = [
   "./",
+  "img/icones.svg",
   "index.html",
   "outils.html",
   "minuteries-de-tir.html",
