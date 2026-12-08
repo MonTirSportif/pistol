@@ -1,10 +1,15 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-07pt-seo-qqfl-pq-qqfl7-carte-ptprep-it-cartesite-lm-cs2-tmoff-tmoff2-it3-tmprog-lf-rpt-sq-lx-logoen-logodeit-logoes-logopt';
+var VERSION = 'mts-pistol-2026-12-07pt-seo-qqfl-pq-qqfl7-carte-ptprep-it-cartesite-lm-cs2-tmoff-tmoff2-it3-tmprog-lf-rpt-sq-lx-logoen-logodeit-logoes-logopt-outils-pages';
 var PRECACHE = [
   "./",
   "index.html",
   "outils.html",
+  "minuteries-de-tir.html",
+  "test-reactivite.html",
+  "chrono-tsv.html",
+  "carnet-de-seance.html",
+  "ma-categorie.html",
   "timer-match.html",
   "feuille-de-match.html",
   "ma-progression.html",
