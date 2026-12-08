@@ -596,7 +596,7 @@
 
   /* ---------- Bibliothèque d’exercices (js/exercices-biblio.js) ---------- */
   /* Rend une bibliothèque (publique ou privée) : filtres par thème, recherche, ajout à mes exercices */
-  var PGN = { 'https://prep.montirsportif.com/s-entrainer.html': 'Treino', 'https://prep.montirsportif.com/ma-cible-electronique.html': 'O meu alvo eletrónico', 'https://prep.montirsportif.com/preparation-physique.html': 'Preparação física' };
+  var PGN = { 'https://prep.montirsportif.com/s-entrainer.html': 'Treino', 'https://sq.montirsportif.com/index.html#rubriques': 'O meu alvo eletrónico', 'https://prep.montirsportif.com/preparation-physique.html': 'Preparação física' };
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function makeLib(o) {
     var LIB = o.items, cur = '', q = '', max = 40;
