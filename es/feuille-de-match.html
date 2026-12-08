@@ -51,12 +51,12 @@ window.addEventListener("resize",function(){if(m.classList.contains("open"))plac
 m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
-<main class="view" id="feuille-de-match" style="--acc:#12938a"><div class="theme-head"><a class="back" href="outils.html">← Volver</a><div class="kicker">Preparación del tirador › Herramientas</div><h1 id="fmTitle">Mi hoja de match</h1><p class="lead">Anota tus puntuaciones disparo a disparo, a 10 m, 25 m o 50 m, en la galería o después del match: totales, medias, estadísticas por disparo o por blanco y un registro de tus matches, directamente en tu navegador. Una página PDF se crea en un clic, para compartir o imprimir.</p></div>
+<main class="view" id="feuille-de-match" style="--acc:#12938a"><div class="theme-head"><a class="back" href="outils.html">← Volver</a><div class="kicker">Preparación del tirador › Herramientas</div><h1 id="fmTitle">Mi hoja de match</h1><p class="lead">Anota tus puntuaciones disparo a disparo, a 10 m, 25 m o 50 m, en la galería o después del match: totales, medias, estadísticas por disparo o por blanco y un registro de tus matches, directamente en tu navegador. Una página PDF se crea en un clic, para compartir o imprimir.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#importar-las-puntuaciones">Importar las puntuaciones</a></li><li><a href="#mi-hoja">Mi hoja</a></li><li><a href="#estadisticas">Estadísticas</a></li><li><a href="#series">Series</a></li><li><a href="#distTitle">Reparto de las puntuaciones</a></li><li><a href="#mis-matches">Mis matches</a></li></ul></nav></div>
 <section class="first" id="feuille">
 <div id="fm">
 <!-- 1. Récupérer les scores -->
 <div class="card blk" id="blkGet">
-<div class="blkhead"><h2><span class="num">1</span>Importar las puntuaciones</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">Nuevo match</span></button></div>
+<div class="blkhead"><h2 id="importar-las-puntuaciones"><span class="num">1</span>Importar las puntuaciones</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">Nuevo match</span></button></div>
 <div class="meta">
 <label for="disc">Prueba
         <select id="disc">
@@ -126,7 +126,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 <!-- 2. Afficher les scores -->
 <div aria-label="Entrada" class="card blk" id="blkShow">
-<div class="blkhead"><h2><span class="num">2</span>Mi hoja</h2></div>
+<div class="blkhead"><h2 id="mi-hoja"><span class="num">2</span>Mi hoja</h2></div>
 <div class="serhead"><div><b id="serTitle">Serie 1</b> <span class="muted" id="serInfo"></span></div>
 <button aria-pressed="false" class="loupebtn" id="loupe"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10" cy="10" fill="none" r="6.5" stroke="currentColor" stroke-width="2.4"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.6" x1="15" x2="21" y1="15" y2="21"></line></svg> Zoom</button></div>
 <div class="lpnav"><button id="lpPrev">◀ Serie anterior</button><b id="lpTitle"></b><button id="lpNext">Serie siguiente ▶</button></div>
@@ -171,7 +171,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 <!-- 3. Statistiques -->
 <div aria-label="Números" class="card blk" id="blkStats">
-<div class="blkhead"><h2><span class="num">3</span>Estadísticas</h2></div>
+<div class="blkhead"><h2 id="estadisticas"><span class="num">3</span>Estadísticas</h2></div>
 <div aria-label="Estadísticas" class="sqa-tabs" role="tablist">
 <button aria-selected="false" class="sqa-only" data-st="cibles" hidden="" role="tab" type="button">Blancos</button>
 <button aria-selected="true" data-st="resume" role="tab" type="button">Detalles</button>
@@ -192,7 +192,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div class="tile"><b id="tSdShot">–</b><span>Desviación típica por disparo</span></div>
 <div class="tile"><b id="tSdSer">–</b><span>Desviación típica de las series</span></div>
 </div>
-<h2>Series</h2>
+<h2 id="series">Series</h2>
 <svg aria-label="Total de cada serie" class="chart" id="chart" role="img" viewbox="0 0 420 180"></svg>
 <div hidden="" id="tgtBox">
 <h2 id="tgtTitle">Impactos por blanco</h2>
@@ -215,7 +215,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importa un match desde un blanco SQ (bloque 1): las pestañas Blancos, Series, Posición de los impactos y Tiempo se añaden aquí.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
-<div class="blkhead" style="margin-top:8px"><h2>Mis matches</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mi progresión</span></a></div>
+<div class="blkhead" style="margin-top:8px"><h2 id="mis-matches">Mis matches</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mi progresión</span></a></div>
 <svg aria-label="Progresión de los totales" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="hist"></div>
 </div>

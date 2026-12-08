@@ -50,12 +50,12 @@ window.addEventListener("resize",function(){if(m.classList.contains("open"))plac
 m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
-<main class="view" id="feuille-de-match" style="--acc:#12938a"><div class="theme-head"><a class="back" href="outils.html">← Back</a><div class="kicker">Shooter preparation › Tools</div><h1 id="fmTitle">My score sheet</h1><p class="lead">Record your scores shot by shot, at 10 m, 25 m or 50 m, at the range or after the match: totals, averages, statistics per shot or per target and a record of your matches, right in your browser. A PDF page is created in one click, to share or print.</p></div>
+<main class="view" id="feuille-de-match" style="--acc:#12938a"><div class="theme-head"><a class="back" href="outils.html">← Back</a><div class="kicker">Shooter preparation › Tools</div><h1 id="fmTitle">My score sheet</h1><p class="lead">Record your scores shot by shot, at 10 m, 25 m or 50 m, at the range or after the match: totals, averages, statistics per shot or per target and a record of your matches, right in your browser. A PDF page is created in one click, to share or print.</p><nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#import-the-scores">Import the scores</a></li><li><a href="#my-sheet">My sheet</a></li><li><a href="#statistics">Statistics</a></li><li><a href="#series">Series</a></li><li><a href="#distTitle">Score distribution</a></li><li><a href="#my-matches">My matches</a></li></ul></nav></div>
 <section class="first" id="feuille">
 <div id="fm">
 <!-- 1. Récupérer les scores -->
 <div class="card blk" id="blkGet">
-<div class="blkhead"><h2><span class="num">1</span>Import the scores</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">New match</span></button></div>
+<div class="blkhead"><h2 id="import-the-scores"><span class="num">1</span>Import the scores</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">New match</span></button></div>
 <div class="meta">
 <label for="disc">Event
         <select id="disc">
@@ -125,7 +125,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 <!-- 2. Afficher les scores -->
 <div aria-label="Entry" class="card blk" id="blkShow">
-<div class="blkhead"><h2><span class="num">2</span>My sheet</h2></div>
+<div class="blkhead"><h2 id="my-sheet"><span class="num">2</span>My sheet</h2></div>
 <div class="serhead"><div><b id="serTitle">Series 1</b> <span class="muted" id="serInfo"></span></div>
 <button aria-pressed="false" class="loupebtn" id="loupe"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10" cy="10" fill="none" r="6.5" stroke="currentColor" stroke-width="2.4"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.6" x1="15" x2="21" y1="15" y2="21"></line></svg> Zoom</button></div>
 <div class="lpnav"><button id="lpPrev">◀ Previous series</button><b id="lpTitle"></b><button id="lpNext">Next series ▶</button></div>
@@ -170,7 +170,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 <!-- 3. Statistiques -->
 <div aria-label="Numbers" class="card blk" id="blkStats">
-<div class="blkhead"><h2><span class="num">3</span>Statistics</h2></div>
+<div class="blkhead"><h2 id="statistics"><span class="num">3</span>Statistics</h2></div>
 <div aria-label="Statistics" class="sqa-tabs" role="tablist">
 <button aria-selected="false" class="sqa-only" data-st="cibles" hidden="" role="tab" type="button">Targets</button>
 <button aria-selected="true" data-st="resume" role="tab" type="button">Details</button>
@@ -191,7 +191,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div class="tile"><b id="tSdShot">–</b><span>Standard deviation per shot</span></div>
 <div class="tile"><b id="tSdSer">–</b><span>Standard deviation of series</span></div>
 </div>
-<h2>Series</h2>
+<h2 id="series">Series</h2>
 <svg aria-label="Total of each series" class="chart" id="chart" role="img" viewbox="0 0 420 180"></svg>
 <div hidden="" id="tgtBox">
 <h2 id="tgtTitle">Hits per target</h2>
@@ -214,7 +214,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Import a match from an SQ target (block 1): the Targets, Series, Shot positions and Time tabs are added here.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
-<div class="blkhead" style="margin-top:8px"><h2>My matches</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>My progress</span></a></div>
+<div class="blkhead" style="margin-top:8px"><h2 id="my-matches">My matches</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>My progress</span></a></div>
 <svg aria-label="Progress of the totals" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="hist"></div>
 </div>

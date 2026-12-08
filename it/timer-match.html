@@ -156,7 +156,7 @@ html.mts-big #tm .phase{font-size:1rem}
 html.mts-big #tm .next{font-size:1.1rem}
 @media print{#tm button,#tm select,#tm .screen{display:none!important}#tm .steps{max-height:none;overflow:visible}}
 </style>
-<main class="view" id="timer-match" style="--acc:#2c6fb7"><div class="theme-head"><a class="back" href="outils.html#timer-match-outil">← Indietro</a><div class="kicker">Strumenti › Prepararsi alle gare</div><h1>Timer di gara</h1><p class="lead">La gara completa, proprio come al poligono: ogni comando viene mostrato e pronunciato ad alta voce al momento giusto, secondo i tempi di ogni fase del regolamento ISSF 2026. Per allenarsi a secco a casa, o al poligono senza direttore di tiro.</p></div>
+<main class="view" id="timer-match" style="--acc:#2c6fb7"><div class="theme-head"><a class="back" href="outils.html#timer-match-outil">← Indietro</a><div class="kicker">Strumenti › Prepararsi alle gare</div><h1>Timer di gara</h1><p class="lead">La gara completa, proprio come al poligono: ogni comando viene mostrato e pronunciato ad alta voce al momento giusto, secondo i tempi di ogni fase del regolamento ISSF 2026. Per allenarsi a secco a casa, o al poligono senza direttore di tiro.</p><nav class="somm" aria-label="Sommario"><p class="somm-t">Sommario</p><ul><li><a href="#lo-svolgimento-della-gara">Lo svolgimento della gara</a></li><li><a href="#come-usarla">Come usarla</a></li><li><a href="#senza-rete-al-poligono">Senza rete al poligono</a></li></ul></nav></div>
 <section class="first" id="tm-seance">
 <div id="tm">
 <div class="card">
@@ -227,12 +227,12 @@ html.mts-big #tm .next{font-size:1.1rem}
 <div class="kpi"><b id="tmEnd">—</b><span>fine prevista</span></div>
 </div>
 <div class="card">
-<h2>Lo svolgimento della gara</h2>
+<h2 id="lo-svolgimento-della-gara">Lo svolgimento della gara</h2>
 <p class="muted">Tocca un passo per andarci direttamente.</p>
 <div class="frise" id="tmFrise" role="group" aria-label="Gara"></div><div class="frise-l"><span id="tmFriseS"></span><b id="tmFriseP"></b></div><ol class="steps" id="tmList"></ol>
 </div>
 <div class="card" id="tm-help">
-<h2>Come usarla</h2>
+<h2 id="come-usarla">Come usarla</h2>
 <ol class="seq">
 <li><b>Scegli la disciplina</b>, la parte della gara e il tipo di bersagli: su bersagli di carta le specialità a 10 m e 50 m durano 15 minuti di più.</li>
 <li><b>Sistemazione</b>: la gara inizia con “ATLETI… IN LINEA”, proprio come al poligono. Estrai le pistole, fai tiro a secco e miri: 10 minuti a 10 m e 50 m, 7 minuti a 25 m e grosso calibro, 6 minuti per l’automatica, 4 minuti per la standard. “Passo successivo” permette di abbreviarla.</li>
@@ -258,7 +258,7 @@ html.mts-big #tm .next{font-size:1.1rem}
 <p class="muted">A 25 m ogni serie segue la stessa sequenza: “CARICATE”, 1 minuto di preparazione, “ATTENZIONE” (luce rossa), 7 secondi dopo la luce verde, poi “SCARICATE” alla fine della serie. Orari di gara e istruzioni arbitrali: <a href="arbitrage.html">l’arbitraggio</a>. Per una sola serie: <a href="outils.html#minuteries">i timer di tiro</a>.</p>
 </div>
   <div class="card" id="tm-sans-reseau">
-    <h2>Senza rete al poligono</h2>
+    <h2 id="senza-rete-al-poligono">Senza rete al poligono</h2>
     <p class="muted" id="tmNet" aria-live="polite"></p>
     <p>Molti poligoni non hanno né 4G né wifi. Il Timer di gara funziona comunque molto bene, a patto di prepararlo <b>prima</b> di andarci, quando si ha ancora la connessione.</p>
     <ol class="seq">

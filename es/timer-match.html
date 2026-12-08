@@ -156,7 +156,7 @@ html.mts-big #tm .phase{font-size:1rem}
 html.mts-big #tm .next{font-size:1.1rem}
 @media print{#tm button,#tm select,#tm .screen{display:none!important}#tm .steps{max-height:none;overflow:visible}}
 </style>
-<main class="view" id="timer-match" style="--acc:#2c6fb7"><div class="theme-head"><a class="back" href="outils.html#timer-match-outil">← Volver</a><div class="kicker">Herramientas › Preparar las competiciones</div><h1>Timer de match</h1><p class="lead">El match completo, como en la galería: cada voz de mando se muestra y se dice en voz alta en el momento oportuno, según los tiempos de cada fase del reglamento ISSF 2026. Para el entrenamiento en seco en casa, o en la galería sin director de tiro.</p></div>
+<main class="view" id="timer-match" style="--acc:#2c6fb7"><div class="theme-head"><a class="back" href="outils.html#timer-match-outil">← Volver</a><div class="kicker">Herramientas › Preparar las competiciones</div><h1>Timer de match</h1><p class="lead">El match completo, como en la galería: cada voz de mando se muestra y se dice en voz alta en el momento oportuno, según los tiempos de cada fase del reglamento ISSF 2026. Para el entrenamiento en seco en casa, o en la galería sin director de tiro.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#el-desarrollo-del-tiro">El desarrollo del tiro</a></li><li><a href="#como-usarlo">Cómo usarlo</a></li><li><a href="#sin-red-en-la-galeria-de-tiro">Sin red en la galería de tiro</a></li></ul></nav></div>
 <section class="first" id="tm-seance">
 <div id="tm">
 <div class="card">
@@ -227,12 +227,12 @@ html.mts-big #tm .next{font-size:1.1rem}
 <div class="kpi"><b id="tmEnd">—</b><span>fin previsto</span></div>
 </div>
 <div class="card">
-<h2>El desarrollo del tiro</h2>
+<h2 id="el-desarrollo-del-tiro">El desarrollo del tiro</h2>
 <p class="muted">Toca una etapa para ir directamente a ella.</p>
 <div class="frise" id="tmFrise" role="group" aria-label="Match"></div><div class="frise-l"><span id="tmFriseS"></span><b id="tmFriseP"></b></div><ol class="steps" id="tmList"></ol>
 </div>
 <div class="card" id="tm-help">
-<h2>Cómo usarlo</h2>
+<h2 id="como-usarlo">Cómo usarlo</h2>
 <ol class="seq">
 <li><b>Elige la disciplina</b>, la parte del match y el tipo de blancos: en blancos de papel, las pruebas de 10 m y 50 m duran 15 minutos más.</li>
 <li><b>Instalación</b>: el match empieza con «ATLETAS… A LA LÍNEA DE TIRO», como en la galería. Sacas tus pistolas, tiras en seco y apuntas: 10 minutos a 10 m y 50 m, 7 minutos a 25 m y percusión central, 6 minutos en tiro rápido, 4 minutos en estándar. «Paso siguiente» permite acortarlo.</li>
@@ -258,7 +258,7 @@ html.mts-big #tm .next{font-size:1.1rem}
 <p class="muted">A 25 m, cada serie sigue la misma secuencia: «CARGUEN», 1 minuto de preparación, «ATENCIÓN» (luz roja), 7 segundos después la luz verde, y «DESCARGUEN» al final de la serie. Horarios de competición e instrucciones de arbitraje: <a href="arbitrage.html">arbitraje</a>. Para una sola serie: <a href="outils.html#minuteries">los temporizadores de tiro</a>.</p>
 </div>
   <div class="card" id="tm-sans-reseau">
-    <h2>Sin red en la galería de tiro</h2>
+    <h2 id="sin-red-en-la-galeria-de-tiro">Sin red en la galería de tiro</h2>
     <p class="muted" id="tmNet" aria-live="polite"></p>
     <p>Muchas galerías no tienen ni 4G ni wifi. El Timer de match funciona entonces muy bien, siempre que lo prepare <b>antes</b> de ir, cuando todavía tiene conexión.</p>
     <ol class="seq">

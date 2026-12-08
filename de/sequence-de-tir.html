@@ -132,10 +132,10 @@ window.addEventListener("resize",function(){if(m.classList.contains("open"))plac
 m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
-<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Zurück</a><button class="print-btn" data-in-share="" onclick="window.print()" title="Diese Seite drucken oder als PDF speichern" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>Drucken</button><div class="kicker">Vorbereitung des Schützen › Werkzeuge</div><h1>Mein Schussablauf</h1><p class="lead">Schreib deinen Schussablauf Schritt für Schritt auf: dieselbe Routine für jeden Schuss. Notiere im Training nach jedem Schuss, ob jeder Schritt richtig war: Du siehst schnell, welche halten und welche wackeln.</p></div>
+<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Zurück</a><button class="print-btn" data-in-share="" onclick="window.print()" title="Diese Seite drucken oder als PDF speichern" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>Drucken</button><div class="kicker">Vorbereitung des Schützen › Werkzeuge</div><h1>Mein Schussablauf</h1><p class="lead">Schreib deinen Schussablauf Schritt für Schritt auf: dieselbe Routine für jeden Schuss. Notiere im Training nach jedem Schuss, ob jeder Schritt richtig war: Du siehst schnell, welche halten und welche wackeln.</p><nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#meine-ablaufe">1. Meine Abläufe</a></li><li><a href="#training">2. Training</a></li><li><a href="#meine-trainings">3. Meine Trainings</a></li><li><a href="#sicherung">4. Sicherung</a></li></ul></nav></div>
 <section class="first" data-mode="seq" id="sq">
 <div class="card" hidden="" id="sq-import"></div>
-<div class="card" id="sq-edit"><h2 style="margin-top:.2rem">1. Meine Abläufe</h2>
+<div class="card" id="sq-edit"><h2 id="meine-ablaufe" style="margin-top:.2rem">1. Meine Abläufe</h2>
 <p class="sq-help">Deine Schießroutine, vom Fassen des Griffs bis zum Nachhalten. Leg so viele an, wie du willst (nach Disziplin, nach Waffe…).</p>
 <div aria-label="Meine Abläufe" class="sq-tabs" id="sq-tabs" role="tablist"></div>
 <form class="sq-newlist" hidden="" id="sq-newlist"><p style="margin:0 0 .5rem"><b>Neuer Ablauf</b></p>
@@ -152,7 +152,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="sq-tools"><button class="sq-b" id="sq-share" type="button">Diesen Ablauf teilen</button> <button class="sq-b ghost" id="sq-impbtn" type="button">Einen Ablauf importieren</button> <button class="sq-b ghost" id="sq-save2" title="Alle Abläufe, Übungen und Trainings in einer Datei sichern" type="button">Speichern</button> <button class="sq-b ghost" id="sq-clear" type="button">Alles löschen</button></p>
 <form class="sq-newlist" hidden="" id="sq-impform"><p style="margin:0 0 .3rem"><b>Einen Ablauf importieren</b></p><p class="sq-help" style="margin:0">Füge den Link (oder die ganze Nachricht) ein, den du über „Diesen Ablauf teilen“ erhalten hast.</p><input aria-label="Link teilen" autocomplete="off" id="sq-impurl" placeholder="https://pistol.montirsportif.com/sequence-de-tir.html?seq=…" type="text"/><p class="sq-tools" style="margin:.5rem 0 0"><button class="sq-b" type="submit">Importieren</button> <button class="sq-b ghost" id="sq-imp-cancel" type="button">Abbrechen</button></p><p aria-live="polite" class="sq-msg" id="sq-impmsg" style="color:#b3261e"></p></form>
 </div>
-<div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Training</h2>
+<div class="card" id="sq-train"><h2 id="training" style="margin-top:.2rem">2. Training</h2>
 <div aria-hidden="true" class="sq-legend"><span><i class="c-v">✓</i>Richtig</span><span><i class="c-o">~</i>Mittelmäßig</span><span><i class="c-r">✗</i>Nicht richtig</span><span><i class="c-n">?</i>Vergessen</span></div>
 <div id="sq-idle"><p>Bewerte nach jedem Schuss jeden Schritt mit einem Tippen. Erneutes Tippen auf dieselbe Farbe löscht die Bewertung.</p><button class="sq-b" id="sq-start" type="button">Ein Training beginnen</button></div>
 <div hidden="" id="sq-run">
@@ -175,10 +175,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="sq-actions"><button class="sq-b ghost" id="sq-sharerun" type="button">Das Training teilen</button> <button class="sq-b ghost" id="sq-stop" type="button">Das Training beenden</button></p>
 </div>
 </div>
-<div class="card" id="sq-hist"><h2 style="margin-top:.2rem">3. Meine Trainings</h2>
+<div class="card" id="sq-hist"><h2 id="meine-trainings" style="margin-top:.2rem">3. Meine Trainings</h2>
 <div id="sq-histlist"></div>
 </div>
-<div class="card" id="sq-backup"><h2 style="margin-top:.2rem">4. Sicherung</h2>
+<div class="card" id="sq-backup"><h2 id="sicherung" style="margin-top:.2rem">4. Sicherung</h2>
 <p class="sq-help">Sichere alle deine Schussabläufe, Übungen und Trainings in einer Datei, um sie aufzubewahren oder auf einem anderen Gerät wiederzufinden (neues Telefon, Vereinscomputer…). Das Wiederherstellen ergänzt, was fehlt, ohne etwas zu löschen.</p>
 <p class="sq-tools"><button class="sq-b" id="sq-save" type="button">In einer Datei sichern</button> <button class="sq-b ghost" id="sq-restore" type="button">Aus einer Datei wiederherstellen</button><input accept=".json,application/json" hidden="" id="sq-restfile" type="file"/></p>
 <p aria-live="polite" class="sq-msg" id="sq-bmsg"></p>

@@ -135,10 +135,10 @@ window.addEventListener("resize",function(){if(m.classList.contains("open"))plac
 m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
-<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Back</a><button class="print-btn" data-in-share="" onclick="window.print()" title="Print this page or save it as a PDF" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>Print</button><div class="kicker">Shooter preparation › Tools</div><h1>My shot sequence</h1><p class="lead">Write your shot sequence, step by step: the same routine for every shot. In training, note after each shot whether each step was right: you’ll quickly see which ones hold and which ones slip.</p></div>
+<main class="view" id="sequence-de-tir" style="--acc:#8a5f00"><div class="theme-head"><a class="back" href="outils.html">← Back</a><button class="print-btn" data-in-share="" onclick="window.print()" title="Print this page or save it as a PDF" type="button"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>Print</button><div class="kicker">Shooter preparation › Tools</div><h1>My shot sequence</h1><p class="lead">Write your shot sequence, step by step: the same routine for every shot. In training, note after each shot whether each step was right: you’ll quickly see which ones hold and which ones slip.</p><nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#my-sequences">1. My sequences</a></li><li><a href="#training">2. Training</a></li><li><a href="#my-sessions">3. My sessions</a></li><li><a href="#backup">4. Backup</a></li></ul></nav></div>
 <section class="first" data-mode="seq" id="sq">
 <div class="card" hidden="" id="sq-import"></div>
-<div class="card" id="sq-edit"><h2 style="margin-top:.2rem">1. My sequences</h2>
+<div class="card" id="sq-edit"><h2 id="my-sequences" style="margin-top:.2rem">1. My sequences</h2>
 <p class="sq-help">Your shooting routine, from taking the grip to the follow-through. Create as many as you like (by discipline, by gun…).</p>
 <div aria-label="My sequences" class="sq-tabs" id="sq-tabs" role="tablist"></div>
 <form class="sq-newlist" hidden="" id="sq-newlist"><p style="margin:0 0 .5rem"><b>New sequence</b></p>
@@ -155,7 +155,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="sq-tools"><button class="sq-b" id="sq-share" type="button">Share this sequence</button> <button class="sq-b ghost" id="sq-impbtn" type="button">Import a sequence</button> <button class="sq-b ghost" id="sq-save2" title="Save all your sequences, exercises and sessions in a file" type="button">Save</button> <button class="sq-b ghost" id="sq-clear" type="button">Clear everything</button></p>
 <form class="sq-newlist" hidden="" id="sq-impform"><p style="margin:0 0 .3rem"><b>Import a sequence</b></p><p class="sq-help" style="margin:0">Paste the link (or the whole message) received via “Share this sequence”.</p><input aria-label="Share link" autocomplete="off" id="sq-impurl" placeholder="https://pistol.montirsportif.com/sequence-de-tir.html?seq=…" type="text"/><p class="sq-tools" style="margin:.5rem 0 0"><button class="sq-b" type="submit">Import</button> <button class="sq-b ghost" id="sq-imp-cancel" type="button">Cancel</button></p><p aria-live="polite" class="sq-msg" id="sq-impmsg" style="color:#b3261e"></p></form>
 </div>
-<div class="card" id="sq-train"><h2 style="margin-top:.2rem">2. Training</h2>
+<div class="card" id="sq-train"><h2 id="training" style="margin-top:.2rem">2. Training</h2>
 <div aria-hidden="true" class="sq-legend"><span><i class="c-v">✓</i>Correct</span><span><i class="c-o">~</i>Mixed</span><span><i class="c-r">✗</i>Not correct</span><span><i class="c-n">?</i>Forgotten</span></div>
 <div id="sq-idle"><p>After each shot, score each step with one tap. Tapping the same colour again clears it.</p><button class="sq-b" id="sq-start" type="button">Start a session</button></div>
 <div hidden="" id="sq-run">
@@ -178,10 +178,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="sq-actions"><button class="sq-b ghost" id="sq-sharerun" type="button">Share the session</button> <button class="sq-b ghost" id="sq-stop" type="button">End the session</button></p>
 </div>
 </div>
-<div class="card" id="sq-hist"><h2 style="margin-top:.2rem">3. My sessions</h2>
+<div class="card" id="sq-hist"><h2 id="my-sessions" style="margin-top:.2rem">3. My sessions</h2>
 <div id="sq-histlist"></div>
 </div>
-<div class="card" id="sq-backup"><h2 style="margin-top:.2rem">4. Backup</h2>
+<div class="card" id="sq-backup"><h2 id="backup" style="margin-top:.2rem">4. Backup</h2>
 <p class="sq-help">Save all your shot sequences, exercises and sessions in a file, to keep them safe or find them on another device (new phone, club computer…). Restoring adds what is missing, without deleting anything.</p>
 <p class="sq-tools"><button class="sq-b" id="sq-save" type="button">Save to a file</button> <button class="sq-b ghost" id="sq-restore" type="button">Restore from a file</button><input accept=".json,application/json" hidden="" id="sq-restfile" type="file"/></p>
 <p aria-live="polite" class="sq-msg" id="sq-bmsg"></p>

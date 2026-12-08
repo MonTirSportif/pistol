@@ -152,7 +152,7 @@ html.mts-big #tm .phase{font-size:1rem}
 html.mts-big #tm .next{font-size:1.1rem}
 @media print{#tm button,#tm select,#tm .screen{display:none!important}#tm .steps{max-height:none;overflow:visible}}
 </style>
-<main class="view" id="timer-match" style="--acc:#2c6fb7"><div class="theme-head"><a class="back" href="outils.html#timer-match-outil">← Zurück</a><div class="kicker">Werkzeuge › Wettkampfvorbereitung</div><h1>Match-Timer</h1><p class="lead">Der vollständige Wettkampf, genau wie am Stand: Jedes Kommando wird im richtigen Moment angezeigt und laut gesprochen, nach den Zeiten jeder Phase der ISSF-Regeln 2026. Für Trockentraining zu Hause oder am Stand ohne Schießleiter.</p></div>
+<main class="view" id="timer-match" style="--acc:#2c6fb7"><div class="theme-head"><a class="back" href="outils.html#timer-match-outil">← Zurück</a><div class="kicker">Werkzeuge › Wettkampfvorbereitung</div><h1>Match-Timer</h1><p class="lead">Der vollständige Wettkampf, genau wie am Stand: Jedes Kommando wird im richtigen Moment angezeigt und laut gesprochen, nach den Zeiten jeder Phase der ISSF-Regeln 2026. Für Trockentraining zu Hause oder am Stand ohne Schießleiter.</p><nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#der-wettkampfablauf">Der Wettkampfablauf</a></li><li><a href="#so-funktioniert-es">So funktioniert es</a></li><li><a href="#kein-netz-am-schiestand">Kein Netz am Schießstand</a></li></ul></nav></div>
 <section class="first" id="tm-seance">
 <div id="tm">
 <div class="card">
@@ -216,12 +216,12 @@ html.mts-big #tm .next{font-size:1.1rem}
 <div class="kpi"><b id="tmEnd">—</b><span>voraussichtliches Ende</span></div>
 </div>
 <div class="card">
-<h2>Der Wettkampfablauf</h2>
+<h2 id="der-wettkampfablauf">Der Wettkampfablauf</h2>
 <p class="muted">Tippe auf einen Schritt, um direkt dorthin zu springen.</p>
 <div class="frise" id="tmFrise" role="group" aria-label="Wettkampf"></div><div class="frise-l"><span id="tmFriseS"></span><b id="tmFriseP"></b></div><ol class="steps" id="tmList"></ol>
 </div>
 <div class="card" id="tm-help">
-<h2>So funktioniert es</h2>
+<h2 id="so-funktioniert-es">So funktioniert es</h2>
 <ol class="seq">
 <li><b>Wähle die Disziplin</b>, den Teil des Wettkampfs und die Art der Scheiben: Auf Papierscheiben dauern die Disziplinen 10 m und 50 m 15 Minuten länger.</li>
 <li><b>Einrichten</b>: Der Wettkampf beginnt mit „ATHLETEN… AN DIE LINIE“, genau wie am Stand. Du packst deine Pistolen aus, machst Trockenschüsse und zielst: 10 Minuten auf 10 m und 50 m, 7 Minuten auf 25 m und Zentralfeuer, 6 Minuten für Schnellfeuer, 4 Minuten für Standard. „Nächster Schritt“ verkürzt die Zeit.</li>
@@ -247,7 +247,7 @@ html.mts-big #tm .next{font-size:1.1rem}
 <p class="muted">Auf 25 m folgt jede Serie demselben Ablauf: „LADEN“, 1 Minute Vorbereitung, „ACHTUNG“ (rotes Licht), 7 Sekunden später grünes Licht, dann „ENTLADEN“ am Ende der Serie. Wettkampfzeitpläne und Schiedsrichteranweisungen: <a href="arbitrage.html">Schiedsrichterwesen</a>. Für eine einzelne Serie: <a href="outils.html#minuteries">die Schießtimer</a>.</p>
 </div>
   <div class="card" id="tm-sans-reseau">
-    <h2>Kein Netz am Schießstand</h2>
+    <h2 id="kein-netz-am-schiestand">Kein Netz am Schießstand</h2>
     <p class="muted" id="tmNet" aria-live="polite"></p>
     <p>Viele Schießstände haben weder Mobilfunk noch WLAN. Der Match-Timer funktioniert dann trotzdem sehr gut – wenn Sie ihn <b>vorher</b> vorbereiten, solange Sie noch Netz haben.</p>
     <ol class="seq">

@@ -47,12 +47,12 @@ window.addEventListener("resize",function(){if(m.classList.contains("open"))plac
 m.addEventListener("click",function(e){if(e.target.closest("a"))close();});
 document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script></div></header>
-<main class="view" id="feuille-de-match" style="--acc:#12938a"><div class="theme-head"><a class="back" href="outils.html">← Zurück</a><div class="kicker">Vorbereitung des Schützen › Werkzeuge</div><h1 id="fmTitle">Mein Wettkampfbogen</h1><p class="lead">Notiere deine Ergebnisse Schuss für Schuss, auf 10 m, 25 m oder 50 m, am Stand oder nach dem Wettkampf: Summen, Durchschnitte, Statistiken pro Schuss oder pro Scheibe und ein Verlauf deiner Wettkämpfe, direkt im Browser. Eine PDF-Seite entsteht mit einem Klick, zum Teilen oder Drucken.</p></div>
+<main class="view" id="feuille-de-match" style="--acc:#12938a"><div class="theme-head"><a class="back" href="outils.html">← Zurück</a><div class="kicker">Vorbereitung des Schützen › Werkzeuge</div><h1 id="fmTitle">Mein Wettkampfbogen</h1><p class="lead">Notiere deine Ergebnisse Schuss für Schuss, auf 10 m, 25 m oder 50 m, am Stand oder nach dem Wettkampf: Summen, Durchschnitte, Statistiken pro Schuss oder pro Scheibe und ein Verlauf deiner Wettkämpfe, direkt im Browser. Eine PDF-Seite entsteht mit einem Klick, zum Teilen oder Drucken.</p><nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#die-ergebnisse-importieren">Die Ergebnisse importieren</a></li><li><a href="#mein-bogen">Mein Bogen</a></li><li><a href="#statistiken">Statistiken</a></li><li><a href="#serien">Serien</a></li><li><a href="#distTitle">Verteilung der Ergebnisse</a></li><li><a href="#meine-wettkampfe">Meine Wettkämpfe</a></li></ul></nav></div>
 <section class="first" id="feuille">
 <div id="fm">
 <!-- 1. Récupérer les scores -->
 <div class="card blk" id="blkGet">
-<div class="blkhead"><h2><span class="num">1</span>Die Ergebnisse importieren</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">Neuer Wettkampf</span></button></div>
+<div class="blkhead"><h2 id="die-ergebnisse-importieren"><span class="num">1</span>Die Ergebnisse importieren</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">Neuer Wettkampf</span></button></div>
 <div class="meta">
 <label for="disc">Disziplin <select id="disc">
 <option value="p10">Luftpistole 10 m</option>
@@ -120,7 +120,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 <!-- 2. Afficher les scores -->
 <div aria-label="Eingabe" class="card blk" id="blkShow">
-<div class="blkhead"><h2><span class="num">2</span>Mein Bogen</h2></div>
+<div class="blkhead"><h2 id="mein-bogen"><span class="num">2</span>Mein Bogen</h2></div>
 <div class="serhead"><div><b id="serTitle">Serie 1</b> <span class="muted" id="serInfo"></span> </div>
 <button aria-pressed="false" class="loupebtn" id="loupe"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10" cy="10" fill="none" r="6.5" stroke="currentColor" stroke-width="2.4"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.6" x1="15" x2="21" y1="15" y2="21"></line></svg> Zoom</button></div>
 <div class="lpnav"><button id="lpPrev">◀ Vorherige Serie</button><b id="lpTitle"></b><button id="lpNext">Nächste Serie ▶</button></div>
@@ -162,7 +162,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </div>
 <!-- 3. Statistiques -->
 <div aria-label="Zahlen" class="card blk" id="blkStats">
-<div class="blkhead"><h2><span class="num">3</span>Statistiken</h2></div>
+<div class="blkhead"><h2 id="statistiken"><span class="num">3</span>Statistiken</h2></div>
 <div aria-label="Statistiken" class="sqa-tabs" role="tablist">
 <button aria-selected="false" class="sqa-only" data-st="cibles" hidden="" role="tab" type="button">Scheiben</button>
 <button aria-selected="true" data-st="resume" role="tab" type="button">Details</button>
@@ -183,7 +183,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <div class="tile"><b id="tSdShot">–</b><span>Standardabweichung pro Schuss</span></div>
 <div class="tile"><b id="tSdSer">–</b><span>Standardabweichung der Serien</span></div>
 </div>
-<h2>Serien</h2>
+<h2 id="serien">Serien</h2>
 <svg aria-label="Summe jeder Serie" class="chart" id="chart" role="img" viewbox="0 0 420 180"></svg>
 <div hidden="" id="tgtBox">
 <h2 id="tgtTitle">Treffer pro Scheibe</h2>
@@ -206,7 +206,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importiere einen Wettkampf von einer SQ-Scheibe (Block 1): Die Reiter Scheiben, Serien, Trefferlage und Zeit kommen hier hinzu.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
-<div class="blkhead" style="margin-top:8px"><h2>Meine Wettkämpfe</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mein Fortschritt</span></a></div>
+<div class="blkhead" style="margin-top:8px"><h2 id="meine-wettkampfe">Meine Wettkämpfe</h2><a class="btn2 btnlink" href="ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mein Fortschritt</span></a></div>
 <svg aria-label="Entwicklung der Summen" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="hist"></div>
 </div>
