@@ -10,7 +10,7 @@ window.MTS_PT = window.MTS_LANG === 'pt';
 window.MTS_EN = window.MTS_LANG !== 'fr';
 window.MTS_DIR = window.MTS_IT ? 'it/' : window.MTS_ES ? 'es/' : window.MTS_DE ? 'de/' : window.MTS_PT ? 'pt/' : 'en/';
 /* Sites qui ont déjà leur version portugaise (pt/) : les autres gardent l’anglais. */
-function MTS_XD(site) { return window.MTS_PT && !/^(pistol|prep|rifle)$/.test(site) ? 'en/' : window.MTS_DIR; }
+function MTS_XD(site) { return window.MTS_PT && !/^(pistol|prep|rifle|sq)$/.test(site) ? 'en/' : window.MTS_DIR; }
 function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD(en) : en) : window.MTS_ES ? (window.MTS_ESD ? window.MTS_ESD(en) : en) : window.MTS_DE ? (window.MTS_DED ? window.MTS_DED(en) : en) : window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD(en) : en) : window.MTS_EN ? en : fr; }
 
 /* MonTirSportif – navigation : menu ☰ sur mobile, fil d'Ariane, bouton « haut de page » */
