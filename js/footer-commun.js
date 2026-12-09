@@ -1,4 +1,4 @@
-/* MonTirSportif – pied de page commun à TOUS les sites (pistol, rifle, edt, sq, thot, tar, handi, club, actu).
+/* MonTirSportif – pied de page commun à TOUS les sites (pistol, prep, rifle, edt, sq, thot, tar, handi, club, actu).
    C'est le seul fichier à modifier pour changer, sur tous les sites à la fois :
    la liste des sites, les liens légaux, les domaines, les réseaux sociaux, le partenaire et l'avertissement.
    Chaque page le charge depuis https://pistol.montirsportif.com/js/footer-commun.js
