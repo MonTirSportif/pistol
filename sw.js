@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-09-images-menu-logo-r1-sqfmt-disc';
+var VERSION = 'mts-pistol-2026-12-09-images-menu-logo-r1-sqfmt-disc-nav';
 var PRECACHE = [
   "./",
   "img/icones.svg",
