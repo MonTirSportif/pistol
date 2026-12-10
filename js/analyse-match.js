@@ -13,7 +13,20 @@ const pearson = (a, b) => { if (a.length < 3) return null; const ma = mean(a), m
 const dur = ms => { if (ms == null || isNaN(ms)) return '–'; const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60; return h ? `${h} h ${String(m).padStart(2, '0')} min` : m ? `${m} min ${String(r).padStart(2, '0')} s` : `${r} s`; };
 const NS = 'http://www.w3.org/2000/svg';
 // Cibles ISSF (mm) : rayon du 10, largeur d'une zone, 1re zone noire, rayon du 10 intérieur, calibre
-const TG = { p10: { r10: 5.75, pas: 8, noir: 7, x: 2.5, cal: 4.5 }, c10: { r10: 0.25, pas: 2.5, noir: 4, x: 0, cal: 4.5 } };
+const TG = { p10: { r10: 5.75, pas: 8, noir: 7, x: 2.5, cal: 4.5 }, c10: { r10: 0.25, pas: 2.5, noir: 4, x: 0, cal: 4.5 }, p50: { r10: 25, pas: 25, noir: 7, x: 12.5, cal: 5.6 } };
+/* Familles de disciplines : l'analyse s'adapte à la discipline du match ouvert dans la feuille de match.
+   spatial : positions et heures des coups possibles (import d'une cible SQ, 10 m seulement). */
+const FAMS = {
+  prec10: { nom: 'Précision 10 m', spatial: true, mi: true },
+  ecole10: { nom: '10 m · école de tir et vitesse', spatial: true },
+  prec50: { nom: 'Pistolet 50 m', spatial: false, mi: true },
+  p25: { nom: '25 m · séries chronométrées', spatial: false },
+  tar: { nom: 'Tir aux armes réglementaires', spatial: false },
+};
+const famOf = d => d === 'p10' || d === 'c10' ? 'prec10' : d === 'p50' ? 'prec50' : /^(p25|pc25|std25|vo25)$/.test(d) ? 'p25' : /^t8/.test(d) ? 'tar' : d ? 'ecole10' : 'prec10';
+const carab = d => d === 'c10' || d === 'c3x20';
+const PHN = { 'Préc.': 'Précision', 'Vit.': 'Vitesse', 'Lent': 'Course lente', 'Rapide': 'Course rapide' };
+const phName = p => PHN[p] || p;
 const ring = (t, k) => t.r10 + (10 - k) * t.pas;
 
 let A = null;
@@ -49,7 +62,10 @@ function prepare() {
   }
   const hasPos = shots.some(s => s.px != null), hasT = shots.filter(s => s.t).length >= 2;
   const disc = (v && v.disc) || A.disc;
-  return { per, dec, hit, shots, ser, ess, hasPos, hasT, tg: TG[disc === 'c10' ? 'c10' : 'p10'] };
+  const fam = famOf(disc), F = FAMS[fam];
+  const tg = TG[carab(disc) ? 'c10' : disc === 'p50' ? 'p50' : 'p10'];
+  const phs = [...new Set(ser.map(s => s.ph).filter(Boolean))];
+  return { per, dec, hit, shots, ser, ess, hasPos, hasT, tg, disc, fam, F, K: tg.pas / 8, phs, phased: phs.length >= 2 };
 }
 
 /* ---------- Mesures ---------- */
@@ -136,7 +152,8 @@ function render() {
   $('an-who').textContent = A.name || 'Match';
   $('an-meta').innerHTML = [A.date ? new Date(A.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '', `${esc(A.code)} · ${esc(A.label)}`, esc(A.cat), `${shots.length} coup${shots.length > 1 ? 's' : ''} sur ${nShots}`]
     .filter(Boolean).map(t => `<span class="chip">${t}</span>`).join('');
-  $('an-note').textContent = (A.sample ? 'Match d’exemple de la feuille de match. ' : '') + (P.hasPos ? 'Match importé d’une cible SQ : positions des impacts et heures des coups disponibles.' : 'Saisie manuelle : l’analyse spatiale et la gestion du temps demandent un match importé d’une cible SQ (positions et heures des coups).');
+  $('an-note').textContent = (A.sample ? 'Match d’exemple de la feuille de match. ' : '') + (P.hasPos ? 'Match importé d’une cible SQ : positions des impacts et heures des coups disponibles.' : P.F.spatial ? 'Saisie manuelle : l’analyse spatiale et la gestion du temps demandent un match importé d’une cible SQ (positions et heures des coups).' : `Analyse adaptée à la discipline : ${P.F.nom}.`);
+  layout(P);
 
   /* 1. Score */
   const tot = Math.round(sum(vals) * 10) / 10, totDec = P.hasPos && !dec ? sum(shots.map(s => s.sd)) : null;
@@ -155,7 +172,7 @@ function render() {
     !P.hit && ['Nombre de 10', bG.n10, A.mouche || bG.x ? `dont ${bG.x} mouche${bG.x > 1 ? 's' : ''}` : ''],
     !P.hit && ['Nombre de 9', bG.n9],
     !P.hit && ['Somme des 10 et des 9', bG.hi, `${bG.n10} dix + ${bG.n9} neuf · ${Math.round(bG.hi / shots.length * 100)} % des coups`],
-    ['Temps du match', P.hasT ? dur(tMatch) : '–', P.hasT ? (tTot ? `${dur(tTot)} avec les essais` : 'du 1er au dernier coup') : 'import SQ nécessaire'],
+    P.F.spatial && ['Temps du match', P.hasT ? dur(tMatch) : '–', P.hasT ? (tTot ? `${dur(tTot)} avec les essais` : 'du 1er au dernier coup') : 'import SQ nécessaire'],
     P.hasT && ['Temps moyen par coup', dur(tMatch / Math.max(1, tAll.length - 1)), 'entre deux coups'],
   ]);
   h += `<h3>Par série</h3>` + tiles([
@@ -192,7 +209,7 @@ function render() {
       ...(P.hit ? [] : bandTiles(bG)),
     ]) + '</div></div>';
   } else {
-    h += (P.hit ? '' : tiles(bandTiles(bG))) + '<p class="an-n">Point moyen et diamètre du groupement : disponibles pour un match importé d’une cible SQ (positions des impacts).</p>';
+    h += (P.hit ? '' : tiles(bandTiles(bG))) + (P.F.spatial ? '<p class="an-n">Point moyen et diamètre du groupement : disponibles pour un match importé d’une cible SQ (positions des impacts).</p>' : '');
   }
   h += '<h3>Par série</h3>';
   if (gG) h += `<div class="an-mini">${ser.map((s, j) => { const g = groupStats(s.shots); return `<figure><button type="button" class="an-z" data-zg="${j}" aria-label="Agrandir la cible de la série ${s.k + 1}">${target(P, s.shots, g, P.R, true)}</button><figcaption><b>${s.name}</b> · ${f(s.tot)}${g ? `<br>⌀ ${virg(g.diam, 1)} mm` : ''}</figcaption></figure>`; }).join('')}</div>`;
@@ -210,7 +227,7 @@ function render() {
     // tendance (moindres carrés sur les séries complètes)
     const xs = [], ys = []; sv.forEach((v, i) => { if (v != null) { xs.push(i); ys.push(v); } });
     let slope = null, b0 = null;
-    if (xs.length >= 3) { const mx = mean(xs), my = mean(ys); slope = sum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / sum(xs.map(x => (x - mx) ** 2)); b0 = my - slope * mx; }
+    if (xs.length >= 3 && !P.phased) { const mx = mean(xs), my = mean(ys); slope = sum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / sum(xs.map(x => (x - mx) ** 2)); b0 = my - slope * mx; }
     const series = [{ v: sv.map(() => m), c: '#8a96a3', w: 1.2, dash: '3 4', tag: `moyenne ${virg(m, 1)}` }];
     if (slope != null) series.push({ v: sv.map((_, i) => b0 + slope * i), c: '#2c6fb7', w: 1.5, dash: '6 4' });
     series.push({ v: sv, c: '#16202a', w: 2.4, dots: true, dc: i => best && ser[i] === best ? '#3d8f2a' : worst && ser[i] === worst ? '#e0601f' : '#16202a', r: i => ser[i] === best || ser[i] === worst ? 5.5 : 4, lbl: v => f(v) });
@@ -218,7 +235,8 @@ function render() {
     if (slope != null) { const tot = slope * (xs[xs.length - 1] - xs[0]);
       txt = Math.abs(slope) < (dec ? .15 : .1) ? 'Score stable d’une série à l’autre.' : slope > 0 ? `Progression au fil du match : environ +${virg(slope, 1)} point par série (${virg(tot, 1)} de la première à la dernière).` : `Baisse au fil du match : environ −${virg(-slope, 1)} point par série (fatigue, concentration ?).`; }
     const half = Math.floor(def.length / 2);
-    if (def.length >= 4) { const a = mean(def.slice(0, half)), b = mean(def.slice(def.length - half)); txt += ` Première moitié : ${virg(a, 1)} de moyenne, seconde moitié : ${virg(b, 1)}.`; }
+    if (P.phased) txt += 'Les séries de phases différentes ne se comparent pas directement : voir « Les phases du match ».';
+    else if (def.length >= 4) { const a = mean(def.slice(0, half)), b = mean(def.slice(def.length - half)); txt += ` Première moitié : ${virg(a, 1)} de moyenne, seconde moitié : ${virg(b, 1)}.`; }
     $('an-prog').innerHTML = lineChart({ labels: ser.map(s => s.name), series, ymin: Math.floor(lo - pad), ymax: Math.ceil(hi + pad), aria: 'Score de chaque série', h: 240 }) + (txt ? `<p class="an-n">${txt}</p>` : '') +
       `<p class="an-leg"><span><i style="background:#3d8f2a;border-radius:50%"></i>meilleure série</span><span><i style="background:#e0601f;border-radius:50%"></i>moins bonne série</span><span><i style="background:#2c6fb7"></i>tendance</span></p>`;
   }
@@ -255,8 +273,71 @@ function render() {
       $('an-time').innerHTML = g;
     }
   }
-  infos(); extra(P);
+  phases(P); infos(); extra(P);
   $('an-upd').textContent = 'Mis à jour ' + new Date(A.at || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' · se met à jour quand vous modifiez la feuille de match.';
+}
+
+/* ---------- Sections selon la discipline ---------- */
+function layout(P) {
+  const show = { phase: P.phased, time: P.F.spatial, sect: P.F.spatial };
+  const g = document.querySelector('[data-sec="group"] h2');
+  if (g) g.dataset.t = P.F.spatial ? 'Le groupement sur la cible' : 'La répartition des points';
+  const gi = $('an-group-i');
+  if (gi) gi.textContent = P.F.spatial ? 'Où partent les coups : point moyen, diamètre du groupement, mouches et répartition des points.' : 'Mouches, 10, 9 et points perdus, globalement puis série par série.';
+  const pi = $('an-phase-i');
+  if (pi) pi.textContent = carab(P.disc) ? 'Chaque position comparée aux autres : où se perdent les points.'
+    : P.fam === 'p25' || P.fam === 'tar' ? 'Précision et séries chronométrées comparées : où se perdent les points.'
+    : 'Chaque phase du match comparée aux autres : où se perdent les points.';
+  let n = 0;
+  document.querySelectorAll('[data-sec]').forEach(c => {
+    const k = c.dataset.sec, on = k in show ? !!show[k] : true;
+    c.hidden = !on;
+    const h2 = c.querySelector('h2');
+    if (on && h2 && h2.dataset.t) h2.textContent = `${++n}. ${h2.dataset.t}`;
+  });
+}
+
+/* ---------- Les phases du match (25 m, TAR, positions de la carabine, cible mobile) ---------- */
+function phases(P) {
+  P.phWeak = null;
+  if (!P.phased) { $('an-phase').innerHTML = ''; return; }
+  const { ser, dec } = P, f = v => virg(v, dec ? 1 : 0);
+  const rows = P.phs.map(ph => {
+    const s = ser.filter(x => x.ph === ph), full = s.filter(x => x.full), sh = [].concat(...s.map(x => x.shots));
+    const low = full.length ? full.reduce((m, x) => x.tot < m.tot ? x : m) : null;
+    return { ph, s, tot: sum(s.map(x => x.tot)), ms: full.length ? mean(full.map(x => x.tot)) : null, mc: sh.length ? mean(sh.map(x => x.v)) : null, b: bands(sh, A), low, n: sh.length };
+  });
+  const ok = rows.filter(x => x.ms != null);
+  const best = ok.length ? ok.reduce((m, x) => x.ms > m.ms ? x : m) : null;
+  const weak = ok.length ? ok.reduce((m, x) => x.ms < m.ms ? x : m) : null;
+  let h = tiles(rows.map(x => [phName(x.ph), x.ms != null ? `${virg(x.ms, 1)}<small> / série</small>` : '–', `${x.s.length} série${x.s.length > 1 ? 's' : ''} · total ${f(x.tot)}`]));
+  if (ok.length >= 2) {
+    const hi = Math.max(...ok.map(x => x.ms));
+    h += lineChart({ labels: rows.map(x => phName(x.ph)),
+      bars: rows.map(x => x.ms != null ? { v: x.ms, c: x === weak && weak !== best ? '#e0601f' : x === best ? '#3d8f2a' : '#9aa6b2', lbl: virg(x.ms, 1) } : { v: null }),
+      ymin: 0, ymax: Math.ceil(hi * 1.12), aria: 'Score moyen par série dans chaque phase', h: 220 });
+    h += `<p class="an-leg"><span><i style="background:#3d8f2a"></i>meilleure phase</span><span><i style="background:#e0601f"></i>phase la plus faible</span></p>`;
+  }
+  h += `<div class="an-tw"><table><thead><tr><th>Phase</th><th>Séries</th><th>Total</th><th>Moyenne par série</th><th>Moyenne par coup</th>${P.hit ? '' : '<th>10 + 9</th>'}<th>Série la plus faible</th></tr></thead><tbody>` +
+    rows.map(x => `<tr class="${x === best && ok.length > 1 ? 'best' : x === weak && weak !== best ? 'worst' : ''}"><td>${esc(phName(x.ph))}</td><td>${x.s.map(s => s.name).join(', ')}</td><td class="b">${f(x.tot)}</td><td>${x.ms != null ? virg(x.ms, 1) : '–'}</td><td>${x.mc != null ? virg(x.mc, 2) : '–'}</td>${P.hit ? '' : `<td>${x.b.hi} <small>sur ${x.n}</small></td>`}<td>${x.low ? `${x.low.name} · ${f(x.low.tot)}` : '–'}</td></tr>`).join('') +
+    '</tbody></table></div>';
+  const msgs = [];
+  if (best && weak && best !== weak) {
+    const d = best.ms - weak.ms;
+    if (d >= 1) {
+      const w = phName(weak.ph), wl = w.toLowerCase(), dd = `${virg(d, 1)} point${d >= 2 ? 's' : ''} par série`;
+      msgs.push(`La phase <b>${esc(w)}</b> coûte <span class="neg">${dd}</span> par rapport à la phase <b>${esc(phName(best.ph))}</b>.`);
+      if (P.disc === 'vo25') P.phWeak = [`Séries en ${w}`, `Les séries en ${w} coûtent ${dd} : travailler l’enchaînement des cinq cibles avec un temps un peu plus long, puis le réduire jusqu’au temps du match (minuteries).`];
+      else if (P.disc === 'std25') P.phWeak = [`Cadence ${w}`, `Les séries en ${w} coûtent ${dd} : travailler cette cadence à part, en séries chronométrées (minuteries), avant de la remettre dans le match complet.`];
+      else if (P.fam === 'p25' || P.fam === 'tar') P.phWeak = weak.ph === 'Préc.'
+        ? ['Phase précision', `La précision coûte ${dd} par rapport aux séries chronométrées : prendre le temps de la tenue et du lâcher, et reposer le bras plutôt que de forcer un départ.`]
+        : [`Phase ${wl}`, `Les séries chronométrées (${w}) coûtent ${dd} : travailler la mise en joue et un lâcher franc dans le temps imparti, à sec puis en tir réel, avec une minuterie.`];
+      else if (carab(P.disc)) P.phWeak = [`Position ${wl}`, `La position ${wl} coûte ${dd} : y consacrer plus de séances, en vérifiant d’abord sa stabilité et ses appuis.`];
+      else P.phWeak = [`Phase ${wl}`, `La phase ${wl} coûte ${dd} : la travailler à part avant de la remettre dans le match complet.`];
+    } else msgs.push('Écart faible entre les phases : le niveau tient d’une phase à l’autre.');
+  }
+  if (msgs.length) h += `<ul class="an-msg">${msgs.map(m => `<li>${m}</li>`).join('')}</ul>`;
+  $('an-phase').innerHTML = h;
 }
 
 /* ---------- Trame de débriefing : compléments (informations, répartition, régularité, dispersion,
@@ -285,6 +366,7 @@ function zones(sh) { const c = { 10: 0, 9: 0, 8: 0, 7: 0, low: 0 }; sh.forEach(s
 const compo = c => `${c[10]}×10, ${c[9]}×9, ${c[8]}×8, ${c[7]}×7${c.low ? `, ${c.low}×≤6` : ''}`;
 
 function extra(P) {
+  if (P.phWeak === undefined) phases(P);
   const { ser, shots, dec } = P, f = v => virg(v, dec ? 1 : 0), full = ser.filter(s => s.full);
   const mainG = main() === 'g';
   /* ---- Score : répartition, bilan décimal par série, régularité ---- */
@@ -297,7 +379,7 @@ function extra(P) {
       ser.map(s => `<tr><td>${s.name}</td><td class="b">${f(s.tot)}</td>${decOk ? `<td>${virg(sum(s.shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(s.shots))}</td></tr>`).join('') +
       `<tr class="tot"><td>Total</td><td class="b">${f(sum(shots.map(s => s.v)))}</td>${decOk ? `<td class="b">${virg(sum(shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(shots))}</td></tr></tbody></table></div>`;
   }
-  if (full.length >= 2 && full.length % 2 === 0) {
+  if (full.length >= 2 && full.length % 2 === 0 && !P.phased) {
     const half = full.length / 2, a = full.slice(0, half), b = full.slice(half), sa = sum(a.map(s => s.tot)), sb = sum(b.map(s => s.tot)), d = sb - sa;
     const lo = full.reduce((m, s) => s.tot < m.tot ? s : m);
     h += `<h3>Régularité</h3><p class="an-n" style="margin-top:0">Première moitié (${a[0].name} à ${a[a.length - 1].name}) : <b>${f(sa)}</b> · seconde moitié (${b[0].name} à ${b[b.length - 1].name}) : <b>${f(sb)}</b>, soit un écart de <b class="${d < 0 ? 'neg' : d > 0 ? 'pos' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${virg(Math.abs(d), dec ? 1 : 0)}</b>. ` +
@@ -326,7 +408,7 @@ function extra(P) {
     let moves = '';
     if (rows.length >= 2) { const xs = rows.map(x => x.d.x), mx = Math.max(...xs), mn = Math.min(...xs);
       const iMx = rows[xs.indexOf(mx)].s.name, iMn = rows[xs.indexOf(mn)].s.name;
-      if (mx - mn >= 5) moves = `Le point moyen se déplace nettement d’une série à l’autre en largeur : de ${sx(mn)} mm (${iMn}) à ${sx(mx)} mm (${iMx}).`; }
+      if (mx - mn >= 5 * P.K) moves = `Le point moyen se déplace nettement d’une série à l’autre en largeur : de ${sx(mn)} mm (${iMn}) à ${sx(mx)} mm (${iMx}).`; }
     h += `<div class="an-tw"><table class="an-sm"><thead><tr><th>Série</th><th>X</th><th>Y</th><th class="l">Position</th><th>Écart type H</th><th>Écart type V</th></tr></thead><tbody>` +
       rows.map(({ s, d }) => `<tr><td>${s.name}</td><td>${sx(d.x)} mm</td><td>${sx(d.y)} mm</td><td class="l">${Math.hypot(d.x, d.y) < 1.5 ? 'centré' : dirTxt(d.x, -d.y)}</td><td>${virg(d.sx, 1)} mm</td><td>${virg(d.sy, 1)} mm</td></tr>`).join('') +
       '</tbody></table></div>' + `<p class="an-n">X : positif à droite, négatif à gauche · Y : positif en haut, négatif en bas (mm, depuis le centre de la cible).${moves ? ' ' + moves : ''}</p>`;
@@ -334,7 +416,13 @@ function extra(P) {
   $('an-group2').innerHTML = h;
 
   /* ---- Secteurs d'erreur ---- */
-  const SEC = [
+  const K = P.K, cb = carab(P.disc), mm = v => virg(v * K, K < 1 ? 1 : 0);
+  const SEC = cb ? [
+    { id: 'bas', when: s => -s.py <= -14 * K, h: '6 h · bas', t: 'Départ du coup, respiration', m: `impacts à ${mm(14)} mm ou plus sous le centre` },
+    { id: mainG ? 'droite' : 'gauche', when: s => mainG ? s.px >= 15 * K : s.px <= -15 * K, h: mainG ? '3 h · droite' : '9 h · gauche', t: 'Appui de la joue, position de la tête', m: `impacts à ${mm(15)} mm ou plus à ${mainG ? 'droite' : 'gauche'}` },
+    { id: 'haut', when: s => -s.py >= 15 * K, h: '12 h · haut', t: 'Visée trop longue, respiration', m: `impacts à ${mm(15)} mm ou plus au-dessus du centre` },
+    { id: mainG ? 'gauche' : 'droite', when: s => mainG ? s.px <= -15 * K : s.px >= 15 * K, h: mainG ? '9 h · gauche' : '3 h · droite', t: 'Épaule et pression de la main', m: `impacts à ${mm(15)} mm ou plus à ${mainG ? 'gauche' : 'droite'}` },
+  ] : [
     { id: 'bas', when: s => -s.py <= -14, h: '6 h · bas', t: 'Coup de doigt, précipitation au départ', m: 'impacts à 14 mm ou plus sous le centre' },
     { id: mainG ? 'droite' : 'gauche', when: s => mainG ? s.px >= 15 : s.px <= -15, h: mainG ? '3 h · droite' : '9 h · gauche', t: 'Crochetage, placement de l’index sur la détente', m: `impacts à 15 mm ou plus à ${mainG ? 'droite' : 'gauche'}` },
     { id: 'haut', when: s => -s.py >= 15, h: '12 h · haut', t: 'Visée trop longue, maintien prolongé', m: 'impacts à 15 mm ou plus au-dessus du centre' },
@@ -374,17 +462,18 @@ function extra(P) {
 
   /* ---- Plan d'action ---- */
   const plan = [];
-  if (full.length >= 4 && full.length % 2 === 0) {
+  if (P.F.mi && full.length >= 4 && full.length % 2 === 0) {
     const half = full.length / 2, d = sum(full.slice(half).map(s => s.tot)) - sum(full.slice(0, half).map(s => s.tot));
     if (d <= -5) plan.push(['Gestion de la mi-match', `Baisse de ${virg(-d, dec ? 1 : 0)} points en seconde moitié : prévoir une vraie pause de 3 à 5 minutes au milieu du match (après la ${half * A.per}e balle) pour casser la baisse de régime.`]);
   }
   if (waits.some(x => x.s.v < (dec ? 9.5 : 9))) plan.push(['Discipline du refus de tir', 'Poser le bras si le coup n’est pas parti après 6 à 8 secondes de tenue stable dans la zone de visée, plutôt que de forcer un départ tardif.']);
-  if ((found.gauche && !mainG && found.gauche >= 3) || (found.droite && mainG && found.droite >= 3) || (D && (mainG ? D.x >= 3 : D.x <= -3)))
+  if (!cb && ((found.gauche && !mainG && found.gauche >= 3) || (found.droite && mainG && found.droite >= 3) || (D && (mainG ? D.x >= 3 * P.K : D.x <= -3 * P.K))))
     plan.push(['Travail du lâcher et placement de l’index', `Exercices sur cible effacée ou carton retourné pour soigner la pression sur la détente et supprimer le crochetage vers la ${mainG ? 'droite' : 'gauche'}.`]);
   if (found.bas >= 3) plan.push(['Départ du coup', 'Coups bas répétés : travailler un départ progressif, sans anticipation (tir à sec, « surprise » du départ).']);
   if (found.haut >= 2) plan.push(['Durée de visée', 'Coups hauts : raccourcir la tenue, partir dans la bonne fenêtre de stabilité ou reposer.']);
   if (D && ser.length >= 4) { const r = ser.map(s => disp(s.shots)).filter(Boolean); if (r.length >= 4) { const a = mean(r.slice(0, r.length >> 1).map(d => d.x)), b = mean(r.slice(r.length >> 1).map(d => d.x));
-    if (Math.abs(b - a) >= 3) plan.push(['Stabilité posturale', `Le point moyen glisse vers la ${b < a ? 'gauche' : 'droite'} en fin de match (${virg(Math.abs(b - a), 1)} mm) : vérifier le placement du bassin et l’ancrage des pieds, qui bougent souvent avec la fatigue.`]); } }
+    if (Math.abs(b - a) >= 3 * P.K) plan.push(['Stabilité posturale', `Le point moyen glisse vers la ${b < a ? 'gauche' : 'droite'} en fin de match (${virg(Math.abs(b - a), 1)} mm) : vérifier le placement du bassin et l’ancrage des pieds, qui bougent souvent avec la fatigue.`]); } }
+  if (P.phWeak) plan.push(P.phWeak);
   if (avgT && avgT > 75000) plan.push(['Rythme', `Temps moyen de ${dur(avgT)} par coup : un rythme plus soutenu et régulier évite d’accumuler la fatigue.`]);
   $('an-plan').innerHTML = plan.length
     ? `<ol class="an-plan">${plan.map(([t, x]) => `<li><b>${t}.</b> ${x}</li>`).join('')}</ol><p class="an-n">Pistes proposées automatiquement à partir des chiffres de ce match : à discuter avec votre entraîneur.</p>`
