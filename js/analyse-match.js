@@ -27,6 +27,7 @@ const famOf = d => d === 'p10' || d === 'c10' ? 'prec10' : d === 'p50' ? 'prec50
 const carab = d => d === 'c10' || d === 'c3x20';
 const PHN = { 'Préc.': 'Précision', 'Vit.': 'Vitesse', 'Lent': 'Course lente', 'Rapide': 'Course rapide' };
 const phName = p => PHN[p] || p;
+const TYPN = { ent: 'Entraînement', qual: 'Qualification', comp: 'Compétition' };
 const ring = (t, k) => t.r10 + (10 - k) * t.pas;
 
 let A = null;
@@ -150,7 +151,7 @@ function render() {
   const vals = shots.map(s => s.v), full = ser.filter(s => s.full), tots = full.map(s => s.tot);
   const nShots = A.n * A.per;
   $('an-who').textContent = A.name || 'Match';
-  $('an-meta').innerHTML = [A.date ? new Date(A.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '', `${esc(A.code)} · ${esc(A.label)}`, esc(A.cat), `${shots.length} coup${shots.length > 1 ? 's' : ''} sur ${nShots}`]
+  $('an-meta').innerHTML = [A.date ? new Date(A.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '', `${esc(A.code)} · ${esc(A.label)}`, TYPN[A.type] || '', esc(A.cat), `${shots.length} coup${shots.length > 1 ? 's' : ''} sur ${nShots}`]
     .filter(Boolean).map(t => `<span class="chip">${t}</span>`).join('');
   $('an-note').textContent = (A.sample ? 'Match d’exemple de la feuille de match. ' : '') + (P.hasPos ? 'Match importé d’une cible SQ : positions des impacts et heures des coups disponibles.' : P.F.spatial ? 'Saisie manuelle : l’analyse spatiale et la gestion du temps demandent un match importé d’une cible SQ (positions et heures des coups).' : `Analyse adaptée à la discipline : ${P.F.nom}.`);
   layout(P);
@@ -354,7 +355,7 @@ function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2
 
 function infos() {
   const n = notesGet(), box = $('an'); if (!box) return;
-  const def = { tireur: '', seance: '', arme: '', lieu: A.place || '' };
+  const def = { tireur: '', seance: TYPN[A.type] || '', arme: '', lieu: A.place || '' };
   box.querySelectorAll('[data-n]').forEach(f => {
     const k = f.dataset.n; f.value = n[k] != null ? n[k] : (def[k] || '');
     if (!f.dataset.on) { f.dataset.on = 1; f.addEventListener('input', () => { notesSet(k, f.value); if (f.tagName === 'TEXTAREA') grow(f); if (k === 'seance') extra(prepare()); }); }

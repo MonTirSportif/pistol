@@ -351,6 +351,7 @@
 </label>
 <label for="mDate">Date<input id="mDate" type="date"/></label>
 <label for="mName">Match or session<input id="mName" placeholder="Championship, training…" type="text"/></label>
+      <label for="mType">Match type<select id="mType"><option value="">Not specified</option><option value="ent">Training</option><option value="qual">Qualification</option><option value="comp">Competition</option></select></label>
 </div>
 <p class="fmt" id="fmtInfo"></p>
 <h3 class="sub3">From an SQ target</h3>
@@ -535,8 +536,9 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function syncTitle(){const D=d();$('#fmTitle').innerHTML=`My score sheet<span class="code">${D.code} · ${esc(D.label)}</span>`;
   $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} shots</b> · ${D.n} series of ${D.shots} ${D.kind==='hit'?'targets':'shots'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
   try{document.title=`My score sheet · ${D.code} ${D.label}`}catch(e){}}
-function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#sampleNote').hidden=!M.sample}
-[['mDate','date'],['mName','name']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{M[k]=e.target.value;save();render()}));
+const TYPN={ent:'Training',qual:'Qualification',comp:'Competition'};
+function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#mType').value=M.type||'';$('#sampleNote').hidden=!M.sample}
+[['mDate','date'],['mName','name'],['mType','type']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{M[k]=e.target.value;save();render()}));
 $('#cat').addEventListener('change',e=>{
   M.cat=e.target.value;store.set('mts-solo-cat',M.cat);
   if(M.shots.length>N()){flash(`${N()}-shot format: shots beyond that have been removed.`);M.shots=M.shots.slice(0,N())}
@@ -773,17 +775,17 @@ function renderHist(){
   const rec={};H.forEach(h=>{const k=key(h);if(h.complete&&(!rec[k]||h.tot>rec[k]))rec[k]=h.tot});
   $('#hist').innerHTML=list.length?list.slice().reverse().map(h=>{const D=spec(h.disc,h.cat||'S1');
     const isRec=h.complete&&rec[key(h)]===h.tot;
-    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('en-GB'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplete'}</div></div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Open</button><button class="del" data-del="${h.saved}">Delete</button></div>`}).join('')
+    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${h.type&&TYPN[h.type]?` <span class="pill">${TYPN[h.type]}</span>`:''}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('en-GB'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplete'}</div></div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Open</button><button class="del" data-del="${h.saved}">Delete</button></div>`}).join('')
     :'<p class="muted" style="margin:0">No saved matches.</p>';
 }
 $('#hist').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
-  if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Match opened: your corrections will be saved when you tap “Save this match”.');window.scrollTo({top:0,behavior:'smooth'})}}
-  if(x){if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Confirmer';setTimeout(()=>{if(x.isConnected){x.dataset.armed='';x.textContent='Supprimer'}},3000);return}
+  if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'',place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Match opened: your corrections will be saved when you tap “Save this match”.');window.scrollTo({top:0,behavior:'smooth'})}}
+  if(x){if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Confirm';setTimeout(()=>{if(x.isConnected){x.dataset.armed='';x.textContent='Delete'}},3000);return}
     H=H.filter(h=>String(h.saved)!==x.dataset.del);store.set('mts-solo-hist',H);renderHist()}
 });
 function saveMatch(){
-  const S=stats(M);const rec={cat:M.cat||'S1',disc:M.disc,date:M.date,name:M.name,place:M.place,goal:M.goal,shots:M.shots.map(s=>({...s})),tot:S.tot,complete:S.complete,saved:M.from||Date.now()};if(M.sqv)rec.sqv=M.sqv;
+  const S=stats(M);const rec={cat:M.cat||'S1',disc:M.disc,date:M.date,name:M.name,type:M.type||'',place:M.place,goal:M.goal,shots:M.shots.map(s=>({...s})),tot:S.tot,complete:S.complete,saved:M.from||Date.now()};if(M.sqv)rec.sqv=M.sqv;
   const i=H.findIndex(h=>h.saved===rec.saved);if(i>=0)H[i]=rec;else H.push(rec);
   M.from=rec.saved;M.sample=false;store.set('mts-solo-hist',H);save();render();
 }
@@ -828,7 +830,7 @@ function sqApply(shots,card,src,all,start){
   /* Enregistrement automatique dans « Mes matchs ». Si la même séance SQ (même épreuve, même heure de début)
      est déjà enregistrée, on met à jour ce match au lieu d'en créer un doublon. */
   const st=M.sqv&&M.sqv.start;const dup=st?H.find(h=>h.disc===M.disc&&h.sqv&&h.sqv.start===st):null;
-  if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.goal)M.goal=dup.goal;syncMeta()}
+  if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.type)M.type=dup.type;if(dup.goal)M.goal=dup.goal;syncMeta()}
   saveMatch();
   const extra=shots.length>N?` (${shots.length-N} extra shot(s) ignored)`:'';
   flash(`${list.length} shots imported from ${src}${extra} and ${dup?'updated':'saved'} in “My matches”. Check the event and the shots; a correction is saved when you tap “Save this match”.`);
@@ -940,7 +942,7 @@ $('#shareM').addEventListener('click',async()=>{
 });
 /* ---------- L'analyse (nouvelle fenêtre, mise à jour en direct) ---------- */
 let anaOn=false;
-function anaPayload(){const D=d();return{v:1,name:M.name||'',date:M.date||'',place:M.place||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
+function anaPayload(){const D=d();return{v:1,name:M.name||'',type:M.type||'',date:M.date||'',place:M.place||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
 $('#anaM').addEventListener('click',()=>{
   if(!M.shots.length){flash('Enter at least one shot before opening the analysis.');return}
   anaOn=true;store.set('mts-analyse-match',anaPayload());
@@ -1063,8 +1065,8 @@ async function buildPDF(){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('My score sheet',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
-  const meta=[['Match or session',M.name||'-'],['Category',CATN[M.cat||'S1']],['Date',M.date?new Date(M.date).toLocaleDateString('en-GB'):'-'],['Format',`${N()} shots · ${D.n} series of ${per}`]];
-  const colW=cw/4;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
+  const meta=[['Match or session',M.name||'-'],['Type',TYPN[M.type]||'-'],['Category',CATN[M.cat||'S1']],['Date',M.date?new Date(M.date).toLocaleDateString('en-GB'):'-'],['Format',`${N()} shots · ${D.n} series of ${per}`]];
+  const colW=cw/meta.length;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
   y+=15;doc.setFontSize(9);doc.setTextColor(110,120,135);doc.text('Shooter:',mL,y);doc.text('Club :',mL+cw/2,y);doc.setDrawColor(190,198,210);doc.line(mL+14,y+0.6,mL+cw/2-6,y+0.6);doc.line(mL+cw/2+11,y+0.6,mL+cw,y+0.6);
   y+=8;
   // tableau des séries
