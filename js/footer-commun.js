@@ -21,7 +21,8 @@
     ['tar', L('Site TAR', 'TAR site')],
     ['handi', L('Site Handi', 'Handi site')],
     ['club', L('Site Club', 'Club site')],
-    ['actu', L('Site Actu', 'Actu site')]
+    ['actu', L('Site Actu', 'Actu site')],
+    ['guide', L('Le guide', 'The guide')]
   ];
 
   var LEGAL = [
