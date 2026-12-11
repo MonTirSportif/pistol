@@ -44,181 +44,110 @@
 <header><div class="bar"><a aria-label="MonTirSportif — home" class="logo" href="index.html"><img alt="Il mio tiro sportivo – MonTirSportif" src="../img/logo-it.webp" width="737" height="449"/></a>
 <nav id="nav"><a data-c="#e5473d" data-v="accueil" href="index.html">Home</a><a data-c="#2c6fb7" data-v="epreuves" href="disciplines.html">Specialità</a><a data-v="outils" href="outils.html" data-c="#12938a">I miei strumenti</a><a data-v="marques" href="materiel-par-marque.html" data-c="#12938a">L’attrezzatura per marca</a><a data-c="#5a6676" data-v="infos" href="infos-pratiques.html">Sicurezza</a><a data-c="#44546a" data-v="faq" href="questions-frequentes.html">Domande frequenti</a><a data-c="#44546a" data-v="a-propos" href="a-propos.html">Chi siamo</a></nav><button aria-label="Cerca nel sito" class="srch-btn" id="srch-btn" title="Cerca (tasto /)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Cerca</span></button></div></header>
 <style>
+#annonce-app .ann-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:1.4rem;align-items:center;margin:.2rem 0 .6rem}
+#annonce-app .ann-head{margin-bottom:0;padding-bottom:0}#annonce-app .ann-head .somm{margin-bottom:0}#annonce-app .ann-fig,#annonce-app .ann-fig2{margin:0}#annonce-app .ann-fig img,#annonce-app .ann-fig2 img{width:100%;max-width:100%;height:auto;display:block}#annonce-app .ann-fig figcaption{font-size:.78rem;color:var(--mut);text-align:center;margin-top:.2rem}
+#annonce-app .ann-fig2{display:none;max-width:420px;margin:.4rem auto 1rem!important}
+@media (max-width:760px){#annonce-app .ann-intro{display:block}#annonce-app .ann-head .ann-fig{display:none}#annonce-app .ann-fig2{display:block}}
+#an-seance{padding-top:.6rem}
+#annonce-app .qs{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.2rem 1rem;margin:0 0 14px}
+#annonce-app .qs summary{cursor:pointer;font-weight:700;padding:.6rem 0;list-style:none}#annonce-app .qs summary::-webkit-details-marker{display:none}
+#annonce-app .qs summary::before{content:"ⓘ ";color:var(--acc)}#annonce-app .qs summary::after{content:" ▾";color:var(--mut)}#annonce-app .qs[open] summary::after{content:" ▴"}
+#annonce-app .qs ol{margin:.2rem 0 .6rem;padding-left:1.4rem}#annonce-app .qs li{margin:.35rem 0}#annonce-app .qs p{margin:.2rem 0 .8rem}
 #an{display:flex;flex-direction:column;gap:14px;font-family:Inter,system-ui,sans-serif}
-#an *{box-sizing:border-box}
-#an [hidden]{display:none!important}
-#an h2{font-size:1.3rem;margin:0}
-#an p{margin:0}
+#an *{box-sizing:border-box}#an [hidden]{display:none!important}
+#an h2{font-size:1.3rem;margin:0}#an p{margin:0}
 #an .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 #an .muted{color:var(--mut);font-size:.9rem}
-#an .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:700px){#an .meta{grid-template-columns:minmax(0,1fr)}}
 #an label{font-size:.85rem;color:var(--mut);display:flex;flex-direction:column;gap:4px;min-width:0}
 #an input,#an select{font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:42px;width:100%}
-#an button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
-#an button:hover{border-color:var(--txt)}
+#an button,#an .exp summary{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+#an button:hover,#an .exp summary:hover{border-color:var(--txt)}#an button:disabled{opacity:.45;cursor:not-allowed}
 #an button.primary{background:var(--txt);border-color:var(--txt);color:var(--bg)}
-#an button.danger{color:#c41e3a}
 #an button[aria-pressed="true"],#an .tags button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#an label.off{opacity:.45}
-#an label.off select{background:var(--bg2);cursor:not-allowed}
-#an .arr{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:6px}
 #an .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#an .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#an .set .top{align-items:flex-end}#an .set .tgtsel{flex:1 1 220px;max-width:340px}
+#an .helpl{margin-left:auto;font-size:.88rem;font-weight:600;color:var(--acc);text-decoration:none;padding:8px 4px}
+#an .fld{display:flex;flex-direction:column;gap:5px}#an .lab{font-size:.85rem;color:var(--mut)}
+#an .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#an .seg button{min-height:40px;padding:6px 4px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#an .seg button b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.25rem;line-height:1}#an .seg button small{font-size:.72rem;opacity:.85}
+#an .rule{font-size:.9rem;background:var(--bg2);border-radius:8px;padding:9px 11px}
+#an .nm{max-width:420px}#an .nm input{min-height:38px}
+#an .arr{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:6px}
+#an .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:860px){#an .two{grid-template-columns:minmax(0,1fr)}}
-#an .tgt{width:100%;max-width:520px;margin:0 auto;display:block;touch-action:manipulation;cursor:crosshair;border-radius:10px;user-select:none;-webkit-user-select:none}
-#an .step{font-weight:700;font-size:1.05rem;padding:10px 12px;border-radius:8px;background:var(--bg2);border-left:4px solid var(--acc)}
-#an .step.imp{border-left-color:#2c6fb7}
-#an .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#an .tags button{min-height:34px;padding:4px 10px;font-size:.88rem;border-radius:999px}
+#an .flow{border-radius:10px;background:var(--bg2);border-left:4px solid var(--acc);padding:9px 12px;display:flex;flex-direction:column;gap:4px}
+#an .flow.imp{border-left-color:#2c6fb7}
+#an .fl-h{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+#an .fl-p{display:flex;gap:8px;align-items:center;font-weight:700}#an .fl-p span{padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:.9rem}
+#an .fl-p span.on{background:var(--acc);border-color:var(--acc);color:#fff}#an .flow.imp .fl-p span.on{background:#2c6fb7;border-color:#2c6fb7}
+#an .fl-p span.done{color:var(--txt)}#an .fl-p span.done::after{content:" ✓"}#an .fl-p .fl-sep{border:0;background:none;padding:0}
+#an #anStep{font-weight:600;font-size:1rem}
+#an .tgt{width:100%;max-width:540px;margin:0 auto;display:block;touch-action:manipulation;cursor:crosshair;border-radius:6px;user-select:none;-webkit-user-select:none}
+#an .undo{margin-left:auto}
+#an .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#an .tags button{min-height:34px;padding:4px 10px;font-size:.88rem;border-radius:999px}
+#an .empty{color:var(--mut);background:var(--bg2);border-radius:10px;padding:14px;text-align:center;font-size:.92rem}
 #an .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #an .kpi{background:var(--bg2);border-radius:10px;padding:10px;text-align:center}
-#an .kpi b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.7rem;line-height:1.1}
-#an .kpi span{font-size:.78rem;color:var(--mut)}
-#an .ok{color:#2e7d32;font-weight:700}
-#an .ko{color:#c41e3a;font-weight:700}
-#an .na{color:var(--mut);font-weight:700}
+#an .kpi b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.7rem;line-height:1.1}#an .kpi span{font-size:.78rem;color:var(--mut)}
+#an #anRes{display:flex;flex-direction:column;gap:10px}
+#an .ok{color:#2e7d32;font-weight:700}#an .ko{color:#c41e3a;font-weight:700}#an .na{color:var(--mut);font-weight:700}
 #an .verdict{padding:10px 12px;border-radius:8px;background:var(--bg2)}
-#an .tip{margin:0}
-#an .tblw{overflow-x:auto}
-#an table{width:100%;border-collapse:collapse;font-size:.9rem}
+#an .tip{margin:0;padding:10px 12px;border-radius:8px;background:rgba(224,96,31,.08)}
+#an .acts{align-items:flex-start}#an .exp{position:relative}#an .exp summary{list-style:none;display:inline-flex;align-items:center}#an .exp summary::-webkit-details-marker{display:none}#an .exp summary::after,#an .exp summary::before{content:none!important;display:none!important}
+#an .exp .menu{position:absolute;z-index:5;top:calc(100% + 4px);left:0;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:4px}
+#an .exp .menu button{text-align:left;border:0;min-height:40px}#an .exp .menu button:hover{background:var(--bg2)}
+#an .clr{text-align:right}#an button.lnk{border:0;background:none;color:#c41e3a;font-size:.85rem;text-decoration:underline;min-height:0;padding:2px 0}
+#an .tblw{overflow-x:auto}#an table{width:100%;border-collapse:collapse;font-size:.9rem}
 #an th,#an td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+@media (max-width:620px){#an table thead{display:none}#an table tr{display:flex;flex-wrap:wrap;gap:2px 12px;padding:8px 2px;border-bottom:1px solid var(--line)}
+ #an table td{border:0;padding:0;white-space:normal}#an table td::before{content:attr(data-l) " ";color:var(--mut);font-size:.78rem}
+ #an table td:first-child{flex-basis:100%;font-weight:700}#an table td:first-child::before{content:"#"}#an table td:empty{display:none}}
 #an .chart{width:100%;max-width:640px;height:auto;margin:0 auto;display:block}
 #an .hist{display:flex;flex-direction:column;gap:6px}
 #an .hist div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;background:var(--bg2);border-radius:8px;font-size:.9rem}
-#an .seq{margin:0;padding-left:1.3rem}
-#an .seq li{margin:.3rem 0}
+#an .hist button{min-height:28px;padding:2px 8px}
+/* mode d'emploi */
+#mode-d-emploi h3{margin:1.6rem 0 .5rem}#mode-d-emploi .gest{list-style:none;padding:0;margin:.4rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;counter-reset:g}
+#mode-d-emploi .gest li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;counter-increment:g}
+#mode-d-emploi .gest li::before{content:counter(g);display:inline-flex;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:.35rem}
+#mode-d-emploi .gest b{display:block;margin-bottom:.2rem}
+#mode-d-emploi .tw{overflow-x:auto}#mode-d-emploi table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
+#mode-d-emploi th,#mode-d-emploi td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}#mode-d-emploi th{background:var(--bg2)}
+#mode-d-emploi dl{margin:.3rem 0}#mode-d-emploi dt{font-weight:700;margin-top:.6rem}#mode-d-emploi dd{margin:.1rem 0 0 0}
+@media (max-width:620px){#mode-d-emploi table thead{display:none}#mode-d-emploi table,#mode-d-emploi tbody,#mode-d-emploi tr,#mode-d-emploi td{display:block;width:100%}#mode-d-emploi tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:8px 10px;background:var(--card)}#mode-d-emploi td{border:0;padding:2px 0}#mode-d-emploi td::before{content:attr(data-l) " ";color:var(--mut);font-size:.8rem}#mode-d-emploi td:first-child{font-weight:700}#mode-d-emploi td:first-child::before{content:none}}
+#mode-d-emploi .note{color:var(--mut);font-size:.9rem}
 /* Grand affichage (malvoyants) */
 html.mts-big #annonce-app{font-size:1.04rem;line-height:1.55}
-html.mts-big #annonce-app .lead{font-size:1.04rem}
-html.mts-big #annonce-app h1{font-size:1.92rem}
 html.mts-big #annonce-app #an h2{font-size:1.36rem}
-html.mts-big #annonce-app #an .meta{grid-template-columns:minmax(0,1fr)}
-html.mts-big #annonce-app #an label{font-size:0.92rem;color:var(--txt);font-weight:600}
+html.mts-big #annonce-app #an label,html.mts-big #annonce-app #an .lab{font-size:.92rem;color:var(--txt);font-weight:600}
 html.mts-big #annonce-app #an input,html.mts-big #annonce-app #an select{font-size:1rem;min-height:60px;border-width:2px}
-html.mts-big #annonce-app #an button{font-size:0.96rem;min-height:60px;padding:10px 20px;border-width:2px;font-weight:600}
-html.mts-big #annonce-app #an .tags button{min-height:54px;font-size:0.92rem;padding:8px 16px}
+html.mts-big #annonce-app #an button,html.mts-big #annonce-app #an .exp summary{font-size:.96rem;min-height:60px;padding:10px 16px;border-width:2px;font-weight:600}
+html.mts-big #annonce-app #an .seg button{min-height:64px}
+html.mts-big #annonce-app #an .tags button{min-height:54px}
 html.mts-big #annonce-app #an .two{grid-template-columns:minmax(0,1fr)}
 html.mts-big #annonce-app #an .tgt{max-width:min(100%,820px)}
-html.mts-big #annonce-app #an .step{font-size:1.16rem;padding:14px 16px;border-left-width:8px}
-html.mts-big #annonce-app #an .verdict{font-size:1.04rem;padding:14px 16px}
+html.mts-big #annonce-app #an #anStep{font-size:1.16rem}
 html.mts-big #annonce-app #an .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-html.mts-big #annonce-app #an .kpi b{font-size:1.92rem}
-html.mts-big #annonce-app #an .kpi span{font-size:0.84rem;color:var(--txt)}
-html.mts-big #annonce-app #an .muted,html.mts-big #annonce-app #an .tags .muted{color:var(--txt);font-size:0.92rem}
-html.mts-big #annonce-app #an #anRule{font-size:0.96rem;font-weight:600}
-html.mts-big #annonce-app #an .seq li{margin:0.48rem 0}
-html.mts-big #annonce-app #an table{font-size:0.96rem}
-html.mts-big #annonce-app #an th,html.mts-big #annonce-app #an td{padding:12px 10px}
+html.mts-big #annonce-app #an .kpi b{font-size:1.92rem}html.mts-big #annonce-app #an .kpi span,html.mts-big #annonce-app #an .muted{color:var(--txt);font-size:.92rem}
+html.mts-big #annonce-app #an .rule{font-size:.98rem;font-weight:600}
 html.mts-big #annonce-app #an .arr{width:1.5em;height:1.5em;vertical-align:-.35em}
-html.mts-big #annonce-app #an .hist div{font-size:0.92rem}
-html.mts-big #annonce-app #an .chart text{font-size:12px}
-@media print{#an button,#an .tags,#an select,#an input,#an .step{display:none!important}#an .card{break-inside:avoid;border:1px solid #999}#an .two{grid-template-columns:1fr 1fr}}
-</style><main class="view" id="annonce-app" style="--acc:#e0601f"><div class="theme-head"><img class="th-illus" src="../img/illus/annonce-e0601f.svg" alt="" width="400" height="300"><a class="back" href="https://prep.montirsportif.com/it/technique-tenue-annonce.html#annonce">← Indietro</a><div class="kicker">Preparazione tecnica › Chiamata del colpo</div><h1>Chiamata del colpo</h1><p class="lead">Prima di guardare il bersaglio, tocca il punto in cui pensi sia andato il colpo, poi l’impatto reale. L’app li confronta colpo dopo colpo: chiamate corrette, scarto medio, tendenza, valore chiamato e valore reale, e segue i tuoi progressi da una sessione all’altra. Tutto resta nel tuo browser.</p><figure class="schema" style="margin:.9rem 0 1.1rem"><a href="../img/illus/annonce-humour-it.svg" aria-label="Ingrandisci il disegno"><img src="../img/illus/annonce-humour-it.svg" alt="Disegno umoristico: il tiratore chiama fiero un 10 in pieno centro; il bersaglio risponde «Ehm… un 7 a ore 4»." width="640" height="300"></a><figcaption>La chiamata: ciò che credi di aver tirato. Il bersaglio: ciò che hai tirato davvero.</figcaption></figure><nav class="somm" aria-label="Sommario"><p class="somm-t">Sommario</p><ul><li><a href="#la-mia-sessione">La mia sessione</a></li><li><a href="#colpo-per-colpo">Colpo per colpo</a></li><li><a href="#le-mie-sessioni">Le mie sessioni</a></li><li><a href="#come-usarla">Come usarla</a></li></ul></nav></div>
-<section class="first" id="an-seance">
-<div id="an">
-<div class="card">
-<div class="row" style="justify-content:flex-end"><button aria-pressed="false" id="anBig" title="Testo, pulsanti, bersaglio e marcatori più grandi" type="button">🔍 Visualizzazione grande</button></div>
-<div class="meta">
-<label for="anT">Bersaglio
-        <select id="anT">
-<option value="p10">Pistola 10 m</option>
-<option value="p50">Pistola 25 m precisione / 50 m</option>
-<option value="vo">Pistola automatica 25 m</option>
-<option value="c10">Carabina 10 m</option>
-</select></label>
-<label for="anL">Livello di chiamata
-        <select id="anL">
-<option value="1">1 · Alto o basso</option>
-<option value="2">2 · Alto, basso, sinistra o destra</option>
-<option value="3">3 · Quarto del bersaglio</option>
-<option value="4">4 · Posizione a ore (“a ore 9”)</option>
-<option value="5">5 · Posizione a ore e valore (“un 9 a ore 9”)</option>
-</select></label>
-<label for="anPD">Precisione della direzione
-        <select id="anPD">
-<option hidden="" value="">—</option>
-<option value="3">1 · Entro 3 ore</option>
-<option value="2">2 · Entro 2 ore</option>
-<option value="1">3 · Entro 1 ora</option>
-<option value="0">4 · Ora esatta</option>
-</select></label>
-<label for="anPV">Precisione del valore
-        <select id="anPV">
-<option hidden="" value="">—</option>
-<option value="3">1 · Entro 3 punti</option>
-<option value="2">2 · Entro 2 punti</option>
-<option value="1">3 · Entro 1 punto</option>
-<option value="0">4 · Valore esatto</option>
-</select></label>
-<label for="anN">Sessione
-        <input autocomplete="off" id="anN" placeholder="Es. allenamento del martedì" type="text"/></label>
-</div>
-<p class="muted" id="anRule"></p>
-</div>
-<div class="two">
-<div class="card">
-<div aria-live="polite" class="step" id="anStep"></div>
-<svg aria-label="Bersaglio: tocca per posizionare la tua chiamata, poi l’impatto" class="tgt" id="anSvg" role="img" viewbox="-110 -110 220 220"></svg>
-<div class="row">
-<button id="anNoA" title="Non so dove sia andato il colpo: nessuna chiamata per questo colpo" type="button">Non lo so</button>
-<button aria-pressed="false" id="anZoom" type="button">Zoom</button>
-<button id="anUndo" type="button">Annulla l’ultimo</button>
-</div>
-<div aria-live="polite" id="anLast"></div>
-<div class="tags" hidden="" id="anTags">
-<span class="muted">Questo colpo:</span>
-<button data-tag="bon" type="button">Buono scatto</button>
-<button data-tag="doigt" type="button">Strappo del grilletto</button>
-<button data-tag="poignet" type="button">Polso</button>
-<button data-tag="regard" type="button">Occhio spostato</button>
-<button data-tag="tenue" type="button">Nessuna tenuta</button>
-<button data-tag="serrage" type="button">Stretta dell’impugnatura</button>
-<button data-tag="bois" type="button">Dito rigido</button>
-<button data-tag="bras" type="button">Braccio instabile</button>
-<button data-tag="corps" type="button">Corpo instabile</button>
-<button data-tag="nsp" type="button">Sensazione confusa</button>
-</div>
-</div>
-<div class="card" id="anStats">
-<h2 id="la-mia-sessione">La mia sessione</h2>
-<div class="kpis" id="anKpi"></div>
-<div id="anBias"></div>
-<svg aria-label="Chiamate corrette per blocco di 10 colpi" class="chart" id="anBars" role="img" viewbox="0 0 320 110"></svg>
-<div id="anAdvice"></div>
-<div class="row">
-<button class="primary" id="anEnd" type="button">Termina e salva la sessione</button>
-<button id="anCopy" type="button">Copia il riepilogo</button>
-<button id="anCsv" type="button">Esporta CSV</button>
-<button onclick="window.print()" type="button">PDF / stampa</button>
-<button class="danger" id="anClear" type="button">Cancella la sessione</button>
-</div>
-</div>
-</div>
-<div class="card">
-<h2 id="colpo-per-colpo">Colpo per colpo</h2>
-<div class="tblw"><table id="anTbl"><thead><tr><th>#</th><th>Chiamata</th><th>Impatto</th><th>Scarto</th><th>Esito</th><th>Nota</th></tr></thead><tbody></tbody></table></div>
-</div>
-<div class="card" id="an-hist">
-<h2 id="le-mie-sessioni">Le mie sessioni</h2>
-<p class="muted">La percentuale di chiamate corrette in ogni sessione salvata, al livello scelto quel giorno.</p>
-<svg aria-label="Chiamate corrette nel tempo" class="chart" id="anProg" role="img" viewbox="0 0 420 130"></svg>
-<div class="hist" id="anHist"></div>
-</div>
-<div class="card">
-<h2 id="come-usarla">Come usarla</h2>
-<ol class="seq">
-<li><b>Scegli il livello</b> a cui sei: comincia da “alto o basso” e passa al successivo quando 8 chiamate su 10 sono corrette.</li>
-<li><b>Imposta la precisione</b> ai livelli 4 e 5: la direzione (entro 3 ore, 2 ore, 1 ora, ora esatta) e il valore in punti (entro 3 punti, 2 punti, 1 punto, valore esatto). Stringi di una tacca quando 8 chiamate su 10 sono corrette.</li>
-<li><b>Subito dopo la partenza del colpo</b>, senza guardare il bersaglio, tocca il punto che chiami, in base all’immagine di mira al momento dello scatto.</li>
-<li><b>Guarda l’impatto</b> (cannocchiale o bersaglio elettronico) e toccalo sul bersaglio.</li>
-<li>Se vuoi, annota ciò che hai sentito: strappo del grilletto, polso, occhio spostato… L’app mostra poi se le tue chiamate sono più precise quando lo scatto è buono.</li>
-<li>Se gli impatti cadono sempre dallo stesso lato delle tue chiamate, non è più la chiamata: è la <a href="reglage-clics.html">regolazione delle mire della pistola</a>.</li>
-</ol>
-<p class="muted">Per chiamare bene: <a href="https://prep.montirsportif.com/it/technique-tenue-annonce.html#annonce">la chiamata del colpo, passo dopo passo</a>.</p>
-</div>
-</div>
-</section><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/it/annonce.html</p></main>
+@media print{#annonce-app .qs,#an button,#an .exp,#an .tags,#an select,#an input,#an .flow,#an .helpl,#an .seg,#an .clr{display:none!important}#an .card{break-inside:avoid;border:1px solid #999}#an .two{grid-template-columns:1fr 1fr}#annonce-app .ann-fig,#annonce-app .ann-fig2{display:none}}
+</style><main class="view" id="annonce-app" style="--acc:#e0601f"><div class="theme-head ann-head"><a class="back" href="https://prep.montirsportif.com/it/technique-tenue-annonce.html#annonce">← Indietro</a><div class="kicker">Preparazione tecnica › Chiamata del colpo</div><h1>Chiamata del colpo</h1><div class="ann-intro"><div class="ann-txt"><p class="lead">Chiama ogni colpo prima di guardare il bersaglio: l’app confronta la tua chiamata con il colpo reale, uno dopo l’altro, e segue i tuoi progressi da una sessione all’altra. Tutto resta nel tuo browser.</p></div><figure class="ann-fig"><a href="../img/illus/annonce-humour-it.svg" aria-label="Ingrandisci il disegno"><img src="../img/illus/annonce-humour-it.svg" alt="Disegno umoristico: il tiratore chiama fiero un 10 in pieno centro, il bersaglio risponde «Ehm… un 7 a ore 4»." width="640" height="300" loading="lazy"></a><figcaption>La chiamata: ciò che si crede di aver tirato. Il bersaglio: ciò che si è tirato davvero.</figcaption></figure></div><nav class="somm" aria-label="Sommario"><p class="somm-t">Sommario</p><ul><li><a href="#ma-seance">La mia sessione</a></li><li><a href="#coup-par-coup">Colpo per colpo</a></li><li><a href="#mes-seances">Le mie sessioni</a></li><li><a href="#mode-d-emploi">Istruzioni</a></li></ul></nav></div>
+<section class="first" id="an-seance"><details class="qs"><summary>Prima volta? Come funziona, in 30 secondi</summary><ol><li><b>Scegli il bersaglio</b> e comincia dal <b>livello 1</b> «alto o basso».</li><li><b>Spara</b>, poi, <b>senza guardare il bersaglio</b>, tocca il punto in cui pensi sia andato il colpo: è la tua <b>chiamata</b> (cerchio arancione).</li><li><b>Guarda il bersaglio</b> (cannocchiale, portabersagli o bersaglio elettronico) e tocca il <b>colpo reale</b>.</li><li>L’app ti dice subito se la chiamata era <b>giusta</b> (linea verde) o <b>sbagliata</b> (linea rossa). Il colpo successivo inizia subito.</li></ol><p><a href="#mode-d-emploi">Le istruzioni complete ↓</a></p></details>
+<div id="an"></div></section>
+<section id="mode-d-emploi"><div class="kicker">Usarla bene</div><h2>Istruzioni</h2>
+<h3>Perché chiamare il colpo?</h3><figure class="ann-fig2"><a href="../img/illus/annonce-humour-it.svg" aria-label="Ingrandisci il disegno"><img src="../img/illus/annonce-humour-it.svg" alt="Disegno umoristico: il tiratore chiama fiero un 10 in pieno centro, il bersaglio risponde «Ehm… un 7 a ore 4»." width="640" height="300" loading="lazy"></a><figcaption>La chiamata: ciò che si crede di aver tirato. Il bersaglio: ciò che si è tirato davvero.</figcaption></figure><p>Nel momento in cui parte il colpo, l’occhio vede ancora mirino e tacca di mira: quell’immagine di mira alla partenza dice dove arriverà il piombino. <b>Chiamare</b> significa dire dove è andato il colpo <b>prima</b> di guardare il bersaglio. Un tiratore che chiama giusto sa cosa è successo: corregge la tecnica invece di subire il risultato, e sa se un colpo brutto viene da lui o dalla regolazione dell’arma.</p><p>L’app fa da giudice imparziale: tu chiami, il bersaglio risponde, e i numeri mostrano se la tua chiamata è affidabile.</p>
+<h3>1. Prima di cominciare</h3><ul><li><b>Il bersaglio</b>: scegli quello della tua specialità (pistola 10 m, 25 m precisione / 50 m, automatica 25 m o carabina 10 m). Cerchi e valori sono quelli dei bersagli ISSF.</li><li><b>Il livello</b>: comincia dal livello 1, anche se tiri da anni. Si sale di livello quando 8 chiamate su 10 sono giuste (vedi sotto).</li><li><b>Il nome della sessione</b> (facoltativo): «club martedì», «gara regionale»… per orientarti nello storico.</li><li><b>Il telefono</b>: sul ripiano della postazione, schermo acceso. «Visualizzazione grande» ingrandisce bersaglio, pulsanti e segni.</li></ul>
+<h3>2. A ogni colpo, quattro gesti</h3><ol class="gest"><li><b>Spara e tieni l’immagine</b>Dopo la partenza, resta un secondo in posizione: memorizza dove erano mirino e tacca al momento della partenza.</li><li><b>Chiama senza guardare</b>Tocca sul bersaglio dello schermo il punto in cui pensi sia andato il colpo. Un cerchio arancione segna la chiamata. Nessuna idea? «Non lo so»: il colpo conta senza chiamata, meglio che inventare.</li><li><b>Tocca il colpo reale</b>Ora guarda il bersaglio (cannocchiale, portabersagli o bersaglio elettronico) e tocca il colpo. La linea tra chiamata e colpo è verde se la chiamata è giusta, rossa se è sbagliata.</li><li><b>Annota cosa hai sentito</b>Facoltativo: «strappo», «sguardo spostato», «buono sgancio»… Dopo qualche sessione, l’app mostra se le tue chiamate reggono meglio quando lo sgancio è buono.</li></ol><p class="note">Tocco sbagliato? «Annulla l’ultimo» toglie la chiamata in attesa o l’ultimo colpo. «Lente» ingrandisce la zona nera per posizionare con precisione i colpi vicino al centro.</p>
+<h3>3. I 5 livelli</h3><div class="tw"><table><thead><tr><th>Livello</th><th>Chiami</th><th>Esempio</th><th>La chiamata è giusta se…</th></tr></thead><tbody><tr><td data-l="Livello">1 · Alto o basso</td><td data-l="Chiami">il lato, alto o basso</td><td data-l="Esempio">«basso»</td><td data-l="La chiamata è giusta se…">il colpo è dallo stesso lato (sopra o sotto il centro)</td></tr><tr><td data-l="Livello">2 · 4 direzioni</td><td data-l="Chiami">la direzione principale</td><td data-l="Esempio">«a sinistra»</td><td data-l="La chiamata è giusta se…">il colpo va nella stessa direzione: alto, basso, sinistra o destra</td></tr><tr><td data-l="Livello">3 · Il quarto</td><td data-l="Chiami">il quarto di bersaglio</td><td data-l="Esempio">«in basso a destra»</td><td data-l="La chiamata è giusta se…">il colpo è nello stesso quarto</td></tr><tr><td data-l="Livello">4 · L’ora</td><td data-l="Chiami">la posizione sul quadrante di un orologio</td><td data-l="Esempio">«a ore 4»</td><td data-l="La chiamata è giusta se…">il colpo è all’ora chiamata, con il margine scelto</td></tr><tr><td data-l="Livello">5 · Ora e valore</td><td data-l="Chiami">l’ora e il punteggio</td><td data-l="Esempio">«un 8 a ore 4»</td><td data-l="La chiamata è giusta se…">ora e valore sono giusti, con i margini scelti</td></tr></tbody></table></div><p class="note">Un 10 chiamato e un 10 tirato, o una chiamata a meno di mezza zona dal colpo vicino al centro, contano sempre come giusti: al centro la direzione non ha più senso.</p>
+<h3>4. Stringere la precisione (livelli 4 e 5)</h3><p>Ai livelli 4 e 5 compaiono due regolazioni. Si comincia larghi, poi si stringe di un passo ogni volta che 8 chiamate su 10 sono giuste:</p><ul><li><b>Direzione</b>: entro 3 ore → 2 ore → 1 ora → ora esatta. Esempio «entro 1 ora»: una chiamata a ore 9 è giusta se il colpo è tra le 8 e le 10.</li><li><b>Valore</b> (livello 5): entro 3 punti → 2 punti → 1 punto → valore esatto. Esempio «entro 1 punto»: un 8 chiamato è giusto se il colpo vale 7, 8 o 9.</li></ul><p>La regola in vigore è sempre ricordata sotto le regolazioni.</p>
+<h3>5. Quando cambiare livello?</h3><ul><li><b>Salire</b>: 8 chiamate giuste su 10, su almeno 20 colpi chiamati. L’app te lo propone in «La mia sessione».</li><li><b>Scendere</b>: meno di una chiamata su due giusta dopo 10 colpi. Non è un fallimento: un livello troppo fine confonde il lavoro.</li><li><b>Cambiare livello durante la sessione</b> è possibile: tutti i colpi vengono rigiudicati con la nuova regola.</li></ul>
+<h3>6. Leggere i risultati</h3><dl><dt>Chiamate giuste</dt><dd>la quota di colpi chiamati la cui chiamata è giusta al livello scelto. È il numero da far salire.</dd><dt>Scarto medio</dt><dd>la distanza media, in millimetri, tra chiamata e colpo. Deve scendere di sessione in sessione, anche quando la percentuale ristagna.</dd><dt>Valore esatto</dt><dd>la quota di colpi in cui il valore chiamato è esattamente quello tirato.</dd><dt>Valore chiamato / valore reale</dt><dd>se il valore chiamato è nettamente più alto di quello reale sei ottimista; più basso, troppo severo.</dd><dt>Tendenza</dt><dd>dove cadono i colpi rispetto alle chiamate. Uno scarto sempre nello stesso senso, di più di mezza zona, non viene dalla chiamata: è la regolazione dell’arma (vedi <a href="reglage-clics.html">I miei clic di regolazione</a>).</dd><dt>Secondo le tue note</dt><dd>la percentuale di chiamate giuste per ogni sensazione annotata («strappo», «buono sgancio»…).</dd><dt>Barre per 10 colpi</dt><dd>le chiamate giuste per blocco di 10 colpi: si vede se stanchezza o concentrazione peggiorano la chiamata a fine sessione.</dd></dl>
+<h3>7. Conservare le sessioni</h3><ul><li><b>Termina e salva la sessione</b> archivia la sessione in «Le mie sessioni» e ne apre una nuova, con lo stesso bersaglio e lo stesso livello. La curva mostra i tuoi progressi da una sessione all’altra.</li><li><b>Esporta</b>: copiare un riepilogo da mandare all’allenatore, un file CSV per un foglio di calcolo (tutte le sessioni, colpo per colpo), o una stampa / un PDF.</li><li>Le sessioni restano <b>in questo browser, su questo dispositivo</b>: non viene inviato nulla. Se cancelli i dati del browser spariscono: esporta ogni tanto il file CSV per conservarle.</li><li>La sessione in corso viene conservata anche se chiudi la pagina o perdi la rete.</li></ul>
+<h3>8. Le trappole da evitare</h3><ul><li><b>Dare un’occhiata al bersaglio prima di chiamare</b>: la chiamata non vale più nulla. Chiama sempre prima.</li><li><b>Chiamare il punteggio sperato</b> invece dell’immagine vista alla partenza: parti da ciò che hai visto, non da ciò che avresti voluto.</li><li><b>Chiamare solo dopo un colpo sentito male</b>: chiama anche quelli buoni, è lì che si impara a riconoscere una buona partenza.</li><li><b>Sessioni troppo lunghe</b>: bastano da 20 a 40 colpi chiamati. Oltre, l’attenzione cala e la chiamata diventa automatica.</li><li><b>Correggere la regolazione troppo presto</b>: aspetta uno scarto regolare su almeno 10 colpi ben chiamati.</li></ul>
+<p>Per approfondire: <a href="https://prep.montirsportif.com/it/technique-tenue-annonce.html#annonce">la chiamata, passo dopo passo</a> · <a href="reglage-clics.html">I miei clic di regolazione</a>.</p></section>
+<p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/it/annonce.html</p></main>
 <footer>
 <img alt="MonTirSportif" class="footlogo" src="../img/logo-it.webp" width="737" height="449"/>
 <p><b>MonTirSportif</b> — La passione del tiro e della condivisione. Scriveteci: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -326,207 +255,7 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
-<script>
-(function(){
-'use strict';
-/* Cartons ISSF (règle 6.3.4) : diamètres en mm, card = côté visible du carton, inner = 10 intérieur, lw = épaisseur des cercles */
-var T={p10:{n:'Pistola 10 m',ten:11.5,step:16,black:59.5,last:1,cal:4.5,card:170,inner:5,lw:0.2},
-       p50:{n:'Pistola 25 m precisione / 50 m',ten:50,step:50,black:200,last:1,cal:5.6,card:550,inner:25,lw:0.5},
-       vo:{n:'Pistola automatica 25 m',ten:100,step:80,black:500,last:5,cal:5.6,card:550,inner:50,lw:1},
-       c10:{n:'Carabina 10 m',ten:0.5,step:5,black:30.5,last:1,cal:4.5,card:80,inner:0,lw:0.15}};
-var LV={1:'Alto o basso',2:'Alto, basso, sinistra o destra',3:'Quarto del bersaglio',4:'Posizione a ore',5:'Posizione a ore e valore'};
-var RULE={1:"Corretta se l’impatto è dallo stesso lato (alto o basso) della chiamata.",
- 2:"Corretta se l’impatto va nella stessa direzione principale (alto, basso, sinistra o destra).",
- 3:"Corretta se l’impatto è nello stesso quarto del bersaglio (in alto a sinistra, in alto a destra…).",
- 4:"Corretta se l’impatto è entro un’ora dalla chiamata (chiamata “ore 9”: dalle 8 alle 10).",
- 5:"Corretta se l’impatto è entro un’ora e entro un punto dalla chiamata."};
-var TAGS={bon:'Buono scatto',doigt:'Strappo del grilletto',poignet:'Polso',regard:'Occhio spostato',tenue:'Nessuna tenuta',serrage:'Stretta dell’impugnatura',bois:'Dito rigido',bras:'Braccio instabile',corps:'Corpo instabile',nsp:'Sensazione confusa'};
-/* précision : tolérance en heures (direction) et en points (valeur) */
-var PD={3:'entro 3 ore',2:'entro 2 ore',1:'entro 1 ora',0:'ora esatta'};
-var PV={3:'entro 3 punti',2:'entro 2 punti',1:'entro 1 punto',0:'valore esatto'};
-function pdv(x,d){return x==null?d:x}
-function plural(n,u){return n+' '+(n>1?({ora:'ore',punto:'punti'}[u]||u):u)}
-function rule(l,pd,pv){
-  if(l<4) return RULE[l];
-  var a=9,lo=(a-pd+11)%12+1,hi=(a+pd-1)%12+1;
-  var dir=pd===0?"alla stessa ora della chiamata (chiamata “ore 9”: ore 9)":"within "+plural(pd,'ora')+" dalla chiamata (chiamata “ore 9”: da "+lo+" a "+hi+" o’clock)";
-  if(l===4) return 'Corretta se l’impatto è '+dir+'.';
-  return 'Corretta se l’impatto è '+dir+', e '+(pv===0?'dello stesso valore chiamato':'within '+plural(pv,'punto')+' dal valore chiamato')+'.';
-}
-function precTxt(o){return o.l>=4?' · direzione '+PD[pdv(o.pd,1)]+(o.l===5?', valore '+PV[pdv(o.pv,1)]:''):''}
-var $=function(i){return document.getElementById(i)};
-function get(k,d){try{var x=localStorage.getItem(k);return x===null?d:JSON.parse(x)}catch(e){return d}}
-function set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
-function fr(n,d){return (d==null?n.toFixed(1):n.toFixed(d))}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
-var cur=get('mts-annonce-cur',null);
-if(!cur||!cur.shots) cur={t:'p10',l:1,pd:1,pv:1,name:'',start:Date.now(),shots:[]};
-if(cur.pd==null)cur.pd=1;if(cur.pv==null)cur.pv=1;
-var hist=get('mts-annonce-hist',[]);
-var pend=null; // annonce en attente {x,y} ou {none:true}
-var zoom=false;
-var big=false;
-function save(){set('mts-annonce-cur',cur)}
-
-/* ---------- géométrie ---------- */
-function C(){return T[cur.t]}
-function Rmax(){var c=C();return c.ten/2+(10-c.last)*c.step/2}
-function Rview(){var c=C();return zoom?(c.ten/2+4*c.step/2):Math.min(c.card/2,Rmax()*1.2)} /* petit carton (carabine) : on cadre sur les zones */
-function val(p){var c=C(),d=Math.sqrt(p.x*p.x+p.y*p.y)-c.cal/2;
-  for(var n=10;n>=c.last;n--){if(d<=(c.ten+(10-n)*c.step)/2) return n}return 0}
-function hour(p){var a=Math.atan2(p.x,p.y)*180/Math.PI;if(a<0)a+=360;var h=Math.round(a/30)%12;return h===0?12:h}
-function hdiff(a,b){var d=Math.abs(a-b)%12;return Math.min(d,12-d)}
-function dir4(p){return Math.abs(p.x)>Math.abs(p.y)?(p.x>0?'destra':'sinistra'):(p.y>0?'alto':'basso')}
-function quad(p){return (p.y>=0?'in alto':'in basso')+' '+(p.x>=0?'destra':'sinistra')}
-function desc(p,l){if(!p)return '—';var v=val(p);if(v===10)return '10 (centro)';
-  if(l<=1)return (p.y>=0?'alto':'basso')+' · '+v;if(l===2)return dir4(p)+' · '+v;if(l===3)return quad(p)+' · '+v;return v+' at '+hour(p)+' o’clock'}
-/* flèche de direction (depuis le centre) pour le tableau */
-function arrow(p,col){if(!p)return '';var a=Math.atan2(p.x,p.y)*180/Math.PI;
-  if(val(p)===10)return '<svg class="arr" viewBox="-6 -6 12 12" aria-hidden="true"><circle r="3.2" fill="'+col+'"/></svg>';
-  return '<svg class="arr" viewBox="-6 -6 12 12" aria-hidden="true"><g transform="rotate('+a.toFixed(0)+')"><line x1="0" y1="4.5" x2="0" y2="-3" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round"/><path d="M-3.2 -1.2 L0 -5 L3.2 -1.2 Z" fill="'+col+'"/></g></svg>'}
-function judge(a,i,l){ // true / false / null (pas d'annonce)
-  if(!a) return null;var va=val(a),vi=val(i),c=C(),pd=cur.pd,pv=cur.pv,vok=Math.abs(va-vi)<=pv;
-  if(va===10||vi===10){ if(va===10&&vi===10) return true;
-     var dx=a.x-i.x,dy=a.y-i.y; if(Math.sqrt(dx*dx+dy*dy)<=c.step/2 && (l<5||vok)) return true; return false; }
-  if(l===1) return (a.y>=0)===(i.y>=0);
-  if(l===2) return dir4(a)===dir4(i);
-  if(l===3) return quad(a)===quad(i);
-  var hok=hdiff(hour(a),hour(i))<=pd; if(l===4) return hok;
-  return hok&&vok;
-}
-
-/* ---------- dessin ---------- */
-var sv=$('anSvg');
-function px(v){return v*100/Rview()}
-function draw(){var c=C(),k=100/Rview(),h='<rect x="-110" y="-110" width="220" height="220" fill="#d9d5cc"/>',hc=c.card/2*k;
-  /* carton blanc */
-  h+='<rect x="'+(-hc)+'" y="'+(-hc)+'" width="'+(2*hc)+'" height="'+(2*hc)+'" fill="#fff" stroke="#b9b3a6" stroke-width=".4"/>';
-  /* visuel noir */
-  h+='<circle r="'+(c.black/2*k)+'" fill="#111"/>';
-  var sw=Math.max(c.lw*k,.3),fs=Math.min(c.step/2*k*.62,7);
-  for(var ring=c.last;ring<=10;ring++){var d=c.ten+(10-ring)*c.step,rr=d/2*k,inb=d<=c.black+0.01,col=inb?'#fff':'#111';if(rr>160)continue;
-    if(ring===10&&c.ten<1){h+='<circle r="'+Math.max(rr,.6)+'" fill="#fff"/>';continue}
-    h+='<circle r="'+rr+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'"/>';
-    /* chiffres 1 à 8 sur les axes vertical et horizontal (pas de chiffre dans le 9 ni le 10) */
-    if(ring<=8){var m=rr-(c.step/4*k);if(m<hc-fs*.4)[[m,0],[-m,0],[0,-m],[0,m]].forEach(function(q){
-      h+='<text x="'+q[0]+'" y="'+q[1]+'" dy=".35em" font-size="'+fs+'" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="'+col+'">'+ring+'</text>'})}}
-  /* 10 intérieur */
-  if(c.inner)h+='<circle r="'+(c.inner/2*k)+'" fill="none" stroke="#fff" stroke-width="'+sw+'"/>';
-  var last=cur.shots.length-1,z=big?1.7:1,mr=3.2*z;
-  cur.shots.forEach(function(s,n){var ip={x:px(s.i.x),y:-px(s.i.y)},o=(n===last)?1:.55;
-    if(s.a){var ap={x:px(s.a.x),y:-px(s.a.y)};h+='<line x1="'+ap.x+'" y1="'+ap.y+'" x2="'+ip.x+'" y2="'+ip.y+'" stroke="'+(s.ok?'#2e7d32':'#c41e3a')+'" stroke-width="'+(.7*z)+'" opacity="'+o+'"/>';
-      h+='<circle cx="'+ap.x+'" cy="'+ap.y+'" r="'+mr+'" fill="none" stroke="#e0601f" stroke-width="'+(1.1*z)+'" opacity="'+o+'"/>';}
-    h+='<circle cx="'+ip.x+'" cy="'+ip.y+'" r="'+mr+'" fill="'+(s.ok===false?'#c41e3a':(s.ok?'#2e7d32':'#8a94a3'))+'" stroke="#fff" stroke-width="'+(.6*z)+'" opacity="'+o+'"/>';
-    if(n===last)h+='<text x="'+(ip.x+mr+1.3)+'" y="'+(ip.y-mr)+'" font-size="'+(6*z)+'" font-weight="700" fill="#e0601f" stroke="#fff" stroke-width="'+(.5*z)+'" paint-order="stroke">'+(n+1)+'</text>';});
-  if(pend&&!pend.none){var pp={x:px(pend.x),y:-px(pend.y)};h+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+(4*z)+'" fill="rgba(224,96,31,.25)" stroke="#e0601f" stroke-width="'+(1.4*z)+'"/><text x="'+(pp.x+5*z)+'" y="'+(pp.y-4*z)+'" font-size="'+(6*z)+'" font-weight="700" fill="#e0601f" stroke="#fff" stroke-width="'+(.5*z)+'" paint-order="stroke">A</text>';}
-  sv.innerHTML=h;
-  var st=$('anStep');
-  if(pend){st.className='step imp';st.textContent='Colpo n. '+(cur.shots.length+1)+' · 2. Guarda il bersaglio e tocca l’impatto reale';}
-  else{st.className='step';st.textContent='Colpo n. '+(cur.shots.length+1)+' · 1. Senza guardare il bersaglio, tocca la tua chiamata';}
-  $('anNoA').hidden=!!pend;
-}
-sv.addEventListener('click',function(e){var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(sv.getScreenCTM().inverse());
-  var pt={x:+(q.x*Rview()/100).toFixed(1),y:+(-q.y*Rview()/100).toFixed(1)};
-  if(!pend){pend=pt;draw();return}
-  var a=pend.none?null:pend;var s={a:a,i:pt,tags:[]};s.ok=judge(a,pt,cur.l);cur.shots.push(s);pend=null;save();render();});
-$('anNoA').addEventListener('click',function(){pend={none:true};draw();});
-$('anUndo').addEventListener('click',function(){if(pend){pend=null}else{cur.shots.pop();save()}render();});
-/* grand affichage : réglage commun à tous les sites (js/nav.js) */
-function applyBig(){big=document.documentElement.classList.contains('mts-big');$('anBig').setAttribute('aria-pressed',big);$('anBig').textContent=big?'🔍 Visualizzazione normale':'🔍 Visualizzazione grande';draw()}
-$('anBig').addEventListener('click',function(){if(window.mtsBig)window.mtsBig.set(!big);else{document.documentElement.classList.toggle('mts-big');applyBig()}});
-document.addEventListener('mts-big',applyBig);
-document.addEventListener('DOMContentLoaded',function(){try{if(localStorage.getItem('mts-annonce-big')==='true'&&localStorage.getItem('mts-big')===null&&window.mtsBig)window.mtsBig.set(true);localStorage.removeItem('mts-annonce-big')}catch(e){}});
-$('anZoom').addEventListener('click',function(){zoom=!zoom;this.setAttribute('aria-pressed',zoom);draw();});
-document.querySelectorAll('#anTags button').forEach(function(b){b.addEventListener('click',function(){var s=cur.shots[cur.shots.length-1];if(!s)return;
-  var t=b.dataset.tag,i=s.tags.indexOf(t);if(i<0)s.tags.push(t);else s.tags.splice(i,1);save();render();});});
-
-/* ---------- statistiques ---------- */
-function stats(sh,l){var r={n:sh.length,ann:0,ok:0,dist:0,bx:0,by:0,va:0,vi:0,veq:0,none:0};
-  sh.forEach(function(s){var vi=val(s.i);r.vi+=vi;if(!s.a){r.none++;return}
-    r.ann++;if(s.ok)r.ok++;var dx=s.i.x-s.a.x,dy=s.i.y-s.a.y;r.dist+=Math.sqrt(dx*dx+dy*dy);r.bx+=dx;r.by+=dy;var va=val(s.a);r.va+=va;if(va===vi)r.veq++;});
-  if(r.ann){r.pct=Math.round(100*r.ok/r.ann);r.dist/=r.ann;r.bx/=r.ann;r.by/=r.ann}
-  return r;}
-function render(){
-  $('anT').value=cur.t;$('anL').value=cur.l;$('anN').value=cur.name||'';
-  [['anPD',cur.pd,cur.l<4],['anPV',cur.pv,cur.l<5]].forEach(function(x){var e=$(x[0]);e.disabled=x[2];e.value=x[2]?'':x[1];e.parentNode.classList.toggle('off',x[2])});
-  $('anRule').textContent='Livello '+cur.l+': '+rule(cur.l,cur.pd,cur.pv);
-  draw();var c=C(),st=stats(cur.shots,cur.l),last=cur.shots[cur.shots.length-1];
-  // dernier coup
-  var L=$('anLast');
-  if(last){var v=last.ok===null?'<span class="na">Nessuna chiamata</span>':(last.ok?'<span class="ok">Chiamata corretta ✓</span>':'<span class="ko">Chiamata sbagliata ✗</span>');
-    L.innerHTML='<div class="verdict">'+v+' — chiamato: '+desc(last.a,cur.l)+' · reale: '+desc(last.i,cur.l)+(last.a?' · scarto '+fr(Math.hypot(last.i.x-last.a.x,last.i.y-last.a.y))+' mm':'')+'</div>';
-    $('anTags').hidden=false;document.querySelectorAll('#anTags button').forEach(function(b){b.classList.toggle('on',last.tags.indexOf(b.dataset.tag)>=0)});}
-  else{L.innerHTML='';$('anTags').hidden=true}
-  // indicateurs
-  var k='';function kp(v,t){k+='<div class="kpi"><b>'+v+'</b><span>'+t+'</span></div>'}
-  kp(st.n,'colpi');kp(st.ann?st.pct+' %':'—','chiamate corrette');kp(st.ann?fr(st.dist)+' mm':'—','scarto medio');
-  kp(st.ann?Math.round(100*st.veq/st.ann)+' %':'—','valore esatto');kp(st.ann?fr(st.va/st.ann,2):'—','valore chiamato (media)');kp(st.n?fr(st.vi/st.n,2):'—','valore reale (media)');
-  $('anKpi').innerHTML=k;
-  // tendance
-  var b='';
-  if(st.ann>=3){var bl=Math.hypot(st.bx,st.by);
-    b='<p><b>Tendenza:</b> in media i tuoi impatti cadono <b>'+fr(Math.abs(st.by))+' mm '+(st.by>=0?'più in alto':'più in basso')+'</b> et <b>'+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'più a destra':'più a sinistra')+'</b> rispetto alle tue chiamate.</p>';
-    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>A gap always in the same direction</b> (more than half a ring): your call is probably right, it is the sight adjustment that needs checking. <a href="reglage-clics.html">Sight adjustment clicks (in French) →</a></div>';}
-  if(st.none) b+='<p class="muted">'+st.none+' colpo'+(st.none>1?'s':'')+' senza chiamata (“Non lo so”).</p>';
-  var tg='';Object.keys(TAGS).forEach(function(t){var s=cur.shots.filter(function(x){return x.a&&x.tags.indexOf(t)>=0});if(s.length)tg+='<li>'+TAGS[t]+': '+Math.round(100*s.filter(function(x){return x.ok}).length/s.length)+' % corrette ('+s.length+' colpo'+(s.length>1?'s':'')+')</li>'});
-  if(tg) b+='<p><b>Secondo le tue note:</b></p><ul style="margin:0;padding-left:1.2rem">'+tg+'</ul>';
-  $('anBias').innerHTML=b;
-  // barres par tranche de 10
-  var sl=[];for(var i=0;i<cur.shots.length;i+=10){var p=stats(cur.shots.slice(i,i+10));if(p.ann)sl.push({lab:(i+1)+'-'+Math.min(i+10,cur.shots.length),v:p.pct})}
-  var g='<line x1="30" y1="10" x2="310" y2="10" stroke="var(--line)" stroke-dasharray="3 3"/><text x="2" y="14" font-size="9" fill="var(--mut)">100 %</text><line x1="30" y1="26" x2="310" y2="26" stroke="#2e7d32" stroke-dasharray="2 3"/><text x="2" y="30" font-size="9" fill="#2e7d32">80 %</text><line x1="30" y1="90" x2="310" y2="90" stroke="var(--line)"/>';
-  if(sl.length){var w=Math.min(48,260/sl.length);sl.forEach(function(s,n){var x=34+n*(w+6),hh=s.v*0.8;g+='<rect x="'+x+'" y="'+(90-hh)+'" width="'+w+'" height="'+hh+'" rx="3" fill="'+(s.v>=80?'#2e7d32':'#e0601f')+'"/><text x="'+(x+w/2)+'" y="'+(86-hh)+'" font-size="9" text-anchor="middle" fill="var(--txt)">'+s.v+'%</text><text x="'+(x+w/2)+'" y="103" font-size="8" text-anchor="middle" fill="var(--mut)">'+s.lab+'</text>'});}
-  else g+='<text x="160" y="60" font-size="10" text-anchor="middle" fill="var(--mut)">Le chiamate corrette per blocco di 10 colpi appariranno qui.</text>';
-  $('anBars').innerHTML=g;
-  // conseil d'étape
-  var ad='';
-  var finer=cur.l===5&&(cur.pd>0||cur.pv>0);
-  if(st.ann>=20&&st.pct>=80&&finer) ad='<div class="tip"><b>Bravo: '+st.pct+' % di chiamate corrette su '+st.ann+' colpi.</b> Aumenta la precisione: '+(cur.pd>0?'direzione “'+PD[cur.pd-1]+'”':'valore “'+PV[cur.pv-1]+'”')+'.</div>';
-  else if(st.ann>=20&&st.pct>=80) ad=cur.l<5?'<div class="tip"><b>Bravo: '+st.pct+' % di chiamate corrette su '+st.ann+' colpi.</b> Puoi passare al livello '+(cur.l+1)+': “'+LV[cur.l+1]+'”.</div>':'<div class="tip"><b>'+st.pct+' % al livello più fine:</b> la tua chiamata è un vero strumento di analisi. Continua a chiamare ogni colpo, anche in gara.</div>';
-  else if(st.ann>=10&&st.pct<50) ad='<div class="tip"><b>Meno della metà delle tue chiamate è corretta.</b> Torna a un livello più semplice e concentrati sull’immagine del mirino alla partenza del colpo più che sul punteggio.</div>';
-  $('anAdvice').innerHTML=ad;
-  // tableau
-  var tb='';cur.shots.forEach(function(s,n){tb='<tr><td>'+(n+1)+'</td><td>'+arrow(s.a,'#e0601f')+desc(s.a,cur.l)+'</td><td>'+arrow(s.i,'currentColor')+desc(s.i,cur.l)+'</td><td>'+(s.a?fr(Math.hypot(s.i.x-s.a.x,s.i.y-s.a.y))+' mm':'—')+'</td><td>'+(s.ok===null?'<span class="na">—</span>':(s.ok?'<span class="ok">corretta</span>':'<span class="ko">sbagliata</span>'))+'</td><td>'+s.tags.map(function(t){return TAGS[t]}).join(', ')+'</td></tr>'+tb});
-  document.querySelector('#anTbl tbody').innerHTML=tb||'<tr><td colspan="6" class="muted">Ancora nessun colpo.</td></tr>';
-  renderHist();
-}
-function renderHist(){
-  var H=$('anHist'),h='';hist.slice().reverse().forEach(function(s,n){var idx=hist.length-1-n;
-    h+='<div><span><b>'+new Date(s.date).toLocaleDateString('it-IT')+'</b> · '+esc(s.name||T[s.t].n)+' · livello '+s.l+precTxt(s)+'</span><span>'+s.n+' colpi · <b>'+(s.pct==null?'—':s.pct+' %')+'</b> corrette · scarto '+(s.dist==null?'—':fr(s.dist)+' mm')+' <button type="button" data-del="'+idx+'" title="Elimina questa sessione" style="min-height:28px;padding:2px 8px">✕</button></span></div>'});
-  H.innerHTML=h||'<p class="muted">Ancora nessuna sessione salvata.</p>';
-  H.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){if(confirm('Eliminare questa sessione?')){hist.splice(+b.dataset.del,1);set('mts-annonce-hist',hist);renderHist()}})});
-  var P=$('anProg'),pts=hist.filter(function(s){return s.pct!=null}),g='<line x1="34" y1="12" x2="410" y2="12" stroke="var(--line)" stroke-dasharray="3 3"/><text x="2" y="16" font-size="9" fill="var(--mut)">100 %</text><line x1="34" y1="31.6" x2="410" y2="31.6" stroke="#2e7d32" stroke-dasharray="2 3"/><text x="2" y="35" font-size="9" fill="#2e7d32">80 %</text><line x1="34" y1="110" x2="410" y2="110" stroke="var(--line)"/><text x="2" y="113" font-size="9" fill="var(--mut)">0 %</text>';
-  if(pts.length){var step=pts.length>1?370/(pts.length-1):0,d='';pts.forEach(function(s,n){var x=pts.length>1?36+n*step:220,y=110-s.pct*0.98;d+=(n?'L':'M')+x+' '+y;g+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#e0601f"><title>'+new Date(s.date).toLocaleDateString('it-IT')+' · livello '+s.l+' · '+s.pct+' %</title></circle><text x="'+x+'" y="'+(y-7)+'" font-size="8" text-anchor="middle" fill="var(--mut)">S'+s.l+'</text>'});g='<path d="'+d+'" fill="none" stroke="#e0601f" stroke-width="1.6"/>'+g;}
-  else g+='<text x="210" y="65" font-size="10" text-anchor="middle" fill="var(--mut)">I tuoi progressi appariranno qui dopo la prima sessione salvata.</text>';
-  P.innerHTML=g;
-}
-function summary(){var st=stats(cur.shots,cur.l),c=C();
-  var t='Chiamata del colpo – '+(cur.name||c.n)+' – '+new Date(cur.start).toLocaleDateString('it-IT')+'\nTarget: '+c.n+' · livello '+cur.l+' (“'+LV[cur.l]+'”)'+precTxt(cur)+'\n'+st.n+' shots, '+st.ann+' called';
-  if(st.ann)t+='\nCorrect calls: '+st.pct+' %\nAverage gap call / impact: '+fr(st.dist)+' mm\nExact value: '+Math.round(100*st.veq/st.ann)+' %\nTrend: impacts '+fr(Math.abs(st.by))+' mm '+(st.by>=0?'più in alto':'più in basso')+', '+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'a destra':'a sinistra')+' delle chiamate';
-  return t+'\nhttps://pistol.montirsportif.com/annonce.html';}
-
-/* ---------- réglages et actions ---------- */
-$('anT').addEventListener('change',function(){if(cur.shots.length&&!confirm('Cambiare bersaglio cancella i colpi della sessione in corso. Continuare?')){this.value=cur.t;return}cur.t=this.value;cur.shots=[];pend=null;save();render()});
-$('anL').addEventListener('change',function(){cur.l=+this.value;cur.shots.forEach(function(s){s.ok=judge(s.a,s.i,cur.l)});save();render()});
-function rejudge(){cur.shots.forEach(function(s){s.ok=judge(s.a,s.i,cur.l)});save();render()}
-$('anPD').addEventListener('change',function(){cur.pd=+this.value;rejudge()});
-$('anPV').addEventListener('change',function(){cur.pv=+this.value;rejudge()});
-$('anN').addEventListener('input',function(){cur.name=this.value;save()});
-$('anEnd').addEventListener('click',function(){if(!cur.shots.length){alert('Nessun colpo nella sessione.');return}
-  var st=stats(cur.shots,cur.l);hist.push({date:cur.start,name:cur.name,t:cur.t,l:cur.l,pd:cur.pd,pv:cur.pv,n:st.n,pct:st.ann?st.pct:null,dist:st.ann?+st.dist.toFixed(1):null,shots:cur.shots});
-  set('mts-annonce-hist',hist);cur={t:cur.t,l:cur.l,pd:cur.pd,pv:cur.pv,name:'',start:Date.now(),shots:[]};pend=null;save();render();
-  $('an-hist').scrollIntoView({behavior:'smooth',block:'start'});});
-$('anClear').addEventListener('click',function(){if(cur.shots.length&&!confirm('Cancellare tutti i colpi della sessione in corso?'))return;cur.shots=[];cur.start=Date.now();pend=null;save();render()});
-$('anCopy').addEventListener('click',function(){var t=summary(),b=this;function ok(){b.textContent='Copiato ✓';setTimeout(function(){b.textContent='Copia il riepilogo'},1500)}
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copia il riepilogo:',t)});else prompt('Copia il riepilogo:',t)});
-$('anCsv').addEventListener('click',function(){var rows=[['session','date','target','stage','direction_precision','value_precision','shot','call_x_mm','call_y_mm','call_value','call_hour','impact_x_mm','impact_y_mm','impact_value','impact_hour','gap_mm','verdict','notes']];
-  function add(s,name,date,t,l){var pd=s.l>=4?PD[pdv(s.pd,1)]:'',pv=s.l===5?PV[pdv(s.pv,1)]:'';var keep=cur.t;cur.t=t;s.shots.forEach(function(x,n){rows.push([name,new Date(date).toISOString().slice(0,10),T[t].n,l,pd,pv,n+1,x.a?x.a.x:'',x.a?x.a.y:'',x.a?val(x.a):'',x.a?hour(x.a):'',x.i.x,x.i.y,val(x.i),hour(x.i),x.a?Math.hypot(x.i.x-x.a.x,x.i.y-x.a.y).toFixed(1):'',x.ok===null?'nessuna chiamata':(x.ok?'corretta':'sbagliata'),x.tags.map(function(k){return TAGS[k]}).join(' / ')])});cur.t=keep}
-  hist.forEach(function(h){add(h,h.name||'',h.date,h.t,h.l)});if(cur.shots.length)add(cur,(cur.name||'')+' (in corso)',cur.start,cur.t,cur.l);
-  var csv='﻿'+rows.map(function(r){return r.map(function(v){v=String(v);return /[,"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='shot-calling.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);});
-render();applyBig();
-})();
-</script>
+<script src="../js/annonce.js?v=20261211a" defer></script>
 <script src="../js/share.js?v=20261207pt"></script>
 <script src="../js/nav.js?v=20261208sp2"></script>
 <script data-base="../" data-index="js/search-index-it.js" src="../js/search.js?v=20261207pt"></script>

@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon annonce – Pistolet ISSF – MonTirSportif</title>
-<meta name="description" content="Application gratuite pour travailler l'annonce au pistolet : touchez votre annonce puis l'impact réel, et suivez annonces justes, écart moyen et progrès.">
+<meta name="description" content="Mon annonce : avant de regarder la cible, touchez l’endroit où vous pensez que le coup est parti, puis l’impact réel. Annonces justes, écart moyen, tendance, progrès d’une séance à l’autre, mode d’emploi détaillé.">
 <link rel="canonical" href="https://pistol.montirsportif.com/annonce.html">
 <link rel="alternate" hreflang="fr" href="https://pistol.montirsportif.com/annonce.html">
 <link rel="alternate" hreflang="en" href="https://pistol.montirsportif.com/en/annonce.html"><link href="https://pistol.montirsportif.com/es/annonce.html" hreflang="es" rel="alternate"/><link href="https://pistol.montirsportif.com/it/annonce.html" hreflang="it" rel="alternate"/>
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="MonTirSportif">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Mon annonce – Pistolet ISSF – MonTirSportif">
-<meta property="og:description" content="Application gratuite pour travailler l'annonce au pistolet : touchez votre annonce puis l'impact réel, et suivez annonces justes, écart moyen et progrès.">
+<meta property="og:description" content="Mon annonce : avant de regarder la cible, touchez l’endroit où vous pensez que le coup est parti, puis l’impact réel. Annonces justes, écart moyen, tendance, progrès d’une séance à l’autre, mode d’emploi détaillé.">
 <meta property="og:url" content="https://pistol.montirsportif.com/annonce.html">
 <meta property="og:image" content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg">
 <meta property="og:image:width" content="1200">
@@ -47,186 +47,110 @@
 <nav id="nav"><a data-v="accueil" href="index.html" data-c="#e5473d">Accueil</a><a data-v="epreuves" href="disciplines.html" data-c="#2c6fb7">Disciplines</a><a data-v="outils" href="outils.html" data-c="#12938a">Mes outils</a><a data-v="marques" href="materiel-par-marque.html" data-c="#12938a">Le matériel par marque</a><a data-v="infos" href="infos-pratiques.html" data-c="#5a6676">Sécurité</a><a data-v="faq" href="questions-frequentes.html" data-c="#44546a">Questions fréquentes</a><a data-v="a-propos" href="a-propos.html" data-c="#44546a">À propos</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button></div></header>
 
 <style>
+#annonce-app .ann-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:1.4rem;align-items:center;margin:.2rem 0 .6rem}
+#annonce-app .ann-head{margin-bottom:0;padding-bottom:0}#annonce-app .ann-head .somm{margin-bottom:0}#annonce-app .ann-fig,#annonce-app .ann-fig2{margin:0}#annonce-app .ann-fig img,#annonce-app .ann-fig2 img{width:100%;max-width:100%;height:auto;display:block}#annonce-app .ann-fig figcaption{font-size:.78rem;color:var(--mut);text-align:center;margin-top:.2rem}
+#annonce-app .ann-fig2{display:none;max-width:420px;margin:.4rem auto 1rem!important}
+@media (max-width:760px){#annonce-app .ann-intro{display:block}#annonce-app .ann-head .ann-fig{display:none}#annonce-app .ann-fig2{display:block}}
+#an-seance{padding-top:.6rem}
+#annonce-app .qs{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.2rem 1rem;margin:0 0 14px}
+#annonce-app .qs summary{cursor:pointer;font-weight:700;padding:.6rem 0;list-style:none}#annonce-app .qs summary::-webkit-details-marker{display:none}
+#annonce-app .qs summary::before{content:"ⓘ ";color:var(--acc)}#annonce-app .qs summary::after{content:" ▾";color:var(--mut)}#annonce-app .qs[open] summary::after{content:" ▴"}
+#annonce-app .qs ol{margin:.2rem 0 .6rem;padding-left:1.4rem}#annonce-app .qs li{margin:.35rem 0}#annonce-app .qs p{margin:.2rem 0 .8rem}
 #an{display:flex;flex-direction:column;gap:14px;font-family:Inter,system-ui,sans-serif}
-#an *{box-sizing:border-box}
-#an [hidden]{display:none!important}
-#an h2{font-size:1.3rem;margin:0}
-#an p{margin:0}
+#an *{box-sizing:border-box}#an [hidden]{display:none!important}
+#an h2{font-size:1.3rem;margin:0}#an p{margin:0}
 #an .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 #an .muted{color:var(--mut);font-size:.9rem}
-#an .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:700px){#an .meta{grid-template-columns:minmax(0,1fr)}}
 #an label{font-size:.85rem;color:var(--mut);display:flex;flex-direction:column;gap:4px;min-width:0}
 #an input,#an select{font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:42px;width:100%}
-#an button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
-#an button:hover{border-color:var(--txt)}
+#an button,#an .exp summary{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+#an button:hover,#an .exp summary:hover{border-color:var(--txt)}#an button:disabled{opacity:.45;cursor:not-allowed}
 #an button.primary{background:var(--txt);border-color:var(--txt);color:var(--bg)}
-#an button.danger{color:#c41e3a}
 #an button[aria-pressed="true"],#an .tags button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#an label.off{opacity:.45}
-#an label.off select{background:var(--bg2);cursor:not-allowed}
-#an .arr{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:6px}
 #an .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#an .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#an .set .top{align-items:flex-end}#an .set .tgtsel{flex:1 1 220px;max-width:340px}
+#an .helpl{margin-left:auto;font-size:.88rem;font-weight:600;color:var(--acc);text-decoration:none;padding:8px 4px}
+#an .fld{display:flex;flex-direction:column;gap:5px}#an .lab{font-size:.85rem;color:var(--mut)}
+#an .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#an .seg button{min-height:40px;padding:6px 4px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#an .seg button b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.25rem;line-height:1}#an .seg button small{font-size:.72rem;opacity:.85}
+#an .rule{font-size:.9rem;background:var(--bg2);border-radius:8px;padding:9px 11px}
+#an .nm{max-width:420px}#an .nm input{min-height:38px}
+#an .arr{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:6px}
+#an .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:860px){#an .two{grid-template-columns:minmax(0,1fr)}}
-#an .tgt{width:100%;max-width:520px;margin:0 auto;display:block;touch-action:manipulation;cursor:crosshair;border-radius:10px;user-select:none;-webkit-user-select:none}
-#an .step{font-weight:700;font-size:1.05rem;padding:10px 12px;border-radius:8px;background:var(--bg2);border-left:4px solid var(--acc)}
-#an .step.imp{border-left-color:#2c6fb7}
-#an .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#an .tags button{min-height:34px;padding:4px 10px;font-size:.88rem;border-radius:999px}
+#an .flow{border-radius:10px;background:var(--bg2);border-left:4px solid var(--acc);padding:9px 12px;display:flex;flex-direction:column;gap:4px}
+#an .flow.imp{border-left-color:#2c6fb7}
+#an .fl-h{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+#an .fl-p{display:flex;gap:8px;align-items:center;font-weight:700}#an .fl-p span{padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:.9rem}
+#an .fl-p span.on{background:var(--acc);border-color:var(--acc);color:#fff}#an .flow.imp .fl-p span.on{background:#2c6fb7;border-color:#2c6fb7}
+#an .fl-p span.done{color:var(--txt)}#an .fl-p span.done::after{content:" ✓"}#an .fl-p .fl-sep{border:0;background:none;padding:0}
+#an #anStep{font-weight:600;font-size:1rem}
+#an .tgt{width:100%;max-width:540px;margin:0 auto;display:block;touch-action:manipulation;cursor:crosshair;border-radius:6px;user-select:none;-webkit-user-select:none}
+#an .undo{margin-left:auto}
+#an .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#an .tags button{min-height:34px;padding:4px 10px;font-size:.88rem;border-radius:999px}
+#an .empty{color:var(--mut);background:var(--bg2);border-radius:10px;padding:14px;text-align:center;font-size:.92rem}
 #an .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #an .kpi{background:var(--bg2);border-radius:10px;padding:10px;text-align:center}
-#an .kpi b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.7rem;line-height:1.1}
-#an .kpi span{font-size:.78rem;color:var(--mut)}
-#an .ok{color:#2e7d32;font-weight:700}
-#an .ko{color:#c41e3a;font-weight:700}
-#an .na{color:var(--mut);font-weight:700}
+#an .kpi b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.7rem;line-height:1.1}#an .kpi span{font-size:.78rem;color:var(--mut)}
+#an #anRes{display:flex;flex-direction:column;gap:10px}
+#an .ok{color:#2e7d32;font-weight:700}#an .ko{color:#c41e3a;font-weight:700}#an .na{color:var(--mut);font-weight:700}
 #an .verdict{padding:10px 12px;border-radius:8px;background:var(--bg2)}
-#an .tip{margin:0}
-#an .tblw{overflow-x:auto}
-#an table{width:100%;border-collapse:collapse;font-size:.9rem}
+#an .tip{margin:0;padding:10px 12px;border-radius:8px;background:rgba(224,96,31,.08)}
+#an .acts{align-items:flex-start}#an .exp{position:relative}#an .exp summary{list-style:none;display:inline-flex;align-items:center}#an .exp summary::-webkit-details-marker{display:none}#an .exp summary::after,#an .exp summary::before{content:none!important;display:none!important}
+#an .exp .menu{position:absolute;z-index:5;top:calc(100% + 4px);left:0;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:4px}
+#an .exp .menu button{text-align:left;border:0;min-height:40px}#an .exp .menu button:hover{background:var(--bg2)}
+#an .clr{text-align:right}#an button.lnk{border:0;background:none;color:#c41e3a;font-size:.85rem;text-decoration:underline;min-height:0;padding:2px 0}
+#an .tblw{overflow-x:auto}#an table{width:100%;border-collapse:collapse;font-size:.9rem}
 #an th,#an td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+@media (max-width:620px){#an table thead{display:none}#an table tr{display:flex;flex-wrap:wrap;gap:2px 12px;padding:8px 2px;border-bottom:1px solid var(--line)}
+ #an table td{border:0;padding:0;white-space:normal}#an table td::before{content:attr(data-l) " ";color:var(--mut);font-size:.78rem}
+ #an table td:first-child{flex-basis:100%;font-weight:700}#an table td:first-child::before{content:"#"}#an table td:empty{display:none}}
 #an .chart{width:100%;max-width:640px;height:auto;margin:0 auto;display:block}
 #an .hist{display:flex;flex-direction:column;gap:6px}
 #an .hist div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;background:var(--bg2);border-radius:8px;font-size:.9rem}
-#an .seq{margin:0;padding-left:1.3rem}
-#an .seq li{margin:.3rem 0}
+#an .hist button{min-height:28px;padding:2px 8px}
+/* mode d'emploi */
+#mode-d-emploi h3{margin:1.6rem 0 .5rem}#mode-d-emploi .gest{list-style:none;padding:0;margin:.4rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;counter-reset:g}
+#mode-d-emploi .gest li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;counter-increment:g}
+#mode-d-emploi .gest li::before{content:counter(g);display:inline-flex;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:.35rem}
+#mode-d-emploi .gest b{display:block;margin-bottom:.2rem}
+#mode-d-emploi .tw{overflow-x:auto}#mode-d-emploi table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
+#mode-d-emploi th,#mode-d-emploi td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}#mode-d-emploi th{background:var(--bg2)}
+#mode-d-emploi dl{margin:.3rem 0}#mode-d-emploi dt{font-weight:700;margin-top:.6rem}#mode-d-emploi dd{margin:.1rem 0 0 0}
+@media (max-width:620px){#mode-d-emploi table thead{display:none}#mode-d-emploi table,#mode-d-emploi tbody,#mode-d-emploi tr,#mode-d-emploi td{display:block;width:100%}#mode-d-emploi tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:8px 10px;background:var(--card)}#mode-d-emploi td{border:0;padding:2px 0}#mode-d-emploi td::before{content:attr(data-l) " ";color:var(--mut);font-size:.8rem}#mode-d-emploi td:first-child{font-weight:700}#mode-d-emploi td:first-child::before{content:none}}
+#mode-d-emploi .note{color:var(--mut);font-size:.9rem}
 /* Grand affichage (malvoyants) */
 html.mts-big #annonce-app{font-size:1.04rem;line-height:1.55}
-html.mts-big #annonce-app .lead{font-size:1.04rem}
-html.mts-big #annonce-app h1{font-size:1.92rem}
 html.mts-big #annonce-app #an h2{font-size:1.36rem}
-html.mts-big #annonce-app #an .meta{grid-template-columns:minmax(0,1fr)}
-html.mts-big #annonce-app #an label{font-size:0.92rem;color:var(--txt);font-weight:600}
+html.mts-big #annonce-app #an label,html.mts-big #annonce-app #an .lab{font-size:.92rem;color:var(--txt);font-weight:600}
 html.mts-big #annonce-app #an input,html.mts-big #annonce-app #an select{font-size:1rem;min-height:60px;border-width:2px}
-html.mts-big #annonce-app #an button{font-size:0.96rem;min-height:60px;padding:10px 20px;border-width:2px;font-weight:600}
-html.mts-big #annonce-app #an .tags button{min-height:54px;font-size:0.92rem;padding:8px 16px}
+html.mts-big #annonce-app #an button,html.mts-big #annonce-app #an .exp summary{font-size:.96rem;min-height:60px;padding:10px 16px;border-width:2px;font-weight:600}
+html.mts-big #annonce-app #an .seg button{min-height:64px}
+html.mts-big #annonce-app #an .tags button{min-height:54px}
 html.mts-big #annonce-app #an .two{grid-template-columns:minmax(0,1fr)}
 html.mts-big #annonce-app #an .tgt{max-width:min(100%,820px)}
-html.mts-big #annonce-app #an .step{font-size:1.16rem;padding:14px 16px;border-left-width:8px}
-html.mts-big #annonce-app #an .verdict{font-size:1.04rem;padding:14px 16px}
+html.mts-big #annonce-app #an #anStep{font-size:1.16rem}
 html.mts-big #annonce-app #an .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-html.mts-big #annonce-app #an .kpi b{font-size:1.92rem}
-html.mts-big #annonce-app #an .kpi span{font-size:0.84rem;color:var(--txt)}
-html.mts-big #annonce-app #an .muted,html.mts-big #annonce-app #an .tags .muted{color:var(--txt);font-size:0.92rem}
-html.mts-big #annonce-app #an #anRule{font-size:0.96rem;font-weight:600}
-html.mts-big #annonce-app #an .seq li{margin:0.48rem 0}
-html.mts-big #annonce-app #an table{font-size:0.96rem}
-html.mts-big #annonce-app #an th,html.mts-big #annonce-app #an td{padding:12px 10px}
+html.mts-big #annonce-app #an .kpi b{font-size:1.92rem}html.mts-big #annonce-app #an .kpi span,html.mts-big #annonce-app #an .muted{color:var(--txt);font-size:.92rem}
+html.mts-big #annonce-app #an .rule{font-size:.98rem;font-weight:600}
 html.mts-big #annonce-app #an .arr{width:1.5em;height:1.5em;vertical-align:-.35em}
-html.mts-big #annonce-app #an .hist div{font-size:0.92rem}
-html.mts-big #annonce-app #an .chart text{font-size:12px}
-@media print{#an button,#an .tags,#an select,#an input,#an .step{display:none!important}#an .card{break-inside:avoid;border:1px solid #999}#an .two{grid-template-columns:1fr 1fr}}
-</style><main class="view" id="annonce-app" style="--acc:#e0601f"><div class="theme-head"><img class="th-illus" src="img/illus/annonce-e0601f.svg" alt="" width="400" height="300"><a class="back" href="https://prep.montirsportif.com/technique-tenue-annonce.html#annonce">← Retour</a><div class="kicker">Préparation technique › L'annonce</div><h1>Mon annonce</h1><p class="lead">Avant de regarder la cible, touchez l'endroit où vous pensez que le coup est parti, puis l'impact réel. L'application compare, coup après coup : annonces justes, écart moyen, tendance, valeur annoncée et valeur réelle, et suit vos progrès d'une séance à l'autre. Tout reste dans votre navigateur.</p><figure class="schema" style="margin:.9rem 0 1.1rem"><a href="img/illus/annonce-humour.svg" aria-label="Agrandir le dessin"><img src="img/illus/annonce-humour.svg" alt="Dessin humoristique : le tireur annonce fièrement un 10 plein centre, la cible lui répond « Euh… un 7 à 4 h »." width="640" height="300"></a><figcaption>L’annonce : ce qu’on croit avoir tiré. La cible : ce qu’on a vraiment tiré.</figcaption></figure><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#ma-seance">Ma séance</a></li><li><a href="#coup-par-coup">Coup par coup</a></li><li><a href="#mes-seances">Mes séances</a></li><li><a href="#comment-s-en-servir">Comment s'en servir</a></li></ul></nav></div>
-<section class="first" id="an-seance">
-<div id="an">
-  <div class="card">
-    <div class="row" style="justify-content:flex-end"><button type="button" id="anBig" aria-pressed="false" title="Texte, boutons, cible et repères plus grands">🔍 Grand affichage</button></div>
-    <div class="meta">
-      <label for="anT">Cible
-        <select id="anT">
-          <option value="p10">Pistolet 10 m</option>
-          <option value="p50">Pistolet 25 m précision / 50 m</option>
-          <option value="vo">Pistolet vitesse 25 m</option>
-          <option value="c10">Carabine 10 m</option>
-        </select></label>
-      <label for="anL">Étape d'annonce
-        <select id="anL">
-          <option value="1">1 · Haut ou bas</option>
-          <option value="2">2 · Haut, bas, gauche ou droite</option>
-          <option value="3">3 · Le quart de cible</option>
-          <option value="4">4 · L'heure (« à 9 h »)</option>
-          <option value="5">5 · L'heure et la valeur (« un 9 à 9 h »)</option>
-        </select></label>
-      <label for="anPD">Précision de la direction
-        <select id="anPD">
-          <option value="" hidden>—</option>
-          <option value="3">1 · À 3 heures près</option>
-          <option value="2">2 · À 2 heures près</option>
-          <option value="1">3 · À 1 heure près</option>
-          <option value="0">4 · À l'heure exacte</option>
-        </select></label>
-      <label for="anPV">Précision de la valeur
-        <select id="anPV">
-          <option value="" hidden>—</option>
-          <option value="3">1 · À 3 points près</option>
-          <option value="2">2 · À 2 points près</option>
-          <option value="1">3 · À 1 point près</option>
-          <option value="0">4 · Valeur exacte</option>
-        </select></label>
-      <label for="anN">Séance
-        <input id="anN" type="text" placeholder="Ex. : entraînement du mardi" autocomplete="off"></label>
-    </div>
-    <p class="muted" id="anRule"></p>
-  </div>
-
-  <div class="two">
-    <div class="card">
-      <div class="step" id="anStep" aria-live="polite"></div>
-      <svg id="anSvg" class="tgt" viewBox="-110 -110 220 220" role="img" aria-label="Cible : touchez pour placer l'annonce puis l'impact"></svg>
-      <div class="row">
-        <button type="button" id="anNoA" title="Je ne sais pas où le coup est parti : pas d'annonce pour ce coup">Je ne sais pas</button>
-        <button type="button" id="anZoom" aria-pressed="false">Loupe</button>
-        <button type="button" id="anUndo">Annuler le dernier</button>
-      </div>
-      <div id="anLast" aria-live="polite"></div>
-      <div class="tags" id="anTags" hidden>
-        <span class="muted">Ce coup-là :</span>
-        <button type="button" data-tag="bon">Bon lâcher</button>
-        <button type="button" data-tag="doigt">Coup de doigt</button>
-        <button type="button" data-tag="poignet">Poignet</button>
-        <button type="button" data-tag="regard">Regard parti</button>
-        <button type="button" data-tag="tenue">Pas de tenue</button>
-        <button type="button" data-tag="serrage">Serrage de crosse</button>
-        <button type="button" data-tag="bois">Doigt de bois</button>
-        <button type="button" data-tag="bras">Instabilité du bras</button>
-        <button type="button" data-tag="corps">Instabilité du corps</button>
-        <button type="button" data-tag="nsp">Ressenti flou</button>
-      </div>
-    </div>
-
-    <div class="card" id="anStats">
-      <h2 id="ma-seance">Ma séance</h2>
-      <div class="kpis" id="anKpi"></div>
-      <div id="anBias"></div>
-      <svg id="anBars" class="chart" viewBox="0 0 320 110" role="img" aria-label="Annonces justes par tranche de 10 coups"></svg>
-      <div id="anAdvice"></div>
-      <div class="row">
-        <button type="button" class="primary" id="anEnd">Terminer et enregistrer la séance</button>
-        <button type="button" id="anCopy">Copier le résumé</button>
-        <button type="button" id="anCsv">Export CSV</button>
-        <button type="button" onclick="window.print()">PDF / imprimer</button>
-        <button type="button" class="danger" id="anClear">Effacer la séance</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 id="coup-par-coup">Coup par coup</h2>
-    <div class="tblw"><table id="anTbl"><thead><tr><th>#</th><th>Annonce</th><th>Impact</th><th>Écart</th><th>Verdict</th><th>Note</th></tr></thead><tbody></tbody></table></div>
-  </div>
-
-  <div class="card" id="an-hist">
-    <h2 id="mes-seances">Mes séances</h2>
-    <p class="muted">Le pourcentage d'annonces justes de chaque séance enregistrée, à l'étape choisie ce jour-là.</p>
-    <svg id="anProg" class="chart" viewBox="0 0 420 130" role="img" aria-label="Progression des annonces justes"></svg>
-    <div class="hist" id="anHist"></div>
-  </div>
-
-  <div class="card">
-    <h2 id="comment-s-en-servir">Comment s'en servir</h2>
-    <ol class="seq">
-      <li><b>Choisissez l'étape</b> où vous en êtes : on commence par « haut ou bas » et on passe à la suivante quand 8 annonces sur 10 sont justes.</li>
-      <li><b>Réglez la précision</b> aux étapes 4 et 5 : la direction (à 3 heures près, à 2 heures, à 1 heure, à l'heure exacte) et la valeur du point (à 3 points près, à 2 points, à 1 point, valeur exacte). On resserre d'un cran quand 8 annonces sur 10 sont justes.</li>
-      <li><b>Juste après le départ du coup</b>, sans regarder la cible, touchez l'endroit annoncé à partir de l'image de visée au départ.</li>
-      <li><b>Regardez l'impact</b> (longue-vue ou cible électronique) et touchez-le sur la cible.</li>
-      <li>Notez si besoin ce que vous avez senti : coup de doigt, poignet, regard parti… L'application montre ensuite si l'annonce tient mieux quand le lâcher est bon.</li>
-      <li>Si les impacts tombent toujours du même côté de vos annonces, ce n'est plus l'annonce : c'est le <a href="reglage-clics.html">réglage de l'arme</a>.</li>
-    </ol>
-    <p class="muted">Pour bien annoncer : <a href="https://prep.montirsportif.com/technique-tenue-annonce.html#annonce">l'annonce, pas à pas</a>.</p>
-  </div>
-</div>
-</section><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/annonce.html</p></main>
+@media print{#annonce-app .qs,#an button,#an .exp,#an .tags,#an select,#an input,#an .flow,#an .helpl,#an .seg,#an .clr{display:none!important}#an .card{break-inside:avoid;border:1px solid #999}#an .two{grid-template-columns:1fr 1fr}#annonce-app .ann-fig,#annonce-app .ann-fig2{display:none}}
+</style><main class="view" id="annonce-app" style="--acc:#e0601f"><div class="theme-head ann-head"><a class="back" href="https://prep.montirsportif.com/technique-tenue-annonce.html#annonce">← Retour</a><div class="kicker">Préparation technique › L'annonce</div><h1>Mon annonce</h1><div class="ann-intro"><div class="ann-txt"><p class="lead">Annoncez chaque coup avant de regarder la cible : l’application compare votre annonce et l’impact réel, coup après coup, et suit vos progrès d’une séance à l’autre. Tout reste dans votre navigateur.</p></div><figure class="ann-fig"><a href="img/illus/annonce-humour.svg" aria-label="Agrandir le dessin"><img src="img/illus/annonce-humour.svg" alt="Dessin humoristique : le tireur annonce fièrement un 10 plein centre, la cible lui répond « Euh… un 7 à 4 h »." width="640" height="300" loading="lazy"></a><figcaption>L’annonce : ce qu’on croit avoir tiré. La cible : ce qu’on a vraiment tiré.</figcaption></figure></div><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#ma-seance">Ma séance</a></li><li><a href="#coup-par-coup">Coup par coup</a></li><li><a href="#mes-seances">Mes séances</a></li><li><a href="#mode-d-emploi">Mode d’emploi</a></li></ul></nav></div>
+<section class="first" id="an-seance"><details class="qs"><summary>Première fois ? Comment ça marche, en 30 secondes</summary><ol><li><b>Choisissez la cible</b> et commencez à l’<b>étape 1</b> « haut ou bas ».</li><li><b>Tirez</b>, puis, <b>sans regarder la cible</b>, touchez l’endroit où vous pensez que le coup est parti : c’est votre <b>annonce</b> (rond orange).</li><li><b>Regardez la cible</b> (longue-vue, rameneur ou cible électronique) et touchez l’<b>impact réel</b>.</li><li>L’application dit tout de suite si l’annonce était <b>juste</b> (trait vert) ou <b>fausse</b> (trait rouge). Le coup suivant commence aussitôt.</li></ol><p><a href="#mode-d-emploi">Le mode d’emploi complet ↓</a></p></details>
+<div id="an"></div></section>
+<section id="mode-d-emploi"><div class="kicker">Bien s’en servir</div><h2>Mode d’emploi</h2>
+<h3>Pourquoi annoncer ?</h3><figure class="ann-fig2"><a href="img/illus/annonce-humour.svg" aria-label="Agrandir le dessin"><img src="img/illus/annonce-humour.svg" alt="Dessin humoristique : le tireur annonce fièrement un 10 plein centre, la cible lui répond « Euh… un 7 à 4 h »." width="640" height="300" loading="lazy"></a><figcaption>L’annonce : ce qu’on croit avoir tiré. La cible : ce qu’on a vraiment tiré.</figcaption></figure><p>Au moment où le coup part, l’œil voit encore le guidon et le cran de mire : cette image de visée au départ dit où le plomb va arriver. <b>Annoncer</b>, c’est dire où est parti le coup <b>avant</b> de regarder la cible. Un tireur qui annonce juste sait ce qui s’est passé : il corrige sa technique au lieu de subir le résultat, et il sait si un mauvais coup vient de lui ou du réglage de l’arme.</p><p>L’application sert de juge impartial : vous annoncez, la cible répond, et les chiffres montrent si votre annonce est fiable.</p>
+<h3>1. Avant de commencer</h3><ul><li><b>La cible</b> : choisissez celle de votre épreuve (pistolet 10 m, 25 m précision / 50 m, vitesse 25 m ou carabine 10 m). Les cercles et les valeurs sont ceux des cartons ISSF.</li><li><b>L’étape</b> : commencez par l’étape 1, même si vous tirez depuis longtemps. On monte d’étape quand 8 annonces sur 10 sont justes (voir plus bas).</li><li><b>Le nom de la séance</b> (facultatif) : « club mardi », « match de Vittel »… pour vous y retrouver dans l’historique.</li><li><b>Le téléphone</b> : posé sur la tablette du poste, écran allumé. Le « Grand affichage » agrandit la cible, les boutons et les repères.</li></ul>
+<h3>2. À chaque coup, quatre gestes</h3><ol class="gest"><li><b>Tirez et gardez l’image</b>Après le départ, restez une seconde en position : mémorisez où étaient le guidon et le cran de mire au moment du départ.</li><li><b>Annoncez sans regarder</b>Touchez sur la cible de l’écran l’endroit où vous pensez que le coup est parti. Un rond orange marque l’annonce. Pas d’idée ? « Je ne sais pas » : le coup compte sans annonce, c’est mieux que d’inventer.</li><li><b>Touchez l’impact réel</b>Regardez maintenant la cible (longue-vue, rameneur ou cible électronique) et touchez l’impact. Le trait entre l’annonce et l’impact est vert si l’annonce est juste, rouge si elle est fausse.</li><li><b>Notez ce que vous avez senti</b>Facultatif : « coup de doigt », « regard parti », « bon lâcher »… Après quelques séances, l’application montre si vos annonces tiennent mieux quand le lâcher est bon.</li></ol><p class="note">Une erreur de toucher ? « Annuler le dernier » retire l’annonce en attente ou le dernier coup. « Loupe » grossit la zone noire pour placer finement les coups au centre.</p>
+<h3>3. Les 5 étapes</h3><div class="tw"><table><thead><tr><th>Étape</th><th>Vous annoncez</th><th>Exemple</th><th>L’annonce est juste si…</th></tr></thead><tbody><tr><td data-l="Étape">1 · Haut ou bas</td><td data-l="Vous annoncez">le côté, haut ou bas</td><td data-l="Exemple">« bas »</td><td data-l="L’annonce est juste si…">l’impact est du même côté (au-dessus ou au-dessous du centre)</td></tr><tr><td data-l="Étape">2 · 4 directions</td><td data-l="Vous annoncez">la direction principale</td><td data-l="Exemple">« à gauche »</td><td data-l="L’annonce est juste si…">l’impact part dans la même direction : haut, bas, gauche ou droite</td></tr><tr><td data-l="Étape">3 · Le quart</td><td data-l="Vous annoncez">le quart de cible</td><td data-l="Exemple">« en bas à droite »</td><td data-l="L’annonce est juste si…">l’impact est dans le même quart</td></tr><tr><td data-l="Étape">4 · L’heure</td><td data-l="Vous annoncez">la position sur le cadran d’une horloge</td><td data-l="Exemple">« à 4 h »</td><td data-l="L’annonce est juste si…">l’impact est à l’heure annoncée, avec la marge choisie</td></tr><tr><td data-l="Étape">5 · L’heure et la valeur</td><td data-l="Vous annoncez">l’heure et le nombre de points</td><td data-l="Exemple">« un 8 à 4 h »</td><td data-l="L’annonce est juste si…">l’heure et la valeur sont justes, avec les marges choisies</td></tr></tbody></table></div><p class="note">Un 10 annoncé et un 10 tiré, ou une annonce à moins d’une demi-zone de l’impact près du centre, comptent toujours comme justes : au centre, la direction n’a plus de sens.</p>
+<h3>4. Resserrer la précision (étapes 4 et 5)</h3><p>Aux étapes 4 et 5, deux réglages apparaissent. On commence large, puis on resserre d’un cran à chaque fois que 8 annonces sur 10 sont justes :</p><ul><li><b>Direction</b> : à 3 heures près → 2 heures → 1 heure → heure exacte. Exemple « à 1 heure près » : une annonce à 9 h est juste si l’impact est entre 8 h et 10 h.</li><li><b>Valeur</b> (étape 5) : à 3 points près → 2 points → 1 point → valeur exacte. Exemple « à 1 point près » : un 8 annoncé est juste si l’impact vaut 7, 8 ou 9.</li></ul><p>La règle en vigueur est toujours rappelée sous les réglages.</p>
+<h3>5. Quand changer d’étape ?</h3><ul><li><b>Monter</b> : 8 annonces justes sur 10, sur au moins 20 coups annoncés. L’application vous le propose dans « Ma séance ».</li><li><b>Redescendre</b> : moins d’une annonce sur deux juste après 10 coups. Ce n’est pas un échec : l’étape trop fine brouille le travail.</li><li><b>Changer d’étape en cours de séance</b> est possible : tous les coups sont rejugés avec la nouvelle règle.</li></ul>
+<h3>6. Lire vos résultats</h3><dl><dt>Annonces justes</dt><dd>la part des coups annoncés dont l’annonce est juste à l’étape choisie. C’est le chiffre à faire monter.</dd><dt>Écart moyen</dt><dd>la distance moyenne, en millimètres, entre l’annonce et l’impact. Elle doit baisser au fil des séances, même quand le pourcentage stagne.</dd><dt>Valeur exacte</dt><dd>la part des coups dont la valeur annoncée est exactement la valeur tirée.</dd><dt>Valeur annoncée / valeur réelle</dt><dd>si la valeur annoncée est nettement plus haute que la valeur réelle, vous êtes optimiste ; plus basse, trop sévère.</dd><dt>Tendance</dt><dd>où tombent les impacts par rapport aux annonces. Un écart toujours dans le même sens, de plus d’une demi-zone, ne vient pas de l’annonce : c’est le réglage de l’arme (voir <a href="reglage-clics.html">Mes clics de réglage</a>).</dd><dt>Selon vos notes</dt><dd>le pourcentage d’annonces justes pour chaque ressenti noté (« coup de doigt », « bon lâcher »…).</dd><dt>Barres par 10 coups</dt><dd>les annonces justes par tranche de 10 coups : on voit si la fatigue ou la concentration fait baisser l’annonce en fin de séance.</dd></dl>
+<h3>7. Garder vos séances</h3><ul><li><b>Terminer et enregistrer la séance</b> range la séance dans « Mes séances » et en ouvre une nouvelle, avec la même cible et la même étape. La courbe montre votre progression d’une séance à l’autre.</li><li><b>Exporter</b> : copier un résumé à envoyer à votre entraîneur, un fichier CSV pour un tableur (toutes les séances, coup par coup), ou une impression / un PDF.</li><li>Les séances restent <b>dans ce navigateur, sur cet appareil</b> : rien n’est envoyé. Si vous effacez les données du navigateur, elles disparaissent : exportez de temps en temps le fichier CSV pour les garder.</li><li>La séance en cours est gardée même si vous fermez la page ou perdez le réseau.</li></ul>
+<h3>8. Les pièges à éviter</h3><ul><li><b>Jeter un œil à la cible avant d’annoncer</b> : l’annonce ne vaut plus rien. Annoncez d’abord, toujours.</li><li><b>Annoncer le score espéré</b> au lieu de l’image vue au départ : partez de ce que vous avez vu, pas de ce que vous auriez voulu.</li><li><b>Annoncer après avoir senti un mauvais coup</b> seulement : annoncez aussi les bons coups, c’est là qu’on apprend à reconnaître un bon départ.</li><li><b>Des séances trop longues</b> : 20 à 40 coups annoncés suffisent. Au-delà, l’attention baisse et l’annonce devient automatique.</li><li><b>Corriger le réglage trop tôt</b> : attendez un écart régulier sur au moins 10 coups bien annoncés.</li></ul>
+<p>Pour aller plus loin : <a href="https://prep.montirsportif.com/technique-tenue-annonce.html#annonce">l’annonce, pas à pas</a> · <a href="reglage-clics.html">Mes clics de réglage</a>.</p></section>
+<p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/annonce.html</p></main>
 
 
 
@@ -362,207 +286,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 
-<script>
-(function(){
-'use strict';
-/* Cartons ISSF (règle 6.3.4) : diamètres en mm, card = côté visible du carton, inner = 10 intérieur, lw = épaisseur des cercles */
-var T={p10:{n:'Pistolet 10 m',ten:11.5,step:16,black:59.5,last:1,cal:4.5,card:170,inner:5,lw:0.2},
-       p50:{n:'Pistolet 25 m précision / 50 m',ten:50,step:50,black:200,last:1,cal:5.6,card:550,inner:25,lw:0.5},
-       vo:{n:'Pistolet vitesse 25 m',ten:100,step:80,black:500,last:5,cal:5.6,card:550,inner:50,lw:1},
-       c10:{n:'Carabine 10 m',ten:0.5,step:5,black:30.5,last:1,cal:4.5,card:80,inner:0,lw:0.15}};
-var LV={1:'Haut ou bas',2:'Haut, bas, gauche ou droite',3:'Le quart de cible',4:"L'heure",5:"L'heure et la valeur"};
-var RULE={1:"Juste si l'impact est du même côté (haut ou bas) que l'annonce.",
- 2:"Juste si l'impact part dans la même direction principale (haut, bas, gauche ou droite).",
- 3:"Juste si l'impact est dans le même quart de cible (haut-gauche, haut-droite…).",
- 4:"Juste si l'impact est à moins d'une heure de l'annonce (annonce « 9 h » : de 8 h à 10 h).",
- 5:"Juste si l'impact est à moins d'une heure de l'annonce et à un point près."};
-var TAGS={bon:'Bon lâcher',doigt:'Coup de doigt',poignet:'Poignet',regard:'Regard parti',tenue:'Pas de tenue',serrage:'Serrage de crosse',bois:'Doigt de bois',bras:'Instabilité du bras',corps:'Instabilité du corps',nsp:'Ressenti flou'};
-/* précision : tolérance en heures (direction) et en points (valeur) */
-var PD={3:'à 3 heures près',2:'à 2 heures près',1:'à 1 heure près',0:"à l'heure exacte"};
-var PV={3:'à 3 points près',2:'à 2 points près',1:'à 1 point près',0:'valeur exacte'};
-function pdv(x,d){return x==null?d:x}
-function plural(n,u){return n+' '+u+(n>1?'s':'')}
-function rule(l,pd,pv){
-  if(l<4) return RULE[l];
-  var a=9,lo=(a-pd+11)%12+1,hi=(a+pd-1)%12+1;
-  var dir=pd===0?"dans la même heure que l'annonce (annonce « 9 h » : 9 h)":"à "+plural(pd,'heure')+" au plus de l'annonce (annonce « 9 h » : de "+lo+" h à "+hi+" h)";
-  if(l===4) return 'Juste si l’impact est '+dir+'.';
-  return 'Juste si l’impact est '+dir+', et '+(pv===0?'de la même valeur que celle annoncée':'à '+plural(pv,'point')+' au plus de la valeur annoncée')+'.';
-}
-function precTxt(o){return o.l>=4?' · direction '+PD[pdv(o.pd,1)]+(o.l===5?', valeur '+PV[pdv(o.pv,1)]:''):''}
-var $=function(i){return document.getElementById(i)};
-function get(k,d){try{var x=localStorage.getItem(k);return x===null?d:JSON.parse(x)}catch(e){return d}}
-function set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
-function fr(n,d){return (d==null?n.toFixed(1):n.toFixed(d)).replace('.',',')}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
-var cur=get('mts-annonce-cur',null);
-if(!cur||!cur.shots) cur={t:'p10',l:1,pd:1,pv:1,name:'',start:Date.now(),shots:[]};
-if(cur.pd==null)cur.pd=1;if(cur.pv==null)cur.pv=1;
-var hist=get('mts-annonce-hist',[]);
-var pend=null; // annonce en attente {x,y} ou {none:true}
-var zoom=false;
-var big=false;
-function save(){set('mts-annonce-cur',cur)}
-
-/* ---------- géométrie ---------- */
-function C(){return T[cur.t]}
-function Rmax(){var c=C();return c.ten/2+(10-c.last)*c.step/2}
-function Rview(){var c=C();return zoom?(c.ten/2+4*c.step/2):Math.min(c.card/2,Rmax()*1.2)} /* petit carton (carabine) : on cadre sur les zones */
-function val(p){var c=C(),d=Math.sqrt(p.x*p.x+p.y*p.y)-c.cal/2;
-  for(var n=10;n>=c.last;n--){if(d<=(c.ten+(10-n)*c.step)/2) return n}return 0}
-function hour(p){var a=Math.atan2(p.x,p.y)*180/Math.PI;if(a<0)a+=360;var h=Math.round(a/30)%12;return h===0?12:h}
-function hdiff(a,b){var d=Math.abs(a-b)%12;return Math.min(d,12-d)}
-function dir4(p){return Math.abs(p.x)>Math.abs(p.y)?(p.x>0?'droite':'gauche'):(p.y>0?'haut':'bas')}
-function quad(p){return (p.y>=0?'haut':'bas')+'-'+(p.x>=0?'droite':'gauche')}
-function desc(p,l){if(!p)return '—';var v=val(p);if(v===10)return '10 (centre)';
-  if(l<=1)return (p.y>=0?'haut':'bas')+' · '+v;if(l===2)return dir4(p)+' · '+v;if(l===3)return quad(p)+' · '+v;return v+' à '+hour(p)+' h'}
-/* flèche de direction (depuis le centre) pour le tableau */
-function arrow(p,col){if(!p)return '';var a=Math.atan2(p.x,p.y)*180/Math.PI;
-  if(val(p)===10)return '<svg class="arr" viewBox="-6 -6 12 12" aria-hidden="true"><circle r="3.2" fill="'+col+'"/></svg>';
-  return '<svg class="arr" viewBox="-6 -6 12 12" aria-hidden="true"><g transform="rotate('+a.toFixed(0)+')"><line x1="0" y1="4.5" x2="0" y2="-3" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round"/><path d="M-3.2 -1.2 L0 -5 L3.2 -1.2 Z" fill="'+col+'"/></g></svg>'}
-function judge(a,i,l){ // true / false / null (pas d'annonce)
-  if(!a) return null;var va=val(a),vi=val(i),c=C(),pd=cur.pd,pv=cur.pv,vok=Math.abs(va-vi)<=pv;
-  if(va===10||vi===10){ if(va===10&&vi===10) return true;
-     var dx=a.x-i.x,dy=a.y-i.y; if(Math.sqrt(dx*dx+dy*dy)<=c.step/2 && (l<5||vok)) return true; return false; }
-  if(l===1) return (a.y>=0)===(i.y>=0);
-  if(l===2) return dir4(a)===dir4(i);
-  if(l===3) return quad(a)===quad(i);
-  var hok=hdiff(hour(a),hour(i))<=pd; if(l===4) return hok;
-  return hok&&vok;
-}
-
-/* ---------- dessin ---------- */
-var sv=$('anSvg');
-function px(v){return v*100/Rview()}
-function draw(){var c=C(),k=100/Rview(),h='<rect x="-110" y="-110" width="220" height="220" fill="#d9d5cc"/>',hc=c.card/2*k;
-  /* carton blanc */
-  h+='<rect x="'+(-hc)+'" y="'+(-hc)+'" width="'+(2*hc)+'" height="'+(2*hc)+'" fill="#fff" stroke="#b9b3a6" stroke-width=".4"/>';
-  /* visuel noir */
-  h+='<circle r="'+(c.black/2*k)+'" fill="#111"/>';
-  var sw=Math.max(c.lw*k,.3),fs=Math.min(c.step/2*k*.62,7);
-  for(var ring=c.last;ring<=10;ring++){var d=c.ten+(10-ring)*c.step,rr=d/2*k,inb=d<=c.black+0.01,col=inb?'#fff':'#111';if(rr>160)continue;
-    if(ring===10&&c.ten<1){h+='<circle r="'+Math.max(rr,.6)+'" fill="#fff"/>';continue}
-    h+='<circle r="'+rr+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'"/>';
-    /* chiffres 1 à 8 sur les axes vertical et horizontal (pas de chiffre dans le 9 ni le 10) */
-    if(ring<=8){var m=rr-(c.step/4*k);if(m<hc-fs*.4)[[m,0],[-m,0],[0,-m],[0,m]].forEach(function(q){
-      h+='<text x="'+q[0]+'" y="'+q[1]+'" dy=".35em" font-size="'+fs+'" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="'+col+'">'+ring+'</text>'})}}
-  /* 10 intérieur */
-  if(c.inner)h+='<circle r="'+(c.inner/2*k)+'" fill="none" stroke="#fff" stroke-width="'+sw+'"/>';
-  var last=cur.shots.length-1,z=big?1.7:1,mr=3.2*z;
-  cur.shots.forEach(function(s,n){var ip={x:px(s.i.x),y:-px(s.i.y)},o=(n===last)?1:.55;
-    if(s.a){var ap={x:px(s.a.x),y:-px(s.a.y)};h+='<line x1="'+ap.x+'" y1="'+ap.y+'" x2="'+ip.x+'" y2="'+ip.y+'" stroke="'+(s.ok?'#2e7d32':'#c41e3a')+'" stroke-width="'+(.7*z)+'" opacity="'+o+'"/>';
-      h+='<circle cx="'+ap.x+'" cy="'+ap.y+'" r="'+mr+'" fill="none" stroke="#e0601f" stroke-width="'+(1.1*z)+'" opacity="'+o+'"/>';}
-    h+='<circle cx="'+ip.x+'" cy="'+ip.y+'" r="'+mr+'" fill="'+(s.ok===false?'#c41e3a':(s.ok?'#2e7d32':'#8a94a3'))+'" stroke="#fff" stroke-width="'+(.6*z)+'" opacity="'+o+'"/>';
-    if(n===last)h+='<text x="'+(ip.x+mr+1.3)+'" y="'+(ip.y-mr)+'" font-size="'+(6*z)+'" font-weight="700" fill="#e0601f" stroke="#fff" stroke-width="'+(.5*z)+'" paint-order="stroke">'+(n+1)+'</text>';});
-  if(pend&&!pend.none){var pp={x:px(pend.x),y:-px(pend.y)};h+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+(4*z)+'" fill="rgba(224,96,31,.25)" stroke="#e0601f" stroke-width="'+(1.4*z)+'"/><text x="'+(pp.x+5*z)+'" y="'+(pp.y-4*z)+'" font-size="'+(6*z)+'" font-weight="700" fill="#e0601f" stroke="#fff" stroke-width="'+(.5*z)+'" paint-order="stroke">A</text>';}
-  sv.innerHTML=h;
-  var st=$('anStep');
-  if(pend){st.className='step imp';st.textContent='Coup n° '+(cur.shots.length+1)+' · 2. Regardez la cible et touchez l’impact réel';}
-  else{st.className='step';st.textContent='Coup n° '+(cur.shots.length+1)+' · 1. Sans regarder la cible, touchez votre annonce';}
-  $('anNoA').hidden=!!pend;
-}
-sv.addEventListener('click',function(e){var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(sv.getScreenCTM().inverse());
-  var pt={x:+(q.x*Rview()/100).toFixed(1),y:+(-q.y*Rview()/100).toFixed(1)};
-  if(!pend){pend=pt;draw();return}
-  var a=pend.none?null:pend;var s={a:a,i:pt,tags:[]};s.ok=judge(a,pt,cur.l);cur.shots.push(s);pend=null;save();render();});
-$('anNoA').addEventListener('click',function(){pend={none:true};draw();});
-$('anUndo').addEventListener('click',function(){if(pend){pend=null}else{cur.shots.pop();save()}render();});
-/* grand affichage : réglage commun à tous les sites (js/nav.js) */
-function applyBig(){big=document.documentElement.classList.contains('mts-big');$('anBig').setAttribute('aria-pressed',big);$('anBig').textContent=big?'🔍 Affichage normal':'🔍 Grand affichage';draw()}
-$('anBig').addEventListener('click',function(){if(window.mtsBig)window.mtsBig.set(!big);else{document.documentElement.classList.toggle('mts-big');applyBig()}});
-document.addEventListener('mts-big',applyBig);
-document.addEventListener('DOMContentLoaded',function(){try{if(localStorage.getItem('mts-annonce-big')==='true'&&localStorage.getItem('mts-big')===null&&window.mtsBig)window.mtsBig.set(true);localStorage.removeItem('mts-annonce-big')}catch(e){}});
-$('anZoom').addEventListener('click',function(){zoom=!zoom;this.setAttribute('aria-pressed',zoom);draw();});
-document.querySelectorAll('#anTags button').forEach(function(b){b.addEventListener('click',function(){var s=cur.shots[cur.shots.length-1];if(!s)return;
-  var t=b.dataset.tag,i=s.tags.indexOf(t);if(i<0)s.tags.push(t);else s.tags.splice(i,1);save();render();});});
-
-/* ---------- statistiques ---------- */
-function stats(sh,l){var r={n:sh.length,ann:0,ok:0,dist:0,bx:0,by:0,va:0,vi:0,veq:0,none:0};
-  sh.forEach(function(s){var vi=val(s.i);r.vi+=vi;if(!s.a){r.none++;return}
-    r.ann++;if(s.ok)r.ok++;var dx=s.i.x-s.a.x,dy=s.i.y-s.a.y;r.dist+=Math.sqrt(dx*dx+dy*dy);r.bx+=dx;r.by+=dy;var va=val(s.a);r.va+=va;if(va===vi)r.veq++;});
-  if(r.ann){r.pct=Math.round(100*r.ok/r.ann);r.dist/=r.ann;r.bx/=r.ann;r.by/=r.ann}
-  return r;}
-function render(){
-  $('anT').value=cur.t;$('anL').value=cur.l;$('anN').value=cur.name||'';
-  [['anPD',cur.pd,cur.l<4],['anPV',cur.pv,cur.l<5]].forEach(function(x){var e=$(x[0]);e.disabled=x[2];e.value=x[2]?'':x[1];e.parentNode.classList.toggle('off',x[2])});
-  $('anRule').textContent='Étape '+cur.l+' : '+rule(cur.l,cur.pd,cur.pv);
-  draw();var c=C(),st=stats(cur.shots,cur.l),last=cur.shots[cur.shots.length-1];
-  // dernier coup
-  var L=$('anLast');
-  if(last){var v=last.ok===null?'<span class="na">Pas d’annonce</span>':(last.ok?'<span class="ok">Annonce juste ✓</span>':'<span class="ko">Annonce fausse ✗</span>');
-    L.innerHTML='<div class="verdict">'+v+' — annoncé : '+desc(last.a,cur.l)+' · réel : '+desc(last.i,cur.l)+(last.a?' · écart '+fr(Math.hypot(last.i.x-last.a.x,last.i.y-last.a.y))+' mm':'')+'</div>';
-    $('anTags').hidden=false;document.querySelectorAll('#anTags button').forEach(function(b){b.classList.toggle('on',last.tags.indexOf(b.dataset.tag)>=0)});}
-  else{L.innerHTML='';$('anTags').hidden=true}
-  // indicateurs
-  var k='';function kp(v,t){k+='<div class="kpi"><b>'+v+'</b><span>'+t+'</span></div>'}
-  kp(st.n,'coups');kp(st.ann?st.pct+' %':'—','annonces justes');kp(st.ann?fr(st.dist)+' mm':'—','écart moyen');
-  kp(st.ann?Math.round(100*st.veq/st.ann)+' %':'—','valeur exacte');kp(st.ann?fr(st.va/st.ann,2):'—','valeur annoncée (moy.)');kp(st.n?fr(st.vi/st.n,2):'—','valeur réelle (moy.)');
-  $('anKpi').innerHTML=k;
-  // tendance
-  var b='';
-  if(st.ann>=3){var bl=Math.hypot(st.bx,st.by);
-    b='<p><b>Tendance :</b> vos impacts tombent en moyenne <b>'+fr(Math.abs(st.by))+' mm '+(st.by>=0?'plus haut':'plus bas')+'</b> et <b>'+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'plus à droite':'plus à gauche')+'</b> que vos annonces.</p>';
-    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>Un écart toujours dans le même sens</b> (plus d’une demi-zone) : votre annonce est sans doute bonne, c’est le réglage qu’il faut revoir. <a href="reglage-clics.html">Mes clics de réglage →</a></div>';}
-  if(st.none) b+='<p class="muted">'+st.none+' coup'+(st.none>1?'s':'')+' sans annonce (« Je ne sais pas »).</p>';
-  var tg='';Object.keys(TAGS).forEach(function(t){var s=cur.shots.filter(function(x){return x.a&&x.tags.indexOf(t)>=0});if(s.length)tg+='<li>'+TAGS[t]+' : '+Math.round(100*s.filter(function(x){return x.ok}).length/s.length)+' % justes ('+s.length+' coup'+(s.length>1?'s':'')+')</li>'});
-  if(tg) b+='<p><b>Selon vos notes :</b></p><ul style="margin:0;padding-left:1.2rem">'+tg+'</ul>';
-  $('anBias').innerHTML=b;
-  // barres par tranche de 10
-  var sl=[];for(var i=0;i<cur.shots.length;i+=10){var p=stats(cur.shots.slice(i,i+10));if(p.ann)sl.push({lab:(i+1)+'-'+Math.min(i+10,cur.shots.length),v:p.pct})}
-  var g='<line x1="30" y1="10" x2="310" y2="10" stroke="var(--line)" stroke-dasharray="3 3"/><text x="2" y="14" font-size="9" fill="var(--mut)">100 %</text><line x1="30" y1="26" x2="310" y2="26" stroke="#2e7d32" stroke-dasharray="2 3"/><text x="2" y="30" font-size="9" fill="#2e7d32">80 %</text><line x1="30" y1="90" x2="310" y2="90" stroke="var(--line)"/>';
-  if(sl.length){var w=Math.min(48,260/sl.length);sl.forEach(function(s,n){var x=34+n*(w+6),hh=s.v*0.8;g+='<rect x="'+x+'" y="'+(90-hh)+'" width="'+w+'" height="'+hh+'" rx="3" fill="'+(s.v>=80?'#2e7d32':'#e0601f')+'"/><text x="'+(x+w/2)+'" y="'+(86-hh)+'" font-size="9" text-anchor="middle" fill="var(--txt)">'+s.v+'%</text><text x="'+(x+w/2)+'" y="103" font-size="8" text-anchor="middle" fill="var(--mut)">'+s.lab+'</text>'});}
-  else g+='<text x="160" y="60" font-size="10" text-anchor="middle" fill="var(--mut)">Les annonces justes par tranche de 10 coups s’afficheront ici.</text>';
-  $('anBars').innerHTML=g;
-  // conseil d'étape
-  var ad='';
-  var finer=cur.l===5&&(cur.pd>0||cur.pv>0);
-  if(st.ann>=20&&st.pct>=80&&finer) ad='<div class="tip"><b>Bravo : '+st.pct+' % d’annonces justes sur '+st.ann+' coups.</b> Resserrez la précision : '+(cur.pd>0?'direction « '+PD[cur.pd-1]+' »':'valeur « '+PV[cur.pv-1]+' »')+'.</div>';
-  else if(st.ann>=20&&st.pct>=80) ad=cur.l<5?'<div class="tip"><b>Bravo : '+st.pct+' % d’annonces justes sur '+st.ann+' coups.</b> Vous pouvez passer à l’étape '+(cur.l+1)+' : « '+LV[cur.l+1]+' ».</div>':'<div class="tip"><b>'+st.pct+' % à l’étape la plus fine :</b> votre annonce est un vrai outil d’analyse. Gardez-la à chaque coup, en match aussi.</div>';
-  else if(st.ann>=10&&st.pct<50) ad='<div class="tip"><b>Moins d’une annonce sur deux est juste.</b> Revenez à une étape plus simple, et concentrez-vous sur l’image du guidon au départ du coup plutôt que sur le score.</div>';
-  $('anAdvice').innerHTML=ad;
-  // tableau
-  var tb='';cur.shots.forEach(function(s,n){tb='<tr><td>'+(n+1)+'</td><td>'+arrow(s.a,'#e0601f')+desc(s.a,cur.l)+'</td><td>'+arrow(s.i,'currentColor')+desc(s.i,cur.l)+'</td><td>'+(s.a?fr(Math.hypot(s.i.x-s.a.x,s.i.y-s.a.y))+' mm':'—')+'</td><td>'+(s.ok===null?'<span class="na">—</span>':(s.ok?'<span class="ok">juste</span>':'<span class="ko">fausse</span>'))+'</td><td>'+s.tags.map(function(t){return TAGS[t]}).join(', ')+'</td></tr>'+tb});
-  document.querySelector('#anTbl tbody').innerHTML=tb||'<tr><td colspan="6" class="muted">Aucun coup pour l’instant.</td></tr>';
-  renderHist();
-}
-function renderHist(){
-  var H=$('anHist'),h='';hist.slice().reverse().forEach(function(s,n){var idx=hist.length-1-n;
-    h+='<div><span><b>'+new Date(s.date).toLocaleDateString('fr-FR')+'</b> · '+esc(s.name||T[s.t].n)+' · étape '+s.l+precTxt(s)+'</span><span>'+s.n+' coups · <b>'+(s.pct==null?'—':s.pct+' %')+'</b> justes · écart '+(s.dist==null?'—':fr(s.dist)+' mm')+' <button type="button" data-del="'+idx+'" title="Supprimer cette séance" style="min-height:28px;padding:2px 8px">✕</button></span></div>'});
-  H.innerHTML=h||'<p class="muted">Aucune séance enregistrée pour l’instant.</p>';
-  H.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){if(confirm('Supprimer cette séance ?')){hist.splice(+b.dataset.del,1);set('mts-annonce-hist',hist);renderHist()}})});
-  var P=$('anProg'),pts=hist.filter(function(s){return s.pct!=null}),g='<line x1="34" y1="12" x2="410" y2="12" stroke="var(--line)" stroke-dasharray="3 3"/><text x="2" y="16" font-size="9" fill="var(--mut)">100 %</text><line x1="34" y1="31.6" x2="410" y2="31.6" stroke="#2e7d32" stroke-dasharray="2 3"/><text x="2" y="35" font-size="9" fill="#2e7d32">80 %</text><line x1="34" y1="110" x2="410" y2="110" stroke="var(--line)"/><text x="2" y="113" font-size="9" fill="var(--mut)">0 %</text>';
-  if(pts.length){var step=pts.length>1?370/(pts.length-1):0,d='';pts.forEach(function(s,n){var x=pts.length>1?36+n*step:220,y=110-s.pct*0.98;d+=(n?'L':'M')+x+' '+y;g+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#e0601f"><title>'+new Date(s.date).toLocaleDateString('fr-FR')+' · étape '+s.l+' · '+s.pct+' %</title></circle><text x="'+x+'" y="'+(y-7)+'" font-size="8" text-anchor="middle" fill="var(--mut)">É'+s.l+'</text>'});g='<path d="'+d+'" fill="none" stroke="#e0601f" stroke-width="1.6"/>'+g;}
-  else g+='<text x="210" y="65" font-size="10" text-anchor="middle" fill="var(--mut)">Votre progression apparaîtra ici après la première séance enregistrée.</text>';
-  P.innerHTML=g;
-}
-function summary(){var st=stats(cur.shots,cur.l),c=C();
-  var t='Mon annonce – '+(cur.name||c.n)+' – '+new Date(cur.start).toLocaleDateString('fr-FR')+'\nCible : '+c.n+' · étape '+cur.l+' (« '+LV[cur.l]+' »)'+precTxt(cur)+'\n'+st.n+' coups, '+st.ann+' annoncés';
-  if(st.ann)t+='\nAnnonces justes : '+st.pct+' %\nÉcart moyen annonce / impact : '+fr(st.dist)+' mm\nValeur exacte : '+Math.round(100*st.veq/st.ann)+' %\nTendance : impacts '+fr(Math.abs(st.by))+' mm '+(st.by>=0?'plus haut':'plus bas')+', '+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'à droite':'à gauche')+' des annonces';
-  return t+'\nhttps://pistol.montirsportif.com/annonce.html';}
-
-/* ---------- réglages et actions ---------- */
-$('anT').addEventListener('change',function(){if(cur.shots.length&&!confirm('Changer de cible efface les coups de la séance en cours. Continuer ?')){this.value=cur.t;return}cur.t=this.value;cur.shots=[];pend=null;save();render()});
-$('anL').addEventListener('change',function(){cur.l=+this.value;cur.shots.forEach(function(s){s.ok=judge(s.a,s.i,cur.l)});save();render()});
-function rejudge(){cur.shots.forEach(function(s){s.ok=judge(s.a,s.i,cur.l)});save();render()}
-$('anPD').addEventListener('change',function(){cur.pd=+this.value;rejudge()});
-$('anPV').addEventListener('change',function(){cur.pv=+this.value;rejudge()});
-$('anN').addEventListener('input',function(){cur.name=this.value;save()});
-$('anEnd').addEventListener('click',function(){if(!cur.shots.length){alert('Aucun coup dans la séance.');return}
-  var st=stats(cur.shots,cur.l);hist.push({date:cur.start,name:cur.name,t:cur.t,l:cur.l,pd:cur.pd,pv:cur.pv,n:st.n,pct:st.ann?st.pct:null,dist:st.ann?+st.dist.toFixed(1):null,shots:cur.shots});
-  set('mts-annonce-hist',hist);cur={t:cur.t,l:cur.l,pd:cur.pd,pv:cur.pv,name:'',start:Date.now(),shots:[]};pend=null;save();render();
-  $('an-hist').scrollIntoView({behavior:'smooth',block:'start'});});
-$('anClear').addEventListener('click',function(){if(cur.shots.length&&!confirm('Effacer tous les coups de la séance en cours ?'))return;cur.shots=[];cur.start=Date.now();pend=null;save();render()});
-$('anCopy').addEventListener('click',function(){var t=summary(),b=this;function ok(){b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier le résumé'},1500)}
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copiez le résumé :',t)});else prompt('Copiez le résumé :',t)});
-$('anCsv').addEventListener('click',function(){var rows=[['seance','date','cible','etape','precision_direction','precision_valeur','coup','annonce_x_mm','annonce_y_mm','annonce_valeur','annonce_heure','impact_x_mm','impact_y_mm','impact_valeur','impact_heure','ecart_mm','verdict','notes']];
-  function add(s,name,date,t,l){var pd=s.l>=4?PD[pdv(s.pd,1)]:'',pv=s.l===5?PV[pdv(s.pv,1)]:'';var keep=cur.t;cur.t=t;s.shots.forEach(function(x,n){rows.push([name,new Date(date).toISOString().slice(0,10),T[t].n,l,pd,pv,n+1,x.a?x.a.x:'',x.a?x.a.y:'',x.a?val(x.a):'',x.a?hour(x.a):'',x.i.x,x.i.y,val(x.i),hour(x.i),x.a?Math.hypot(x.i.x-x.a.x,x.i.y-x.a.y).toFixed(1):'',x.ok===null?'sans annonce':(x.ok?'juste':'fausse'),x.tags.map(function(k){return TAGS[k]}).join(' / ')])});cur.t=keep}
-  hist.forEach(function(h){add(h,h.name||'',h.date,h.t,h.l)});if(cur.shots.length)add(cur,(cur.name||'')+' (en cours)',cur.start,cur.t,cur.l);
-  var csv='﻿'+rows.map(function(r){return r.map(function(v){v=String(v).replace('.',',');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='mon-annonce.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);});
-render();applyBig();
-})();
-</script>
+<script src="js/annonce.js?v=20261211a" defer></script>
 <script src="js/share.js?v=20261207pt"></script>
 <script src="js/nav.js?v=20261208sp2"></script>
 <script src="js/search.js?v=20261207pt" data-base=""></script>
