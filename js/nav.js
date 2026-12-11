@@ -174,6 +174,9 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     '@media (max-width:900px){header #nav{display:none!important}.burger{display:inline-flex}header .srch-btn{margin-left:.4rem}}' +
     'body.mnav-open{overflow:hidden}' +
     '@media print{.crumbs,.burger,.mnav,.totop{display:none!important}}' +
+    /* petits téléphones : l'en-tête tient sur une ligne dans toutes les langues (logo allemand plus large) */
+    '@media(max-width:480px){header .bar{gap:.4rem;padding-left:.6rem;padding-right:.6rem}header .logo img{height:30px}.burger{padding:0 .6rem}header .lang-sw{margin-left:0}header .srch-btn{margin-left:0}}' +
+    '@media(max-width:420px){.burger .bl{display:none}.burger{padding:0;width:38px;justify-content:center}}' +
     /* choix de la langue */
     '.lang-sw{position:relative;flex:none;margin-left:.4rem}' +
     '.lang-sw>button{display:inline-flex;align-items:center;gap:.25rem;height:34px;padding:0 .35rem;border:1px solid var(--line,#d5d9e0);border-radius:8px;background:var(--card,#fff);cursor:pointer;color:inherit;font:inherit;font-size:.7rem}' +
@@ -219,7 +222,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     if (!bar || !nav) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'burger'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'mnav');
-    b.innerHTML = ico('menu') + 'Menu';
+    b.innerHTML = ico('menu') + '<span class="bl">Menu</span>'; b.setAttribute('aria-label', 'Menu');
     var srch = bar.querySelector('.srch-btn');
     bar.insertBefore(b, srch || null);
 
