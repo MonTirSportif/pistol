@@ -76,6 +76,35 @@
         '<p style="margin-top:1rem">This site is a learning resource: it does not replace guidance from a qualified coach. (<a href="' + BASE + 'entraineurs.html">My coach, in French</a>)</p>');
   }
 
+  /* Activité des sites : tableau (sites × langues) chargé seulement à l'ouverture.
+     Données et script sur le site Préparation (mise à jour chaque nuit depuis Google Analytics). */
+  function activite(el) {
+    var lg = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
+    var lib = { fr: 'Activité des sites MonTirSportif', en: 'MonTirSportif site activity', de: 'Aktivität der MonTirSportif-Websites',
+      es: 'Actividad de los sitios MonTirSportif', it: 'Attività dei siti MonTirSportif', pt: 'Atividade dos sites MonTirSportif' }[lg] || 'Activité des sites MonTirSportif';
+    var d = document.createElement('details');
+    d.className = 'mts-act-foot';
+    d.style.cssText = 'margin:1rem auto 0;max-width:760px;text-align:left';
+    d.innerHTML = '<summary style="cursor:pointer;text-align:center">' + lib + '</summary><div data-mts-activite></div>';
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      if (window.mtsActivite) return window.mtsActivite();
+      if (document.getElementById('mts-act-js')) return;
+      var sc = document.createElement('script');
+      sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=2'; sc.defer = true;
+      document.head.appendChild(sc);
+    });
+    el.appendChild(d);
+  }
+
+  var build0 = build;
+  build = function () {
+    var el = document.getElementById('mts-footer-commun');
+    var deja = el && el.dataset.done;
+    build0();
+    if (el && !deja && el.dataset.done) activite(el);
+  };
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
