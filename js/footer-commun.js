@@ -91,7 +91,7 @@
       if (window.mtsActivite) return window.mtsActivite();
       if (document.getElementById('mts-act-js')) return;
       var sc = document.createElement('script');
-      sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=2'; sc.defer = true;
+      sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=3'; sc.defer = true;
       document.head.appendChild(sc);
     });
     el.appendChild(d);
