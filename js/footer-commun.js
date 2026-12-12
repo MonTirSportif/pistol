@@ -181,3 +181,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
+
+/* Favoris communs à tous les sites (bouton « ☆ Favori » et « ★ Mes favoris ») : le code vit dans le guide,
+   https://guide.montirsportif.com/js/favoris-commun.js, et la liste est la même partout. */
+(function () {
+  if (/^guide\./.test(location.hostname) || document.getElementById('mts-favc-js')) return;
+  var s = document.createElement('script'); s.id = 'mts-favc-js'; s.async = true;
+  s.src = 'https://guide.montirsportif.com/js/favoris-commun.js?v=1';
+  (document.head || document.documentElement).appendChild(s);
+})();
