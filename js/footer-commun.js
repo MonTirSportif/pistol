@@ -1,4 +1,4 @@
-/* MonTirSportif – pied de page commun à TOUS les sites (pistol, prep, rifle, edt, sq, thot, tar, handi, club, actu).
+/* MonTirSportif – pied de page commun à TOUS les sites (pistol, prep, rifle, edt, sq, thot, tar, handi, juge, club, actu).
    C'est le seul fichier à modifier pour changer, sur tous les sites à la fois :
    la liste des sites, les liens légaux, les domaines, les réseaux sociaux, le partenaire et l'avertissement.
    Chaque page le charge depuis https://pistol.montirsportif.com/js/footer-commun.js
@@ -20,6 +20,7 @@
     ['thot', L('Site Thot', 'Thot site')],
     ['tar', L('Site TAR', 'TAR site')],
     ['handi', L('Site Handi', 'Handi site')],
+    ['juge', L('Site Juge', 'Referee site')],
     ['club', L('Site Club', 'Club site')],
     ['actu', L('Site Actu', 'Actu site')],
     ['guide', L('Le guide', 'The guide')]
@@ -57,7 +58,7 @@
   /* ---------- Nouveau pied de page « visuel » (essai : sites listés dans V2) ----------
      Un seul pied de page en quatre blocs : identité, ce site, les sites MonTirSportif (pictogrammes),
      nous suivre, puis partenaire et mentions. En 6 langues, selon <html lang>. */
-  var V2 = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'club', 'actu', 'thot', 'guide'];
+  var V2 = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'club', 'actu', 'thot', 'guide'];
   var LG6 = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var lg6 = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
   var li6 = Math.max(0, LG6.indexOf(lg6)); if (LG6.indexOf(lg6) < 0) lg6 = 'fr';
@@ -72,6 +73,7 @@
     ['sq', PIC + 'picto-sq.png', ['SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air']],
     ['tar', PIC + 'picto-tar-fftir.png', ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR']],
     ['handi', PIC + 'picto-handy.png', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']],
+    ['juge', PIC + 'picto-juge.png', ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem']],
     ['club', PIC + 'picto-club.png', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
     ['actu', PIC + 'picto-actu.png', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']],
     ['thot', PIC + 'picto-thot.png', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']]
