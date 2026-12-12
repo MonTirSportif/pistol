@@ -53,10 +53,109 @@
   }
   function row(items) { return '<p class="foot-links">' + items.join(' · ') + '</p>'; }
 
+
+  /* ---------- Nouveau pied de page « visuel » (essai : sites listés dans V2) ----------
+     Un seul pied de page en quatre blocs : identité, ce site, les sites MonTirSportif (pictogrammes),
+     nous suivre, puis partenaire et mentions. En 6 langues, selon <html lang>. */
+  var V2 = ['tar'];
+  var LG6 = ['fr', 'en', 'de', 'es', 'it', 'pt'];
+  var lg6 = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
+  var li6 = Math.max(0, LG6.indexOf(lg6)); if (LG6.indexOf(lg6) < 0) lg6 = 'fr';
+  var PIC = 'https://guide.montirsportif.com/img/sites/';
+  var TRAD = ['pistol', 'prep', 'rifle', 'sq'];
+  var S6 = [
+    ['guide', 'https://guide.montirsportif.com/img/coeur.png', ['Le guide', 'The guide', 'Wegweiser', 'La guía', 'La guida', 'O guia']],
+    ['pistol', PIC + 'picto-pistolet-fftir.png', ['Pistolet', 'Pistol', 'Pistole', 'Pistola', 'Pistola', 'Pistola']],
+    ['prep', PIC + 'picto-prep.png', ['Préparation', 'Preparation', 'Vorbereitung', 'Preparación', 'Preparazione', 'Preparação']],
+    ['rifle', PIC + 'picto-carabine-fftir.png', ['Carabine', 'Rifle', 'Gewehr', 'Carabina', 'Carabina', 'Carabina']],
+    ['edt', PIC + 'picto-edt.png', ['École de tir', 'Shooting school', 'Schießschule', 'Escuela de tiro', 'Scuola di tiro', 'Escola de tiro']],
+    ['sq', PIC + 'picto-sq.png', ['SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air']],
+    ['tar', PIC + 'picto-tar-fftir.png', ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR']],
+    ['handi', PIC + 'picto-handy.png', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']],
+    ['club', PIC + 'picto-club.png', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
+    ['actu', PIC + 'picto-actu.png', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']],
+    ['thot', PIC + 'picto-thot.png', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']]
+  ];
+  var T6 = {
+    devise: ['La passion du tir et du partage', 'A passion for shooting and for sharing', 'Leidenschaft für das Schießen und das Teilen', 'La pasión por el tiro y por compartir', 'La passione per il tiro e per la condivisione', 'A paixão pelo tiro e pela partilha'],
+    ce: ['Ce site', 'This site', 'Diese Website', 'Este sitio', 'Questo sito', 'Este site'],
+    sites: ['Les sites MonTirSportif', 'The MonTirSportif sites', 'Die MonTirSportif-Websites', 'Los sitios MonTirSportif', 'I siti MonTirSportif', 'Os sites MonTirSportif'],
+    ici: ['vous êtes ici', 'you are here', 'Sie sind hier', 'está aquí', 'sei qui', 'está aqui'],
+    suivre: ['Nous suivre', 'Follow us', 'Folgen Sie uns', 'Síganos', 'Seguici', 'Siga-nos'],
+    appli: ['Installer l’appli', 'Install the app', 'App installieren', 'Instalar la app', 'Installa l’app', 'Instalar a app'],
+    part: ['Partenaire principal', 'Main partner', 'Hauptpartner', 'Socio principal', 'Partner principale', 'Parceiro principal'],
+    ml: ['Mentions légales', 'Legal notice', 'Impressum', 'Aviso legal', 'Note legali', 'Aviso legal'],
+    conf: ['Confidentialité et cookies', 'Privacy and cookies', 'Datenschutz und Cookies', 'Privacidad y cookies', 'Privacy e cookie', 'Privacidade e cookies'],
+    avert: ['Un support pédagogique, qui ne remplace pas un entraîneur diplômé.', 'A learning resource that does not replace a qualified coach.', 'Ein Lernangebot, das keinen qualifizierten Trainer ersetzt.', 'Un recurso pedagógico que no sustituye a un entrenador titulado.', 'Una risorsa didattica che non sostituisce un allenatore qualificato.', 'Um recurso pedagógico que não substitui um treinador qualificado.'],
+    entr: ['Trouver un entraîneur', 'Find a coach', 'Einen Trainer finden', 'Encontrar un entrenador', 'Trovare un allenatore', 'Encontrar um treinador']
+  };
+  var ICO = {
+    YouTube: '<path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9l5.8 3.1z"/>',
+    Facebook: '<path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/>',
+    Instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>',
+    TikTok: '<path fill="currentColor" d="M16.6 3c.4 2 1.7 3.5 3.9 3.8v3.1c-1.5 0-2.9-.4-4-1.2v6.4c0 3.5-2.6 5.9-5.8 5.9a5.8 5.8 0 0 1-1-11.5v3.2a2.7 2.7 0 1 0 1.9 2.6V3z"/>'
+  };
+  var CSS6 = '.mts-pied{max-width:62rem;margin:0 auto;text-align:left;color:var(--mut,#5a6676);font-size:.86rem}' +
+    '.mts-pied .mp-id{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem}.mts-pied .mp-id img{height:44px;width:auto}' +
+    '.mts-pied .mp-id b{color:var(--txt,#1b2430)}.mts-pied .mp-id a{white-space:nowrap}' +
+    '.mts-pied .mp-b{border-top:1px solid var(--line,#d3d9e1);padding:.85rem 0}' +
+    '.mts-pied .mp-t{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .5rem}' +
+    '.mts-pied .mp-pills{display:flex;flex-wrap:wrap;gap:.4rem}.mts-pied .mp-pills a{border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.2rem .7rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
+    '.mts-pied .mp-pills a:hover{border-color:var(--acc,#e0601f);color:var(--acc,#e0601f)}' +
+    '.mts-pied .mp-sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:.45rem}' +
+    '.mts-pied .mp-sites a,.mts-pied .mp-sites .mp-cur{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;padding:.55rem .3rem;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#d3d9e1);text-decoration:none;color:var(--txt,#1b2430);font-size:.8rem;line-height:1.2}' +
+    '.mts-pied .mp-sites a:hover{border-color:var(--acc,#e0601f)}.mts-pied .mp-sites img{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff}' +
+    '.mts-pied .mp-sites .mp-cur{border:2px solid var(--txt,#1b2430);font-weight:600}.mts-pied .mp-sites .mp-cur small{font-weight:400;color:var(--mut,#5a6676);font-size:.68rem}' +
+    '.mts-pied .mp-sites .mp-g{border-color:var(--acc,#e0601f)}' +
+    '.mts-pied .mp-res{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.mts-pied .mp-res .mp-i{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line,#d3d9e1);background:var(--card,#fff);color:var(--txt,#1b2430)}' +
+    '.mts-pied .mp-res .mp-i:hover{color:var(--acc,#e0601f);border-color:var(--acc,#e0601f)}.mts-pied .mp-res svg{width:20px;height:20px}' +
+    '.mts-pied .mp-res .mp-app{margin-left:auto;border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.35rem .85rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
+    '.mts-pied .mp-bas{border-top:1px solid var(--line,#d3d9e1);padding-top:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-size:.78rem}' +
+    '.mts-pied .mp-bas img{height:26px;width:auto;vertical-align:middle}.mts-pied .mp-bas p{margin:.15rem 0}' +
+    '.mts-pied .mp-sites .mts-lf{display:inline-block;width:14px;height:10px;margin-left:2px}.mts-pied .mp-sites .mts-lf svg{width:14px;height:10px}' +
+    '@media(max-width:560px){.mts-pied .mp-sites{grid-template-columns:repeat(4,minmax(0,1fr))}.mts-pied .mp-sites a,.mts-pied .mp-sites .mp-cur{font-size:.72rem;padding:.45rem .2rem}.mts-pied .mp-res .mp-app{margin-left:0}}';
+
+  function buildV2(el) {
+    var foot = el.closest('footer') || el.parentNode;
+    var p6 = lg6 === 'fr' ? '' : lg6 + '/';
+    /* liens propres au site : ceux déjà présents dans son pied de page (hors bloc commun) */
+    var propres = [];
+    Array.prototype.forEach.call(foot.querySelectorAll('.foot-links a'), function (a) {
+      if (el.contains(a) || /bensport/.test(a.href)) return;
+      propres.push('<a href="' + a.getAttribute('href') + '">' + a.textContent.trim() + '</a>');
+    });
+    var logo = foot.querySelector('.footlogo');
+    var logoSrc = logo ? logo.getAttribute('src') : BASE + 'img/logo.webp';
+    var sites = S6.map(function (s) {
+      var nom = s[2][li6];
+      if (s[0] === ici) return '<span class="mp-cur" aria-current="true"><img src="' + s[1] + '" alt="" width="34" height="34">' + nom + '<small>' + T6.ici[li6] + '</small></span>';
+      var url = s[0] === 'guide' ? 'https://guide.montirsportif.com/?lang=' + lg6 : 'https://' + s[0] + '.montirsportif.com/' + (TRAD.indexOf(s[0]) >= 0 ? p6 : '');
+      return '<a href="' + url + '"' + (s[0] === 'guide' ? ' class="mp-g"' : '') + '><img src="' + s[1] + '" alt="" width="34" height="34">' + nom + '</a>';
+    }).join('');
+    var res = RESEAUX.map(function (r) {
+      return '<a class="mp-i" href="' + r[0] + '" target="_blank" rel="noopener" aria-label="' + r[1] + '" title="' + r[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[r[1]] + '</svg></a>';
+    }).join('');
+    var html =
+      '<div class="mts-pied">' +
+      '<div class="mp-id"><img src="' + logoSrc + '" alt="MonTirSportif" width="700" height="449"><span><b>MonTirSportif</b> — ' + T6.devise[li6] + '<br><a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></span></div>' +
+      (propres.length ? '<div class="mp-b"><p class="mp-t">' + T6.ce[li6] + '</p><div class="mp-pills">' + propres.join('') + '</div></div>' : '') +
+      '<div class="mp-b"><p class="mp-t">' + T6.sites[li6] + '</p><div class="mp-sites">' + sites + '</div></div>' +
+      '<div class="mp-b"><p class="mp-t">' + T6.suivre[li6] + '</p><div class="mp-res">' + res + '<a class="mp-app" href="' + BASE + p6 + 'installer-appli.html">📲 ' + T6.appli[li6] + '</a></div></div>' +
+      '<div class="mp-bas"><a href="https://sportquantum.com/" target="_blank" rel="noopener" title="Sport Quantum">' + T6.part[li6] + ' <img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum" height="26"></a>' +
+      '<div><p><a href="' + BASE + p6 + 'mentions-legales.html">' + T6.ml[li6] + '</a> · <a href="' + BASE + p6 + 'confidentialite.html">' + T6.conf[li6] + '</a></p>' +
+      '<p>' + T6.avert[li6] + ' <a href="' + BASE + 'entraineurs.html">' + T6.entr[li6] + '</a></p></div></div>' +
+      '</div>';
+    if (!document.getElementById('mts-pied-css')) { var st = document.createElement('style'); st.id = 'mts-pied-css'; st.textContent = CSS6; document.head.appendChild(st); }
+    /* le pied de page du site est remplacé en entier (son contenu reste dans le HTML pour les moteurs et sans JavaScript) */
+    Array.prototype.forEach.call(foot.children, function (c) { if (c !== el && c.tagName !== 'SCRIPT') c.style.display = 'none'; });
+    el.innerHTML = html;
+  }
+
   function build() {
     var el = document.getElementById('mts-footer-commun');
     if (!el || el.dataset.done) return;
     el.dataset.done = '1';
+    if (V2.indexOf(ici) >= 0 || /[?&]pied=v2\b/.test(location.search)) return buildV2(el);
 
     var sites = SITES.map(function (s) {
       return s[0] === ici
