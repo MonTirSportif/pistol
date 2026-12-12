@@ -57,7 +57,7 @@
   /* ---------- Nouveau pied de page « visuel » (essai : sites listés dans V2) ----------
      Un seul pied de page en quatre blocs : identité, ce site, les sites MonTirSportif (pictogrammes),
      nous suivre, puis partenaire et mentions. En 6 langues, selon <html lang>. */
-  var V2 = ['tar'];
+  var V2 = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'club', 'actu', 'thot', 'guide'];
   var LG6 = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var lg6 = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
   var li6 = Math.max(0, LG6.indexOf(lg6)); if (LG6.indexOf(lg6) < 0) lg6 = 'fr';
