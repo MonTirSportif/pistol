@@ -129,7 +129,7 @@
     var sites = S6.map(function (s) {
       var nom = s[2][li6];
       if (s[0] === ici) return '<span class="mp-cur" aria-current="true"><img src="' + s[1] + '" alt="" width="34" height="34">' + nom + '<small>' + T6.ici[li6] + '</small></span>';
-      var url = s[0] === 'guide' ? 'https://guide.montirsportif.com/?lang=' + lg6 : 'https://' + s[0] + '.montirsportif.com/' + (TRAD.indexOf(s[0]) >= 0 ? p6 : '');
+      var url = s[0] === 'guide' ? 'https://guide.montirsportif.com/' + (lg6 === 'fr' ? '' : lg6 + '/') : 'https://' + s[0] + '.montirsportif.com/' + (TRAD.indexOf(s[0]) >= 0 ? p6 : '');
       return '<a href="' + url + '"' + (s[0] === 'guide' ? ' class="mp-g"' : '') + '><img src="' + s[1] + '" alt="" width="34" height="34">' + nom + '</a>';
     }).join('');
     var res = RESEAUX.map(function (r) {
