@@ -58,6 +58,16 @@ button,[role=button],[role=tab],nav a{min-width:var(--mts-cible)}
 nav a{flex-shrink:0}
 /* hauteur gagnée sans changer la mise en page : le texte reste centré verticalement */
 nav a,.pills a,.mp-pills a,.print-btn,.dop-btn,.yt-sub,.mp-app{min-height:var(--mts-cible);align-content:center}
+/* très petit écran (≤ 340 px) : en-tête collé aux bords pour que tous les boutons tiennent sur la ligne */
+@media (max-width:340px){html body header .bar{padding-left:.15rem;padding-right:.15rem;gap:0}}
+/* rien ne dépasse de l'écran : les longues adresses et le code passent à la ligne, les tuiles en grille peuvent se resserrer */
+main p,main li,main dd,main td,main code{overflow-wrap:anywhere}
+.mosa>*{min-width:0}
+h1,h2,h3,.mosa a,.tile b{overflow-wrap:break-word;hyphens:auto}
+main select,main input,main textarea{max-width:100%}
+main label{min-width:0;max-width:100%;flex-wrap:wrap}
+/* très petit écran (≤ 360 px) : le bouton « Menu » ne garde que son icône ; le mot reste lu par les lecteurs d'écran */
+@media (max-width:360px){.burger .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.burger{justify-content:center}}
 /* en-tête sur petit écran : moins d'espace entre les boutons, devenus plus grands */
 @media (max-width:480px){header .bar{gap:.25rem;flex-wrap:wrap;padding-inline:.5rem}.dop-btn{white-space:normal}}
 .mts-pied .mp-res .mp-i{width:var(--mts-cible);height:var(--mts-cible)}
