@@ -3,6 +3,32 @@
    la liste des sites, les liens légaux, les domaines, les réseaux sociaux, le partenaire et l'avertissement.
    Chaque page le charge depuis https://pistol.montirsportif.com/js/footer-commun.js
    et l'affiche dans <div id="mts-footer-commun"> (le contenu de secours de ce bloc reste visible si le script ne se charge pas). */
+/* ---------- Microsoft Clarity, pour tous les sites à la fois ----------
+   Un seul projet Clarity pour tous les sites : coller son identifiant ci-dessous (clarity.microsoft.com > Paramètres > Installation).
+   Tant que CLARITY_ID est vide, Clarity n'est pas chargé.
+   Sans cookies : consentement « refusé » envoyé à Clarity (aucun cookie déposé) ; désactiver aussi les cookies dans les paramètres du projet.
+   Données personnelles masquées : champs mail et mot de passe, compte MonTirSportif (Mon espace), groupe SQ Air, ligne de synchronisation de Mes séries.
+   Pas de Clarity si le navigateur envoie le signal Global Privacy Control, ni dans les cadres (ponts du guide), ni hors des sites montirsportif.com.
+   Voir la page Confidentialité (pistol) et la page Chartes (guide). */
+(function () {
+  var CLARITY_ID = '';
+  if (!CLARITY_ID || window.clarity || window.top !== window.self) return;
+  if (!/(^|\.)montirsportif\.com$/.test(location.hostname)) return;
+  if (navigator.globalPrivacyControl === true) return;
+  try {
+    var PRIVE = 'input[type=email],input[type=password],#me-compte,#me-groupe,#me-cdf,#sqg-app,#pdt-sync,#pw-in,[data-mts-prive]';
+    Array.prototype.forEach.call(document.querySelectorAll(PRIVE), function (el) { el.setAttribute('data-clarity-mask', 'true'); });
+  } catch (e) {}
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', CLARITY_ID);
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+  window.clarity('set', 'site', location.hostname.split('.')[0]);
+  window.clarity('set', 'langue', (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2));
+})();
+
 (function () {
   var BASE = 'https://pistol.montirsportif.com/';
   /* Pages en anglais (<html lang="en">, par exemple sq.montirsportif.com/en/) : pied de page en anglais */
