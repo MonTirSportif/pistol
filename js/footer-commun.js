@@ -1,4 +1,5 @@
 /* MonTirSportif – pied de page commun à TOUS les sites (pistol, prep, rifle, edt, sq, thot, tar, handi, juge, club, actu).
+   Ses couleurs suivent la feuille de style commune (css/mts-commun.css) : --mts-lien est la couleur du site.
    C'est le seul fichier à modifier pour changer, sur tous les sites à la fois :
    la liste des sites, les liens légaux, les domaines, les réseaux sociaux, le partenaire et l'avertissement.
    Chaque page le charge depuis https://pistol.montirsportif.com/js/footer-commun.js
@@ -130,15 +131,15 @@
     '.mts-pied .mp-b{border-top:1px solid var(--line,#d3d9e1);padding:.85rem 0}' +
     '.mts-pied .mp-t{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .5rem}' +
     '.mts-pied .mp-pills{display:flex;flex-wrap:wrap;gap:.4rem}.mts-pied .mp-pills a{border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.2rem .7rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
-    '.mts-pied .mp-pills a:hover{border-color:var(--acc,#e0601f);color:var(--acc,#e0601f)}' +
+    '.mts-pied .mp-pills a:hover{border-color:var(--mts-lien,var(--acc,#e0601f));color:var(--mts-lien,var(--acc,#e0601f))}' +
     '.mts-pied .mp-sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:.45rem}' +
     '.mts-pied .mp-sites a,.mts-pied .mp-sites .mp-cur{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;padding:.55rem .3rem;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#d3d9e1);text-decoration:none;color:var(--txt,#1b2430);font-size:.8rem;line-height:1.2}' +
-    '.mts-pied .mp-sites a:hover{border-color:var(--acc,#e0601f)}.mts-pied .mp-sites img{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff}' +
+    '.mts-pied .mp-sites a:hover{border-color:var(--mts-lien,var(--acc,#e0601f))}.mts-pied .mp-sites img{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff}' +
     '.mts-pied .mp-sites .mp-cur{border:2px solid var(--txt,#1b2430);font-weight:600}.mts-pied .mp-sites .mp-cur small{font-weight:400;color:var(--mut,#5a6676);font-size:.68rem}' +
-    '.mts-pied .mp-sites .mp-g{border-color:var(--acc,#e0601f)}' +
+    '.mts-pied .mp-sites .mp-g{border-color:var(--mts-lien,var(--acc,#e0601f))}' +
     '.mts-pied .mp-res{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.mts-pied .mp-res .mp-i{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line,#d3d9e1);background:var(--card,#fff);color:var(--txt,#1b2430)}' +
-    '.mts-pied .mp-res .mp-i:hover{color:var(--acc,#e0601f);border-color:var(--acc,#e0601f)}.mts-pied .mp-res svg{width:20px;height:20px}' +
-    '.mts-pied .mp-res .mp-ia{flex:1 1 auto;text-align:center;font-weight:600;color:var(--acc,#e0601f);margin:0 .5rem}' +
+    '.mts-pied .mp-res .mp-i:hover{color:var(--mts-lien,var(--acc,#e0601f));border-color:var(--mts-lien,var(--acc,#e0601f))}.mts-pied .mp-res svg{width:20px;height:20px}' +
+    '.mts-pied .mp-res .mp-ia{flex:1 1 auto;text-align:center;font-weight:600;color:var(--mts-lien,var(--acc,#e0601f));margin:0 .5rem}' +
     '.mts-pied .mp-res .mp-app{border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.35rem .85rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
     '.mts-pied .mp-bas{border-top:1px solid var(--line,#d3d9e1);padding-top:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-size:.78rem}' +
     '.mts-pied .mp-bas img{height:26px;width:auto;vertical-align:middle}.mts-pied .mp-bas p{margin:.15rem 0}' +

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-mts-site="pistol">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
 <script>
@@ -28,19 +28,21 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Pistolet">
-<meta name="theme-color" content="#e9ecf0">
+<meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon-v2.png">
 <link rel="stylesheet" href="css/site.css?v=20261209b">
 <script src="js/routes.js" data-base=""></script>
 
 
-<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pistol.montirsportif.com/img/partage/index.jpg">
 
 
 <style>.app-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1rem 0}.app-cta button{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:.7rem 1.3rem;cursor:pointer}.app-cta .st{color:var(--mut)}.steps{counter-reset:s;list-style:none;padding:0;margin:.4rem 0 1rem}.steps li{counter-increment:s;position:relative;padding-left:2.4rem;margin-bottom:.7rem}.steps li::before{content:counter(s);position:absolute;left:0;top:-.05em;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}.app-mine{outline:3px solid var(--acc)}.warn{border-left:4px solid var(--acc);padding:.6rem 1rem;background:var(--card);border-radius:8px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MonTirSportif – Pistolet","item":"https://pistol.montirsportif.com/"},{"@type":"ListItem","position":2,"name":"Mes outils","item":"https://pistol.montirsportif.com/outils.html"},{"@type":"ListItem","position":3,"name":"Installer l’appli","item":"https://pistol.montirsportif.com/installer-appli.html"}]}</script>
+<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body>
 <a class="skip-link" href="#installer-appli">Aller au contenu</a>

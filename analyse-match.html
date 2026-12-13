@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-mts-site="pistol">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
 <script>
@@ -25,13 +25,14 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Pistolet">
-<meta name="theme-color" content="#e9ecf0">
+<meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon-v2.png">
 <link rel="stylesheet" href="css/site.css?v=20261209b">
 <script src="js/routes.js" data-base=""></script>
 
 
-<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg">
 
@@ -110,6 +111,7 @@ html.an-lock{overflow:hidden}
 #an .an-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem .9rem;margin-top:.6rem}#an .an-form.one{grid-template-columns:1fr}#an .an-form label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:#5b6876;font-weight:600}#an .an-form input,#an .an-form select,#an .an-form textarea{font:inherit;font-size:.95rem;font-weight:400;color:#16202a;border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;background:#fff;width:100%;box-sizing:border-box}#an .an-form textarea{resize:vertical;min-height:4.5em;overflow:hidden}#an table.an-sm{min-width:420px}#an tr.tot td{border-top:2px solid var(--line);font-weight:600}#an .an-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}#an .an-sec .an-tile.hot{border-color:#e0601f;background:#fff4ee}#an .an-plan{margin:.4rem 0 0;padding-left:1.3rem}#an .an-plan li{margin-bottom:.5rem}#an select#an-main{font:inherit;padding:.1rem .3rem;border-radius:6px;border:1px solid var(--line)}@media print{#an .an-form input,#an .an-form select,#an .an-form textarea{border:none;border-bottom:1px solid #999;border-radius:0;padding:.15rem 0;-webkit-appearance:none;appearance:none}#an select#an-main{border:none;-webkit-appearance:none;appearance:none}}
 </style>
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body>
 <a class="skip-link" href="#analyse-match">Aller au contenu</a>

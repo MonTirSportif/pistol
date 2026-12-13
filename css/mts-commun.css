@@ -1,0 +1,344 @@
+/* MonTirSportif – feuille de style commune à TOUS les sites (guide, pistol, prep, rifle, edt, sq, thot, tar, handi, juge, club, iau, prov, actu).
+   C'est le seul fichier à modifier pour changer, sur tous les sites à la fois : la police, les couleurs d'accent,
+   la taille des boutons, le mode sombre, le focus clavier et le réglage « réduire les animations ».
+   Hébergée une seule fois : https://pistol.montirsportif.com/css/mts-commun.css (comme js/footer-commun.js).
+
+   Chaque page la charge en DERNIER dans son <head>, après ses propres styles, et se déclare sur la balise <html> :
+     <html lang="fr" data-mts-site="juge">
+     ...
+     <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
+     </head>
+   Le site n'a rien d'autre à définir : ses couleurs sont dans le tableau « Couleurs d'accent » plus bas.
+   Référence : guide.montirsportif.com/chartes.html (charte graphique, ergonomie, accessibilité). */
+
+/* ---------- 1. Police Luciole ----------
+   Police libre conçue pour les personnes malvoyantes, deux graisses seulement (normal et gras).
+   Fichiers dans pistol/fonts/ avec leur licence (LICENSE-Luciole.txt). Repli : polices système. */
+@font-face{font-family:"Luciole";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/luciole-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Luciole";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/luciole-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --mts-police:"Luciole",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  /* couleur d'accent du site : identité (pastilles, bordures, pictogrammes) et texte (liens, textes, boutons) */
+  --mts-acc:#2B2F36;
+  --mts-lien:#2B2F36;
+  --mts-btn-fond:var(--mts-lien);
+  --mts-btn-texte:#fff;
+  --mts-focus:var(--mts-lien);
+  --mts-cible:44px;
+  color-scheme:light dark;
+}
+
+/* Une seule police partout, titres compris (le code et les dessins SVG gardent la leur) */
+body,
+body *:not(svg,svg *,code,code *,kbd,samp,pre,pre *,.mts-garder-police,.mts-garder-police *){font-family:var(--mts-police)!important}
+/* Luciole est plus large que Barlow Condensed : titres ramenés à l'échelle de la charte (H1 32 px, H2 24 px, H3 20 px) */
+h1,h2,h3{letter-spacing:0}
+h1{font-size:clamp(1.75rem,1.2rem + 2.2vw,2.25rem)}
+.hero h1{font-size:clamp(1.9rem,1.2rem + 3vw,2.75rem)}
+h2{font-size:1.5rem}
+h3{font-size:1.25rem}
+.logo{font-size:1.2rem}
+
+/* ---------- 2. Liens et boutons principaux dans la couleur du site ---------- */
+a{color:var(--mts-lien)}
+nav a.on,nav a[aria-current="page"]{background:var(--mts-btn-fond)!important;color:var(--mts-btn-texte)!important}
+.logo span span{color:var(--mts-lien)}
+.mts-btn,.dop-btn,#planform button,.nav-site-btn{background:var(--mts-btn-fond)!important;border-color:var(--mts-btn-fond)!important;color:var(--mts-btn-texte)!important}
+.mts-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid;border-radius:8px;padding:.55rem 1.1rem;font-weight:700;text-decoration:none;cursor:pointer}
+.mts-btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid var(--mts-lien);border-radius:8px;padding:.55rem 1.1rem;font-weight:700;text-decoration:none;cursor:pointer;background:transparent;color:var(--mts-lien)}
+
+/* ---------- 3. Zones cliquables d'au moins 44 × 44 px ---------- */
+button,select,
+input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=hidden],[type=image]),
+[role=button],[role=tab],
+.mts-btn,.mts-btn-sec,.dop-btn,.print-btn,.srch-btn,.ck-btn,.yt-sub,.mp-app,.pills a,.mp-pills a{min-height:var(--mts-cible)}
+button,[role=button],[role=tab],nav a{min-width:var(--mts-cible)}
+/* hauteur gagnée sans changer la mise en page : le texte reste centré verticalement */
+nav a,.pills a,.mp-pills a,.print-btn,.dop-btn,.yt-sub,.mp-app{min-height:var(--mts-cible);align-content:center}
+/* en-tête sur petit écran : moins d'espace entre les boutons, devenus plus grands */
+@media (max-width:480px){header .bar{gap:.25rem;flex-wrap:wrap;padding-inline:.5rem}.dop-btn{white-space:normal}}
+.mts-pied .mp-res .mp-i{width:var(--mts-cible);height:var(--mts-cible)}
+summary{min-height:var(--mts-cible);align-content:center}
+input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
+
+/* ---------- 4. Focus clavier toujours visible (contour de 3 px) ---------- */
+:focus-visible{outline:3px solid var(--mts-focus)!important;outline-offset:2px!important}
+:focus:not(:focus-visible){outline:none}
+
+/* ---------- 5. Réglage « réduire les animations » du système ---------- */
+@media (prefers-reduced-motion:reduce){
+  html,html *{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+
+/* ---------- 6. Couleurs d'accent, une par site ----------
+   --mts-acc  : couleur d'identité (pastilles, bordures, pictogrammes)
+   --mts-lien : variante pour les textes, les liens et le fond des boutons principaux,
+                contraste d'au moins 4,5:1 sur le fond des pages (#E9ECF0) comme sur les cartes blanches
+   --mts-sombre : variante claire pour le mode sombre (au moins 4,5:1 sur les fonds sombres)
+   site     couleur        identité  texte/liens  mode sombre */
+/* guide    Encre          #2B2F36   #2B2F36     #8891A0 */
+/* pistol   Orange         #E0601F   #AF4B18     #E37035 */
+/* prep     Violet         #7656D6   #7150D5     #9981E0 */
+/* rifle    Turquoise      #12938A   #0E756E     #14A197 */
+/* edt      Rouge vif      #E5473D   #CA261B     #EA675F */
+/* sq       Sarcelle       #0E7C86   #0D737D     #12A0AD */
+/* tar      Bleu roi       #1D3F8F   #1D3F8F     #6C8FE1 */
+/* handi    Vert           #3D8F2A   #337723     #46A530 */
+/* juge     Framboise      #A61E4D   #A61E4D     #E46892 */
+/* club     Rouge brique   #C4302B   #C4302B     #DF706C */
+/* iau      Brun bois      #8A4B16   #8A4B16     #D97623 */
+/* prov     Lavande        #7A4FA8   #7A4FA8     #A384C5 */
+/* actu     Ocre           #8A5F00   #8A5F00     #C28600 */
+/* thot     Ardoise        #44546A   #44546A     #7E92AD */
+:root[data-mts-site="guide"]{--mts-acc:#2B2F36;--mts-lien:#2B2F36;--mts-sombre:#8891A0}
+:root[data-mts-site="pistol"]{--mts-acc:#E0601F;--mts-lien:#AF4B18;--mts-sombre:#E37035}
+:root[data-mts-site="prep"]{--mts-acc:#7656D6;--mts-lien:#7150D5;--mts-sombre:#9981E0}
+:root[data-mts-site="rifle"]{--mts-acc:#12938A;--mts-lien:#0E756E;--mts-sombre:#14A197}
+:root[data-mts-site="edt"]{--mts-acc:#E5473D;--mts-lien:#CA261B;--mts-sombre:#EA675F}
+:root[data-mts-site="sq"]{--mts-acc:#0E7C86;--mts-lien:#0D737D;--mts-sombre:#12A0AD}
+:root[data-mts-site="tar"]{--mts-acc:#1D3F8F;--mts-lien:#1D3F8F;--mts-sombre:#6C8FE1}
+:root[data-mts-site="handi"]{--mts-acc:#3D8F2A;--mts-lien:#337723;--mts-sombre:#46A530}
+:root[data-mts-site="juge"]{--mts-acc:#A61E4D;--mts-lien:#A61E4D;--mts-sombre:#E46892}
+:root[data-mts-site="club"]{--mts-acc:#C4302B;--mts-lien:#C4302B;--mts-sombre:#DF706C}
+:root[data-mts-site="iau"]{--mts-acc:#8A4B16;--mts-lien:#8A4B16;--mts-sombre:#D97623}
+:root[data-mts-site="prov"]{--mts-acc:#7A4FA8;--mts-lien:#7A4FA8;--mts-sombre:#A384C5}
+:root[data-mts-site="actu"]{--mts-acc:#8A5F00;--mts-lien:#8A5F00;--mts-sombre:#C28600}
+:root[data-mts-site="thot"]{--mts-acc:#44546A;--mts-lien:#44546A;--mts-sombre:#7E92AD}
+
+/* Petits textes écrits dans la couleur de la rubrique (sur-titres, « Sommaire », définitions, encadrés) :
+   variante foncée de cette couleur, pour garder 4,5:1 sur le fond des pages. */
+:root{--mts-acc-texte:#af4b18;--acc2:#946600;--muted:var(--mut)}
+.kicker,.somm-t,dt,.tip b,.err b,.secu-gold b{color:var(--mts-acc-texte,var(--acc))}
+.tip b,dt{color:var(--acc2)}
+.mts-pied .mp-ia{color:var(--mts-lien)}
+[style*="--acc:#12938a" i]{--mts-acc-texte:#0e756e}
+[style*="--acc:#2c6fb7" i]{--mts-acc-texte:#2b6bb1}
+[style*="--acc:#e0601f" i]{--mts-acc-texte:#af4b18}
+[style*="--acc:#7656d6" i]{--mts-acc-texte:#7150d5}
+[style*="--acc:#44546a" i]{--mts-acc-texte:#44546a}
+[style*="--acc:#c2410c" i]{--mts-acc-texte:#bb3f0c}
+[style*="--acc:#e5473d" i]{--mts-acc-texte:#ca251b}
+[style*="--acc:#5a6676" i]{--mts-acc-texte:#5a6676}
+[style*="--acc:#0e7c86" i]{--mts-acc-texte:#0d737d}
+[style*="--acc:#c4302b" i]{--mts-acc-texte:#c4302b}
+[style*="--acc:#3d8f2a" i]{--mts-acc-texte:#337723}
+[style*="--acc:#9a7412" i]{--mts-acc-texte:#83630f}
+[style*="--acc:#8a5f00" i]{--mts-acc-texte:#8a5f00}
+[style*="--acc:#1d3f8f" i]{--mts-acc-texte:#1d3f8f}
+[style*="--acc:#7a4fa8" i]{--mts-acc-texte:#7a4fa8}
+[style*="--acc:#c6302c" i]{--mts-acc-texte:#c42f2c}
+[style*="--acc:#8a4b16" i]{--mts-acc-texte:#8a4b16}
+[style*="--acc:#d1452f" i]{--mts-acc-texte:#bb3d29}
+[style*="--acc:#d97706" i]{--mts-acc-texte:#9d5604}
+[style*="--acc:#9b1c1c" i]{--mts-acc-texte:#9b1c1c}
+[style*="--acc:#b0306a" i]{--mts-acc-texte:#b0306a}
+[style*="--acc:#5b4bb7" i]{--mts-acc-texte:#5b4bb7}
+[style*="--acc:#1d4f91" i]{--mts-acc-texte:#1d4f91}
+[style*="--acc:#d08a1c" i]{--mts-acc-texte:#8f5f13}
+[style*="--acc:#8a5a1c" i]{--mts-acc-texte:#8a5a1c}
+[style*="--acc:#e4572e" i]{--mts-acc-texte:#bc3d18}
+[style*="--acc:#a87400" i]{--mts-acc-texte:#8c6100}
+[style*="--acc:#0f766e" i]{--mts-acc-texte:#0f766e}
+[style*="--acc:#b8336a" i]{--mts-acc-texte:#b8336a}
+[style*="--acc:#6b5b45" i]{--mts-acc-texte:#6b5b45}
+[style*="--acc:#f0892b" i]{--mts-acc-texte:#a4540c}
+[style*="--acc:#08705f" i]{--mts-acc-texte:#08705f}
+[style*="--acc:#2e7d4f" i]{--mts-acc-texte:#2c774b}
+[style*="--acc:#a61e4d" i]{--mts-acc-texte:#a61e4d}
+[style*="--acc:#14e5bf" i]{--mts-acc-texte:#0a7763}
+
+/* ---------- 7. Mode sombre, selon le réglage de l'appareil ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121519;--bg2:#1a1e24;--card:#20252d;--line:#3a424e;--txt:#e6e9ee;--mut:#a9b2be;
+    --acc:#e26a2c;--acc2:#bc8200;--ok:#139e95;
+    --mts-sombre:#8891A0;
+    --mts-lien:var(--mts-sombre);--mts-acc:var(--mts-sombre);
+    --mts-btn-fond:var(--mts-sombre);--mts-btn-texte:#121519;--mts-focus:var(--mts-sombre);
+  }
+  :root[data-mts-site]{--mts-lien:var(--mts-sombre);--mts-acc:var(--mts-sombre)}
+  html,body{background:var(--bg);color:var(--txt)}
+  /* en-têtes et barres collantes */
+  header,.top{background:rgba(18,21,25,.94)!important}
+  /* encadrés, cartes et fenêtres qui avaient un fond clair écrit en dur */
+  .tip{background:#2a2414}
+  .err,.secu-gold{background:#2e1d17;border-color:#5a3426}
+  .partner-badge,.cx-fig,.srch-box,.totop,#ck.ck,.ent-portrait{background:var(--card)!important;color:var(--txt)}
+  .ck-btn{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .ck-btn.ck-sec{background:var(--card);color:var(--txt)}
+  .olymp,.disc-strip a .jo{background:#33290f;color:#f0c75e;border-color:#5c4a1a}
+  .olymp.para,.disc-strip a .jo.para,.olymp-legend .jo.para{background:#13263b;color:#8cc0f2;border-color:#2b4a6b}
+  .srch-res mark{background:#5c4a10;color:var(--txt)}
+  .srch-res a:hover,.srch-res a.sel{background:rgba(120,160,220,.14)}
+  .mcz-c,.mcz-c button,.mts-carte .mc-c,.pw-eye,.svis-c,#hDisc button,
+  #an .card,#an .an-b,#an .chip,#an .an-tile,.tool input,.tool select,.tool textarea{background:var(--card)!important;color:var(--txt)}
+  [style*="background:#fff"],[style*="background: #fff"],[style*="background:#ffffff"],[style*="background:white"],
+  [style*="background-color:#fff"],[style*="background:var(--card,#fff)"]{background-color:var(--card)!important;color:var(--txt)}
+  [style*="background:#fff"] img,[style*="background:#ffffff"] img{background:#fff;border-radius:6px}
+  input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=submit],[type=button],[type=reset],[type=image]),select,textarea{background-color:var(--card)!important;color:var(--txt)!important;border-color:var(--line)}
+  /* règles relevées dans les styles des sites qui posent un fond blanc ou très clair écrit en dur
+     (relevé fait sur les 14 sites en décembre 2026) : fond de carte et texte clair */
+
+  #an .an-b,#an .an-form input,#an .an-form select,#an .an-form textarea,#an .an-tile,#an .card,#an .chip,
+  #an-zoom .an-zd,#an-zoom .seg button,#an-zoom button.an-zn,#an-zoom button.an-zx,#fm .sqv-alt,#hDisc button,
+  #ls #ls-target,#ls .chip,#ls .ls-btn.ghost,#ls .seg button,#ls .tile,#pg .tiles6 div,#pg a.btn2,#pg button,
+  #pg select,#ps .comp,#ps .tl li::before,#ps button,#ps input,#ps select,#rc .big div,#rc button,#rc input,
+  #rc select,#tm .frise b,#tp .chip,#tp .fing>div,#tp .simu,#tp .tile,#tp .tp-btn.ghost,#tpd .chip,
+  #tpd .tp-btn.ghost,#tpd .vals>div,#tpd input[type=text],#tpd select,.annonce input:not([type=checkbox]),
+  .annonce select,.annonce textarea,.cal-tools input[type=search],.cal-tools select,.cf-nc,.fav-haut i,
+  .gs-c textarea,.gs-f input,.gs-tools button,.pdt-favbar,.sq-hitem summary .sq-bar,.sq-rate .btns button,
+  .sqg-badge,.sqg-badge.todo,.sqg-off,.sqg-sub.dz,.ve-app,.ve-bt button{background-color:var(--card)!important;color:var(--txt)!important}
+  /* états signalés par un fond clair (bonne ou mauvaise réponse, sélection, niveau) : le fond reste, le texte passe en sombre */
+  #an .an-sec .an-tile.hot,#ls .drop-zone,#ls .drop-zone.over,#ls tbody tr.sel,#ls tbody tr:hover,#quiz .qz-o.ko,#quiz .qz-o.ok,#tm .player .pl-l,#tm .player .pl-l:hover,#tm .player .pl:hover,#tm .steps li.cur,#tp #tp-rows tr.on,#tp #tp-rows tr:hover,#tp .drop-zone,#tp .drop-zone.over,.lim,.lim.over,.me-chantier,.niv-amical,.niv-dep,.niv-open,.niv-reg,.se-msg,.se-msg.bad,.sq-ok,.sq-status.ok{color:#121519!important}
+  /* textes posés sur un fond de couleur d'accent : texte sombre sur la variante claire */
+  .steps .card::before,.tabs button.on,.theme-head .num,.comp .lvl,.disc12 span.on,.pl-num,.ent-ini,
+  .prep-menu a span,#prep-btn.on,.sec-tiles a.tile-page,.sec-tiles a.tile-page small,.sec-tiles a.tile-page b{color:#121519!important}
+  :root,[style*="--acc:"]{--mts-acc-texte:var(--acc)}
+  /* étiquettes blanches posées sur une couleur de site ou de rubrique : texte sombre */
+  .pg-s,.mts-carte .mc-n b,.mts-carte .mc-n small,.mc-n b,.mc-n small,.fo-prim,.mcz-n b,.mcz-n small,
+  #dev-ord .here,#sqScan b,.tabs button.on{color:#121519!important}
+  .tile-fm{color:var(--txt)!important}
+  .rc-card{background:var(--card)!important}
+  /* pastilles blanches derrière un pictogramme ou un numéro : le fond reste blanc, le texte passe en sombre */
+  .mcz-n i,.mts-carte .mc-n i,.sp-n i,.ici>i,[data-i]>i,.sw-ico{color:#121519!important}
+  /* éléments sur fond « couleur du texte » (pastilles de site, en-têtes de tableau, boutons enfoncés) : texte sombre */
+  .srch-site,.crumbs .site-sw .on,.site-dd>button,#cal thead th,.qtq-tab thead th,.pdt-chip[aria-pressed="true"],
+  .pdt-fav-toggle[aria-pressed="true"],.fav-haut.co .fh-p{color:var(--bg)!important}
+  /* le logo MonTirSportif (lettres noires sur fond transparent) passe en lettres claires, le cœur reste rouge */
+  img[src$="/logo.webp"],img[src="img/logo.webp"],img[src$="/logo.png"],img[src="img/logo.png"],img[src$="logo-mts.webp"]{filter:invert(1) hue-rotate(180deg) saturate(1.8)}
+  /* pictogrammes et figures : posés sur une pastille claire pour rester lisibles */
+  .cib-fig img,.acc-imgs img,.mts-pied .mp-sites img{background:#fff}
+  /* couleurs de rubrique écrites dans les pages (style="--acc:#…", "--t:#…", "--navc:#…", "--c:#…") : variante claire */
+  [style*="--acc:#12938a" i]{--acc:#139e95!important}
+  [style*="--acc:#2c6fb7" i]{--acc:#5090d5!important}
+  [style*="--acc:#e0601f" i]{--acc:#e26a2c!important}
+  [style*="--acc:#7656d6" i]{--acc:#967ddf!important}
+  [style*="--acc:#44546a" i]{--acc:#7a8eaa!important}
+  [style*="--acc:#c2410c" i]{--acc:#f15c1f!important}
+  [style*="--acc:#e5473d" i]{--acc:#e96158!important}
+  [style*="--acc:#5a6676" i]{--acc:#828fa0!important}
+  [style*="--acc:#0e7c86" i]{--acc:#129ca9!important}
+  [style*="--acc:#c4302b" i]{--acc:#dd6a66!important}
+  [style*="--acc:#3d8f2a" i]{--acc:#45a12f!important}
+  [style*="--acc:#9a7412" i]{--acc:#b38715!important}
+  [style*="--acc:#8a5f00" i]{--acc:#bd8200!important}
+  [style*="--acc:#1d3f8f" i]{--acc:#678be0!important}
+  [style*="--acc:#7a4fa8" i]{--acc:#a180c3!important}
+  [style*="--acc:#c6302c" i]{--acc:#dd6a66!important}
+  [style*="--acc:#8a4b16" i]{--acc:#d57422!important}
+  [style*="--acc:#d1452f" i]{--acc:#db6c5b!important}
+  [style*="--acc:#9b1c1c" i]{--acc:#e36565!important}
+  [style*="--acc:#b0306a" i]{--acc:#d6689a!important}
+  [style*="--acc:#5b4bb7" i]{--acc:#8e83ce!important}
+  [style*="--acc:#1d4f91" i]{--acc:#538fdd!important}
+  [style*="--acc:#8a5a1c" i]{--acc:#c17e27!important}
+  [style*="--acc:#e4572e" i]{--acc:#e66640!important}
+  [style*="--acc:#a87400" i]{--acc:#bc8200!important}
+  [style*="--acc:#0f766e" i]{--acc:#149f94!important}
+  [style*="--acc:#b8336a" i]{--acc:#d66a96!important}
+  [style*="--acc:#6b5b45" i]{--acc:#a08a6c!important}
+  [style*="--acc:#08705f" i]{--acc:#0ba087!important}
+  [style*="--acc:#2e7d4f" i]{--acc:#3a9f64!important}
+  [style*="--acc:#a61e4d" i]{--acc:#e2618e!important}
+  [style*="--t:#12938a" i]{--t:#139e95!important}
+  [style*="--t:#2c6fb7" i]{--t:#5090d5!important}
+  [style*="--t:#e0601f" i]{--t:#e26a2c!important}
+  [style*="--t:#7656d6" i]{--t:#967ddf!important}
+  [style*="--t:#44546a" i]{--t:#7a8eaa!important}
+  [style*="--t:#c2410c" i]{--t:#f15c1f!important}
+  [style*="--t:#e5473d" i]{--t:#e96158!important}
+  [style*="--t:#5a6676" i]{--t:#828fa0!important}
+  [style*="--t:#0e7c86" i]{--t:#129ca9!important}
+  [style*="--t:#c4302b" i]{--t:#dd6a66!important}
+  [style*="--t:#3d8f2a" i]{--t:#45a12f!important}
+  [style*="--t:#9a7412" i]{--t:#b38715!important}
+  [style*="--t:#8a5f00" i]{--t:#bd8200!important}
+  [style*="--t:#1d3f8f" i]{--t:#678be0!important}
+  [style*="--t:#7a4fa8" i]{--t:#a180c3!important}
+  [style*="--t:#c6302c" i]{--t:#dd6a66!important}
+  [style*="--t:#8a4b16" i]{--t:#d57422!important}
+  [style*="--t:#d1452f" i]{--t:#db6c5b!important}
+  [style*="--t:#9b1c1c" i]{--t:#e36565!important}
+  [style*="--t:#b0306a" i]{--t:#d6689a!important}
+  [style*="--t:#5b4bb7" i]{--t:#8e83ce!important}
+  [style*="--t:#1d4f91" i]{--t:#538fdd!important}
+  [style*="--t:#8a5a1c" i]{--t:#c17e27!important}
+  [style*="--t:#e4572e" i]{--t:#e66640!important}
+  [style*="--t:#a87400" i]{--t:#bc8200!important}
+  [style*="--t:#0f766e" i]{--t:#149f94!important}
+  [style*="--t:#b8336a" i]{--t:#d66a96!important}
+  [style*="--t:#6b5b45" i]{--t:#a08a6c!important}
+  [style*="--t:#08705f" i]{--t:#0ba087!important}
+  [style*="--t:#2e7d4f" i]{--t:#3a9f64!important}
+  [style*="--t:#a61e4d" i]{--t:#e2618e!important}
+  [style*="--navc:#12938a" i]{--navc:#139e95!important}
+  [style*="--navc:#2c6fb7" i]{--navc:#5090d5!important}
+  [style*="--navc:#e0601f" i]{--navc:#e26a2c!important}
+  [style*="--navc:#7656d6" i]{--navc:#967ddf!important}
+  [style*="--navc:#44546a" i]{--navc:#7a8eaa!important}
+  [style*="--navc:#c2410c" i]{--navc:#f15c1f!important}
+  [style*="--navc:#e5473d" i]{--navc:#e96158!important}
+  [style*="--navc:#5a6676" i]{--navc:#828fa0!important}
+  [style*="--navc:#0e7c86" i]{--navc:#129ca9!important}
+  [style*="--navc:#c4302b" i]{--navc:#dd6a66!important}
+  [style*="--navc:#3d8f2a" i]{--navc:#45a12f!important}
+  [style*="--navc:#9a7412" i]{--navc:#b38715!important}
+  [style*="--navc:#8a5f00" i]{--navc:#bd8200!important}
+  [style*="--navc:#1d3f8f" i]{--navc:#678be0!important}
+  [style*="--navc:#7a4fa8" i]{--navc:#a180c3!important}
+  [style*="--navc:#c6302c" i]{--navc:#dd6a66!important}
+  [style*="--navc:#8a4b16" i]{--navc:#d57422!important}
+  [style*="--navc:#d1452f" i]{--navc:#db6c5b!important}
+  [style*="--navc:#9b1c1c" i]{--navc:#e36565!important}
+  [style*="--navc:#b0306a" i]{--navc:#d6689a!important}
+  [style*="--navc:#5b4bb7" i]{--navc:#8e83ce!important}
+  [style*="--navc:#1d4f91" i]{--navc:#538fdd!important}
+  [style*="--navc:#8a5a1c" i]{--navc:#c17e27!important}
+  [style*="--navc:#e4572e" i]{--navc:#e66640!important}
+  [style*="--navc:#a87400" i]{--navc:#bc8200!important}
+  [style*="--navc:#0f766e" i]{--navc:#149f94!important}
+  [style*="--navc:#b8336a" i]{--navc:#d66a96!important}
+  [style*="--navc:#6b5b45" i]{--navc:#a08a6c!important}
+  [style*="--navc:#08705f" i]{--navc:#0ba087!important}
+  [style*="--navc:#2e7d4f" i]{--navc:#3a9f64!important}
+  [style*="--navc:#a61e4d" i]{--navc:#e2618e!important}
+  [style*="--c:#12938a" i]{--c:#139e95!important}
+  [style*="--c:#2c6fb7" i]{--c:#5090d5!important}
+  [style*="--c:#e0601f" i]{--c:#e26a2c!important}
+  [style*="--c:#7656d6" i]{--c:#967ddf!important}
+  [style*="--c:#44546a" i]{--c:#7a8eaa!important}
+  [style*="--c:#c2410c" i]{--c:#f15c1f!important}
+  [style*="--c:#e5473d" i]{--c:#e96158!important}
+  [style*="--c:#5a6676" i]{--c:#828fa0!important}
+  [style*="--c:#0e7c86" i]{--c:#129ca9!important}
+  [style*="--c:#c4302b" i]{--c:#dd6a66!important}
+  [style*="--c:#3d8f2a" i]{--c:#45a12f!important}
+  [style*="--c:#9a7412" i]{--c:#b38715!important}
+  [style*="--c:#8a5f00" i]{--c:#bd8200!important}
+  [style*="--c:#1d3f8f" i]{--c:#678be0!important}
+  [style*="--c:#7a4fa8" i]{--c:#a180c3!important}
+  [style*="--c:#c6302c" i]{--c:#dd6a66!important}
+  [style*="--c:#8a4b16" i]{--c:#d57422!important}
+  [style*="--c:#d1452f" i]{--c:#db6c5b!important}
+  [style*="--c:#9b1c1c" i]{--c:#e36565!important}
+  [style*="--c:#b0306a" i]{--c:#d6689a!important}
+  [style*="--c:#5b4bb7" i]{--c:#8e83ce!important}
+  [style*="--c:#1d4f91" i]{--c:#538fdd!important}
+  [style*="--c:#8a5a1c" i]{--c:#c17e27!important}
+  [style*="--c:#e4572e" i]{--c:#e66640!important}
+  [style*="--c:#a87400" i]{--c:#bc8200!important}
+  [style*="--c:#0f766e" i]{--c:#149f94!important}
+  [style*="--c:#b8336a" i]{--c:#d66a96!important}
+  [style*="--c:#6b5b45" i]{--c:#a08a6c!important}
+  [style*="--c:#08705f" i]{--c:#0ba087!important}
+  [style*="--c:#2e7d4f" i]{--c:#3a9f64!important}
+  [style*="--c:#a61e4d" i]{--c:#e2618e!important}
+}
+
+/* ---------- 8. Impression : toujours en clair ---------- */
+@media print{
+  :root{color-scheme:light}
+  img{filter:none!important}
+}
