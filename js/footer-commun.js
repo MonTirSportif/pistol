@@ -144,7 +144,7 @@
       '<div class="mp-id"><img src="' + logoSrc + '" alt="MonTirSportif" width="700" height="449"><span><b>MonTirSportif</b> — ' + T6.devise[li6] + '<br><a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></span></div>' +
       (propres.length ? '<div class="mp-b"><p class="mp-t">' + T6.ce[li6] + '</p><div class="mp-pills">' + propres.join('') + '</div></div>' : '') +
       '<div class="mp-b"><p class="mp-t">' + T6.sites[li6] + '</p><div class="mp-sites">' + sites + '</div></div>' +
-      '<div class="mp-b"><p class="mp-t">' + T6.suivre[li6] + '</p><div class="mp-res">' + res + '<a class="mp-app" href="' + BASE + p6 + 'installer-appli.html">📲 ' + T6.appli[li6] + '</a></div></div>' +
+      '<div class="mp-b"><p class="mp-t">' + T6.suivre[li6] + '</p><div class="mp-res">' + res + '<span class="mp-ia">' + T6.ia[li6] + '</span><a class="mp-app" href="' + BASE + p6 + 'installer-appli.html">📲 ' + T6.appli[li6] + '</a></div></div>' +
       '<div class="mp-bas"><a href="https://sportquantum.com/" target="_blank" rel="noopener" title="Sport Quantum">' + T6.part[li6] + ' <img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum" height="26"></a>' +
       '<div><p><a href="' + BASE + p6 + 'mentions-legales.html">' + T6.ml[li6] + '</a> · <a href="' + BASE + p6 + 'confidentialite.html">' + T6.conf[li6] + '</a></p>' +
       '<p>' + T6.avert[li6] + ' <a href="' + BASE + 'entraineurs.html">' + T6.entr[li6] + '</a></p></div></div>' +
