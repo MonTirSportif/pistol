@@ -84,7 +84,7 @@
     sites: ['Les sites MonTirSportif', 'The MonTirSportif sites', 'Die MonTirSportif-Websites', 'Los sitios MonTirSportif', 'I siti MonTirSportif', 'Os sites MonTirSportif'],
     ici: ['vous êtes ici', 'you are here', 'Sie sind hier', 'está aquí', 'sei qui', 'está aqui'],
     suivre: ['Nous suivre', 'Follow us', 'Folgen Sie uns', 'Síganos', 'Seguici', 'Siga-nos'],
-    ia: ['MonTirSportif se dope à l’IA', 'MonTirSportif is boosted by AI', 'MonTirSportif wird mit KI gedopt', 'MonTirSportif se dopa con IA', 'MonTirSportif si dopa con l’IA', 'MonTirSportif dopa-se com IA'],
+    ia: ['MonTirSportif se propulse à l’IA', 'MonTirSportif is powered by AI', 'MonTirSportif wird von KI angetrieben', 'MonTirSportif se impulsa con IA', 'MonTirSportif è spinto dall’IA', 'MonTirSportif é impulsionado pela IA'],
     appli: ['Installer l’appli', 'Install the app', 'App installieren', 'Instalar la app', 'Installa l’app', 'Instalar a app'],
     part: ['Partenaire principal', 'Main partner', 'Hauptpartner', 'Socio principal', 'Partner principale', 'Parceiro principal'],
     ml: ['Mentions légales', 'Legal notice', 'Impressum', 'Aviso legal', 'Note legali', 'Aviso legal'],
