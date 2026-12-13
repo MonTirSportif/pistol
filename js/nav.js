@@ -658,6 +658,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
       '.inst-btn[hidden]{display:none}.inst-btn:hover{filter:brightness(.92)}.inst-btn svg{width:1.05rem;height:1.05rem}' +
       '.inst-btn:not([hidden])+.big-btn{margin-left:.4rem}' +
       '@media(max-width:1240px){.inst-btn span{display:none}.inst-btn{padding:0;width:38px;justify-content:center}}' +
+      'header.mts-burger #nav{display:none!important}header.mts-burger .burger{display:inline-flex}header.mts-burger .srch-btn{margin-left:.4rem}' +
       'header.mts-compact .inst-btn span,header.mts-compact .big-btn span,header.mts-compact .srch-btn span{display:none}header.mts-compact .inst-btn{padding:0;width:38px;justify-content:center}header.mts-compact .srch-btn{padding:.45rem}' +
       'html.mts-big header .inst-btn{height:46px;font-size:1rem}' +
       '#mts-inst-aide{position:fixed;inset:0;z-index:9999;background:rgba(15,20,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:1rem}' +
@@ -704,10 +705,17 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   /* Si le menu du haut déborde (écran d'ordinateur), on ne garde que les icônes des boutons de droite */
   function fit() {
     var h = document.querySelector('header'), n = document.getElementById('nav'); if (!h || !n) return;
-    h.classList.remove('mts-compact');
+    h.classList.remove('mts-compact', 'mts-burger');
     if (n.scrollWidth > n.clientWidth + 1) h.classList.add('mts-compact');
+    /* Toujours trop large : le menu passe dans le bouton Menu, comme sur mobile */
+    if (n.scrollWidth > n.clientWidth + 1) h.classList.add('mts-burger');
   }
   window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  /* Les boutons de droite (favoris, appli…) arrivent après coup : on remesure quand l'en-tête change */
+  (function () {
+    var bar = document.querySelector('header .bar');
+    if (bar && window.MutationObserver) new MutationObserver(fit).observe(bar, { childList: true });
+  })();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function show() { if (b) b.hidden = !(evt || ios); fit(); }
   function btn() {

@@ -54,6 +54,8 @@ input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[ty
 [role=button],[role=tab],
 .mts-btn,.mts-btn-sec,.dop-btn,.print-btn,.srch-btn,.ck-btn,.yt-sub,.mp-app,.pills a,.mp-pills a{min-height:var(--mts-cible)}
 button,[role=button],[role=tab],nav a{min-width:var(--mts-cible)}
+/* Menus : un lien ne rétrécit jamais sous la largeur de son texte (sinon les libellés se chevauchent) */
+nav a{flex-shrink:0}
 /* hauteur gagnée sans changer la mise en page : le texte reste centré verticalement */
 nav a,.pills a,.mp-pills a,.print-btn,.dop-btn,.yt-sub,.mp-app{min-height:var(--mts-cible);align-content:center}
 /* en-tête sur petit écran : moins d'espace entre les boutons, devenus plus grands */
