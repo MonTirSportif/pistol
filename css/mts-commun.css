@@ -59,6 +59,10 @@ nav a,.pills a,.mp-pills a,.print-btn,.dop-btn,.yt-sub,.mp-app{min-height:var(--
 /* en-tête sur petit écran : moins d'espace entre les boutons, devenus plus grands */
 @media (max-width:480px){header .bar{gap:.25rem;flex-wrap:wrap;padding-inline:.5rem}.dop-btn{white-space:normal}}
 .mts-pied .mp-res .mp-i{width:var(--mts-cible);height:var(--mts-cible)}
+/* appli installée (mode appli) : le menu plein écran s'arrête au-dessus de la barre d'onglets du bas,
+   pour que sa dernière ligne reste visible ; l'onglet actif garde son style (texte coloré, sans pastille) */
+@media (max-width:900px){html.mts-app .mnav{padding-bottom:calc(64px + 2rem + env(safe-area-inset-bottom))}}
+.mts-tabs a.on,.mts-tabs button.on{background:none!important;color:var(--mts-lien)!important}
 summary{min-height:var(--mts-cible);align-content:center}
 input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 
