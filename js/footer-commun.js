@@ -11,7 +11,7 @@
    Pas de Clarity si le navigateur envoie le signal Global Privacy Control, ni dans les cadres (ponts du guide), ni hors des sites montirsportif.com.
    Voir la page Confidentialité (pistol) et la page Chartes (guide). */
 (function () {
-  var CLARITY_ID = '';
+  var CLARITY_ID = 'vol43abit4';
   if (!CLARITY_ID || window.clarity || window.top !== window.self) return;
   if (!/(^|\.)montirsportif\.com$/.test(location.hostname)) return;
   if (navigator.globalPrivacyControl === true) return;
