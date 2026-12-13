@@ -561,8 +561,8 @@ function pauseIt(){acc=elapsed();run=false;clearInterval(tick);tick=null;release
 function reset(){run=false;clearInterval(tick);tick=null;releaseWake();if('speechSynthesis' in window)speechSynthesis.cancel();
   steps=build();cur=-1;acc=0;
   setGo('start');
-  $('tmPhase').textContent=D[cfg.d].n;$('tmCmd').textContent='Pulsa «Empezar»';$('tmClock').textContent=fmt(total(0));
-  $('tmLamp').className='lamp';$('tmLamp').textContent='';$('tmBar').style.width='0';progUI(0,null);$('tmNext').textContent='Primera voz de mando: '+steps[0].c;
+  $('tmPhase').textContent=D[cfg.d].n;$('tmCmd').textContent='Pulsa «Empezar»';$('tmClock').textContent=steps[0].d==null?'—:—':fmt(steps[0].d);
+  $('tmLamp').className='lamp';$('tmLamp').textContent='';$('tmBar').style.width='0';progUI(0,null);$('tmNext').textContent='Primera voz de mando: '+steps[0].c+' · Duración total: '+fmtD(total(0));
   $('tmLeft').textContent=fmt(total(0));$('tmStep').textContent='— / '+steps.length;$('tmEnd').textContent='—';
   var nm=steps.filter(function(s){return s.d==null}).length;
   $('tmSum').textContent=D[cfg.d].n+': duración total '+fmtD(total(0))+(nm?' (sin contar las pausas en las que pulsas «Paso siguiente»)':'')+'.';
