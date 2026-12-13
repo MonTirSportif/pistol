@@ -82,7 +82,7 @@
 .cs-series{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}.cs-series input{width:100%}
 @media(max-width:560px){.cs-series{grid-template-columns:repeat(3,1fr)}}
 .pil{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}@media(max-width:820px){.pil{grid-template-columns:1fr}}
-</style><main class="view" id="outils" style="--acc:#12938a"><div class="theme-head"><img class="th-illus" src="img/illus/stairs-12938a.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">Préparation du tireur › Les outils</div><h1>Quelle est ma catégorie ?</h1>
+</style><main class="view" id="outils" style="--acc:#0e756e"><div class="theme-head"><img class="th-illus" src="img/illus/stairs-12938a.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">Préparation du tireur › Les outils</div><h1>Quelle est ma catégorie ?</h1>
 <p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-08">Mis à jour le 8 décembre 2026</time></p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#ma-categorie">Quelle est ma catégorie ?</a></li></ul></nav></div>
 <section id="ma-categorie" class="first"><div class="card" id="cat-calc" style="margin-top:1.2rem">
 <p>Saisissez la date de naissance : la catégorie FFTir s’affiche pour la saison choisie.</p>
@@ -112,7 +112,7 @@ for(var y=y0-1;y<=y0+2;y++){var o=document.createElement('option');o.value=y;o.t
 var SEG=[['Poussin',7,10,'#f0892b',1],['Benjamin',11,12,'#2c6fb7',1],['Minime',13,14,'#7656d6',1],['Cadet',15,17,'#12938a',0],['Junior',18,20,'#3d8f2a',0],['S1 / D1',21,45,'#8a5f00',0],['S2 / D2',46,60,'#6b5b45',0],['S3 / D3',61,99,'#44546a',0]];
 var tl=document.getElementById('cc-tl');
 function timeline(){var end=+ss.value,v=d.value,by=v?+v.slice(0,4):null,age=by?end-by:null,n=SEG.length;
- var h='<div style="font-size:.85rem;color:var(--mut);margin-bottom:.4rem">Les catégories pour la saison '+(end-1)+'-'+end+' <span style="color:#3d8f2a;font-weight:600">· école de tir en couleur vive</span></div>';
+ var h='<div style="font-size:.85rem;color:var(--mut);margin-bottom:.4rem">Les catégories pour la saison '+(end-1)+'-'+end+' <span style="color:#337723;font-weight:600">· école de tir en couleur vive</span></div>';
  h+='<div class="cc-h" style="position:relative;padding-top:2.4rem">';
  if(age!==null&&age>=0){var k=-1;for(var i=0;i<n;i++){if(age<=SEG[i][2]){k=i;break;}}if(k<0)k=n-1;
   var s=SEG[k],lo=k===0?Math.min(s[1],age):s[1],fr=Math.max(0,Math.min(1,(age-lo+.5)/(s[2]-lo+1)));if(k===0&&age<s[1])fr=.05;
@@ -133,7 +133,7 @@ function cat(by,end){var a=end-by;for(var i=0;i<C.length;i++)if(a<=C[i][0])retur
 function render(){var v=d.value;if(!v){out.innerHTML='';return;}var by=+v.slice(0,4),end=+ss.value,f=sx.value==='F';
  if(!by||by>end){out.innerHTML='<p>Vérifiez la date de naissance.</p>';return;}
  var r=cat(by,end),c=r.c,name=f?c[2]:c[1],code=f?c[4]:c[3];
- var h='<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><div style="font-family:Barlow Condensed,sans-serif;font-size:2.2rem;font-weight:700;color:var(--acc)">'+name+'</div><div><b>'+code+'</b> · '+r.a+' ans dans l’année '+end+(c[5]?' · <span style="color:#3d8f2a;font-weight:600">École de tir</span>':'')+'</div></div>';
+ var h='<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><div style="font-family:Barlow Condensed,sans-serif;font-size:2.2rem;font-weight:700;color:var(--acc)">'+name+'</div><div><b>'+code+'</b> · '+r.a+' ans dans l’année '+end+(c[5]?' · <span style="color:#337723;font-weight:600">École de tir</span>':'')+'</div></div>';
  if(r.a<7)h+='<p>C’est encore jeune : renseignez-vous auprès du club sur l’âge minimum d’accueil à l’école de tir.</p>';
  if(c[5])h+='<p><b>Épreuves possibles :</b> '+EP[c[1]]+'. <a href="https://edt.montirsportif.com/epreuves.html" target="_blank" rel="noopener">Voir les épreuves école de tir ↗</a></p>';
  if(c[1]==='Minime')h+='<p><b>Surclassement :</b> interdit dans les épreuves école de tir, mais un minime peut être surclassé en cadet dans les épreuves 10 m tout en continuant l’école de tir la même saison (autorisation parentale et certificat médical de surclassement).</p>';
