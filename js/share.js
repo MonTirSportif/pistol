@@ -100,6 +100,8 @@
     if (pp) { var w = build(); addPrint(w, pp); pp.parentNode.insertBefore(w, pp.nextSibling); return; }
     var pb = document.querySelector('.print-btn');
     if (pb) { pb.parentNode.insertBefore(build(), pb.nextSibling); return; }
+    var bk = document.querySelector('.theme-head .back');
+    if (bk) { bk.parentNode.insertBefore(build(), bk.nextSibling); return; }
     var pills = document.querySelector('.hero .pills');
     if (pills) { var d = document.createElement('div'); d.className = 'share-home'; d.appendChild(build()); pills.parentNode.insertBefore(d, pills); }
   }

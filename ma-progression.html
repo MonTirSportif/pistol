@@ -31,7 +31,7 @@
 <meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon-v2.png">
-<link rel="stylesheet" href="css/site.css?v=20261209b">
+<link rel="stylesheet" href="css/site.css?v=20261213stab">
 <script src="js/routes.js" data-base=""></script>
 
 
@@ -296,8 +296,8 @@ $('pgPdf').addEventListener('click',async function(){var d=$('pgD').value,L=sel(
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ma progression'});$('pgMsg').textContent='';return}}catch(e){if(e&&e.name==='AbortError'){$('pgMsg').textContent='';return}}
  doc.save(fn);$('pgMsg').textContent='PDF téléchargé.'});
 render();})();</script>
-<script src="js/share.js?v=20261207pt"></script>
-<script src="js/nav.js?v=20261212seo"></script>
+<script src="js/share.js?v=20261213stab"></script>
+<script src="js/nav.js?v=20261213stab"></script>
 <script src="js/search.js?v=20261207pt" data-base=""></script>
 <script src="js/listen.js?v=20261207pt"></script>
 </body>

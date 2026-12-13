@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-13-vide';
+var VERSION = 'mts-pistol-2026-12-13-stab';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -32,7 +32,7 @@ var PRECACHE = [
   "de/offline.html",
   "es/offline.html",
   "pt/offline.html",
-  "css/site.css?v=20261209b",
+  "css/site.css?v=20261213stab",
   "fonts/inter-latin-400-normal.woff2",
   "img/app/icone-192-v2.png",
   "img/app/icone-512-v2.png",
@@ -48,12 +48,12 @@ var PRECACHE = [
   "js/footer-commun.js",
   "js/listen.js?v=20261207pt",
   "js/nav.js",
-  "js/nav.js?v=20261212seo",
+  "js/nav.js?v=20261213stab",
   "js/routes.js",
   "js/search-index.js",
   "js/search.js?v=20261207pt",
   "js/sequence-de-tir.js?v=20261202exp",
-  "js/share.js?v=20261207pt",
+  "js/share.js?v=20261213stab",
   "js/sq-analyse.js?v=20261128zoom",
   "js/vendor/jspdf.plugin.autotable.min.js",
   "js/vendor/jspdf.umd.min.js",
