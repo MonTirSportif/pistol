@@ -84,6 +84,7 @@
     sites: ['Les sites MonTirSportif', 'The MonTirSportif sites', 'Die MonTirSportif-Websites', 'Los sitios MonTirSportif', 'I siti MonTirSportif', 'Os sites MonTirSportif'],
     ici: ['vous êtes ici', 'you are here', 'Sie sind hier', 'está aquí', 'sei qui', 'está aqui'],
     suivre: ['Nous suivre', 'Follow us', 'Folgen Sie uns', 'Síganos', 'Seguici', 'Siga-nos'],
+    ia: ['MonTirSportif se dope à l’IA', 'MonTirSportif is boosted by AI', 'MonTirSportif wird mit KI gedopt', 'MonTirSportif se dopa con IA', 'MonTirSportif si dopa con l’IA', 'MonTirSportif dopa-se com IA'],
     appli: ['Installer l’appli', 'Install the app', 'App installieren', 'Instalar la app', 'Installa l’app', 'Instalar a app'],
     part: ['Partenaire principal', 'Main partner', 'Hauptpartner', 'Socio principal', 'Partner principale', 'Parceiro principal'],
     ml: ['Mentions légales', 'Legal notice', 'Impressum', 'Aviso legal', 'Note legali', 'Aviso legal'],
@@ -111,11 +112,12 @@
     '.mts-pied .mp-sites .mp-g{border-color:var(--acc,#e0601f)}' +
     '.mts-pied .mp-res{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.mts-pied .mp-res .mp-i{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line,#d3d9e1);background:var(--card,#fff);color:var(--txt,#1b2430)}' +
     '.mts-pied .mp-res .mp-i:hover{color:var(--acc,#e0601f);border-color:var(--acc,#e0601f)}.mts-pied .mp-res svg{width:20px;height:20px}' +
-    '.mts-pied .mp-res .mp-app{margin-left:auto;border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.35rem .85rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
+    '.mts-pied .mp-res .mp-ia{flex:1 1 auto;text-align:center;font-weight:600;color:var(--acc,#e0601f);margin:0 .5rem}' +
+    '.mts-pied .mp-res .mp-app{border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.35rem .85rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
     '.mts-pied .mp-bas{border-top:1px solid var(--line,#d3d9e1);padding-top:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-size:.78rem}' +
     '.mts-pied .mp-bas img{height:26px;width:auto;vertical-align:middle}.mts-pied .mp-bas p{margin:.15rem 0}' +
     '.mts-pied .mp-sites .mts-lf{display:inline-block;width:14px;height:10px;margin-left:2px}.mts-pied .mp-sites .mts-lf svg{width:14px;height:10px}' +
-    '@media(max-width:560px){.mts-pied .mp-sites{grid-template-columns:repeat(4,minmax(0,1fr))}.mts-pied .mp-sites a,.mts-pied .mp-sites .mp-cur{font-size:.72rem;padding:.45rem .2rem}.mts-pied .mp-res .mp-app{margin-left:0}}';
+    '@media(max-width:560px){.mts-pied .mp-sites{grid-template-columns:repeat(4,minmax(0,1fr))}.mts-pied .mp-sites a,.mts-pied .mp-sites .mp-cur{font-size:.72rem;padding:.45rem .2rem}.mts-pied .mp-res .mp-ia{flex-basis:100%;text-align:left;margin:.2rem 0}}';
 
   function buildV2(el) {
     var foot = el.closest('footer') || el.parentNode;
