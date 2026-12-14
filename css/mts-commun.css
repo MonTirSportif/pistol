@@ -1,4 +1,4 @@
-/* MonTirSportif – feuille de style commune à TOUS les sites (guide, pistol, prep, rifle, edt, sq, thot, tar, handi, juge, qcm, club, iau, prov, actu).
+/* MonTirSportif – feuille de style commune à TOUS les sites (guide, pistol, prep, rifle, edt, sq, thot, tar, handi, juge, qcm, secu, club, iau, prov, actu).
    C'est le seul fichier à modifier pour changer, sur tous les sites à la fois : la police, les couleurs d'accent,
    la taille des boutons, le mode sombre, le focus clavier et le réglage « réduire les animations ».
    Hébergée une seule fois : https://pistol.montirsportif.com/css/mts-commun.css (comme js/footer-commun.js).
@@ -112,6 +112,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 /* handi    Vert           #3D8F2A   #337723     #46A530 */
 /* juge     Framboise      #A61E4D   #A61E4D     #E46892 */
 /* qcm      Bleu ciel      #0284C7   #0369A1     #38BDF8 */
+/* secu     Jaune sécurité #F2B705   #7E6200     #F2B705 */
 /* club     Rouge brique   #C4302B   #C4302B     #DF706C */
 /* iau      Brun bois      #8A4B16   #8A4B16     #D97623 */
 /* prov     Lavande        #7A4FA8   #7A4FA8     #A384C5 */
@@ -127,6 +128,8 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 :root[data-mts-site="handi"]{--mts-acc:#3D8F2A;--mts-lien:#337723;--mts-sombre:#46A530}
 :root[data-mts-site="juge"]{--mts-acc:#A61E4D;--mts-lien:#A61E4D;--mts-sombre:#E46892}
 :root[data-mts-site="qcm"]{--mts-acc:#0284C7;--mts-lien:#0369A1;--mts-sombre:#38BDF8}
+:root[data-mts-site="secu"]{--mts-acc:#F2B705;--mts-lien:#7E6200;--mts-sombre:#F2B705}
+:root[data-mts-site="secu"] [style*="--acc:#7e6200" i]{--mts-acc-texte:#7e6200}
 :root[data-mts-site="club"]{--mts-acc:#C4302B;--mts-lien:#C4302B;--mts-sombre:#DF706C}
 :root[data-mts-site="iau"]{--mts-acc:#8A4B16;--mts-lien:#8A4B16;--mts-sombre:#D97623}
 :root[data-mts-site="prov"]{--mts-acc:#7A4FA8;--mts-lien:#7A4FA8;--mts-sombre:#A384C5}
@@ -266,6 +269,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
     --mts-btn-fond:var(--mts-sombre);--mts-btn-texte:#121519;--mts-focus:var(--mts-sombre);
   }
   :root[data-mts-site]{--mts-lien:var(--mts-sombre);--mts-acc:var(--mts-sombre)}
+  :root[data-mts-site="secu"] [style*="--acc:#7e6200" i]{--acc:#F2B705!important;--mts-acc-texte:#F2B705}
   html,body{background:var(--bg);color:var(--txt)}
   /* en-têtes et barres collantes */
   header,.top{background:rgba(18,21,25,.94)!important}

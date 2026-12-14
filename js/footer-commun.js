@@ -1,4 +1,4 @@
-/* MonTirSportif – pied de page commun à TOUS les sites (pistol, prep, rifle, edt, sq, thot, tar, handi, juge, qcm, club, actu).
+/* MonTirSportif – pied de page commun à TOUS les sites (pistol, prep, rifle, edt, sq, thot, tar, handi, juge, qcm, secu, club, actu).
    Ses couleurs suivent la feuille de style commune (css/mts-commun.css) : --mts-lien est la couleur du site.
    C'est le seul fichier à modifier pour changer, sur tous les sites à la fois :
    la liste des sites, les liens légaux, les domaines, les réseaux sociaux, le partenaire et l'avertissement.
@@ -49,6 +49,7 @@
     ['handi', L('Site Handi', 'Handi site')],
     ['juge', L('Site Juge', 'Referee site')],
     ['qcm', L('Site QCM', 'QCM site')],
+    ['secu', L('Site Sécurité', 'Safety site')],
     ['club', L('Site Club', 'Club site')],
     ['actu', L('Site Actu', 'Actu site')],
     ['guide', L('Le guide', 'The guide')]
@@ -86,7 +87,7 @@
   /* ---------- Nouveau pied de page « visuel » (essai : sites listés dans V2) ----------
      Un seul pied de page en quatre blocs : identité, ce site, les sites MonTirSportif (pictogrammes),
      nous suivre, puis partenaire et mentions. En 6 langues, selon <html lang>. */
-  var V2 = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm', 'club', 'actu', 'thot', 'guide'];
+  var V2 = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm', 'secu', 'club', 'actu', 'thot', 'guide'];
   var LG6 = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var lg6 = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
   var li6 = Math.max(0, LG6.indexOf(lg6)); if (LG6.indexOf(lg6) < 0) lg6 = 'fr';
@@ -103,6 +104,7 @@
     ['handi', PIC + 'picto-handy.png', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']],
     ['juge', PIC + 'picto-juge.png', ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem']],
     ['qcm', PIC + 'picto-qcm.png', ['QCM', 'MCQ', 'Quiz', 'Test', 'Quiz', 'Quiz']],
+    ['secu', PIC + 'picto-secu.png', ['Sécurité', 'Safety', 'Sicherheit', 'Seguridad', 'Sicurezza', 'Segurança']],
     ['club', PIC + 'picto-club.png', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
     ['actu', PIC + 'picto-actu.png', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']],
     ['thot', PIC + 'picto-thot.png', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']]
