@@ -32,6 +32,7 @@
   --mts-cible:44px;
   /* couleur partenaire : SPORT QUANTUM Green (C63 M0 Y40 K0, PMS 333C), pour l'univers de la cible SQ (impacts, cibles au style SQ) */
   --mts-sq-green:#14E5BF;
+  --mts-sq-green-texte:#0A7A66;   /* même vert, foncé pour un texte lisible sur fond blanc (contraste 5,3:1) */
   --mts-sq-police:"Poppins",var(--mts-police);
   color-scheme:light dark;
 }
