@@ -220,6 +220,6 @@
 (function () {
   if (/^guide\./.test(location.hostname) || document.getElementById('mts-favc-js')) return;
   var s = document.createElement('script'); s.id = 'mts-favc-js'; s.async = true;
-  s.src = 'https://guide.montirsportif.com/js/favoris-commun.js?v=3';
+  s.src = 'https://guide.montirsportif.com/js/favoris-commun.js?v=4';
   (document.head || document.documentElement).appendChild(s);
 })();
