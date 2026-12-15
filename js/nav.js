@@ -418,7 +418,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     ['handi', 'Handi', MTS_L('Handi-tir et para-tir', 'Disability and para shooting (in French)'), 'picto-handy.png'],
     ['juge', 'Juge', MTS_L('Le juge-arbitre', 'Refereeing (in French)'), 'picto-juge.png'],
     ['qcm', 'QCM', MTS_L('Les QCM du tir sportif', 'Quizzes (in French)'), 'picto-qcm.png'],
-    ['secu', 'Sécurité', MTS_L('Les règles de sécurité', 'Safety rules (in French)'), 'picto-secu.png'],
+    ['secu', MTS_L('Sécurité', 'Safety'), MTS_L('Les règles de sécurité', 'Safety rules'), 'picto-secu.png'],
     ['club', 'Club', MTS_L('La vie du club', 'Club life (in French)'), 'picto-club.png'], ['iau', MTS_L('Arbalète', 'Crossbow'), MTS_L('L’arbalète IAU : match et field', 'IAU crossbow: match and field'), 'picto-arbalete.png'], ['prov', 'Prov', MTS_L('Les matchs en Provence', 'Matches in Provence (in French)'), 'picto-prov.png'],
     ['thot', 'Thot', MTS_L('Le dieu égyptien de l’écriture', 'The Egyptian god of writing (in French)'), 'picto-thot.png'],
     ['actu', 'Actu', MTS_L('L’actualité du tir sportif', 'Sport shooting news (in French)'), 'picto-actu.png']
@@ -460,7 +460,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     S.forEach(function (s) {
       var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="' + (s[0] === 'iau' ? 'https://iau.montirsportif.com/' + (window.MTS_EN ? window.MTS_DIR : '') : s[0] === 'guide' ? 'https://guide.montirsportif.com/' + (GL === 'fr' ? '' : GL + '/') : 'https://' + s[0] + '.montirsportif.com/' + (window.MTS_IT ? (window.MTS_IT_SITES.test(s[0]) ? 'it/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_EN && /^(sq|rifle|pistol|prep)$/.test(s[0]) ? MTS_XD(s[0]) : '') ) + '">' + inner + '</a></li>';
+                        : '<li><a href="' + ((s[0] === 'iau' || s[0] === 'secu') ? 'https://' + s[0] + '.montirsportif.com/' + (window.MTS_EN ? window.MTS_DIR : '') : s[0] === 'guide' ? 'https://guide.montirsportif.com/' + (GL === 'fr' ? '' : GL + '/') : 'https://' + s[0] + '.montirsportif.com/' + (window.MTS_IT ? (window.MTS_IT_SITES.test(s[0]) ? 'it/' : /^(sq|rifle|pistol|prep)$/.test(s[0]) ? 'en/' : '') : window.MTS_EN && /^(sq|rifle|pistol|prep)$/.test(s[0]) ? MTS_XD(s[0]) : '') ) + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
