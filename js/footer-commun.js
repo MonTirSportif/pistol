@@ -51,6 +51,8 @@
     ['qcm', L('Site QCM', 'QCM site')],
     ['secu', L('Site Sécurité', 'Safety site')],
     ['club', L('Site Club', 'Club site')],
+    ['iau', L('Site Arbalète', 'Crossbow site')],
+    ['prov', L('Site Prov', 'Prov site')],
     ['actu', L('Site Actu', 'Actu site')],
     ['guide', L('Le guide', 'The guide')]
   ];
@@ -92,22 +94,24 @@
   var lg6 = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
   var li6 = Math.max(0, LG6.indexOf(lg6)); if (LG6.indexOf(lg6) < 0) lg6 = 'fr';
   var PIC = 'https://guide.montirsportif.com/img/sites/';
-  var TRAD = ['pistol', 'prep', 'rifle', 'sq'];
+  var TRAD = ['pistol', 'prep', 'rifle', 'sq', 'iau', 'secu'];
   var S6 = [
     ['guide', 'https://guide.montirsportif.com/img/coeur.png', ['Le guide', 'The guide', 'Wegweiser', 'La guía', 'La guida', 'O guia']],
     ['pistol', PIC + 'picto-pistolet-fftir.png', ['Pistolet', 'Pistol', 'Pistole', 'Pistola', 'Pistola', 'Pistola']],
     ['prep', PIC + 'picto-prep.png', ['Préparation', 'Preparation', 'Vorbereitung', 'Preparación', 'Preparazione', 'Preparação']],
     ['rifle', PIC + 'picto-carabine-fftir.png', ['Carabine', 'Rifle', 'Gewehr', 'Carabina', 'Carabina', 'Carabina']],
     ['edt', PIC + 'picto-edt.png', ['École de tir', 'Shooting school', 'Schießschule', 'Escuela de tiro', 'Scuola di tiro', 'Escola de tiro']],
-    ['sq', PIC + 'picto-sq.png', ['SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air']],
+    ['sq', PIC + 'picto-sq.png', ['SQ', 'SQ', 'SQ', 'SQ', 'SQ', 'SQ']],
     ['tar', PIC + 'picto-tar-fftir.png', ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR']],
     ['handi', PIC + 'picto-handy.png', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']],
     ['juge', PIC + 'picto-juge.png', ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem']],
     ['qcm', PIC + 'picto-qcm.png', ['QCM', 'MCQ', 'Quiz', 'Test', 'Quiz', 'Quiz']],
     ['secu', PIC + 'picto-secu.png', ['Sécurité', 'Safety', 'Sicherheit', 'Seguridad', 'Sicurezza', 'Segurança']],
     ['club', PIC + 'picto-club.png', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
-    ['actu', PIC + 'picto-actu.png', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']],
-    ['thot', PIC + 'picto-thot.png', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']]
+    ['iau', PIC + 'picto-arbalete.png', ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta']],
+    ['prov', PIC + 'picto-prov.png', ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov']],
+    ['thot', PIC + 'picto-thot.png', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']],
+    ['actu', PIC + 'picto-actu.png', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']]
   ];
   var T6 = {
     devise: ['La passion du tir et du partage', 'A passion for shooting and for sharing', 'Leidenschaft für das Schießen und das Teilen', 'La pasión por el tiro y por compartir', 'La passione per il tiro e per la condivisione', 'A paixão pelo tiro e pela partilha'],
