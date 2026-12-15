@@ -182,7 +182,7 @@
       '<div class="mp-b"><p class="mp-t">' + T6.suivre[li6] + '</p><div class="mp-res">' + res + '<span class="mp-ia">' + T6.ia[li6] + '</span><a class="mp-app" href="' + BASE + p6 + 'installer-appli.html">📲 ' + T6.appli[li6] + '</a></div></div>' +
       '<div class="mp-bas"><a href="https://sportquantum.com/" target="_blank" rel="noopener" title="Sport Quantum">' + T6.part[li6] + ' <img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum" height="26"></a>' +
       '<div><p><a href="' + BASE + p6 + 'mentions-legales.html">' + T6.ml[li6] + '</a> · <a href="' + BASE + p6 + 'confidentialite.html">' + T6.conf[li6] + '</a></p>' +
-      '<p>' + T6.avert[li6] + ' <a href="' + BASE + 'entraineurs.html">' + T6.entr[li6] + '</a></p></div></div>' +
+      '<p>' + T6.avert[li6] + ' <a href="' + 'https://prep.montirsportif.com/entraineurs.html">' + T6.entr[li6] + '</a></p></div></div>' +
       '</div>';
     if (!document.getElementById('mts-pied-css')) { var st = document.createElement('style'); st.id = 'mts-pied-css'; st.textContent = CSS6; document.head.appendChild(st); }
     /* le pied de page du site est remplacé en entier (son contenu reste dans le HTML pour les moteurs et sans JavaScript) */
@@ -211,8 +211,8 @@
       row(res) +
       '<p class="foot-sub"><a class="yt-sub" href="https://www.youtube.com/@montirsportif?sub_confirmation=1" target="_blank" rel="noopener">' + YT_ICO + L('S\'abonner à la chaîne YouTube', 'Subscribe to the YouTube channel') + '</a></p>' +
       '<p class="foot-partner">' + L('Partenaire principal', 'Main partner') + '<br>' + ext('https://sportquantum.com/', '<img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum">') + '</p>' +
-      L('<p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l\'encadrement d\'un entraîneur diplômé. (<a href="' + BASE + 'entraineurs.html">Mon entraîneur</a>)</p>',
-        '<p style="margin-top:1rem">This site is a learning resource: it does not replace guidance from a qualified coach. (<a href="' + BASE + 'entraineurs.html">My coach, in French</a>)</p>');
+      L('<p style="margin-top:1rem">Ce site est un support pédagogique : il ne remplace pas l\'encadrement d\'un entraîneur diplômé. (<a href="' + 'https://prep.montirsportif.com/entraineurs.html">Mon entraîneur</a>)</p>',
+        '<p style="margin-top:1rem">This site is a learning resource: it does not replace guidance from a qualified coach. (<a href="' + 'https://prep.montirsportif.com/entraineurs.html">My coach, in French</a>)</p>');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
