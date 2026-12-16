@@ -6,7 +6,7 @@
   if (!box) return;
   var LG = (document.documentElement.lang || 'fr').slice(0, 2);
   var I = {
-    fr: { parts: ['Percuteur', 'Levier de gâchette', 'Gâchette', 'Détente', 'Queue de détente', 'Pontet', 'Carcasse', 'Vis de longueur de pré-course', 'Vis de poids de pré-course', 'Vis de poids d’accrochage', 'Vis de longueur d’accrochage', 'Vis de course après départ (trigger stop)'],
+    fr: { bands: ['Pré-course · vis 8, 9', 'Point dur · vis 10, 11', 'Après départ · vis 12'], parts: ['Percuteur', 'Levier de gâchette', 'Gâchette', 'Détente', 'Queue de détente', 'Pontet', 'Carcasse', 'Vis de longueur de pré-course', 'Vis de poids de pré-course', 'Vis de poids d’accrochage', 'Vis de longueur d’accrochage', 'Vis de course après départ (trigger stop)'],
       sl: ['Longueur de pré-course', 'Poids de pré-course', 'Poids d’accrochage', 'Longueur d’accrochage', 'Course après départ'],
       phase: 'Phase', weight: 'Poids ressenti', net: 'Départ net', fil: 'Départ filant', press: 'Pression du doigt', play: 'Lancer', reset: 'Réarmer',
       rest: 'Repos', pre: '1. Pré-course', direct: '1. Détente directe', hard: '2. Point dur', creep: '2. Décrochage filant', shot: '3. Départ',
@@ -18,7 +18,7 @@
       wdir: 'Pas de pré-course : la détente est directe.',
       note: 'Schéma de principe, valeurs indicatives : chaque arme a sa notice et son ordre de réglage.',
       legend: 'Ressorts en bleu, axes de rotation en rouge.', svg: 'Platine de détente : percuteur et ressort en haut, levier de gâchette, gâchette à droite, détente et queue de détente en bas, avec les vis de réglage.', curve: 'Poids ressenti selon la course de la queue de détente.' },
-    en: { parts: ['Firing pin', 'Sear lever', 'Sear', 'Trigger bar', 'Trigger blade', 'Trigger guard', 'Frame', 'First-stage travel screw', 'First-stage weight screw', 'Second-stage weight screw', 'Sear engagement screw', 'Overtravel screw (trigger stop)'],
+    en: { bands: ['First stage · screws 8, 9', 'Second stage · 10, 11', 'Overtravel · 12'], parts: ['Firing pin', 'Sear lever', 'Sear', 'Trigger bar', 'Trigger blade', 'Trigger guard', 'Frame', 'First-stage travel screw', 'First-stage weight screw', 'Second-stage weight screw', 'Sear engagement screw', 'Overtravel screw (trigger stop)'],
       sl: ['First-stage travel', 'First-stage weight', 'Second-stage weight', 'Sear engagement', 'Overtravel'],
       phase: 'Phase', weight: 'Felt weight', net: 'Crisp release', fil: 'Creeping release', press: 'Finger pressure', play: 'Play', reset: 'Re-cock',
       rest: 'At rest', pre: '1. First stage', direct: '1. Single-stage trigger', hard: '2. Second stage', creep: '2. Creeping release', shot: '3. Shot',
@@ -30,7 +30,7 @@
       wdir: 'No first stage: single-stage trigger.',
       note: 'Diagram of the principle, indicative values: every gun has its own manual and adjustment order.',
       legend: 'Springs in blue, pivots in red.', svg: 'Trigger mechanism: firing pin and spring at the top, sear lever, sear on the right, trigger bar and blade at the bottom, with the adjustment screws.', curve: 'Felt weight along the trigger travel.' },
-    es: { parts: ['Percutor', 'Palanca del fiador', 'Fiador', 'Barra del disparador', 'Cola del disparador', 'Guardamonte', 'Armazón', 'Tornillo de longitud de precarrera', 'Tornillo de peso de precarrera', 'Tornillo de peso del enganche', 'Tornillo de longitud del enganche', 'Tornillo de recorrido tras el disparo (trigger stop)'],
+    es: { bands: ['Precarrera · tornillos 8, 9', 'Punto duro · 10, 11', 'Tras el disparo · 12'], parts: ['Percutor', 'Palanca del fiador', 'Fiador', 'Barra del disparador', 'Cola del disparador', 'Guardamonte', 'Armazón', 'Tornillo de longitud de precarrera', 'Tornillo de peso de precarrera', 'Tornillo de peso del enganche', 'Tornillo de longitud del enganche', 'Tornillo de recorrido tras el disparo (trigger stop)'],
       sl: ['Longitud de precarrera', 'Peso de precarrera', 'Peso del enganche', 'Longitud del enganche', 'Recorrido tras el disparo'],
       phase: 'Fase', weight: 'Peso percibido', net: 'Disparo limpio', fil: 'Disparo arrastrado', press: 'Presión del dedo', play: 'Reproducir', reset: 'Rearmar',
       rest: 'Reposo', pre: '1. Precarrera', direct: '1. Disparador directo', hard: '2. Punto duro', creep: '2. Desenganche arrastrado', shot: '3. Disparo',
@@ -42,7 +42,7 @@
       wdir: 'Sin precarrera: disparador directo.',
       note: 'Esquema de principio, valores orientativos: cada arma tiene su manual y su orden de ajuste.',
       legend: 'Muelles en azul, ejes de giro en rojo.', svg: 'Mecanismo de disparo: percutor y muelle arriba, palanca del fiador, fiador a la derecha, barra y cola del disparador abajo, con los tornillos de ajuste.', curve: 'Peso percibido según el recorrido del disparador.' },
-    de: { parts: ['Schlagbolzen', 'Fanghebel', 'Abzugsstollen', 'Abzugsstange', 'Abzugszüngel', 'Abzugsbügel', 'Gehäuse', 'Schraube Vorzugsweg', 'Schraube Vorzugsgewicht', 'Schraube Druckpunktgewicht', 'Schraube Fanglänge', 'Schraube Nachzugsweg (Triggerstop)'],
+    de: { bands: ['Vorzugsweg · Schrauben 8, 9', 'Druckpunkt · 10, 11', 'Nachzugsweg · 12'], parts: ['Schlagbolzen', 'Fanghebel', 'Abzugsstollen', 'Abzugsstange', 'Abzugszüngel', 'Abzugsbügel', 'Gehäuse', 'Schraube Vorzugsweg', 'Schraube Vorzugsgewicht', 'Schraube Druckpunktgewicht', 'Schraube Fanglänge', 'Schraube Nachzugsweg (Triggerstop)'],
       sl: ['Vorzugsweg', 'Vorzugsgewicht', 'Druckpunktgewicht', 'Fanglänge', 'Nachzugsweg'],
       phase: 'Phase', weight: 'Gefühltes Gewicht', net: 'Trockener Druckpunkt', fil: 'Schleichender Druckpunkt', press: 'Fingerdruck', play: 'Abspielen', reset: 'Spannen',
       rest: 'Ruhe', pre: '1. Vorzugsweg', direct: '1. Direktabzug', hard: '2. Druckpunkt', creep: '2. Schleichendes Auslösen', shot: '3. Schuss',
@@ -54,7 +54,7 @@
       wdir: 'Kein Vorzugsweg: Direktabzug.',
       note: 'Prinzipskizze, Richtwerte: Jede Waffe hat ihre Anleitung und ihre Einstellreihenfolge.',
       legend: 'Federn blau, Drehachsen rot.', svg: 'Abzugsmechanik: oben Schlagbolzen und Feder, Fanghebel, rechts der Abzugsstollen, unten Abzugsstange und Abzugszüngel mit den Einstellschrauben.', curve: 'Gefühltes Gewicht entlang des Abzugswegs.' },
-    pt: { parts: ['Percutor', 'Alavanca do retém', 'Retém', 'Barra do gatilho', 'Cauda do gatilho', 'Guarda-mato', 'Armação', 'Parafuso de comprimento do pré-curso', 'Parafuso de peso do pré-curso', 'Parafuso de peso do engate', 'Parafuso de comprimento do engate', 'Parafuso de curso após o disparo (trigger stop)'],
+    pt: { bands: ['Pré-curso · parafusos 8, 9', 'Ponto duro · 10, 11', 'Após o disparo · 12'], parts: ['Percutor', 'Alavanca do retém', 'Retém', 'Barra do gatilho', 'Cauda do gatilho', 'Guarda-mato', 'Armação', 'Parafuso de comprimento do pré-curso', 'Parafuso de peso do pré-curso', 'Parafuso de peso do engate', 'Parafuso de comprimento do engate', 'Parafuso de curso após o disparo (trigger stop)'],
       sl: ['Comprimento do pré-curso', 'Peso do pré-curso', 'Peso do engate', 'Comprimento do engate', 'Curso após o disparo'],
       phase: 'Fase', weight: 'Peso sentido', net: 'Disparo seco', fil: 'Disparo arrastado', press: 'Pressão do dedo', play: 'Reproduzir', reset: 'Rearmar',
       rest: 'Repouso', pre: '1. Pré-curso', direct: '1. Gatilho direto', hard: '2. Ponto duro', creep: '2. Desengate arrastado', shot: '3. Disparo',
@@ -66,7 +66,7 @@
       wdir: 'Sem pré-curso: gatilho direto.',
       note: 'Esquema de princípio, valores indicativos: cada arma tem o seu manual e a sua ordem de afinação.',
       legend: 'Molas a azul, eixos de rotação a vermelho.', svg: 'Mecanismo de gatilho: percutor e mola em cima, alavanca do retém, retém à direita, barra e cauda do gatilho em baixo, com os parafusos de afinação.', curve: 'Peso sentido ao longo do curso do gatilho.' },
-    it: { parts: ['Percussore', 'Leva di sgancio', 'Dente di scatto', 'Leva del grilletto', 'Grilletto', 'Ponticello', 'Carcassa', 'Vite della lunghezza di precorsa', 'Vite del peso di precorsa', 'Vite del peso di sgancio', 'Vite della lunghezza di sgancio', 'Vite della corsa dopo lo sparo (trigger stop)'],
+    it: { bands: ['Precorsa · viti 8, 9', 'Punto duro · 10, 11', 'Dopo lo sparo · 12'], parts: ['Percussore', 'Leva di sgancio', 'Dente di scatto', 'Leva del grilletto', 'Grilletto', 'Ponticello', 'Carcassa', 'Vite della lunghezza di precorsa', 'Vite del peso di precorsa', 'Vite del peso di sgancio', 'Vite della lunghezza di sgancio', 'Vite della corsa dopo lo sparo (trigger stop)'],
       sl: ['Lunghezza di precorsa', 'Peso di precorsa', 'Peso di sgancio', 'Lunghezza di sgancio', 'Corsa dopo lo sparo'],
       phase: 'Fase', weight: 'Peso percepito', net: 'Sgancio netto', fil: 'Sgancio strisciante', press: 'Pressione del dito', play: 'Avvia', reset: 'Riarmare',
       rest: 'Riposo', pre: '1. Precorsa', direct: '1. Scatto diretto', hard: '2. Punto duro', creep: '2. Sgancio strisciante', shot: '3. Sparo',
@@ -96,11 +96,12 @@
     '#platine-detente .pd-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#platine-detente .pd-act .tut{background:var(--acc);border-color:var(--acc);color:#fff}' +
     '#platine-detente .pd-tuto{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem .9rem;margin:8px 0}#platine-detente .pd-tuto p{margin:.2rem 0 .6rem;font-size:1rem;line-height:1.5}#platine-detente .pd-tuto small{color:var(--mut)}' +
     '#platine-detente .pd-tuto .pd-act{margin:0}#platine-detente .pd-fsx{display:none}' +
+    '#platine-detente .pd-curve{margin:2px 0 0}@media (max-width:520px){#platine-detente .pd-stage .pd-m small{display:none}#platine-detente .pd-stage .pd-m{padding:3px 10px}#platine-detente .pd-stage .pd-act button{padding:.3rem .6rem;font-size:.82rem;min-height:36px}#platine-detente .pd-stage .pd-seg button{min-height:34px;padding:.25rem .6rem}#platine-detente .pd-stage .pd-act{gap:5px;margin:5px 0}}' +
     '#platine-detente .pd-stage{position:sticky;top:var(--pd-top,62px);z-index:20;background:var(--bg);padding:6px 0 2px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}#platine-detente .pd-pr{margin:4px 0 0}#platine-detente .pd-stage .pd-warn{margin:.2rem 0 0;min-height:1.2em}' +
     '#platine-detente.pd-land .pd-stage{display:contents}#platine-detente.pd-land .pd-stage>*{grid-column:2;margin-top:0}' +
     '#platine-detente.pd-land{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);column-gap:10px;align-content:start;padding:6px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}' +
     '#platine-detente.pd-land>*{grid-column:2;margin-top:0}#platine-detente.pd-land svg.pd-main{grid-column:1;grid-row:1/span 30;position:sticky;top:0;width:100%;height:calc(100dvh - 14px);align-self:start}' +
-    '#platine-detente.pd-land .pd-leg,#platine-detente.pd-land .pd-curve,#platine-detente.pd-land .pd-help{display:none}#platine-detente.pd-land .pd-fsx{display:block;justify-self:end;margin:0 0 6px}' +
+    '#platine-detente.pd-land .pd-leg,#platine-detente.pd-land .pd-help{display:none}#platine-detente.pd-land .pd-fsx{display:block;justify-self:end;margin:0 0 6px}' +
     '#platine-detente.pd-land .pd-ctl{grid-template-columns:1fr;gap:2px 8px;font-size:.82rem}#platine-detente.pd-land .pd-m{padding:4px 8px}#platine-detente.pd-land button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
     '#platine-detente.pd-land .pd-tuto p{font-size:.9rem}#platine-detente.pd-land .pd-top,#platine-detente.pd-land .pd-seg{margin-bottom:5px}' +
     '#platine-detente .pd-tap{animation:pdt 1s ease-in-out infinite}@keyframes pdt{50%{transform:translate(0,3px)}}' +
@@ -108,8 +109,8 @@
     '#platine-detente.pd-full{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);display:flex;flex-direction:column;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));overflow:hidden}' +
     '#platine-detente.pd-full>*:not(.pd-stage){display:none}#platine-detente.pd-full .pd-stage{position:static;display:flex;flex-direction:column;flex:1;min-height:0;box-shadow:none;padding:0}' +
     '#platine-detente.pd-full .pd-stage>.pd-seg,#platine-detente.pd-full .pd-stage>.pd-act,#platine-detente.pd-full .pd-pr{display:none}#platine-detente.pd-full .pd-tuto{order:-1;margin:0 0 6px;padding:.5rem .7rem}#platine-detente.pd-full .pd-tuto p{margin:.15rem 0 .3rem}' +
-    '#platine-detente.pd-full .pd-top{margin:0 0 4px}#platine-detente.pd-full .pd-m{padding:3px 10px}#platine-detente.pd-full svg.pd-main{flex:1 1 auto;min-height:0;width:100%;height:100%}#platine-detente.pd-full button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
-    '@media (orientation:landscape) and (max-height:600px){#platine-detente.pd-full .pd-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,38%);grid-template-rows:auto auto 1fr;column-gap:10px}#platine-detente.pd-full svg.pd-main{grid-column:1;grid-row:1/4}#platine-detente.pd-full .pd-tuto{grid-column:2;grid-row:1;overflow:auto;max-height:calc(100dvh - 70px)}#platine-detente.pd-full .pd-top{grid-column:2;grid-row:2}#platine-detente.pd-full .pd-warn{grid-column:2;grid-row:3}}' +
+    '#platine-detente.pd-full .pd-top{margin:0 0 4px}#platine-detente.pd-full .pd-m{padding:3px 10px}#platine-detente.pd-full svg.pd-main{flex:1 1 auto;min-height:0;width:100%;height:100%}#platine-detente.pd-full .pd-curve{flex:0 0 auto;max-height:22vh;width:100%}#platine-detente.pd-full button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
+    '@media (orientation:landscape) and (max-height:600px){#platine-detente.pd-full .pd-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,38%);grid-template-rows:auto auto auto 1fr;column-gap:10px}#platine-detente.pd-full .pd-curve{grid-column:2;grid-row:3}#platine-detente.pd-full svg.pd-main{grid-column:1;grid-row:1/4}#platine-detente.pd-full .pd-tuto{grid-column:2;grid-row:1;overflow:auto;max-height:calc(100dvh - 70px)}#platine-detente.pd-full .pd-top{grid-column:2;grid-row:2}#platine-detente.pd-full .pd-warn{grid-column:2;grid-row:4}}' +
     '@media (max-width:520px){#platine-detente.pd-full .pd-tuto .pd-act{gap:4px}#platine-detente.pd-full .pd-tuto button{padding:.2rem .5rem;font-size:.76rem;min-height:32px}#platine-detente.pd-full .pd-tuto p{font-size:.9rem}}' +
     '#platine-detente .pd-pulse{animation:pdp 1.2s ease-in-out infinite}@keyframes pdp{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){#platine-detente .pd-pulse{animation:none}}@media(max-width:520px){#platine-detente .pd-leg{grid-template-columns:1fr}#platine-detente .pd-ctl{grid-template-columns:1fr}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -148,9 +149,14 @@
     '<g data-k="fing" opacity="0" style="transition:transform .9s ease-in-out,opacity .4s" transform="translate(190 240)"><g class="pd-tap"><path d="M 0 0 C -2.4 0 -3.4 1.6 -3.4 3.4 L -3.4 15 L -7 12.6 C -8.8 11.4 -11 12.4 -10.6 14.6 C -10.4 15.6 -9.6 16.4 -8.8 17.2 L -2 25 C -0.4 26.8 1.6 28 4.2 28 L 9.4 28 C 13.4 28 16 25 16 21 L 16 14.2 C 16 12.4 14.6 11.2 13 11.2 C 12.2 11.2 11.6 11.6 11.2 12 C 11 10.4 9.6 9.4 8.2 9.4 C 7.2 9.4 6.6 9.8 6.2 10.4 C 5.8 9 4.6 8.2 3.4 8.2 L 3.4 3.4 C 3.4 1.6 2.4 0 0 0 Z" fill="#FFF7ED" stroke="#1F2937" stroke-width="1.3" stroke-linejoin="round"/></g></g>';
   N.forEach(function (n) { svg += '<circle data-n="' + n[0] + '" cx="' + n[1] + '" cy="' + n[2] + '" r="7" fill="#fff" stroke="#333" stroke-width="0.5"/><text x="' + n[1] + '" y="' + (n[2] + 3.8) + '" text-anchor="middle" font-size="10.5" fill="#222">' + n[0] + '</text>'; });
   svg += '</svg>';
-  var curveSvg = '<svg class="pd-curve" viewBox="0 0 380 104" role="img" aria-label="' + esc(T.curve) + '"><line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
-    '<text x="40" y="98" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
-    '<path data-k="cv" fill="none" stroke="#378ADD" stroke-width="1.8"/><circle data-k="cp" r="4" fill="' + C.red + '" cx="40" cy="82"/></svg>';
+  var BC = [C.pc, C.or, C.gr];
+  var curveSvg = '<svg class="pd-curve" viewBox="0 0 380 128" role="img" aria-label="' + esc(T.curve) + '">' +
+    [0, 1, 2].map(function (i) { return '<rect data-k="bd' + i + '" x="40" y="8" width="0" height="74" fill="' + BC[i] + '" fill-opacity=".1"/><rect data-k="br' + i + '" x="40" y="84" width="0" height="7" rx="2" fill="' + BC[i] + '"/><text data-k="bt' + i + '" x="40" y="' + (i === 1 ? 110 : 101) + '" font-size="8.5" font-weight="600" fill="' + BC[i] + '"></text>'; }).join('') +
+    '<line data-k="cl" x1="40" y1="8" x2="40" y2="82" stroke="var(--mut)" stroke-width="0.8" stroke-dasharray="2 2"/>' +
+    '<line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
+    '<text x="40" y="123" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
+    [0, 1, 2].map(function (i) { return '<path data-k="cv' + i + '" fill="none" stroke="' + BC[i] + '" stroke-width="2.2" stroke-linejoin="round"/>'; }).join('') +
+    '<circle data-k="cp" r="4.5" fill="#111827" stroke="#fff" stroke-width="1.5" cx="40" cy="82"/></svg>';
   var cols = [C.pc, C.pc, C.or, C.or, C.gr], defs = [40, 50, 50, 50, 60];
   var ctlP = '<label for="pd-p"><b>' + esc(T.press) + '</b></label><input id="pd-p" type="range" min="0" max="100" step="1" value="0">', ctl = '';
   T.sl.forEach(function (s, i) { ctl += '<label for="pd-s' + i + '"><span class="pd-sw" style="background:' + cols[i] + '"></span>' + (i + 8) + '. ' + esc(s) + '</label><input id="pd-s' + i + '" type="range" min="0" max="100" step="1" value="' + defs[i] + '">'; });
@@ -158,9 +164,9 @@
     '<div class="pd-seg"><button type="button" data-m="N" class="on">' + esc(T.net) + '</button><button type="button" data-m="F">' + esc(T.fil) + '</button></div>' + svg +
     '<div class="pd-act"><button type="button" data-a="go">▶ ' + esc(T.play) + '</button><button type="button" data-a="re">↺ ' + esc(T.reset) + '</button>' + (TU ? '<button type="button" class="tut" data-a="tu">🎓 Tutoriel commenté</button>' : '') + '</div>' +
     (TU ? '<div class="pd-tuto" data-k="tu" hidden><div class="pd-act"><button type="button" data-t="prev">◀ Précédent</button><button type="button" data-t="pause">⏸ Pause</button><button type="button" data-t="next">Suivant ▶</button><button type="button" data-t="slow">🐢 Vitesse : normale</button><button type="button" data-t="voice">🔊 Voix : oui</button><button type="button" data-t="quit">✕ Quitter</button></div><small data-k="tun"></small><p data-k="tut" aria-live="polite"></p><label class="pd-vx">Voix de lecture <select data-k="vsel"><option value="">Voix par défaut</option></select></label></div>' : '') +
-    '<div class="pd-ctl pd-pr">' + ctlP + '</div><p class="pd-warn" aria-live="polite" data-k="warn"></p></div>' +
+    '<div class="pd-ctl pd-pr">' + ctlP + '</div>' + curveSvg + '<p class="pd-warn" aria-live="polite" data-k="warn"></p></div>' +
     '<div class="pd-leg">' + T.parts.map(function (p, i) { return '<span><b>' + (i + 1) + '</b>' + esc(p) + '</span>'; }).join('') + '<span>' + esc(T.legend) + '</span></div>' +
-    curveSvg + '<div class="pd-ctl">' + ctl + '</div><p class="pd-help">' + esc(T.help) + '</p>' +
+    '<div class="pd-ctl">' + ctl + '</div><p class="pd-help">' + esc(T.help) + '</p>' +
     '<p class="pd-help">' + esc(T.note) + '</p>';
   var K = {}; box.querySelectorAll('[data-k]').forEach(function (el) { K[el.getAttribute('data-k')] = el; });
   var P = box.querySelector('#pd-p'), S = [0, 1, 2, 3, 4].map(function (i) { return box.querySelector('#pd-s' + i); });
@@ -213,9 +219,25 @@
     K.ph.textContent = ph;
     var w = fired ? 0 : s.w;
     K.kg.textContent = w >= 1000 ? (w / 1000).toFixed(2).replace('.', LG === 'en' ? '.' : ',') + ' kg' : Math.round(w / 10) * 10 + ' g';
-    var xs = function (t) { return 40 + (t - q.th0) / SPAN * 300; }, ys = function (ww) { return 82 - ww / 1800 * 68; }, d = '';
-    for (var t = q.th0; t <= Math.min(q.th0 + SPAN, lim) + 1e-9; t += 0.05 * R) { var ss = st8(q, t), ww = (!blocked && t >= tr) ? 0 : ss.w; d += (d ? ' L ' : 'M ') + xs(t).toFixed(1) + ' ' + ys(ww).toFixed(1); }
-    K.cv.setAttribute('d', d); K.cp.setAttribute('cx', xs(th).toFixed(1)); K.cp.setAttribute('cy', ys(w).toFixed(1));
+    var tEnd = Math.max(lim, q.th0 + 0.5 * R), CS = tEnd - q.th0;
+    var xs = function (t) { return 40 + (t - q.th0) / CS * 300; }, ys = function (ww) { return 82 - ww / 1800 * 68; };
+    var tc = Math.min(tEnd, Math.asin(8.6 / 105)), trr = blocked ? tEnd : tr;
+    var lims = [[q.th0, Math.max(q.th0, tc)], [Math.max(q.th0, tc), trr], [trr, tEnd]], dd = ['', '', ''];
+    for (var t = q.th0; t <= tEnd + 1e-9; t += 0.04 * R) {
+      var ss = st8(q, t), ww = (!blocked && t >= tr) ? 0 : ss.w, pt = xs(t).toFixed(1) + ' ' + ys(ww).toFixed(1);
+      for (var b = 0; b < 3; b++) if (t >= lims[b][0] - 1e-9 && t <= lims[b][1] + 0.04 * R) dd[b] += (dd[b] ? ' L ' : 'M ') + pt;
+    }
+    if (!blocked) dd[1] += ' L ' + xs(tr).toFixed(1) + ' ' + ys(0).toFixed(1);
+    for (var b2 = 0; b2 < 3; b2++) {
+      var xa = xs(lims[b2][0]), xb = xs(Math.max(lims[b2][0], lims[b2][1])), wd = Math.max(0, xb - xa), show = wd > 1 && !(b2 === 2 && blocked);
+      K['cv' + b2].setAttribute('d', show ? dd[b2] : '');
+      K['bd' + b2].setAttribute('x', xa.toFixed(1)); K['bd' + b2].setAttribute('width', show ? wd.toFixed(1) : 0);
+      K['br' + b2].setAttribute('x', xa.toFixed(1)); K['br' + b2].setAttribute('width', show ? Math.max(0, wd - 1).toFixed(1) : 0);
+      var lab = show ? T.bands[b2] : '';
+      K['bt' + b2].textContent = lab; var tl = lab && K['bt' + b2].getComputedTextLength ? K['bt' + b2].getComputedTextLength() : 0, tx = Math.min(xa, 350 - tl); K['bt' + b2].setAttribute('x', Math.max(40, tx).toFixed(1));
+    }
+    K.cl.setAttribute('x1', xs(th).toFixed(1)); K.cl.setAttribute('x2', xs(th).toFixed(1));
+    K.cp.setAttribute('cx', xs(th).toFixed(1)); K.cp.setAttribute('cy', ys(w).toFixed(1));
     var wn = '';
     if (blocked) wn = T.w12; else if (q.e < 3.5) wn = T.wshort; else if (q.e > 9) wn = T.wlong; else if (q.gap < 0.2) wn = T.wdir;
     K.warn.textContent = wn;
