@@ -30,6 +30,24 @@
   window.clarity('set', 'langue', (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2));
 })();
 
+/* ---------- GoatCounter, mesure d'audience de tous les sites ----------
+   Un seul compte (montirsportif.goatcounter.com) pour tous les sites ; chaque page vue est comptée sous la forme
+   domaine + chemin (pistol.montirsportif.com/index.html). Sans cookies ni donnée personnelle : pas de bandeau.
+   Chargé ici une seule fois pour toutes les pages qui affichent le pied de page commun ; ne pas ajouter de balise
+   GoatCounter dans les pages. Une page qui en a déjà une (pages du guide) n'est pas comptée deux fois.
+   Pas de comptage dans les cadres (ponts du guide) ni hors des sites montirsportif.com. Voir la page Chartes (guide). */
+(function () {
+  if (window.top !== window.self) return;
+  if (!/(^|\.)montirsportif\.com$/.test(location.hostname)) return;
+  if (document.querySelector('script[data-goatcounter]')) return;
+  window.goatcounter = window.goatcounter || { path: function (p) { return location.host + p; } };
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('data-goatcounter', 'https://montirsportif.goatcounter.com/count');
+  s.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+})();
+
 (function () {
   var BASE = 'https://pistol.montirsportif.com/';
   /* Pages en anglais (<html lang="en">, par exemple sq.montirsportif.com/en/) : pied de page en anglais */
