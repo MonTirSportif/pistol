@@ -79,6 +79,7 @@
       note: 'Schema di principio, valori indicativi: ogni arma ha il suo manuale e il suo ordine di regolazione.',
       legend: 'Molle in blu, assi di rotazione in rosso.', svg: 'Meccanismo di scatto: percussore e molla in alto, leva di sgancio, dente di scatto a destra, leva e grilletto in basso, con le viti di regolazione.', curve: 'Peso percepito lungo la corsa del grilletto.' }
   };
+  var FSX = {"fr": "✕ Quitter le plein écran", "en": "✕ Exit full screen", "es": "✕ Salir de pantalla completa", "de": "✕ Vollbild beenden", "pt": "✕ Sair do ecrã inteiro", "it": "✕ Esci dallo schermo intero"};
   var T = I[LG] || I.fr, TU = LG === 'fr';
   var R = Math.PI / 180;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -94,14 +95,20 @@
     '#platine-detente .pd-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}#platine-detente .pd-help{font-size:.86rem;color:var(--mut);margin:.6rem 0}' +
     '#platine-detente .pd-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#platine-detente .pd-act .tut{background:var(--acc);border-color:var(--acc);color:#fff}' +
     '#platine-detente .pd-tuto{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem .9rem;margin:8px 0}#platine-detente .pd-tuto p{margin:.2rem 0 .6rem;font-size:1rem;line-height:1.5}#platine-detente .pd-tuto small{color:var(--mut)}' +
-    '#platine-detente .pd-tuto .pd-act{margin:0}#platine-detente .pd-pulse{animation:pdp 1.2s ease-in-out infinite}@keyframes pdp{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){#platine-detente .pd-pulse{animation:none}}@media(max-width:520px){#platine-detente .pd-leg{grid-template-columns:1fr}#platine-detente .pd-ctl{grid-template-columns:1fr}}';
+    '#platine-detente .pd-tuto .pd-act{margin:0}#platine-detente .pd-fsx{display:none}' +
+    '#platine-detente.pd-land{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);column-gap:10px;align-content:start;padding:6px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}' +
+    '#platine-detente.pd-land>*{grid-column:2;margin-top:0}#platine-detente.pd-land>svg.pd-main{grid-column:1;grid-row:1/span 30;position:sticky;top:0;width:100%;height:calc(100dvh - 14px);align-self:start}' +
+    '#platine-detente.pd-land .pd-leg,#platine-detente.pd-land .pd-curve,#platine-detente.pd-land .pd-help{display:none}#platine-detente.pd-land .pd-fsx{display:block;justify-self:end;margin:0 0 6px}' +
+    '#platine-detente.pd-land .pd-ctl{grid-template-columns:1fr;gap:2px 8px;font-size:.82rem}#platine-detente.pd-land .pd-m{padding:4px 8px}#platine-detente.pd-land button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
+    '#platine-detente.pd-land .pd-tuto p{font-size:.9rem}#platine-detente.pd-land .pd-top,#platine-detente.pd-land .pd-seg{margin-bottom:5px}' +
+    '#platine-detente .pd-pulse{animation:pdp 1.2s ease-in-out infinite}@keyframes pdp{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){#platine-detente .pd-pulse{animation:none}}@media(max-width:520px){#platine-detente .pd-leg{grid-template-columns:1fr}#platine-detente .pd-ctl{grid-template-columns:1fr}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function arc(cx, cy, r, dir) { var a0 = -150 * R, a1 = -30 * R, x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), d = 'M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1), ex = dir > 0 ? x1 : x0, ey = dir > 0 ? y1 : y0, t = dir > 0 ? a1 + Math.PI / 2 : a0 - Math.PI / 2, bx = Math.cos(t), by = Math.sin(t);
     return d + ' M ' + (ex - 5 * bx + 3.5 * by).toFixed(1) + ' ' + (ey - 5 * by - 3.5 * bx).toFixed(1) + ' L ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L ' + (ex - 5 * bx - 3.5 * by).toFixed(1) + ' ' + (ey - 5 * by + 3.5 * bx).toFixed(1); }
   var C = { part: '#BEE3E8', edge: '#3F7F8C', frame: '#808080', bg: '#DCDCDC', red: '#D0312D', redD: '#9C1F1C', or: '#F29D12', orD: '#C77A06', gr: '#22B14C', spring: '#1E3FE0' };
   var P_ = 'fill="' + C.part + '" stroke="' + C.edge + '" stroke-width="0.6"';
-  var svg = '<svg viewBox="0 0 380 262" role="img" aria-label="' + esc(T.svg) + '">' +
+  var svg = '<svg class="pd-main" viewBox="0 0 380 262" role="img" aria-label="' + esc(T.svg) + '">' +
     '<rect x="0" y="8" width="380" height="254" rx="10" fill="#FFF8D2"/><rect x="15" y="20" width="332" height="194" fill="' + C.bg + '"/>' +
     '<g fill="' + C.frame + '" stroke="#555" stroke-width="0.4"><rect x="15" y="20" width="332" height="12"/><rect x="324" y="32" width="23" height="182"/><rect x="15" y="64" width="3.4" height="104"/>' +
     '<rect x="15" y="32" width="51.5" height="32.6"/><rect x="164.6" y="32" width="45.8" height="32.6"/><rect x="87.5" y="109.7" width="114.5" height="20.3"/>' +
@@ -130,13 +137,13 @@
     '<circle data-k="hl" cx="0" cy="0" r="0" fill="none" stroke="#e0601f" stroke-width="3" opacity="0" class="pd-pulse"/>';
   N.forEach(function (n) { svg += '<circle data-n="' + n[0] + '" cx="' + n[1] + '" cy="' + n[2] + '" r="7" fill="#fff" stroke="#333" stroke-width="0.5"/><text x="' + n[1] + '" y="' + (n[2] + 3.8) + '" text-anchor="middle" font-size="10.5" fill="#222">' + n[0] + '</text>'; });
   svg += '</svg>';
-  var curveSvg = '<svg viewBox="0 0 380 104" role="img" aria-label="' + esc(T.curve) + '"><line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
+  var curveSvg = '<svg class="pd-curve" viewBox="0 0 380 104" role="img" aria-label="' + esc(T.curve) + '"><line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
     '<text x="40" y="98" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
     '<path data-k="cv" fill="none" stroke="#378ADD" stroke-width="1.8"/><circle data-k="cp" r="4" fill="' + C.red + '" cx="40" cy="82"/></svg>';
   var cols = [C.red, C.red, C.or, C.or, C.gr], defs = [40, 50, 50, 50, 60];
   var ctl = '<label for="pd-p"><b>' + esc(T.press) + '</b></label><input id="pd-p" type="range" min="0" max="100" step="1" value="0">';
   T.sl.forEach(function (s, i) { ctl += '<label for="pd-s' + i + '"><span class="pd-sw" style="background:' + cols[i] + '"></span>' + (i + 8) + '. ' + esc(s) + '</label><input id="pd-s' + i + '" type="range" min="0" max="100" step="1" value="' + defs[i] + '">'; });
-  box.innerHTML = '<div class="pd-top"><div class="pd-m"><small>' + esc(T.phase) + '</small><b data-k="ph"></b></div><div class="pd-m"><small>' + esc(T.weight) + '</small><b data-k="kg"></b></div></div>' +
+  box.innerHTML = '<button type="button" class="pd-fsx" data-a="fsx">' + esc(FSX[LG] || FSX.fr) + '</button><div class="pd-top"><div class="pd-m"><small>' + esc(T.phase) + '</small><b data-k="ph"></b></div><div class="pd-m"><small>' + esc(T.weight) + '</small><b data-k="kg"></b></div></div>' +
     '<div class="pd-seg"><button type="button" data-m="N" class="on">' + esc(T.net) + '</button><button type="button" data-m="F">' + esc(T.fil) + '</button></div>' + svg +
     '<div class="pd-act"><button type="button" data-a="go">▶ ' + esc(T.play) + '</button><button type="button" data-a="re">↺ ' + esc(T.reset) + '</button>' + (TU ? '<button type="button" class="tut" data-a="tu">🎓 Tutoriel commenté</button>' : '') + '</div>' +
     (TU ? '<div class="pd-tuto" data-k="tu" hidden><small data-k="tun"></small><p data-k="tut" aria-live="polite"></p><div class="pd-act"><button type="button" data-t="prev">◀ Précédent</button><button type="button" data-t="pause">⏸ Pause</button><button type="button" data-t="next">Suivant ▶</button><button type="button" data-t="voice">🔊 Voix : oui</button><button type="button" data-t="quit">✕ Quitter</button></div></div>' : '') +
@@ -274,6 +281,18 @@
     box.querySelector('[data-t="pause"]').addEventListener('click', function () { if (tPause) { setPause(false); play(ti); } else { setPause(true); stopAll(); } });
     box.querySelector('[data-t="voice"]').addEventListener('click', function (e) { voiceOn = !voiceOn; e.target.textContent = voiceOn ? '🔊 Voix : oui' : '🔇 Voix : non'; if (!voiceOn && synth) synth.cancel(); });
   }
+  var mq = window.matchMedia ? window.matchMedia('(orientation: landscape) and (max-height: 540px) and (pointer: coarse)') : null, fsOff = false;
+  function land() {
+    var on = !!(mq && mq.matches) && !fsOff;
+    if (on === box.classList.contains('pd-land')) return;
+    box.classList.toggle('pd-land', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (!on && mq && mq.matches === false) fsOff = false;
+    if (!on) box.scrollIntoView({ block: 'start' });
+  }
+  if (mq) { var onCh = function () { if (!mq.matches) fsOff = false; land(); }; if (mq.addEventListener) mq.addEventListener('change', onCh); else if (mq.addListener) mq.addListener(onCh); }
+  box.querySelector('[data-a="fsx"]').addEventListener('click', function () { fsOff = true; land(); });
+  land();
   draw();
 })();
 
