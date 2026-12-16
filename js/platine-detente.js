@@ -96,8 +96,10 @@
     '#platine-detente .pd-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#platine-detente .pd-act .tut{background:var(--acc);border-color:var(--acc);color:#fff}' +
     '#platine-detente .pd-tuto{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem .9rem;margin:8px 0}#platine-detente .pd-tuto p{margin:.2rem 0 .6rem;font-size:1rem;line-height:1.5}#platine-detente .pd-tuto small{color:var(--mut)}' +
     '#platine-detente .pd-tuto .pd-act{margin:0}#platine-detente .pd-fsx{display:none}' +
+    '#platine-detente .pd-stage{position:sticky;top:var(--pd-top,62px);z-index:20;background:var(--bg);padding:6px 0 2px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}#platine-detente .pd-pr{margin:4px 0 0}#platine-detente .pd-stage .pd-warn{margin:.2rem 0 0;min-height:1.2em}' +
+    '#platine-detente.pd-land .pd-stage{display:contents}#platine-detente.pd-land .pd-stage>*{grid-column:2;margin-top:0}' +
     '#platine-detente.pd-land{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);column-gap:10px;align-content:start;padding:6px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}' +
-    '#platine-detente.pd-land>*{grid-column:2;margin-top:0}#platine-detente.pd-land>svg.pd-main{grid-column:1;grid-row:1/span 30;position:sticky;top:0;width:100%;height:calc(100dvh - 14px);align-self:start}' +
+    '#platine-detente.pd-land>*{grid-column:2;margin-top:0}#platine-detente.pd-land svg.pd-main{grid-column:1;grid-row:1/span 30;position:sticky;top:0;width:100%;height:calc(100dvh - 14px);align-self:start}' +
     '#platine-detente.pd-land .pd-leg,#platine-detente.pd-land .pd-curve,#platine-detente.pd-land .pd-help{display:none}#platine-detente.pd-land .pd-fsx{display:block;justify-self:end;margin:0 0 6px}' +
     '#platine-detente.pd-land .pd-ctl{grid-template-columns:1fr;gap:2px 8px;font-size:.82rem}#platine-detente.pd-land .pd-m{padding:4px 8px}#platine-detente.pd-land button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
     '#platine-detente.pd-land .pd-tuto p{font-size:.9rem}#platine-detente.pd-land .pd-top,#platine-detente.pd-land .pd-seg{margin-bottom:5px}' +
@@ -106,53 +108,54 @@
 
   function arc(cx, cy, r, dir) { var a0 = -150 * R, a1 = -30 * R, x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), d = 'M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1), ex = dir > 0 ? x1 : x0, ey = dir > 0 ? y1 : y0, t = dir > 0 ? a1 + Math.PI / 2 : a0 - Math.PI / 2, bx = Math.cos(t), by = Math.sin(t);
     return d + ' M ' + (ex - 5 * bx + 3.5 * by).toFixed(1) + ' ' + (ey - 5 * by - 3.5 * bx).toFixed(1) + ' L ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L ' + (ex - 5 * bx - 3.5 * by).toFixed(1) + ' ' + (ey - 5 * by + 3.5 * bx).toFixed(1); }
-  var C = { part: '#BEE3E8', edge: '#3F7F8C', frame: '#808080', bg: '#DCDCDC', red: '#D0312D', redD: '#9C1F1C', or: '#F29D12', orD: '#C77A06', gr: '#22B14C', spring: '#1E3FE0' };
-  var P_ = 'fill="' + C.part + '" stroke="' + C.edge + '" stroke-width="0.6"';
+  var C = { frame: '#5B6B7F', bg: '#E8EDF2', red: '#DC2626', redD: '#991B1B', pc: '#8B5CF6', pcD: '#5B21B6', or: '#EA580C', orD: '#9A3412', gr: '#0891B2', grD: '#155E75', spring: '#2563EB', hl: '#DB2777' };
+  var PL = 'fill="#93C5FD" stroke="#1E40AF" stroke-width="0.7"', PG = 'fill="#FCD34D" stroke="#92400E" stroke-width="0.7"', P_ = 'fill="#86EFAC" stroke="#166534" stroke-width="0.7"';
   var svg = '<svg class="pd-main" viewBox="0 0 380 262" role="img" aria-label="' + esc(T.svg) + '">' +
-    '<rect x="0" y="8" width="380" height="254" rx="10" fill="#FFF8D2"/><rect x="15" y="20" width="332" height="194" fill="' + C.bg + '"/>' +
-    '<g fill="' + C.frame + '" stroke="#555" stroke-width="0.4"><rect x="15" y="20" width="332" height="12"/><rect x="324" y="32" width="23" height="182"/><rect x="15" y="64" width="3.4" height="104"/>' +
+    '<rect x="0" y="8" width="380" height="254" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="15" y="20" width="332" height="194" fill="' + C.bg + '"/>' +
+    '<g fill="' + C.frame + '" stroke="#334155" stroke-width="0.4"><rect x="15" y="20" width="332" height="12"/><rect x="324" y="32" width="23" height="182"/><rect x="15" y="64" width="3.4" height="104"/>' +
     '<rect x="15" y="32" width="51.5" height="32.6"/><rect x="164.6" y="32" width="45.8" height="32.6"/><rect x="87.5" y="109.7" width="114.5" height="20.3"/>' +
     '<rect x="15" y="165.8" width="98" height="2.7"/><rect x="122.6" y="165.8" width="30.4" height="2.7"/><rect x="166.4" y="165.8" width="9.6" height="2.7"/><rect x="188.4" y="165.8" width="5.6" height="2.7"/>' +
     '<rect x="194" y="167" width="3" height="46.5"/><rect x="210.4" y="167" width="2.6" height="46.5"/><rect x="197" y="210.8" width="150" height="2.7"/></g>' +
     '<path d="M 88 168 C 68 264 200 264 198 214" fill="none" stroke="' + C.frame + '" stroke-width="4.5"/>' +
     '<path data-k="sp1" fill="none" stroke="' + C.spring + '" stroke-width="1.4"/>' +
     '<g data-k="perc"><rect x="34" y="47.9" width="69" height="2.4" fill="#111"/><rect x="102.8" y="43.7" width="27.4" height="10.6" fill="#111"/></g>' +
-    '<g data-k="lev"><polygon points="82.5,75.3 84,51 100,51 102.8,60 279,82 270,95" ' + P_ + '/></g>' +
+    '<g data-k="lev"><polygon points="82.5,75.3 84,51 100,51 102.8,60 279,82 270,95" ' + PL + '/></g>' +
     '<circle cx="111.2" cy="70.8" r="3.8" fill="' + C.red + '"/>' +
     '<path data-k="sp2" fill="none" stroke="' + C.spring + '" stroke-width="1.4"/>' +
     '<g data-k="vpa"><rect x="312.6" y="113" width="10.4" height="12" fill="none" stroke="' + C.or + '" stroke-width="1.6"/><rect x="323" y="117" width="32" height="4" fill="' + C.or + '"/><rect x="355" y="112.5" width="5" height="13" fill="' + C.orD + '"/></g>' +
-    '<g data-k="gach"><polygon points="266.9,70.8 279.1,58.2 306.5,60.8 276,182.2 271.4,182.2 224.5,136.4 235.6,121.9 260.7,146.3 281,82.2 270.7,79.9 268.4,75.3" ' + P_ + '/></g>' +
+    '<g data-k="gach"><polygon points="266.9,70.8 279.1,58.2 306.5,60.8 276,182.2 271.4,182.2 224.5,136.4 235.6,121.9 260.7,146.3 281,82.2 270.7,79.9 268.4,75.3" ' + PG + '/></g>' +
     '<circle cx="264.6" cy="160" r="3.8" fill="' + C.red + '"/>' +
     '<g data-k="vla"><rect x="276" y="176.4" width="79" height="4" fill="' + C.or + '"/><rect x="355" y="171.9" width="5" height="13" fill="' + C.orD + '"/></g>' +
     '<path data-k="sp3" fill="none" stroke="' + C.spring + '" stroke-width="1.4"/>' +
-    '<g data-k="vppc"><rect x="201.2" y="176" width="4" height="52" fill="' + C.red + '"/><rect x="195" y="226" width="16" height="4" fill="' + C.redD + '"/></g>' +
-    '<g data-k="det"><rect data-k="vpc" x="117.6" y="130" width="4.2" height="29" fill="' + C.red + '"/><rect data-k="vbl" x="179.8" y="139.4" width="3.2" height="29.4" fill="' + C.gr + '"/>' +
+    '<g data-k="vppc"><rect x="201.2" y="176" width="4" height="52" fill="' + C.pc + '"/><rect x="195" y="226" width="16" height="4" fill="' + C.pcD + '"/></g>' +
+    '<g data-k="det"><rect data-k="vpc" x="117.6" y="130" width="4.2" height="29" fill="' + C.pc + '"/><rect data-k="vbl" x="179.8" y="139.4" width="3.2" height="29.4" fill="' + C.gr + '"/>' +
     '<polygon points="114.2,140.6 236.3,155.6 236.3,161 114.2,153" ' + P_ + '/><rect x="153" y="151.6" width="6" height="44" ' + P_ + '/><rect x="137.9" y="193.6" width="17" height="5" ' + P_ + '/>' +
     '<path d="M 138 174.5 Q 116 192 136 211 Q 128 192 138 174.5 Z" ' + P_ + '/></g>' +
     '<circle cx="131" cy="147.8" r="3.8" fill="' + C.red + '"/>' +
     '<g data-k="doigt" opacity="0"><path d="M 90 203 L 114 203 M 108 198 L 114 203 L 108 208" fill="none" stroke="' + C.spring + '" stroke-width="2"/></g>' +
     '<text data-k="pan" x="22" y="92" font-size="13" font-weight="600" fill="' + C.redD + '" opacity="0">' + esc(T.fire) + '</text>';
   var N = [[1, 85, 40], [2, 180, 96], [3, 300, 145], [4, 212, 138], [5, 118, 228], [6, 62, 228], [7, 335, 228], [8, 100, 150], [9, 224, 228], [10, 370, 119], [11, 370, 178], [12, 175, 188]];
-  svg += '<g data-k="arcs">' + [[111.2, 70.8, -1], [264.6, 160, 1], [131, 147.8, -1]].map(function (a, i) { return '<path data-arc="' + i + '" opacity="0" d="' + arc(a[0], a[1], 15, a[2]) + '" fill="none" stroke="#e0601f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'; }).join('') + '</g>' +
-    '<circle data-k="hl" cx="0" cy="0" r="0" fill="none" stroke="#e0601f" stroke-width="3" opacity="0" class="pd-pulse"/>';
+  svg += '<g data-k="arcs">' + [[111.2, 70.8, -1], [264.6, 160, 1], [131, 147.8, -1]].map(function (a, i) { return '<path data-arc="' + i + '" opacity="0" d="' + arc(a[0], a[1], 15, a[2]) + '" fill="none" stroke="' + C.hl + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'; }).join('') + '</g>' +
+    '<circle data-k="hl" cx="0" cy="0" r="0" fill="none" stroke="' + C.hl + '" stroke-width="3" stroke-dasharray="5 3" opacity="0" class="pd-pulse"/>';
   N.forEach(function (n) { svg += '<circle data-n="' + n[0] + '" cx="' + n[1] + '" cy="' + n[2] + '" r="7" fill="#fff" stroke="#333" stroke-width="0.5"/><text x="' + n[1] + '" y="' + (n[2] + 3.8) + '" text-anchor="middle" font-size="10.5" fill="#222">' + n[0] + '</text>'; });
   svg += '</svg>';
   var curveSvg = '<svg class="pd-curve" viewBox="0 0 380 104" role="img" aria-label="' + esc(T.curve) + '"><line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
     '<text x="40" y="98" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
     '<path data-k="cv" fill="none" stroke="#378ADD" stroke-width="1.8"/><circle data-k="cp" r="4" fill="' + C.red + '" cx="40" cy="82"/></svg>';
-  var cols = [C.red, C.red, C.or, C.or, C.gr], defs = [40, 50, 50, 50, 60];
-  var ctl = '<label for="pd-p"><b>' + esc(T.press) + '</b></label><input id="pd-p" type="range" min="0" max="100" step="1" value="0">';
+  var cols = [C.pc, C.pc, C.or, C.or, C.gr], defs = [40, 50, 50, 50, 60];
+  var ctlP = '<label for="pd-p"><b>' + esc(T.press) + '</b></label><input id="pd-p" type="range" min="0" max="100" step="1" value="0">', ctl = '';
   T.sl.forEach(function (s, i) { ctl += '<label for="pd-s' + i + '"><span class="pd-sw" style="background:' + cols[i] + '"></span>' + (i + 8) + '. ' + esc(s) + '</label><input id="pd-s' + i + '" type="range" min="0" max="100" step="1" value="' + defs[i] + '">'; });
-  box.innerHTML = '<button type="button" class="pd-fsx" data-a="fsx">' + esc(FSX[LG] || FSX.fr) + '</button><div class="pd-top"><div class="pd-m"><small>' + esc(T.phase) + '</small><b data-k="ph"></b></div><div class="pd-m"><small>' + esc(T.weight) + '</small><b data-k="kg"></b></div></div>' +
+  box.innerHTML = '<button type="button" class="pd-fsx" data-a="fsx">' + esc(FSX[LG] || FSX.fr) + '</button><div class="pd-stage"><div class="pd-top"><div class="pd-m"><small>' + esc(T.phase) + '</small><b data-k="ph"></b></div><div class="pd-m"><small>' + esc(T.weight) + '</small><b data-k="kg"></b></div></div>' +
     '<div class="pd-seg"><button type="button" data-m="N" class="on">' + esc(T.net) + '</button><button type="button" data-m="F">' + esc(T.fil) + '</button></div>' + svg +
     '<div class="pd-act"><button type="button" data-a="go">▶ ' + esc(T.play) + '</button><button type="button" data-a="re">↺ ' + esc(T.reset) + '</button>' + (TU ? '<button type="button" class="tut" data-a="tu">🎓 Tutoriel commenté</button>' : '') + '</div>' +
     (TU ? '<div class="pd-tuto" data-k="tu" hidden><small data-k="tun"></small><p data-k="tut" aria-live="polite"></p><div class="pd-act"><button type="button" data-t="prev">◀ Précédent</button><button type="button" data-t="pause">⏸ Pause</button><button type="button" data-t="next">Suivant ▶</button><button type="button" data-t="voice">🔊 Voix : oui</button><button type="button" data-t="quit">✕ Quitter</button></div></div>' : '') +
+    '<div class="pd-ctl pd-pr">' + ctlP + '</div><p class="pd-warn" aria-live="polite" data-k="warn"></p></div>' +
     '<div class="pd-leg">' + T.parts.map(function (p, i) { return '<span><b>' + (i + 1) + '</b>' + esc(p) + '</span>'; }).join('') + '<span>' + esc(T.legend) + '</span></div>' +
-    curveSvg + '<p class="pd-warn" aria-live="polite" data-k="warn"></p><div class="pd-ctl">' + ctl + '</div><p class="pd-help">' + esc(T.help) + '</p>' +
+    curveSvg + '<div class="pd-ctl">' + ctl + '</div><p class="pd-help">' + esc(T.help) + '</p>' +
     '<p class="pd-help">' + esc(T.note) + '</p>';
   var K = {}; box.querySelectorAll('[data-k]').forEach(function (el) { K[el.getAttribute('data-k')] = el; });
   var P = box.querySelector('#pd-p'), S = [0, 1, 2, 3, 4].map(function (i) { return box.querySelector('#pd-s' + i); });
-  var fired = false, anim = null, mode = 'N';
+  var fired = false, anim = null, mode = 'N', OV = {};
 
   function zz(x0, y0, x1, y1, n, a) { var dx = (x1 - x0) / n, dy = (y1 - y0) / n, L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * a, ny = (x1 - x0) / L * a, d = 'M ' + x0 + ' ' + y0; for (var i = 1; i < n; i++) { var s = i % 2 ? 1 : -1; d += ' L ' + (x0 + dx * i + nx * s).toFixed(1) + ' ' + (y0 + dy * i + ny * s).toFixed(1); } return d + ' L ' + x1 + ' ' + y1; }
   /* Géométrie : la détente pivote en (131 ; 147,8). Son bout est à 105 de l'axe et doit monter de 8,6 pour toucher le bras de la gâchette (pré-course maxi).
@@ -182,6 +185,7 @@
     var s = st8(q, th), lev = 0, dx = 0;
     if (fired) { lev = -9; dx = -30; } else if (mode === 'F' && s.push > 0) { lev = -2.5 * s.pr; dx = -2.5 * s.pr; }
     var phi = fired ? Math.max(s.phi, 11 / 80 + 0.02) : s.phi;
+    if (OV.lev != null) lev = OV.lev; if (OV.dx != null) dx = OV.dx; if (OV.phi != null) phi = OV.phi;
     K.det.setAttribute('transform', 'rotate(' + (-th / R).toFixed(2) + ' 131 147.8)');
     K.gach.setAttribute('transform', 'rotate(' + (phi / R).toFixed(2) + ' 264.6 160)');
     K.lev.setAttribute('transform', 'rotate(' + lev.toFixed(2) + ' 111.2 70.8)');
@@ -210,7 +214,19 @@
   function reset() { cancelAnimationFrame(anim); fired = false; P.value = 0; draw(); }
   P.addEventListener('input', function () { if (!fired) draw(); });
   S.forEach(function (s) { s.addEventListener('input', function () { if (fired) { fired = false; P.value = 0; } draw(); }); });
-  box.querySelectorAll('[data-m]').forEach(function (b) { b.addEventListener('click', function () { mode = b.getAttribute('data-m'); box.querySelectorAll('[data-m]').forEach(function (x) { x.classList.toggle('on', x === b); }); reset(); }); });
+  function setMode(m) { mode = m; box.querySelectorAll('[data-m]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-m') === m); }); }
+  box.querySelectorAll('[data-m]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); reset(); }); });
+  var tPend = false, tLast = -1;
+  function topOff() {
+    tPend = false; var mx = 0;
+    document.querySelectorAll('header, body > div, body > nav, main > nav, .somm, [class*="somm"]').forEach(function (el) {
+      if (box.contains(el)) return; var cs = getComputedStyle(el); if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      var r = el.getBoundingClientRect(); if (r.height > 0 && r.top < 140 && r.bottom > 0 && r.bottom < 260 && r.width > window.innerWidth * 0.5) mx = Math.max(mx, r.bottom);
+    });
+    if (Math.round(mx) !== tLast) { tLast = Math.round(mx); box.style.setProperty('--pd-top', (tLast + 4) + 'px'); }
+  }
+  function topLater() { if (!tPend) { tPend = true; requestAnimationFrame(topOff); } }
+  topOff(); window.addEventListener('resize', topLater); window.addEventListener('scroll', topLater, { passive: true });
   box.querySelector('[data-a="re"]').addEventListener('click', reset);
   box.querySelector('[data-a="go"]').addEventListener('click', function () {
     reset(); var v = 0;
@@ -218,20 +234,23 @@
   });
   if (TU) {
     var TS = [
-      { t: "Voici une platine de détente, vue en coupe. Le canon est à gauche, la main du tireur à droite. Les pièces fixes sont en gris, les pièces mobiles en bleu clair, et les axes de rotation sont les points rouges." },
+      { t: "Voici une platine de détente, vue en coupe. Le canon est à gauche, la main du tireur à droite. Les pièces fixes sont en gris. Chaque pièce mobile a sa couleur : le levier en bleu, la gâchette en jaune, la détente en vert. Les axes de rotation sont les points rouges." },
       { n: [7, 6], h: [181, 116, 150], t: "En gris, la carcasse, qui porte toutes les pièces. En bas, le pontet, qui protège la queue de détente." },
-      { n: [1], h: [128, 49, 30], t: "En haut, le percuteur. Son ressort bleu est comprimé : il pousse le percuteur vers la gauche, vers la cartouche. Tant qu’il est retenu, l’arme est armée." },
-      { n: [2], h: [111, 71, 22], a: [0], t: "Voici le levier de gâchette. Il tourne autour de son axe rouge. À gauche, son talon retient le percuteur. À droite, son extrémité est bloquée par le bec de la gâchette." },
-      { n: [3], h: [272, 78, 16], a: [1], t: "La gâchette tourne autour de son axe, en bas. Son ressort, à droite, la pousse vers la gauche : son bec recouvre le bout du levier. C’est l’accrochage." },
-      { n: [4, 5], h: [131, 148, 22], a: [2], t: "La détente tourne elle aussi autour de son axe. Quand le doigt pousse la queue de détente vers l’arrière, l’avant de la détente monte vers la gâchette.", run: function () { return seq([function () { return tw(P, vAt(6), 1600); }, function () { return wait(500); }, function () { return tw(P, 0, 1200); }]); } },
-      { n: [8], h: [120, 140, 16], t: "Vis 8 : la longueur de pré-course. C’est une butée, sans ressort : elle règle donc une course. Son rôle est de choisir la distance que le doigt parcourt avant d’arriver au point dur. Une pré-course suffisante laisse le temps de prendre la détente en douceur ; trop longue, elle fait perdre du temps. En serrant, la détente part de plus près de la gâchette. Serrée à fond, il n’y a plus de pré-course : la détente devient directe.", run: function () { return seq([function () { return tw(S[0], 100, 1800); }, function () { return wait(700); }, function () { return tw(S[0], 40, 1500); }]); } },
-      { n: [9], h: [203, 190, 22], t: "Vis 9 : le poids de pré-course. Elle comprime le ressort placé sous la détente : elle règle donc un poids. Son rôle est de donner la résistance de la première phase, celle que le tireur prend avant de s’installer sur le point dur. On partage souvent le poids total entre la pré-course et le point dur, par exemple moitié-moitié.", run: function () { return seq([function () { return tw(S[1], 100, 1800); }, function () { return wait(600); }, function () { return tw(S[1], 50, 1500); }]); } },
+      { n: [1], h: [128, 49, 30], t: "En haut, le percuteur. Son ressort bleu est comprimé : il pousse le percuteur vers la gauche, vers la cartouche. Tant qu’il est retenu, l’arme est armée. Regardez-le seul : il ne peut aller que vers l’avant ou vers l’arrière.", run: function () { return seq([function () { return wait(2500); }, function () { return twO('dx', -12, 700); }, function () { return twO('dx', 0, 700); }, function () { return twO('dx', -12, 700); }, function () { return twO('dx', 0, 700); }, function () { OV.dx = null; draw(); return true; }]); } },
+      { n: [2], h: [111, 71, 22], a: [0], t: "Voici le levier de gâchette, en bleu. Regardez-le basculer seul autour de son axe rouge. À gauche, son talon retient le percuteur. À droite, son extrémité est bloquée par le bec de la gâchette.", run: function () { return seq([function () { return wait(3000); }, function () { return twO('lev', -8, 900); }, function () { return twO('lev', 0, 900); }, function () { return twO('lev', -8, 900); }, function () { return twO('lev', 0, 900); }, function () { OV.lev = null; draw(); return true; }]); } },
+      { n: [3], h: [272, 78, 16], a: [1], t: "La gâchette, en jaune, tourne autour de son axe, en bas : regardez son bec s’écarter puis revenir. Son ressort, à droite, la pousse vers la gauche : son bec recouvre le bout du levier. C’est l’accrochage.", run: function () { var p0 = prm().phi0; return seq([function () { return wait(3000); }, function () { return twO('phi', p0 + 0.12, 900, p0); }, function () { return twO('phi', p0, 900); }, function () { return twO('phi', p0 + 0.12, 900); }, function () { return twO('phi', p0, 900); }, function () { OV.phi = null; draw(); return true; }]); } },
+      { n: [4, 5], h: [131, 148, 22], a: [2], t: "La détente, en vert, tourne elle aussi autour de son axe. Quand le doigt pousse la queue de détente vers l’arrière, l’avant de la détente monte vers la gâchette.", run: function () { return seq([function () { return tw(P, vAt(6), 1600); }, function () { return wait(500); }, function () { return tw(P, 0, 1200); }]); } },
+      { n: [8], h: [120, 140, 16], t: "Vis 8 : la longueur de pré-course. C’est la vis violette de gauche, une butée, sans ressort : elle règle donc une course. Son rôle est de choisir la distance que le doigt parcourt avant d’arriver au point dur. Une pré-course suffisante laisse le temps de prendre la détente en douceur ; trop longue, elle fait perdre du temps. En serrant, la détente part de plus près de la gâchette. Serrée à fond, il n’y a plus de pré-course : la détente devient directe.", run: function () { return seq([function () { return tw(S[0], 100, 1800); }, function () { return wait(700); }, function () { return tw(S[0], 40, 1500); }]); } },
+      { n: [9], h: [203, 190, 22], t: "Vis 9 : le poids de pré-course. C’est la vis violette du bas. Elle comprime le ressort placé sous la détente : elle règle donc un poids. Son rôle est de donner la résistance de la première phase, celle que le tireur prend avant de s’installer sur le point dur. On partage souvent le poids total entre la pré-course et le point dur, par exemple moitié-moitié.", run: function () { return seq([function () { return tw(S[1], 100, 1800); }, function () { return wait(600); }, function () { return tw(S[1], 50, 1500); }]); } },
       { n: [4, 9], h: [190, 160, 24], t: "Pressons la détente. Première phase : la pré-course. La détente tourne, le ressort de pré-course se comprime, et le poids monte doucement, jusqu’au contact avec la gâchette.", run: function () { return tw(P, vAt(8.4), 3500); } },
       { n: [3, 4], h: [233, 152, 14], t: "La détente touche la gâchette : c’est le point dur. Le poids augmente d’un coup, car il faut maintenant vaincre le ressort de la gâchette.", run: function () { return tw(P, vAt(9.4), 1500); } },
-      { n: [10], h: [330, 119, 22], t: "Vis 10 : le poids d’accrochage. Elle comprime le ressort de la gâchette : elle règle le poids du point dur, la dernière résistance avant le départ. Avec la vis 9, elle fixe le poids de départ total, qui doit respecter le minimum du règlement de votre discipline. Regardez la courbe sous le schéma monter et descendre.", run: function () { return seq([function () { return tw(S[2], 95, 1800); }, function () { return wait(600); }, function () { return tw(S[2], 50, 1500); }]); } },
-      { n: [11], h: [272, 80, 16], t: "Vis 11 : la longueur d’accrochage. C’est une vis seule : elle règle une course, celle du bec de la gâchette sur le levier. C’est elle qui rend le départ net ou filant. Trop longue, le départ gratte et traîne. Trop courte, le coup peut partir tout seul, au moindre choc. Elle se règle avec soin, en suivant la notice de l’arme, puis on vérifie que l’arme reste sûre.", run: function () { return seq([function () { return tw(S[3], 0, 1800); }, function () { return wait(900); }, function () { return tw(S[3], 95, 1800); }, function () { return wait(900); }, function () { return tw(S[3], 50, 1400); }]); } },
+      { n: [10], h: [330, 119, 22], t: "Vis 10 : le poids d’accrochage. Elle comprime le ressort de la gâchette : elle règle le poids du point dur, la dernière résistance avant le départ. Avec la vis 9, elle fixe le poids de départ total, qui doit respecter le minimum du règlement de votre discipline. Regardez la courbe sous le schéma monter et descendre.", run: function () { return seq([function () { return tw(P, vAt(9.4), 900); }, function () { return tw(S[2], 95, 1800); }, function () { return wait(600); }, function () { return tw(S[2], 50, 1500); }]); } },
+      { n: [11], h: [272, 80, 16], t: "Vis 11 : la longueur d’accrochage. C’est une vis seule : elle règle une course, celle du bec de la gâchette sur le levier. C’est elle qui rend le départ net ou filant. Trop longue, le départ gratte et traîne. Trop courte, le coup peut partir tout seul, au moindre choc. Elle se règle avec soin, en suivant la notice de l’arme, puis on vérifie que l’arme reste sûre.", run: function () { return seq([function () { return tw(P, vAt(9.4), 900); }, function () { return tw(S[3], 0, 1800); }, function () { return wait(900); }, function () { return tw(S[3], 95, 1800); }, function () { return wait(900); }, function () { return tw(S[3], 50, 1400); }]); } },
       { n: [2, 3, 1], h: [272, 80, 18], a: [1, 0], t: "Continuons d’appuyer. La gâchette tourne, et son bec glisse sur le levier. Quand il le quitte, c’est le décrochage : le levier bascule, le percuteur est libéré et part frapper l’amorce.", run: function () { return tw(P, 100, 3200); } },
       { n: [12], h: [181, 150, 16], t: "Vis 12 : la course après départ, ou trigger stop. Encore une vis seule : elle règle une course. Son rôle est d’arrêter la détente juste après le départ, pour que le doigt ne continue pas son mouvement et ne dévie pas le coup. On la règle au plus court, sans jamais bloquer. Regardez : trop serrée, elle empêche le décrochage, et le coup ne part pas.", run: function () { return seq([function () { return tw(P, 100, 900); }, function () { return wait(4600); }, function () { return tw(S[4], 100, 1600); }, function () { return wait(2500); }, function () { return tw(S[4], 60, 1400); }]); } },
+      { n: [3, 2], h: [272, 80, 18], t: "Comparons maintenant deux sensations. Voici un départ net : après le point dur, le coup part d’un seul coup, sans que la détente semble bouger. Le bec de la gâchette quitte le levier sur une toute petite course. C’est la sensation recherchée : on dit que la détente casse comme du verre.", run: function () { setMode('N'); fired = false; P.value = 0; draw(); return seq([function () { return wait(1500); }, function () { return tw(P, 100, 3500); }]); } },
+      { n: [3, 2, 1], h: [272, 80, 18], t: "Et voici un départ filant : après le point dur, la détente continue de glisser avant le départ. Le bec frotte longtemps sur le levier, et le levier et le percuteur commencent déjà à bouger. On a l’impression de ne jamais en finir d’appuyer, et le coup part à un moment qu’on ne maîtrise pas.", run: function () { setMode('F'); fired = false; P.value = 0; draw(); return seq([function () { return wait(1500); }, function () { return tw(P, vAt(9.4), 1500); }, function () { return tw(P, 100, 5500); }]); } },
+      { n: [11], h: [272, 80, 18], t: "Comment rendre un départ plus net ? D’abord en réduisant la longueur d’accrochage avec la vis 11, un peu à la fois, sans jamais aller jusqu’au départ tout seul, et en vérifiant ensuite que l’arme reste sûre. Si le départ reste filant, les surfaces d’accrochage sont peut-être sales, huilées ou usées : on les nettoie, ou on confie l’arme à un armurier.", run: function () { setMode('F'); fired = false; P.value = 0; draw(); return seq([function () { return tw(P, vAt(9.6), 1200); }, function () { return tw(S[3], 85, 2500); }, function () { setMode('N'); draw(); return wait(1200); }, function () { return tw(P, 100, 1500); }, function () { return wait(800); }, function () { S[3].value = 50; fired = false; P.value = 0; draw(); return true; }]); } },
       { t: "C’est fini. Retenez : une vis seule règle une course, une vis avec un ressort règle un poids. Les réglages agissent les uns sur les autres : suivez la notice de votre arme, et vérifiez le poids de départ au peson après chaque réglage. À vous de jouer avec les curseurs !", run: function () { reset(); return wait(10); } }
     ];
     var tb = K.tu, ti = 0, tOn = false, tPause = false, voiceOn = true, tok = 0, rafs = [];
@@ -243,6 +262,12 @@
       var my = tok, from = +el.value, t0 = performance.now();
       return new Promise(function (res) {
         (function f(now) { if (my !== tok) return res(false); var k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; el.value = Math.round(from + (to - from) * e); if (el !== P && fired) fired = false; draw(); if (k < 1) rafs.push(requestAnimationFrame(f)); else res(true); })(t0);
+      });
+    }
+    function twO(key, to, ms, from0) {
+      var my = tok, from = OV[key] != null ? OV[key] : (from0 != null ? from0 : 0), t0 = performance.now();
+      return new Promise(function (res) {
+        (function f(now) { if (my !== tok) { OV[key] = null; draw(); return res(false); } var k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; OV[key] = from + (to - from) * e; draw(); if (k < 1) rafs.push(requestAnimationFrame(f)); else res(true); })(t0);
       });
     }
     function seq(fs) { return fs.reduce(function (p, f) { return p.then(function (ok) { return ok === false ? false : f(); }); }, Promise.resolve(true)); }
@@ -257,14 +282,14 @@
       });
     }
     function mark(st) {
-      box.querySelectorAll('[data-n]').forEach(function (c) { var on = st.n && st.n.indexOf(+c.getAttribute('data-n')) >= 0; c.setAttribute('fill', on ? '#e0601f' : '#fff'); c.nextSibling.setAttribute('fill', on ? '#fff' : '#222'); });
+      box.querySelectorAll('[data-n]').forEach(function (c) { var on = st.n && st.n.indexOf(+c.getAttribute('data-n')) >= 0; c.setAttribute('fill', on ? C.hl : '#fff'); c.nextSibling.setAttribute('fill', on ? '#fff' : '#222'); });
       if (st.h) { K.hl.setAttribute('cx', st.h[0]); K.hl.setAttribute('cy', st.h[1]); K.hl.setAttribute('r', st.h[2]); K.hl.setAttribute('opacity', 1); } else K.hl.setAttribute('opacity', 0);
       box.querySelectorAll('[data-arc]').forEach(function (a) { a.setAttribute('opacity', st.a && st.a.indexOf(+a.getAttribute('data-arc')) >= 0 ? 1 : 0); });
     }
-    function stopAll() { tok++; rafs.forEach(cancelAnimationFrame); rafs = []; if (synth) synth.cancel(); }
+    function stopAll() { tok++; rafs.forEach(cancelAnimationFrame); rafs = []; if (synth) synth.cancel(); OV = {}; }
     function play(i) {
       stopAll(); ti = Math.max(0, Math.min(TS.length - 1, i)); var st = TS[ti], my = tok;
-      if (ti <= 7) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; }
+      if (ti <= 7) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; setMode('N'); }
       draw(); mark(st); K.tun.textContent = 'Étape ' + (ti + 1) + ' sur ' + TS.length; K.tut.textContent = st.t;
       Promise.all([say(st.t), st.run ? st.run() : Promise.resolve(true)]).then(function () {
         if (my !== tok || !tOn || tPause) return;
@@ -275,6 +300,7 @@
     function quit() { tOn = false; stopAll(); tb.hidden = true; mark({}); reset(); }
     function setPause(p) { tPause = p; box.querySelector('[data-t="pause"]').textContent = p ? '▶ Reprendre' : '⏸ Pause'; }
     box.querySelector('[data-a="tu"]').addEventListener('click', start);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pd-step]'); if (!b) return; e.preventDefault(); tOn = true; tb.hidden = false; setPause(false); box.querySelector('.pd-stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); play(+b.getAttribute('data-pd-step')); });
     box.querySelector('[data-t="prev"]').addEventListener('click', function () { setPause(false); play(ti - 1); });
     box.querySelector('[data-t="next"]').addEventListener('click', function () { setPause(false); play(ti + 1); });
     box.querySelector('[data-t="quit"]').addEventListener('click', quit);
