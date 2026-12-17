@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-17-detente-demo-manuel';
+var VERSION = 'mts-pistol-2026-12-17-detente-carcasse';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -22,7 +22,7 @@ var PRECACHE = [
   "faire-le-point.html",
   "reglage-clics.html",
   "platine-detente.html",
-  "js/platine-detente.js?v=20261217d1",
+  "js/platine-detente.js?v=20261217d5",
   "analyse-match.html",
   "infos-pratiques.html",
   "disciplines.html",
