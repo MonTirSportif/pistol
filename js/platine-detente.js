@@ -2,8 +2,8 @@
    Départ net ou filant, courbe du poids ressenti. Schéma original, valeurs indicatives. 6 langues. */
 (function () {
   'use strict';
-  var box = document.getElementById('platine-detente');
-  if (!box) return;
+  var BOXES = [].slice.call(document.querySelectorAll('#platine-detente, [data-platine]'));
+  if (!BOXES.length) return;
   var LG = (document.documentElement.lang || 'fr').slice(0, 2);
   var I = {
     fr: { bands: ['Pré-course · vis 8, 9', 'Point dur · vis 10, 11', 'Après départ · vis 12'], parts: ['Percuteur', 'Levier de gâchette', 'Gâchette', 'Détente', 'Queue de détente', 'Pontet', 'Carcasse', 'Vis de longueur de pré-course', 'Vis de poids de pré-course', 'Vis de poids d’accrochage', 'Vis de longueur d’accrochage', 'Vis de course après départ (trigger stop)'],
@@ -81,42 +81,46 @@
   };
   var FS2 = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla completa', de: 'Vollbild', pt: 'Ecrã inteiro', it: 'Schermo intero' };
   var FSX = {"fr": "✕ Quitter le plein écran", "en": "✕ Exit full screen", "es": "✕ Salir de pantalla completa", "de": "✕ Vollbild beenden", "pt": "✕ Sair do ecrã inteiro", "it": "✕ Esci dallo schermo intero"};
-  var T = I[LG] || I.fr, TU = LG === 'fr';
+  var T = I[LG] || I.fr, TUF = LG === 'fr';
   var R = Math.PI / 180;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  var css = '#platine-detente{max-width:680px;margin:1rem auto 0}' +
-    '#platine-detente .pd-top{display:flex;gap:10px;margin:0 0 8px}#platine-detente .pd-m{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px}' +
-    '#platine-detente .pd-m small{display:block;color:var(--mut);font-size:.8rem}#platine-detente .pd-m b{font-size:1.05rem}' +
-    '#platine-detente .pd-seg{display:flex;gap:6px;margin:0 0 8px}#platine-detente button{font:inherit;font-size:.92rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;min-height:40px}' +
-    '#platine-detente .pd-seg button{flex:1}#platine-detente button.on{background:var(--acc);border-color:var(--acc);color:#fff}' +
-    '#platine-detente svg{display:block;width:100%;height:auto}#platine-detente .pd-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;font-size:.84rem;color:var(--mut);margin:8px 0}' +
-    '#platine-detente .pd-leg b{display:inline-block;min-width:1.4em;color:var(--txt)}#platine-detente .pd-warn{min-height:1.4em;color:#b3261e;font-size:.9rem;margin:.3rem 0 .6rem}' +
-    '#platine-detente .pd-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;font-size:.9rem}#platine-detente .pd-ctl input{width:100%;accent-color:var(--acc)}' +
-    '#platine-detente .pd-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}#platine-detente .pd-help{font-size:.86rem;color:var(--mut);margin:.6rem 0}' +
-    '#platine-detente .pd-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#platine-detente .pd-act .tut{background:var(--acc);border-color:var(--acc);color:#fff}' +
-    '#platine-detente .pd-tuto{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem .9rem;margin:8px 0}#platine-detente .pd-tuto p{margin:.2rem 0 .6rem;font-size:1rem;line-height:1.5}#platine-detente .pd-tuto small{color:var(--mut)}' +
-    '#platine-detente .pd-tuto .pd-act{margin:0}#platine-detente .pd-fsx{display:none}' +
-    '#platine-detente .pd-curve{margin:2px 0 0}@media (max-width:520px){#platine-detente .pd-stage .pd-m small{display:none}#platine-detente .pd-stage .pd-m{padding:3px 10px}#platine-detente .pd-stage .pd-act button{padding:.3rem .6rem;font-size:.82rem;min-height:36px}#platine-detente .pd-stage .pd-seg button{min-height:34px;padding:.25rem .6rem}#platine-detente .pd-stage .pd-act{gap:5px;margin:5px 0}}' +
-    '#platine-detente .pd-stage{position:sticky;top:var(--pd-top,62px);z-index:20;background:var(--bg);padding:6px 0 2px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}#platine-detente .pd-pr{margin:4px 0 0}#platine-detente .pd-stage .pd-warn{margin:.2rem 0 0;min-height:1.2em}' +
-    '#platine-detente.pd-land .pd-stage{display:contents}#platine-detente.pd-land .pd-stage>*{grid-column:2;margin-top:0}' +
-    '#platine-detente.pd-land{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);column-gap:10px;align-content:start;padding:6px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}' +
-    '#platine-detente.pd-land>*{grid-column:2;margin-top:0}#platine-detente.pd-land svg.pd-main{grid-column:1;grid-row:1/span 30;position:sticky;top:0;width:100%;height:calc(100dvh - 14px);align-self:start}' +
-    '#platine-detente.pd-land .pd-leg,#platine-detente.pd-land .pd-help{display:none}#platine-detente.pd-land .pd-fsx{display:block;justify-self:end;margin:0 0 6px}' +
-    '#platine-detente.pd-land .pd-ctl{grid-template-columns:1fr;gap:2px 8px;font-size:.82rem}#platine-detente.pd-land .pd-m{padding:4px 8px}#platine-detente.pd-land button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
-    '#platine-detente.pd-land .pd-tuto p{font-size:.9rem}#platine-detente.pd-land .pd-top,#platine-detente.pd-land .pd-seg{margin-bottom:5px}' +
-    '#platine-detente .pd-tap{animation:pdt 1s ease-in-out infinite}@keyframes pdt{50%{transform:translate(0,3px)}}' +
-    '#platine-detente .pd-vx{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--mut);margin-top:.3rem}#platine-detente .pd-vx select{font:inherit;max-width:100%;padding:.3rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt)}' +
-    '#platine-detente.pd-full{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);display:flex;flex-direction:column;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));overflow:hidden}' +
-    '#platine-detente.pd-full>*:not(.pd-stage){display:none}#platine-detente.pd-full .pd-stage{position:static;display:flex;flex-direction:column;flex:1;min-height:0;box-shadow:none;padding:0}' +
-    '#platine-detente.pd-full .pd-stage>.pd-seg,#platine-detente.pd-full .pd-stage>.pd-act,#platine-detente.pd-full .pd-pr{display:none}#platine-detente.pd-full .pd-tuto{order:-1;margin:0 0 6px;padding:.4rem .6rem;border-width:1px}#platine-detente.pd-full .pd-tuto p,#platine-detente.pd-full .pd-tuto small,#platine-detente.pd-full .pd-top,#platine-detente.pd-full .pd-warn{display:none}' +
-    '#platine-detente.pd-full .pd-tuto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#platine-detente.pd-full .pd-vx{margin:0}#platine-detente.pd-full:not(.pd-cv):not(.pd-free) .pd-curve{display:none}#platine-detente.pd-full.pd-cv .pd-curve{max-height:30vh}' +
-    '#platine-detente.pd-full.pd-free .pd-stage>.pd-act,#platine-detente.pd-full.pd-free .pd-pr,#platine-detente.pd-full.pd-free .pd-stage>.pd-seg{display:flex}#platine-detente.pd-full.pd-free .pd-pr{display:grid}#platine-detente.pd-full.pd-free .pd-stage>.pd-act{order:-2}#platine-detente.pd-full.pd-free .pd-stage>.pd-seg{order:-1}#platine-detente.pd-full.pd-free .pd-curve{max-height:34vh}#platine-detente.pd-full.pd-free .pd-tuto{display:none}' +
-    '#platine-detente .pd-fs2.on{background:var(--txt);color:#fff;border-color:var(--txt)}#platine-detente.pd-full .pd-top{margin:0 0 4px}#platine-detente.pd-full .pd-m{padding:3px 10px}#platine-detente.pd-full svg.pd-main{flex:1 1 auto;min-height:0;width:100%;height:100%}#platine-detente.pd-full .pd-curve{flex:0 0 auto;max-height:22vh;width:100%}#platine-detente.pd-full button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
-    '@media (orientation:landscape) and (max-height:600px){#platine-detente.pd-full .pd-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,38%);grid-template-rows:auto auto auto 1fr;column-gap:10px}#platine-detente.pd-full .pd-curve{grid-column:2;grid-row:2;max-height:none!important}#platine-detente.pd-full.pd-free .pd-stage>.pd-act{grid-column:2;grid-row:1}#platine-detente.pd-full.pd-free .pd-pr{grid-column:2;grid-row:3}#platine-detente.pd-full.pd-free .pd-stage>.pd-seg{grid-column:2;grid-row:4}#platine-detente.pd-full svg.pd-main{grid-column:1;grid-row:1/4}#platine-detente.pd-full .pd-tuto{grid-column:2;grid-row:1;overflow:auto;max-height:calc(100dvh - 70px)}#platine-detente.pd-full .pd-top{grid-column:2;grid-row:2}#platine-detente.pd-full .pd-warn{grid-column:2;grid-row:4}}' +
-    '@media (max-width:520px){#platine-detente.pd-full .pd-tuto .pd-act{gap:4px}#platine-detente.pd-full .pd-tuto button{padding:.2rem .5rem;font-size:.76rem;min-height:32px}#platine-detente.pd-full .pd-tuto p{font-size:.9rem}}' +
-    '#platine-detente .pd-pulse{animation:pdp 1.2s ease-in-out infinite}@keyframes pdp{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){#platine-detente .pd-pulse{animation:none}}@media(max-width:520px){#platine-detente .pd-leg{grid-template-columns:1fr}#platine-detente .pd-ctl{grid-template-columns:1fr}}';
-  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var css = '.pd-root{max-width:680px;margin:1rem auto 0}' +
+    '.pd-root .pd-top{display:flex;gap:10px;margin:0 0 8px}.pd-root .pd-m{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px}' +
+    '.pd-root .pd-m small{display:block;color:var(--mut);font-size:.8rem}.pd-root .pd-m b{font-size:1.05rem}' +
+    '.pd-root .pd-seg{display:flex;gap:6px;margin:0 0 8px}.pd-root button{font:inherit;font-size:.92rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;min-height:40px}' +
+    '.pd-root .pd-seg button{flex:1}.pd-root button.on{background:var(--acc);border-color:var(--acc);color:#fff}' +
+    '.pd-root svg{display:block;width:100%;height:auto}.pd-root .pd-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;font-size:.84rem;color:var(--mut);margin:8px 0}' +
+    '.pd-root .pd-leg b{display:inline-block;min-width:1.4em;color:var(--txt)}.pd-root .pd-warn{min-height:1.4em;color:#b3261e;font-size:.9rem;margin:.3rem 0 .6rem}' +
+    '.pd-root .pd-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;font-size:.9rem}.pd-root .pd-ctl input{width:100%;accent-color:var(--acc)}' +
+    '.pd-root .pd-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}.pd-root .pd-help{font-size:.86rem;color:var(--mut);margin:.6rem 0}' +
+    '.pd-root .pd-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pd-root .pd-act .tut{background:var(--acc);border-color:var(--acc);color:#fff}' +
+    '.pd-root .pd-tuto{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem .9rem;margin:8px 0}.pd-root .pd-tuto p{margin:.2rem 0 .6rem;font-size:1rem;line-height:1.5}.pd-root .pd-tuto small{color:var(--mut)}' +
+    '.pd-root .pd-tuto .pd-act{margin:0}.pd-root .pd-fsx{display:none}' +
+    '.pd-root .pd-curve{margin:2px 0 0}@media (max-width:520px){.pd-root .pd-stage .pd-m small{display:none}.pd-root .pd-stage .pd-m{padding:3px 10px}.pd-root .pd-stage .pd-act button{padding:.3rem .6rem;font-size:.82rem;min-height:36px}.pd-root .pd-stage .pd-seg button{min-height:34px;padding:.25rem .6rem}.pd-root .pd-stage .pd-act{gap:5px;margin:5px 0}}' +
+    '.pd-root .pd-stage{position:sticky;top:var(--pd-top,62px);z-index:20;background:var(--bg);padding:6px 0 2px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}.pd-root .pd-pr{margin:4px 0 0}.pd-root .pd-stage .pd-warn{margin:.2rem 0 0;min-height:1.2em}' +
+    '.pd-root.pd-land .pd-stage{display:contents}.pd-root.pd-land .pd-stage>*{grid-column:2;margin-top:0}' +
+    '.pd-root.pd-land{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);column-gap:10px;align-content:start;padding:6px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}' +
+    '.pd-root.pd-land>*{grid-column:2;margin-top:0}.pd-root.pd-land svg.pd-main{grid-column:1;grid-row:1/span 30;position:sticky;top:0;width:100%;height:calc(100dvh - 14px);align-self:start}' +
+    '.pd-root.pd-land .pd-leg,.pd-root.pd-land .pd-help{display:none}.pd-root.pd-land .pd-fsx{display:block;justify-self:end;margin:0 0 6px}' +
+    '.pd-root.pd-land .pd-ctl{grid-template-columns:1fr;gap:2px 8px;font-size:.82rem}.pd-root.pd-land .pd-m{padding:4px 8px}.pd-root.pd-land button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
+    '.pd-root.pd-land .pd-tuto p{font-size:.9rem}.pd-root.pd-land .pd-top,.pd-root.pd-land .pd-seg{margin-bottom:5px}' +
+    '.pd-root .pd-tap{animation:pdt 1s ease-in-out infinite}@keyframes pdt{50%{transform:translate(0,3px)}}' +
+    '.pd-root .pd-vx{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--mut);margin-top:.3rem}.pd-root .pd-vx select{font:inherit;max-width:100%;padding:.3rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt)}' +
+    '.pd-root.pd-full{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;background:var(--bg);display:flex;flex-direction:column;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));overflow:hidden}' +
+    '.pd-root.pd-full>*:not(.pd-stage){display:none}.pd-root.pd-full .pd-stage{position:static;display:flex;flex-direction:column;flex:1;min-height:0;box-shadow:none;padding:0}' +
+    '.pd-root.pd-full .pd-stage>.pd-seg,.pd-root.pd-full .pd-stage>.pd-act,.pd-root.pd-full .pd-pr{display:none}.pd-root.pd-full .pd-tuto{order:-1;margin:0 0 6px;padding:.4rem .6rem;border-width:1px}.pd-root.pd-full .pd-tuto p,.pd-root.pd-full .pd-tuto small,.pd-root.pd-full .pd-top,.pd-root.pd-full .pd-warn{display:none}' +
+    '.pd-root.pd-full .pd-tuto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.pd-root.pd-full .pd-vx{margin:0}.pd-root.pd-full:not(.pd-cv):not(.pd-free) .pd-curve{display:none}.pd-root.pd-full.pd-cv .pd-curve{max-height:30vh}' +
+    '.pd-root.pd-full.pd-free .pd-stage>.pd-act,.pd-root.pd-full.pd-free .pd-pr,.pd-root.pd-full.pd-free .pd-stage>.pd-seg{display:flex}.pd-root.pd-full.pd-free .pd-pr{display:grid}.pd-root.pd-full.pd-free .pd-stage>.pd-act{order:-2}.pd-root.pd-full.pd-free .pd-stage>.pd-seg{order:-1}.pd-root.pd-full.pd-free .pd-curve{max-height:34vh}.pd-root.pd-full.pd-free .pd-tuto{display:none}' +
+    '.pd-root .pd-fs2.on{background:var(--txt);color:#fff;border-color:var(--txt)}.pd-root.pd-full .pd-top{margin:0 0 4px}.pd-root.pd-full .pd-m{padding:3px 10px}.pd-root.pd-full svg.pd-main{flex:1 1 auto;min-height:0;width:100%;height:100%}.pd-root.pd-full .pd-curve{flex:0 0 auto;max-height:22vh;width:100%}.pd-root.pd-full button{min-height:34px;padding:.3rem .7rem;font-size:.85rem}' +
+    '@media (orientation:landscape) and (max-height:600px){.pd-root.pd-full .pd-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,38%);grid-template-rows:auto auto auto 1fr;column-gap:10px}.pd-root.pd-full .pd-curve{grid-column:2;grid-row:2;max-height:none!important}.pd-root.pd-full.pd-free .pd-stage>.pd-act{grid-column:2;grid-row:1}.pd-root.pd-full.pd-free .pd-pr{grid-column:2;grid-row:3}.pd-root.pd-full.pd-free .pd-stage>.pd-seg{grid-column:2;grid-row:4}.pd-root.pd-full svg.pd-main{grid-column:1;grid-row:1/4}.pd-root.pd-full .pd-tuto{grid-column:2;grid-row:1;overflow:auto;max-height:calc(100dvh - 70px)}.pd-root.pd-full .pd-top{grid-column:2;grid-row:2}.pd-root.pd-full .pd-warn{grid-column:2;grid-row:4}}' +
+    '@media (max-width:520px){.pd-root.pd-full .pd-tuto .pd-act{gap:4px}.pd-root.pd-full .pd-tuto button{padding:.2rem .5rem;font-size:.76rem;min-height:32px}.pd-root.pd-full .pd-tuto p{font-size:.9rem}}' +
+    '.pd-root .pd-pulse{animation:pdp 1.2s ease-in-out infinite}@keyframes pdp{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){.pd-root .pd-pulse{animation:none}}@media(max-width:520px){.pd-root .pd-leg{grid-template-columns:1fr}.pd-root .pd-ctl{grid-template-columns:1fr}}';
+  var st = document.createElement('style'); st.textContent = css + '.pd-root.pd-demo .pd-ctl:not(.pd-pr),.pd-root.pd-demo .pd-help,.pd-root.pd-demo .pd-pr,.pd-root.pd-demo .pd-seg{display:none}.pd-root.pd-full.pd-cvbig .pd-curve{flex:1 1 0;max-height:none}.pd-root.pd-full.pd-cvbig svg.pd-main{flex:1 1 0}'; document.head.appendChild(st);
+  BOXES.forEach(function (box, BI) {
+  var KIND = box.getAttribute('data-platine') || 'manuel', SX = BI ? '-' + BI : '';
+  box.classList.add('pd-root'); if (KIND === 'demo') box.classList.add('pd-demo');
+  var TU = TUF && (KIND === 'demo' || !document.querySelector('[data-platine="demo"]'));
 
   function arc(cx, cy, r, dir) { var a0 = -150 * R, a1 = -30 * R, x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), d = 'M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1), ex = dir > 0 ? x1 : x0, ey = dir > 0 ? y1 : y0, t = dir > 0 ? a1 + Math.PI / 2 : a0 - Math.PI / 2, bx = Math.cos(t), by = Math.sin(t);
     return d + ' M ' + (ex - 5 * bx + 3.5 * by).toFixed(1) + ' ' + (ey - 5 * by - 3.5 * bx).toFixed(1) + ' L ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L ' + (ex - 5 * bx - 3.5 * by).toFixed(1) + ' ' + (ey - 5 * by + 3.5 * bx).toFixed(1); }
@@ -160,21 +164,22 @@
     '<line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
     '<text x="40" y="123" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
     [0, 1, 2].map(function (i) { return '<path data-k="cv' + i + '" fill="none" stroke="' + BC[i] + '" stroke-width="2.2" stroke-linejoin="round"/>'; }).join('') +
-    '<circle data-k="cp" r="4.5" fill="#111827" stroke="#fff" stroke-width="1.5" cx="40" cy="82"/></svg>';
+    '<circle data-k="cp" r="4.5" fill="#111827" stroke="#fff" stroke-width="1.5" cx="40" cy="82"/>' +
+    '<circle data-k="rip2" cx="0" cy="0" r="0" fill="none" stroke="#FACC15" stroke-width="2.5" opacity="0"/><g data-k="fing2" opacity="0" transform="translate(190 60)"><path d="M 0 0 L 0 21 L 5.2 16.2 L 8.9 24.6 L 12.6 23 L 9 14.8 L 16 14.8 Z" transform="scale(.8)" fill="#111" stroke="#FACC15" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/><path d="M 0 0 L 0 21 L 5.2 16.2 L 8.9 24.6 L 12.6 23 L 9 14.8 L 16 14.8 Z" transform="scale(.8)" fill="#111" stroke="#fff" stroke-width="0.9" stroke-linejoin="round"/></g></svg>';
   var cols = [C.pc, C.pc, C.or, C.or, C.gr], defs = [40, 50, 50, 50, 60];
-  var ctlP = '<label for="pd-p"><b>' + esc(T.press) + '</b></label><input id="pd-p" type="range" min="0" max="100" step="1" value="0">', ctl = '';
-  T.sl.forEach(function (s, i) { ctl += '<label for="pd-s' + i + '"><span class="pd-sw" style="background:' + cols[i] + '"></span>' + (i + 8) + '. ' + esc(s) + '</label><input id="pd-s' + i + '" type="range" min="0" max="100" step="1" value="' + defs[i] + '">'; });
+  var ctlP = '<label for="pd-p' + SX + '"><b>' + esc(T.press) + '</b></label><input id="pd-p' + SX + '" type="range" min="0" max="100" step="1" value="0">', ctl = '';
+  T.sl.forEach(function (s, i) { ctl += '<label for="pd-s' + i + SX + '"><span class="pd-sw" style="background:' + cols[i] + '"></span>' + (i + 8) + '. ' + esc(s) + '</label><input id="pd-s' + i + SX + '" type="range" min="0" max="100" step="1" value="' + defs[i] + '">'; });
   box.innerHTML = '<button type="button" class="pd-fsx" data-a="fsx">' + esc(FSX[LG] || FSX.fr) + '</button><div class="pd-stage"><div class="pd-top"><div class="pd-m"><small>' + esc(T.phase) + '</small><b data-k="ph"></b></div><div class="pd-m"><small>' + esc(T.weight) + '</small><b data-k="kg"></b></div></div>' +
     '<div class="pd-seg"><button type="button" data-m="N" class="on">' + esc(T.net) + '</button><button type="button" data-m="F">' + esc(T.fil) + '</button></div>' + svg +
-    '<div class="pd-act"><button type="button" data-a="go">▶ ' + esc(T.play) + '</button><button type="button" data-a="re">↺ ' + esc(T.reset) + '</button><button type="button" class="pd-fs2" data-a="fs2">⛶ ' + esc(FS2[LG] || FS2.fr) + '</button>' + (TU ? '<button type="button" class="tut" data-a="tu">🎓 Tutoriel commenté</button>' : '') + '</div>' +
+    '<div class="pd-act"><button type="button" data-a="go">▶ ' + esc(T.play) + '</button><button type="button" data-a="re">↺ ' + esc(T.reset) + '</button><button type="button" class="pd-fs2" data-a="fs2">⛶ ' + esc(FS2[LG] || FS2.fr) + '</button>' + (TU ? '<button type="button" class="tut" data-a="tu">🎓 Le mécanisme</button><button type="button" class="tut" data-a="tu2">📈 La course de la détente</button>' : '') + '</div>' +
     (TU ? '<div class="pd-tuto" data-k="tu" hidden><div class="pd-act"><button type="button" data-t="prev">◀ Précédent</button><button type="button" data-t="pause">⏸ Pause</button><button type="button" data-t="next">Suivant ▶</button><button type="button" data-t="slow">🐢 Vitesse : normale</button><button type="button" data-t="voice">🔊 Voix : oui</button><button type="button" data-t="quit">✕ Quitter</button></div><small data-k="tun"></small><p data-k="tut" aria-live="polite"></p><label class="pd-vx">Voix de lecture <select data-k="vsel"><option value="">Voix par défaut</option></select></label></div>' : '') +
     '<div class="pd-ctl pd-pr">' + ctlP + '</div>' + curveSvg + '<p class="pd-warn" aria-live="polite" data-k="warn"></p></div>' +
     '<div class="pd-leg">' + T.parts.map(function (p, i) { return '<span><b>' + (i + 1) + '</b>' + esc(p) + '</span>'; }).join('') + '<span>' + esc(T.legend) + '</span></div>' +
     '<div class="pd-ctl">' + ctl + '</div><p class="pd-help">' + esc(T.help) + '</p>' +
     '<p class="pd-help">' + esc(T.note) + '</p>';
   var K = {}; box.querySelectorAll('[data-k]').forEach(function (el) { K[el.getAttribute('data-k')] = el; });
-  var P = box.querySelector('#pd-p'), S = [0, 1, 2, 3, 4].map(function (i) { return box.querySelector('#pd-s' + i); });
-  var fired = false, anim = null, mode = 'N', OV = {};
+  var P = box.querySelector('#pd-p' + SX), S = [0, 1, 2, 3, 4].map(function (i) { return box.querySelector('#pd-s' + i + SX); });
+  var fired = false, anim = null, mode = 'N', OV = {}, G = null;
 
   function zz(x0, y0, x1, y1, n, a) { var dx = (x1 - x0) / n, dy = (y1 - y0) / n, L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * a, ny = (x1 - x0) / L * a, d = 'M ' + x0 + ' ' + y0; for (var i = 1; i < n; i++) { var s = i % 2 ? 1 : -1; d += ' L ' + (x0 + dx * i + nx * s).toFixed(1) + ' ' + (y0 + dy * i + ny * s).toFixed(1); } return d + ' L ' + x1 + ' ' + y1; }
   /* Géométrie : la détente pivote en (131 ; 147,8). Son bout est à 105 de l'axe et doit monter de 8,6 pour toucher le bras de la gâchette (pré-course maxi).
@@ -242,6 +247,9 @@
     }
     K.cl.setAttribute('x1', xs(th).toFixed(1)); K.cl.setAttribute('x2', xs(th).toFixed(1));
     K.cp.setAttribute('cx', xs(th).toFixed(1)); K.cp.setAttribute('cy', ys(w).toFixed(1));
+    var wAt = function (t) { return (!blocked && t >= tr) ? 0 : st8(q, t).w; }, tcc = Math.max(q.th0, tc);
+    G = { xs: xs, ys: ys, pre: [xs((q.th0 + tcc) / 2), ys(wAt((q.th0 + tcc) / 2))], step: [xs(tcc) + 2, ys(wAt(tcc + 0.02 * R))], plat: [xs((tcc + trr) / 2), ys(wAt((tcc + trr) / 2))],
+      rel: [xs(trr), ys(wAt(trr - 0.02 * R))], barV: [xs((q.th0 + tcc) / 2), 88], barO: [xs((tcc + trr) / 2), 88], barT: [xs((trr + tEnd) / 2), 88], xEnd: [346, 82], yTop: [40, 12], zero: [xs(Math.min(tEnd, trr + 0.3 * R)), 82] };
     var wn = '';
     if (blocked) wn = T.w12; else if (q.e < 3.5) wn = T.wshort; else if (q.e > 9) wn = T.wlong; else if (q.gap < 0.2) wn = T.wdir;
     K.warn.textContent = wn;
@@ -288,6 +296,20 @@
       { n: [11], h: [272, 80, 18], cv: 1, t: "Comment rendre un départ plus net ? D’abord en réduisant la longueur d’accrochage avec la vis 11, un peu à la fois, sans jamais aller jusqu’au départ tout seul, et en vérifiant ensuite que l’arme reste sûre. Si le départ reste filant, les surfaces d’accrochage sont peut-être sales, huilées ou usées : on les nettoie, ou on confie l’arme à un armurier.", run: function () { setMode('F'); fired = false; P.value = 0; draw(); return seq([function () { return tw(P, vAt(9.6), 1200); }, function () { return tw(S[3], 85, 2500); }, function () { setMode('N'); draw(); return wait(1200); }, function () { return tw(P, 100, 1500); }, function () { return wait(800); }, function () { S[3].value = 50; fired = false; P.value = 0; draw(); return true; }]); } },
       { t: "C’est fini. Retenez : une vis seule règle une course, une vis avec un ressort règle un poids. Les réglages agissent les uns sur les autres : suivez la notice de votre arme, et vérifiez le poids de départ au peson après chaque réglage. À vous de jouer avec les curseurs !", run: function () { reset(); return wait(10); } }
     ];
+    var TS2 = [
+      { g: ['xEnd', 'yTop'], t: "Cette courbe raconte ce que ressent le doigt. De gauche à droite, la course de la queue de détente. De bas en haut, le poids qu’il faut exercer. Le point noir suit le doigt, et la ligne pointillée montre où il en est." },
+      { g: ['barV', 'pre'], n: [4], t: "La zone violette, c’est la pré-course. La détente avance sans toucher la gâchette. Seul le petit ressort de pré-course résiste : le poids monte doucement.", run: function () { return seq([function () { return wait(2000); }, function () { return tw(P, vAt(8.4), 4000); }]); } },
+      { g: ['barV'], n: [8], t: "La vis 8 règle la longueur de cette zone. En la serrant, la zone violette raccourcit. Serrée à fond, elle disparaît : c’est une détente directe.", run: function () { return seq([function () { return tw(S[0], 100, 2200); }, function () { return wait(1200); }, function () { return tw(S[0], 40, 1800); }]); } },
+      { g: ['pre'], n: [9], t: "La vis 9 règle la pente de la pré-course. Plus on la serre, plus la pré-course est lourde, et plus la marche du point dur paraît petite.", run: function () { return seq([function () { return tw(S[1], 100, 2200); }, function () { return wait(1000); }, function () { return tw(S[1], 50, 1800); }]); } },
+      { g: ['step'], n: [3, 4], t: "Au bout de la pré-course, la marche : c’est le point dur. Le poids saute d’un coup, car la détente vient de toucher la gâchette.", run: function () { return seq([function () { return wait(1500); }, function () { return tw(P, vAt(9.4), 1500); }]); } },
+      { g: ['plat', 'step'], n: [10], t: "La hauteur de la zone orange, c’est le poids d’accrochage, réglé par la vis 10. Le haut de la marche donne le poids de départ total, qui doit rester au-dessus du minimum du règlement.", run: function () { return seq([function () { return tw(P, vAt(9.4), 600); }, function () { return tw(S[2], 95, 2200); }, function () { return wait(1000); }, function () { return tw(S[2], 50, 1800); }]); } },
+      { g: ['barO'], n: [11], t: "La largeur de la zone orange, c’est la longueur d’accrochage, réglée par la vis 11 : la course pendant laquelle le bec de la gâchette glisse sur le levier. Courte, le départ est net. Longue, il devient filant.", run: function () { return seq([function () { return tw(P, vAt(9.4), 600); }, function () { return tw(S[3], 0, 2200); }, function () { return wait(1200); }, function () { return tw(S[3], 95, 2200); }, function () { return wait(1200); }, function () { return tw(S[3], 50, 1600); }]); } },
+      { g: ['rel', 'zero'], n: [1, 2, 3], t: "Au bout de la zone orange, le poids retombe à zéro : le décrochage a eu lieu, le coup est parti.", run: function () { return seq([function () { return wait(1200); }, function () { return tw(P, 100, 2500); }]); } },
+      { g: ['barT'], n: [12], t: "La zone turquoise, c’est la course après départ. La vis 12 la raccourcit. Trop serrée, la zone disparaît, et le coup ne part plus.", run: function () { return seq([function () { return tw(P, 100, 600); }, function () { return wait(3500); }, function () { return tw(S[4], 100, 2000); }, function () { return wait(2500); }, function () { return tw(S[4], 60, 1600); }]); } },
+      { g: ['plat', 'rel'], t: "Comparons deux départs. En départ net, le palier orange est court et plat, puis le poids tombe d’un coup.", run: function () { setMode('N'); S[3].value = 70; fired = false; P.value = 0; draw(); return seq([function () { return wait(1000); }, function () { return tw(P, 100, 4000); }]); } },
+      { g: ['plat', 'rel'], t: "En départ filant, la zone orange est longue, et le poids continue de monter pendant tout ce temps : c’est la sensation d’une détente qui traîne, et d’un coup qui part sans prévenir.", run: function () { setMode('F'); S[3].value = 10; fired = false; P.value = 0; draw(); return seq([function () { return wait(1000); }, function () { return tw(P, 100, 6000); }]); } },
+      { g: ['pre', 'step', 'barO', 'barT'], t: "Une bonne détente se lit sur cette courbe : une pré-course régulière, une marche franche, un palier court, puis un arrêt rapide après le départ. À vous de régler les vis dans le mode manuel !", run: function () { setMode('N'); S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; draw(); return wait(10); } }
+    ], TL = TS;
     var tb = K.tu, ti = 0, tOn = false, tPause = false, voiceOn = true, tok = 0, rafs = [];
     var synth = window.speechSynthesis, frVoice = null;
     var VK = 'mts-pd-voix';
@@ -327,47 +349,50 @@
         synth.speak(u); setTimeout(function () { if (!done) { done = true; res(my === tok); } }, (txt.length * 85 + 2500) / SPD[spd].r);
       });
     }
-    var cur = [190, 250];
+    var curA = [190, 250], curB = [190, 60], FG = null, RP = null;
     function moveTo(x, y, my) {
-      var x0 = cur[0], y0 = cur[1], d = Math.hypot(x - x0, y - y0), ms = (500 + d * 3) * SPD[spd].k, t0 = performance.now(), cx = (x0 + x) / 2 + (y - y0) * 0.18, cy = (y0 + y) / 2 - (x - x0) * 0.18;
+      var cur = FG === K.fing2 ? curB : curA, x0 = cur[0], y0 = cur[1], d = Math.hypot(x - x0, y - y0), ms = (500 + d * 3) * SPD[spd].k, t0 = performance.now(), cx = (x0 + x) / 2 + (y - y0) * 0.18, cy = (y0 + y) / 2 - (x - x0) * 0.18;
       (function f(now) {
         if (my !== tok) return; var k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, u = 1 - e;
-        var px = u * u * x0 + 2 * u * e * cx + e * e * x, py = u * u * y0 + 2 * u * e * cy + e * e * y; cur = [px, py];
-        K.fing.setAttribute('transform', 'translate(' + px.toFixed(1) + ' ' + py.toFixed(1) + ')');
+        var px = u * u * x0 + 2 * u * e * cx + e * e * x, py = u * u * y0 + 2 * u * e * cy + e * e * y; cur[0] = px; cur[1] = py;
+        FG.setAttribute('transform', 'translate(' + px.toFixed(1) + ' ' + py.toFixed(1) + ')');
         if (k < 1) requestAnimationFrame(f); else ripple(x, y, my);
       })(t0);
     }
     function ripple(x, y, my) {
-      var t0 = performance.now(); K.rip.setAttribute('cx', x); K.rip.setAttribute('cy', y);
-      (function f(now) { if (my !== tok) { K.rip.setAttribute('opacity', 0); return; } var k = Math.min(1, (now - t0) / 700); K.rip.setAttribute('r', (3 + k * 16).toFixed(1)); K.rip.setAttribute('opacity', (1 - k).toFixed(2)); if (k < 1) requestAnimationFrame(f); })(t0);
+      var t0 = performance.now(), rp = RP; rp.setAttribute('cx', x); rp.setAttribute('cy', y);
+      (function f(now) { if (my !== tok) { rp.setAttribute('opacity', 0); return; } var k = Math.min(1, (now - t0) / 700); rp.setAttribute('r', (3 + k * 14).toFixed(1)); rp.setAttribute('opacity', (1 - k).toFixed(2)); if (k < 1) requestAnimationFrame(f); })(t0);
     }
     function mark(st) {
       box.querySelectorAll('[data-n]').forEach(function (c) { var on = st.n && st.n.indexOf(+c.getAttribute('data-n')) >= 0; c.setAttribute('fill', on ? C.hl : '#fff'); c.nextSibling.setAttribute('fill', on ? '#fff' : '#222'); });
       if (st.h) { K.hl.setAttribute('cx', st.h[0]); K.hl.setAttribute('cy', st.h[1]); K.hl.setAttribute('r', st.h[2]); K.hl.setAttribute('opacity', 1); } else K.hl.setAttribute('opacity', 0);
       box.querySelectorAll('[data-arc]').forEach(function (a) { a.setAttribute('opacity', st.a && st.a.indexOf(+a.getAttribute('data-arc')) >= 0 ? 1 : 0); });
-      var pts = st.f || (st.h ? [[st.h[0], st.h[1] + st.h[2] * 0.7]] : null);
-      if (!pts) { K.fing.setAttribute('opacity', 0); return; }
-      K.fing.setAttribute('opacity', 1);
-      var my = tok, k = 0;
-      (function nxt() { if (my !== tok) return; var p = pts[k % pts.length]; moveTo(p[0], p[1], my); k++; if (pts.length > 1 && k < pts.length * 3) setTimeout(nxt, 2800 * SPD[spd].k); })();
+      var onC = !!st.g, pts = onC ? null : (st.f || (st.h ? [[st.h[0], st.h[1] + st.h[2] * 0.7]] : null));
+      FG = onC ? K.fing2 : K.fing; RP = onC ? K.rip2 : K.rip; (onC ? K.fing : K.fing2).setAttribute('opacity', 0);
+      if (!onC && !pts) { K.fing.setAttribute('opacity', 0); return; }
+      FG.setAttribute('opacity', 1);
+      var my = tok, k = 0, n = onC ? st.g.length : pts.length;
+      (function nxt() { if (my !== tok) return; var p = onC ? G[st.g[k % n]] : pts[k % n]; if (p) moveTo(p[0], p[1], my); k++; if (n > 1 && k < n * 3) setTimeout(nxt, 2800 * SPD[spd].k); })();
     }
     function stopAll() { tok++; rafs.forEach(cancelAnimationFrame); rafs = []; if (synth) synth.cancel(); OV = {}; }
     function play(i) {
-      stopAll(); ti = Math.max(0, Math.min(TS.length - 1, i)); var st = TS[ti], my = tok;
-      if (ti <= 7) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; setMode('N'); }
-      box.classList.toggle('pd-cv', !!st.cv); draw(); mark(st); K.tun.textContent = 'Étape ' + (ti + 1) + ' sur ' + TS.length; K.tut.textContent = st.t;
+      stopAll(); ti = Math.max(0, Math.min(TL.length - 1, i)); var st = TL[ti], my = tok;
+      if (TL === TS2 && ti === 0) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; setMode('N'); }
+      if (TL === TS && ti <= 7) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; setMode('N'); }
+      box.classList.toggle('pd-cv', !!st.cv || TL === TS2); box.classList.toggle('pd-cvbig', TL === TS2); draw(); mark(st); K.tun.textContent = 'Étape ' + (ti + 1) + ' sur ' + TL.length; K.tut.textContent = st.t;
       Promise.all([say(st.t), st.run ? st.run() : Promise.resolve(true)]).then(function () {
         if (my !== tok || !tOn || tPause) return;
-        if (ti < TS.length - 1) wait(700).then(function (ok) { if (ok && !tPause && tOn) play(ti + 1); });
+        if (ti < TL.length - 1) wait(700).then(function (ok) { if (ok && !tPause && tOn) play(ti + 1); });
       });
     }
     function full(on) { box.classList.toggle('pd-full', on); if (on) box.classList.remove('pd-land'); document.documentElement.style.overflow = on ? 'hidden' : ''; if (!on) { land(); box.scrollIntoView({ block: 'start' }); } }
-    function start(i) { tOn = true; tb.hidden = false; setPause(false); full(true); play(i || 0); }
-    function quit() { tOn = false; stopAll(); tb.hidden = true; mark({}); full(false); reset(); }
+    function start(i, list) { TL = list || TS; tOn = true; tb.hidden = false; setPause(false); full(true); play(i || 0); }
+    function quit() { tOn = false; stopAll(); tb.hidden = true; mark({}); box.classList.remove('pd-cv', 'pd-cvbig'); full(false); reset(); }
     function setPause(p) { tPause = p; box.querySelector('[data-t="pause"]').textContent = p ? '▶ Reprendre' : '⏸ Pause'; }
-    box.querySelector('[data-a="tu"]').addEventListener('click', function () { start(0); });
+    box.querySelector('[data-a="tu"]').addEventListener('click', function () { start(0, TS); });
+    box.querySelector('[data-a="tu2"]').addEventListener('click', function () { start(0, TS2); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tOn) quit(); });
-    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pd-step]'); if (!b) return; e.preventDefault(); start(+b.getAttribute('data-pd-step')); });
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pd-step]'); if (!b) return; e.preventDefault(); var c = b.getAttribute('data-pd-tuto') === 'course'; start(+b.getAttribute('data-pd-step'), c ? TS2 : TS); });
     box.querySelector('[data-t="prev"]').addEventListener('click', function () { setPause(false); play(ti - 1); });
     box.querySelector('[data-t="next"]').addEventListener('click', function () { setPause(false); play(ti + 1); });
     box.querySelector('[data-t="quit"]').addEventListener('click', quit);
@@ -379,7 +404,7 @@
   var mq = window.matchMedia ? window.matchMedia('(orientation: landscape) and (max-height: 540px) and (pointer: coarse)') : null, fsOff = false;
   function land() {
     if (box.classList.contains('pd-full')) return;
-    var on = !!(mq && mq.matches) && !fsOff;
+    var on = !!(mq && mq.matches) && !fsOff && mostVisible() === box;
     if (on === box.classList.contains('pd-land')) return;
     box.classList.toggle('pd-land', on);
     document.documentElement.style.overflow = on ? 'hidden' : '';
@@ -399,5 +424,11 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('pd-free')) freeFull(false); });
   land();
   draw();
+  });
+  function mostVisible() {
+    var best = null, bv = -1;
+    BOXES.forEach(function (b) { if (b.classList.contains('pd-land')) { best = b; bv = 1e9; return; } var r = b.getBoundingClientRect(), v = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); if (v > bv) { bv = v; best = b; } });
+    return best;
+  }
 })();
 
