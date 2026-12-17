@@ -116,7 +116,7 @@
     '@media (orientation:landscape) and (max-height:600px){.pd-root.pd-full .pd-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,38%);grid-template-rows:auto auto auto 1fr;column-gap:10px}.pd-root.pd-full .pd-curve{grid-column:2;grid-row:2;max-height:none!important}.pd-root.pd-full.pd-free .pd-stage>.pd-act{grid-column:2;grid-row:1}.pd-root.pd-full.pd-free .pd-pr{grid-column:2;grid-row:3}.pd-root.pd-full.pd-free .pd-stage>.pd-seg{grid-column:2;grid-row:4}.pd-root.pd-full svg.pd-main{grid-column:1;grid-row:1/4}.pd-root.pd-full .pd-tuto{grid-column:2;grid-row:1;overflow:auto;max-height:calc(100dvh - 70px)}.pd-root.pd-full .pd-top{grid-column:2;grid-row:2}.pd-root.pd-full .pd-warn{grid-column:2;grid-row:4}}' +
     '@media (max-width:520px){.pd-root.pd-full .pd-tuto .pd-act{gap:4px}.pd-root.pd-full .pd-tuto button{padding:.2rem .5rem;font-size:.76rem;min-height:32px}.pd-root.pd-full .pd-tuto p{font-size:.9rem}}' +
     '.pd-root .pd-pulse{animation:pdp 1.2s ease-in-out infinite}@keyframes pdp{50%{stroke-opacity:.35}}@media (prefers-reduced-motion:reduce){.pd-root .pd-pulse{animation:none}}@media(max-width:520px){.pd-root .pd-leg{grid-template-columns:1fr}.pd-root .pd-ctl{grid-template-columns:1fr}}';
-  var st = document.createElement('style'); st.textContent = css + '.pd-root.pd-demo .pd-ctl:not(.pd-pr),.pd-root.pd-demo .pd-help,.pd-root.pd-demo .pd-pr,.pd-root.pd-demo .pd-seg{display:none}.pd-root.pd-full.pd-cvbig .pd-curve{flex:1 1 0;max-height:none}.pd-root.pd-full.pd-cvbig svg.pd-main{flex:1 1 0}.pd-root .pd-cmd{display:none}.pd-root.pd-full:not(.pd-free) .pd-stage{position:relative}.pd-root.pd-full:not(.pd-free) .pd-cmd{display:block;position:absolute;top:6px;right:6px;z-index:6;min-height:40px;min-width:40px;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--txt);font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}.pd-root.pd-full:not(.pd-free):not(.pd-showcmd) .pd-tuto{display:none!important}.pd-root.pd-full.pd-showcmd:not(.pd-free) .pd-tuto{position:absolute;top:0;left:0;right:52px;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.2);background:var(--card)}.pd-root.pd-full .pd-stage{top:auto!important}.pd-root.pd-full:not(.pd-free) .pd-stage{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px}.pd-root.pd-full.pd-cv:not(.pd-free) .pd-stage{grid-template-rows:minmax(0,1fr) minmax(0,.9fr)}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-stage{grid-template-rows:minmax(0,1fr) minmax(0,1.3fr)}.pd-root.pd-full:not(.pd-free) svg.pd-main,.pd-root.pd-full:not(.pd-free) .pd-curve{grid-column:auto;grid-row:auto;width:100%;height:100%;min-height:0;max-height:none!important;margin:0}@media (orientation:landscape) and (max-height:600px){.pd-root.pd-full.pd-cv:not(.pd-free) .pd-stage{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:minmax(0,1fr)}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}'; document.head.appendChild(st);
+  var st = document.createElement('style'); st.textContent = css + '.pd-root.pd-demo .pd-ctl:not(.pd-pr),.pd-root.pd-demo .pd-help,.pd-root.pd-demo .pd-pr,.pd-root.pd-demo .pd-seg{display:none}.pd-root.pd-full.pd-cvbig .pd-curve{flex:1 1 0;max-height:none}.pd-root.pd-full.pd-cvbig svg.pd-main{flex:1 1 0}.pd-root .pd-cmd{display:none}.pd-root.pd-full:not(.pd-free) .pd-stage{position:relative}.pd-root.pd-full:not(.pd-free) .pd-cmd{display:block;position:absolute;top:6px;right:6px;z-index:6;min-height:40px;min-width:40px;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--txt);font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}.pd-root.pd-full:not(.pd-free):not(.pd-showcmd) .pd-tuto{display:none!important}.pd-root.pd-full.pd-showcmd:not(.pd-free) .pd-tuto{position:absolute;top:0;left:0;right:52px;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.2);background:var(--card)}.pd-root.pd-full .pd-stage{top:auto!important}.pd-root.pd-full:not(.pd-free) .pd-stage{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px}.pd-root.pd-full.pd-cv:not(.pd-free) .pd-stage{grid-template-rows:minmax(0,1fr) minmax(0,.9fr)}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-stage{grid-template-rows:minmax(0,1fr) minmax(0,1.3fr)}.pd-root.pd-full:not(.pd-free) svg.pd-main,.pd-root.pd-full:not(.pd-free) .pd-curve{grid-column:auto;grid-row:auto;width:100%;height:100%;min-height:0;max-height:none!important;margin:0}@media (orientation:landscape) and (max-height:600px){.pd-root.pd-full.pd-cv:not(.pd-free) .pd-stage{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:minmax(0,1fr)}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-stage{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-curve{grid-row:1;grid-column:1}.pd-root.pd-full.pd-cvbig:not(.pd-free) svg.pd-main{position:absolute;right:10px;top:54px;width:min(30%,320px);height:auto!important;z-index:3;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22);background:#fff}@media (orientation:portrait){.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-stage{grid-template-rows:minmax(0,.5fr) minmax(0,1.5fr)!important}.pd-root.pd-full.pd-cvbig:not(.pd-free) svg.pd-main{position:static;width:100%;height:100%!important;box-shadow:none;background:none;grid-row:1}.pd-root.pd-full.pd-cvbig:not(.pd-free) .pd-curve{grid-row:2}}.pd-root .pd-stage .pd-top{gap:6px;margin:0 0 4px}.pd-root .pd-stage .pd-m{padding:2px 9px;border-radius:8px;display:flex;align-items:baseline;gap:6px}.pd-root .pd-stage .pd-m small{display:inline;font-size:.72rem}.pd-root .pd-stage .pd-m b{font-size:.9rem}.pd-root .pd-stage .pd-seg{margin:0 0 4px;gap:4px}.pd-root .pd-stage .pd-seg button,.pd-root .pd-stage>.pd-act button{min-height:30px;padding:.15rem .6rem;font-size:.78rem}.pd-root .pd-stage>.pd-act{margin:4px 0;gap:4px}.pd-root .pd-pr{font-size:.8rem;margin:2px 0 0}.pd-root .pd-stage .pd-warn{font-size:.8rem}'; document.head.appendChild(st);
   BOXES.forEach(function (box, BI) {
   var KIND = box.getAttribute('data-platine') || 'manuel', SX = BI ? '-' + BI : '';
   box.classList.add('pd-root'); if (KIND === 'demo') box.classList.add('pd-demo');
@@ -157,11 +157,11 @@
   N.forEach(function (n) { svg += '<circle data-n="' + n[0] + '" cx="' + n[1] + '" cy="' + n[2] + '" r="7" fill="#fff" stroke="#333" stroke-width="0.5"/><text x="' + n[1] + '" y="' + (n[2] + 3.8) + '" text-anchor="middle" font-size="10.5" fill="#222">' + n[0] + '</text>'; });
   svg += '</svg>';
   var BC = [C.pc, C.or, C.gr];
-  var curveSvg = '<svg class="pd-curve" viewBox="0 0 380 128" role="img" aria-label="' + esc(T.curve) + '">' +
+  var curveSvg = '<svg class="pd-curve" data-k="cvsvg" viewBox="0 0 380 128" role="img" aria-label="' + esc(T.curve) + '">' +
     [0, 1, 2].map(function (i) { return '<rect data-k="bd' + i + '" x="40" y="8" width="0" height="74" fill="' + BC[i] + '" fill-opacity=".1"/><rect data-k="br' + i + '" x="40" y="84" width="0" height="7" rx="2" fill="' + BC[i] + '"/><text data-k="bt' + i + '" x="40" y="' + (i === 1 ? 110 : 101) + '" font-size="8.5" font-weight="600" fill="' + BC[i] + '"></text>'; }).join('') +
     '<line data-k="cl" x1="40" y1="8" x2="40" y2="82" stroke="var(--mut)" stroke-width="0.8" stroke-dasharray="2 2"/>' +
-    '<line x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
-    '<text x="40" y="123" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
+    '<line data-k="ax" x1="40" y1="82" x2="350" y2="82" stroke="var(--line)"/><line data-k="ay" x1="40" y1="8" x2="40" y2="82" stroke="var(--line)"/>' +
+    '<text data-k="tlab" x="40" y="123" font-size="9" fill="var(--mut)">' + esc(T.travel) + '</text><text x="44" y="16" font-size="9" fill="var(--mut)">' + esc(T.kg) + '</text>' +
     [0, 1, 2].map(function (i) { return '<path data-k="cv' + i + '" fill="none" stroke="' + BC[i] + '" stroke-width="2.2" stroke-linejoin="round"/>'; }).join('') +
     '<circle data-k="cp" r="4.5" fill="#111827" stroke="#fff" stroke-width="1.5" cx="40" cy="82"/>' +
     '<circle data-k="rip2" cx="0" cy="0" r="0" fill="none" stroke="#FACC15" stroke-width="2.5" opacity="0"/><g data-k="fing2" opacity="0" transform="translate(190 60)"><path d="M 0 0 L 0 21 L 5.2 16.2 L 8.9 24.6 L 12.6 23 L 9 14.8 L 16 14.8 Z" transform="scale(.8)" fill="#111" stroke="#FACC15" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/><path d="M 0 0 L 0 21 L 5.2 16.2 L 8.9 24.6 L 12.6 23 L 9 14.8 L 16 14.8 Z" transform="scale(.8)" fill="#111" stroke="#fff" stroke-width="0.9" stroke-linejoin="round"/></g></svg>';
@@ -178,7 +178,13 @@
     '<p class="pd-help">' + esc(T.note) + '</p>';
   var K = {}; box.querySelectorAll('[data-k]').forEach(function (el) { K[el.getAttribute('data-k')] = el; });
   var P = box.querySelector('#pd-p' + SX), S = [0, 1, 2, 3, 4].map(function (i) { return box.querySelector('#pd-s' + i + SX); });
-  var fired = false, anim = null, mode = 'N', OV = {}, G = null;
+  var fired = false, anim = null, mode = 'N', OV = {}, G = null, lastCH = 82;
+  function chartH() {
+    if (!box.classList.contains('pd-cvbig') || !box.classList.contains('pd-full')) return 82;
+    var cell = K.cvsvg.getBoundingClientRect(); if (!cell.width || !cell.height) return 82;
+    return Math.max(82, Math.min(380, Math.round(380 * cell.height / cell.width) - 46));
+  }
+  window.addEventListener('resize', function () { requestAnimationFrame(draw); });
 
   function zz(x0, y0, x1, y1, n, a) { var dx = (x1 - x0) / n, dy = (y1 - y0) / n, L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * a, ny = (x1 - x0) / L * a, d = 'M ' + x0 + ' ' + y0; for (var i = 1; i < n; i++) { var s = i % 2 ? 1 : -1; d += ' L ' + (x0 + dx * i + nx * s).toFixed(1) + ' ' + (y0 + dy * i + ny * s).toFixed(1); } return d + ' L ' + x1 + ' ' + y1; }
   /* Géométrie : la détente pivote en (131 ; 147,8). Son bout est à 105 de l'axe et doit monter de 8,6 pour toucher le bras de la gâchette (pré-course maxi).
@@ -228,7 +234,9 @@
     var w = fired ? 0 : s.w;
     K.kg.textContent = w >= 1000 ? (w / 1000).toFixed(2).replace('.', LG === 'en' ? '.' : ',') + ' kg' : Math.round(w / 10) * 10 + ' g';
     var tEnd = Math.max(lim, q.th0 + 0.5 * R), CS = tEnd - q.th0;
-    var xs = function (t) { return 40 + (t - q.th0) / CS * 300; }, ys = function (ww) { return 82 - ww / 1800 * 68; };
+    var CH = chartH(), xs = function (t) { return 40 + (t - q.th0) / CS * 300; }, ys = function (ww) { return CH - ww / 1800 * (CH - 14); };
+    if (CH !== lastCH) { lastCH = CH; K.cvsvg.setAttribute('viewBox', '0 0 380 ' + (CH + 46)); K.ax.setAttribute('y1', CH); K.ax.setAttribute('y2', CH); K.ay.setAttribute('y2', CH); K.cl.setAttribute('y2', CH); K.tlab.setAttribute('y', CH + 41);
+      for (var bi = 0; bi < 3; bi++) { K['bd' + bi].setAttribute('height', CH - 8); K['br' + bi].setAttribute('y', CH + 2); K['bt' + bi].setAttribute('y', CH + (bi === 1 ? 28 : 19)); } }
     var tc = Math.min(tEnd, Math.asin(8.6 / 105)), trr = blocked ? tEnd : tr;
     var lims = [[q.th0, Math.max(q.th0, tc)], [Math.max(q.th0, tc), trr], [trr, tEnd]], dd = ['', '', ''];
     for (var t = q.th0; t <= tEnd + 1e-9; t += 0.04 * R) {
@@ -248,7 +256,7 @@
     K.cp.setAttribute('cx', xs(th).toFixed(1)); K.cp.setAttribute('cy', ys(w).toFixed(1));
     var wAt = function (t) { return (!blocked && t >= tr) ? 0 : st8(q, t).w; }, tcc = Math.max(q.th0, tc);
     G = { xs: xs, ys: ys, pre: [xs((q.th0 + tcc) / 2), ys(wAt((q.th0 + tcc) / 2))], step: [xs(tcc) + 2, ys(wAt(tcc + 0.02 * R))], plat: [xs((tcc + trr) / 2), ys(wAt((tcc + trr) / 2))],
-      rel: [xs(trr), ys(wAt(trr - 0.02 * R))], barV: [xs((q.th0 + tcc) / 2), 88], barO: [xs((tcc + trr) / 2), 88], barT: [xs((trr + tEnd) / 2), 88], xEnd: [346, 82], yTop: [40, 12], zero: [xs(Math.min(tEnd, trr + 0.3 * R)), 82] };
+      rel: [xs(trr), ys(wAt(trr - 0.02 * R))], barV: [xs((q.th0 + tcc) / 2), CH + 6], barO: [xs((tcc + trr) / 2), CH + 6], barT: [xs((trr + tEnd) / 2), CH + 6], xEnd: [346, CH], yTop: [40, 12], zero: [xs(Math.min(tEnd, trr + 0.3 * R)), CH] };
     var wn = '';
     if (blocked) wn = T.w12; else if (q.e < 3.5) wn = T.wshort; else if (q.e > 9) wn = T.wlong; else if (q.gap < 0.2) wn = T.wdir;
     K.warn.textContent = wn;
@@ -378,7 +386,7 @@
       stopAll(); ti = Math.max(0, Math.min(TL.length - 1, i)); var st = TL[ti], my = tok;
       if (TL === TS2 && ti === 0) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; setMode('N'); }
       if (TL === TS && ti <= 7) { S.forEach(function (s, k) { s.value = defs[k]; }); P.value = 0; fired = false; setMode('N'); }
-      box.classList.toggle('pd-cv', !!st.cv || TL === TS2); box.classList.toggle('pd-cvbig', TL === TS2); draw(); mark(st); K.tun.textContent = 'Étape ' + (ti + 1) + ' sur ' + TL.length; K.tut.textContent = st.t;
+      box.classList.toggle('pd-cv', !!st.cv || TL === TS2); box.classList.toggle('pd-cvbig', TL === TS2); lastCH = -1; draw(); mark(st); K.tun.textContent = 'Étape ' + (ti + 1) + ' sur ' + TL.length; K.tut.textContent = st.t;
       Promise.all([say(st.t), st.run ? st.run() : Promise.resolve(true)]).then(function () {
         if (my !== tok || !tOn || tPause) return;
         if (ti < TL.length - 1) wait(700).then(function (ok) { if (ok && !tPause && tOn) play(ti + 1); });
@@ -386,7 +394,7 @@
     }
     function full(on) { box.classList.toggle('pd-full', on); if (on) box.classList.remove('pd-land'); document.documentElement.style.overflow = on ? 'hidden' : ''; if (!on) { land(); box.scrollIntoView({ block: 'start' }); } }
     function start(i, list) { TL = list || TS; tOn = true; tb.hidden = false; setPause(false); full(true); play(i || 0); }
-    function quit() { tOn = false; stopAll(); tb.hidden = true; mark({}); showCmd(false); box.classList.remove('pd-cv', 'pd-cvbig'); full(false); reset(); }
+    function quit() { tOn = false; stopAll(); tb.hidden = true; mark({}); showCmd(false); box.classList.remove('pd-cv', 'pd-cvbig'); full(false); lastCH = -1; reset(); }
     var cmdT = null;
     function showCmd(on) { clearTimeout(cmdT); box.classList.toggle('pd-showcmd', on); if (on) cmdT = setTimeout(function () { box.classList.remove('pd-showcmd'); }, 6000); }
     box.querySelector('[data-a="cmd"]').addEventListener('click', function (e) { e.stopPropagation(); showCmd(!box.classList.contains('pd-showcmd')); });
