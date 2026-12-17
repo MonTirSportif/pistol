@@ -2,7 +2,7 @@
 window.PD_TR = {
   en: {
     voice: 'en-GB',
-    ui: { tu1: '🎓 The mechanism', tu2: '📈 The trigger travel', cmd: 'Show the controls', cmdT: 'Controls', prev: '◀ Previous', pause: '⏸ Pause', resume: '▶ Resume', next: 'Next ▶', speed: '🐢 Speed: ', speeds: ['normal', 'slow', 'very slow'], von: '🔊 Voice: on', voff: '🔇 Voice: off', quit: '✕ Exit', vlab: 'Reading voice', vdef: 'Default voice', step: 'Step {i} of {n}', test: 'This is this voice.', canon: 'Barrel', hand: 'Hand' },
+    ui: { tu1: '🎓 The mechanism', tu2: '📈 The trigger travel', tu3: '⚠️ Adjustment mistakes', cmd: 'Show the controls', cmdT: 'Controls', prev: '◀ Previous', pause: '⏸ Pause', resume: '▶ Resume', next: 'Next ▶', speed: '🐢 Speed: ', speeds: ['normal', 'slow', 'very slow'], von: '🔊 Voice: on', voff: '🔇 Voice: off', quit: '✕ Exit', vlab: 'Reading voice', vdef: 'Default voice', step: 'Step {i} of {n}', test: 'This is this voice.', canon: 'Barrel', hand: 'Hand' },
     s1: [
       "Here is a trigger mechanism, shown in cross-section. The barrel is on the left, the shooter’s hand on the right. The fixed parts are grey. Each moving part has its own colour: the lever in blue, the sear in yellow, the trigger in green. The pivots are the red dots.",
       "In grey, the frame, which carries all the parts. At the bottom, the trigger guard, which protects the trigger blade.",
@@ -36,11 +36,23 @@ window.PD_TR = {
       "Let’s compare two releases. With a crisp release, the orange plateau is short and flat, then the weight drops at once.",
       "With a creeping release, the orange zone is long, and the weight keeps rising all the while: it feels like a trigger that drags, and a shot that goes without warning.",
       "A good trigger can be read on this curve: a smooth first stage, a clear step, a short plateau, then a quick stop after the shot. Now it’s your turn to adjust the screws in manual mode!"
+    ],
+    s3: [
+      "Now let’s look at the most common adjustment mistakes, screw by screw. For each one, watch what the mechanism does and what the finger feels on the curve.",
+      "Mistake 1: screw 8 fully tightened. There is no first stage left: the finger lands straight on the second stage, with no time to prepare. If you want a two-stage trigger, back it off.",
+      "The opposite: screw 8 backed off too far. The first stage becomes very long. The finger travels a long way before it starts working, and every shot takes longer.",
+      "Mistake 2: the first-stage weight, screw 9. Too light, the trigger feels soft and the second stage comes as a surprise. Too heavy, the first stage takes a large share of the trigger weight.",
+      "Mistake 3: a trigger weight that is too low. Backing off screw 10 makes the second stage lighter. If the total drops below the minimum of your event, the gun fails the equipment control. Always check with a test weight, with a small margin.",
+      "Mistake 4, the most dangerous: a sear engagement that is too short, screw 11. The sear nose hardly holds the lever any more: the shot can go off by itself, from a simple knock. Never go that far.",
+      "The opposite: a sear engagement that is too long. The nose rubs on the lever for a long time. The release is gritty, drags and starts to creep.",
+      "Mistake 5: screw 12 too tight. It blocks the trigger before the release: the shot does not go. Back it off until the shot goes again, then a little more.",
+      "And screw 12 too loose: after the shot, the trigger travels a long way back. The finger drops, and can pull the gun just as the shot goes.",
+      "To avoid these mistakes: one screw at a time, in small steps, writing down every change. After each adjustment, check the weight with a test weight and make sure the gun does not fire when knocked."
     ]
   },
   es: {
     voice: 'es-ES',
-    ui: { tu1: '🎓 El mecanismo', tu2: '📈 El recorrido del disparador', cmd: 'Mostrar los controles', cmdT: 'Controles', prev: '◀ Anterior', pause: '⏸ Pausa', resume: '▶ Reanudar', next: 'Siguiente ▶', speed: '🐢 Velocidad: ', speeds: ['normal', 'lenta', 'muy lenta'], von: '🔊 Voz: sí', voff: '🔇 Voz: no', quit: '✕ Salir', vlab: 'Voz de lectura', vdef: 'Voz por defecto', step: 'Paso {i} de {n}', test: 'Esta es esta voz.', canon: 'Cañón', hand: 'Mano' },
+    ui: { tu1: '🎓 El mecanismo', tu2: '📈 El recorrido del disparador', tu3: '⚠️ Los errores de ajuste', cmd: 'Mostrar los controles', cmdT: 'Controles', prev: '◀ Anterior', pause: '⏸ Pausa', resume: '▶ Reanudar', next: 'Siguiente ▶', speed: '🐢 Velocidad: ', speeds: ['normal', 'lenta', 'muy lenta'], von: '🔊 Voz: sí', voff: '🔇 Voz: no', quit: '✕ Salir', vlab: 'Voz de lectura', vdef: 'Voz por defecto', step: 'Paso {i} de {n}', test: 'Esta es esta voz.', canon: 'Cañón', hand: 'Mano' },
     s1: [
       "Este es un mecanismo de disparo, visto en corte. El cañón está a la izquierda, la mano del tirador a la derecha. Las piezas fijas están en gris. Cada pieza móvil tiene su color: la palanca en azul, el fiador en amarillo, el disparador en verde. Los ejes de giro son los puntos rojos.",
       "En gris, el armazón, que sostiene todas las piezas. Abajo, el guardamonte, que protege la cola del disparador.",
@@ -74,11 +86,23 @@ window.PD_TR = {
       "Comparemos dos disparos. En un disparo limpio, el rellano naranja es corto y plano, y luego el peso cae de golpe.",
       "En un disparo arrastrado, la zona naranja es larga y el peso sigue subiendo todo ese tiempo: es la sensación de un disparador que se arrastra y de un tiro que sale sin avisar.",
       "Un buen disparador se lee en esta curva: una precarrera regular, un escalón franco, un rellano corto y una parada rápida tras el disparo. ¡Ahora le toca ajustar los tornillos en el modo manual!"
+    ],
+    s3: [
+      "Veamos ahora los errores de ajuste más frecuentes, tornillo por tornillo. Para cada uno, mire lo que hace el mecanismo y lo que siente el dedo en la curva.",
+      "Error 1: el tornillo 8 apretado a fondo. Ya no hay precarrera: el dedo llega directamente al punto duro, sin poder prepararse. Si busca un disparador de dos tiempos, aflójelo.",
+      "Al contrario, el tornillo 8 demasiado flojo: la precarrera se vuelve muy larga. El dedo recorre mucho camino antes de trabajar, y cada disparo lleva más tiempo.",
+      "Error 2: el peso de precarrera, tornillo 9. Demasiado ligero, el disparador es blando y el punto duro llega por sorpresa. Demasiado pesado, la precarrera se lleva una gran parte del peso del disparo.",
+      "Error 3: un peso de disparo demasiado bajo. Al aflojar el tornillo 10, el punto duro se aligera. Si el total baja del mínimo de su modalidad, el arma no pasa el control. Compruébelo siempre con una pesa, con un pequeño margen.",
+      "Error 4, el más peligroso: el enganche demasiado corto, tornillo 11. El diente del fiador apenas retiene la palanca: el tiro puede salir solo, con un simple golpe. Nunca se llega hasta ahí.",
+      "Al contrario, el enganche demasiado largo: el diente roza mucho tiempo sobre la palanca. El disparo raspa, se arrastra y se vuelve arrastrado.",
+      "Error 5: el tornillo 12 demasiado apretado. Bloquea el disparador antes del desenganche: el tiro no sale. Aflójelo hasta que el disparo vuelva, y luego un poco más.",
+      "Y el tornillo 12 demasiado flojo: tras el disparo, el disparador va muy atrás. El dedo cae y puede arrastrar el arma en el momento en que sale el tiro.",
+      "Para evitar estos errores: un solo tornillo a la vez, poco a poco, anotando cada cambio. Tras cada ajuste, controle el peso con una pesa y compruebe que el arma no se dispara con un golpe."
     ]
   },
   de: {
     voice: 'de-DE',
-    ui: { tu1: '🎓 Die Mechanik', tu2: '📈 Der Abzugsweg', cmd: 'Steuerung anzeigen', cmdT: 'Steuerung', prev: '◀ Zurück', pause: '⏸ Pause', resume: '▶ Weiter', next: 'Weiter ▶', speed: '🐢 Tempo: ', speeds: ['normal', 'langsam', 'sehr langsam'], von: '🔊 Stimme: an', voff: '🔇 Stimme: aus', quit: '✕ Beenden', vlab: 'Vorlesestimme', vdef: 'Standardstimme', step: 'Schritt {i} von {n}', test: 'Das ist diese Stimme.', canon: 'Lauf', hand: 'Hand' },
+    ui: { tu1: '🎓 Die Mechanik', tu2: '📈 Der Abzugsweg', tu3: '⚠️ Einstellfehler', cmd: 'Steuerung anzeigen', cmdT: 'Steuerung', prev: '◀ Zurück', pause: '⏸ Pause', resume: '▶ Weiter', next: 'Weiter ▶', speed: '🐢 Tempo: ', speeds: ['normal', 'langsam', 'sehr langsam'], von: '🔊 Stimme: an', voff: '🔇 Stimme: aus', quit: '✕ Beenden', vlab: 'Vorlesestimme', vdef: 'Standardstimme', step: 'Schritt {i} von {n}', test: 'Das ist diese Stimme.', canon: 'Lauf', hand: 'Hand' },
     s1: [
       "Hier sehen Sie eine Abzugsmechanik im Schnitt. Links ist der Lauf, rechts die Hand des Schützen. Die festen Teile sind grau. Jedes bewegliche Teil hat seine Farbe: der Hebel blau, der Abzugsstollen gelb, die Abzugsstange grün. Die Drehachsen sind die roten Punkte.",
       "Grau das Gehäuse, das alle Teile trägt. Unten der Abzugsbügel, der das Abzugszüngel schützt.",
@@ -112,11 +136,23 @@ window.PD_TR = {
       "Vergleichen wir zwei Auslösungen. Beim trockenen Druckpunkt ist das orange Plateau kurz und flach, dann fällt das Gewicht auf einmal.",
       "Beim schleichenden Druckpunkt ist die orange Zone lang, und das Gewicht steigt die ganze Zeit weiter: Es ist das Gefühl eines Abzugs, der schleppt, und eines Schusses, der ohne Vorwarnung bricht.",
       "Einen guten Abzug erkennt man an dieser Kurve: ein gleichmäßiger Vorzug, eine klare Stufe, ein kurzes Plateau und ein schneller Stopp nach dem Schuss. Jetzt stellen Sie die Schrauben im manuellen Modus ein!"
+    ],
+    s3: [
+      "Sehen wir uns jetzt die häufigsten Einstellfehler an, Schraube für Schraube. Achten Sie jeweils darauf, was die Mechanik macht und was der Finger auf der Kurve spürt.",
+      "Fehler 1: Schraube 8 ganz angezogen. Es gibt keinen Vorzugsweg mehr: Der Finger landet direkt am Druckpunkt, ohne sich vorbereiten zu können. Wenn Sie einen zweistufigen Abzug wollen, lösen Sie sie.",
+      "Umgekehrt: Schraube 8 zu weit gelöst. Der Vorzugsweg wird sehr lang. Der Finger legt einen langen Weg zurück, bevor er arbeitet, und jeder Schuss dauert länger.",
+      "Fehler 2: das Vorzugsgewicht, Schraube 9. Zu leicht, wirkt der Abzug weich und der Druckpunkt kommt überraschend. Zu schwer, nimmt der Vorzug einen großen Teil des Abzugsgewichts ein.",
+      "Fehler 3: ein zu geringes Abzugsgewicht. Wird Schraube 10 gelöst, wird der Druckpunkt leichter. Fällt das Gesamtgewicht unter das Minimum Ihrer Disziplin, fällt die Waffe bei der Kontrolle durch. Prüfen Sie immer mit dem Prüfgewicht, mit etwas Reserve.",
+      "Fehler 4, der gefährlichste: eine zu kurze Fanglänge, Schraube 11. Die Stollennase hält den Hebel kaum noch: Der Schuss kann durch einen einfachen Stoß von selbst brechen. So weit geht man nie.",
+      "Umgekehrt: eine zu lange Fanglänge. Die Nase reibt lange auf dem Hebel. Das Auslösen kratzt, schleppt und wird schleichend.",
+      "Fehler 5: Schraube 12 zu fest. Sie blockiert den Abzug vor dem Auslösen: Der Schuss bricht nicht. Lösen Sie sie, bis der Schuss wieder bricht, und dann noch etwas mehr.",
+      "Und Schraube 12 zu lose: Nach dem Schuss läuft der Abzug weit nach hinten. Der Finger fällt durch und kann die Waffe genau beim Schuss mitreißen.",
+      "So vermeiden Sie diese Fehler: immer nur eine Schraube, in kleinen Schritten, und jede Änderung notieren. Nach jeder Einstellung das Gewicht mit dem Prüfgewicht kontrollieren und prüfen, dass die Waffe bei einem Stoß nicht auslöst."
     ]
   },
   pt: {
     voice: 'pt-PT',
-    ui: { tu1: '🎓 O mecanismo', tu2: '📈 O curso do gatilho', cmd: 'Mostrar os comandos', cmdT: 'Comandos', prev: '◀ Anterior', pause: '⏸ Pausa', resume: '▶ Retomar', next: 'Seguinte ▶', speed: '🐢 Velocidade: ', speeds: ['normal', 'lenta', 'muito lenta'], von: '🔊 Voz: sim', voff: '🔇 Voz: não', quit: '✕ Sair', vlab: 'Voz de leitura', vdef: 'Voz predefinida', step: 'Passo {i} de {n}', test: 'Esta é esta voz.', canon: 'Cano', hand: 'Mão' },
+    ui: { tu1: '🎓 O mecanismo', tu2: '📈 O curso do gatilho', tu3: '⚠️ Os erros de afinação', cmd: 'Mostrar os comandos', cmdT: 'Comandos', prev: '◀ Anterior', pause: '⏸ Pausa', resume: '▶ Retomar', next: 'Seguinte ▶', speed: '🐢 Velocidade: ', speeds: ['normal', 'lenta', 'muito lenta'], von: '🔊 Voz: sim', voff: '🔇 Voz: não', quit: '✕ Sair', vlab: 'Voz de leitura', vdef: 'Voz predefinida', step: 'Passo {i} de {n}', test: 'Esta é esta voz.', canon: 'Cano', hand: 'Mão' },
     s1: [
       "Eis um mecanismo de gatilho, visto em corte. O cano está à esquerda, a mão do atirador à direita. As peças fixas estão a cinzento. Cada peça móvel tem a sua cor: a alavanca a azul, o retém a amarelo, o gatilho a verde. Os eixos de rotação são os pontos vermelhos.",
       "A cinzento, a armação, que suporta todas as peças. Em baixo, o guarda-mato, que protege a cauda do gatilho.",
@@ -150,11 +186,23 @@ window.PD_TR = {
       "Comparemos dois disparos. Num disparo seco, o patamar laranja é curto e plano, e depois o peso cai de uma vez.",
       "Num disparo arrastado, a zona laranja é longa e o peso continua a subir durante todo esse tempo: é a sensação de um gatilho que se arrasta e de um tiro que sai sem avisar.",
       "Um bom gatilho lê-se nesta curva: um pré-curso regular, um degrau franco, um patamar curto e uma paragem rápida após o disparo. Agora é a sua vez de afinar os parafusos no modo manual!"
+    ],
+    s3: [
+      "Vejamos agora os erros de afinação mais frequentes, parafuso a parafuso. Para cada um, observe o que faz o mecanismo e o que o dedo sente na curva.",
+      "Erro 1: o parafuso 8 apertado a fundo. Deixa de haver pré-curso: o dedo chega diretamente ao ponto duro, sem se poder preparar. Se procura um gatilho de dois tempos, desaperte-o.",
+      "Ao contrário, o parafuso 8 demasiado desapertado: o pré-curso torna-se muito longo. O dedo percorre muito caminho antes de trabalhar, e cada tiro demora mais.",
+      "Erro 2: o peso do pré-curso, parafuso 9. Demasiado leve, o gatilho é mole e o ponto duro chega de surpresa. Demasiado pesado, o pré-curso fica com uma grande parte do peso do disparo.",
+      "Erro 3: um peso de disparo demasiado baixo. Ao desapertar o parafuso 10, o ponto duro fica mais leve. Se o total descer abaixo do mínimo da sua disciplina, a arma é recusada no controlo. Verifique sempre com um peso de teste, com uma pequena margem.",
+      "Erro 4, o mais perigoso: o engate demasiado curto, parafuso 11. O dente do retém quase já não segura a alavanca: o tiro pode sair sozinho, com um simples choque. Nunca se vai até aí.",
+      "Ao contrário, o engate demasiado longo: o dente roça muito tempo na alavanca. O disparo raspa, arrasta-se e torna-se arrastado.",
+      "Erro 5: o parafuso 12 demasiado apertado. Bloqueia o gatilho antes do desengate: o tiro não sai. Desaperte-o até o disparo voltar, e depois mais um pouco.",
+      "E o parafuso 12 demasiado desapertado: depois do disparo, o gatilho vai muito para trás. O dedo cai e pode arrastar a arma no momento em que o tiro sai.",
+      "Para evitar estes erros: um só parafuso de cada vez, aos poucos, anotando cada alteração. Após cada afinação, controle o peso com um peso de teste e verifique que a arma não dispara com um choque."
     ]
   },
   it: {
     voice: 'it-IT',
-    ui: { tu1: '🎓 Il meccanismo', tu2: '📈 La corsa del grilletto', cmd: 'Mostra i comandi', cmdT: 'Comandi', prev: '◀ Indietro', pause: '⏸ Pausa', resume: '▶ Riprendi', next: 'Avanti ▶', speed: '🐢 Velocità: ', speeds: ['normale', 'lenta', 'molto lenta'], von: '🔊 Voce: sì', voff: '🔇 Voce: no', quit: '✕ Esci', vlab: 'Voce di lettura', vdef: 'Voce predefinita', step: 'Passo {i} di {n}', test: 'Questa è questa voce.', canon: 'Canna', hand: 'Mano' },
+    ui: { tu1: '🎓 Il meccanismo', tu2: '📈 La corsa del grilletto', tu3: '⚠️ Gli errori di regolazione', cmd: 'Mostra i comandi', cmdT: 'Comandi', prev: '◀ Indietro', pause: '⏸ Pausa', resume: '▶ Riprendi', next: 'Avanti ▶', speed: '🐢 Velocità: ', speeds: ['normale', 'lenta', 'molto lenta'], von: '🔊 Voce: sì', voff: '🔇 Voce: no', quit: '✕ Esci', vlab: 'Voce di lettura', vdef: 'Voce predefinita', step: 'Passo {i} di {n}', test: 'Questa è questa voce.', canon: 'Canna', hand: 'Mano' },
     s1: [
       "Ecco un meccanismo di scatto, visto in sezione. La canna è a sinistra, la mano del tiratore a destra. I pezzi fissi sono in grigio. Ogni pezzo mobile ha il suo colore: la leva in blu, il dente di scatto in giallo, la leva del grilletto in verde. Gli assi di rotazione sono i punti rossi.",
       "In grigio, la carcassa, che porta tutti i pezzi. In basso, il ponticello, che protegge il grilletto.",
@@ -188,6 +236,18 @@ window.PD_TR = {
       "Confrontiamo due sganci. Con uno sgancio netto, il pianerottolo arancione è corto e piatto, poi il peso cade di colpo.",
       "Con uno sgancio strisciante, la zona arancione è lunga e il peso continua a salire per tutto il tempo: è la sensazione di uno scatto che si trascina e di un colpo che parte senza preavviso.",
       "Un buono scatto si legge su questa curva: una precorsa regolare, un gradino netto, un pianerottolo corto e un arresto rapido dopo lo sparo. Ora tocca a voi regolare le viti nella modalità manuale!"
+    ],
+    s3: [
+      "Vediamo ora gli errori di regolazione più frequenti, vite per vite. Per ognuno, guardate cosa fa il meccanismo e cosa sente il dito sulla curva.",
+      "Errore 1: la vite 8 stretta a fondo. Non c’è più precorsa: il dito arriva direttamente sul punto duro, senza potersi preparare. Se cercate uno scatto a due tempi, allentatela.",
+      "Al contrario, la vite 8 troppo allentata: la precorsa diventa lunghissima. Il dito fa molta strada prima di lavorare, e ogni colpo richiede più tempo.",
+      "Errore 2: il peso di precorsa, vite 9. Troppo leggero, il grilletto è molle e il punto duro arriva di sorpresa. Troppo pesante, la precorsa si prende gran parte del peso dello scatto.",
+      "Errore 3: un peso dello scatto troppo basso. Allentando la vite 10, il punto duro si alleggerisce. Se il totale scende sotto il minimo della vostra specialità, l’arma non passa il controllo. Verificate sempre con un peso di prova, con un piccolo margine.",
+      "Errore 4, il più pericoloso: lo sgancio troppo corto, vite 11. Il becco del dente di scatto trattiene appena la leva: il colpo può partire da solo, con un semplice urto. Non si arriva mai fin lì.",
+      "Al contrario, lo sgancio troppo lungo: il becco sfrega a lungo sulla leva. Lo sgancio gratta, si trascina e diventa strisciante.",
+      "Errore 5: la vite 12 troppo stretta. Blocca il grilletto prima dello sgancio: il colpo non parte. Allentatela finché il colpo torna a partire, poi ancora un po’.",
+      "E la vite 12 troppo allentata: dopo lo sparo, il grilletto va molto indietro. Il dito cade e può trascinare l’arma proprio mentre parte il colpo.",
+      "Per evitare questi errori: una sola vite alla volta, a piccoli passi, annotando ogni modifica. Dopo ogni regolazione, controllate il peso con un peso di prova e verificate che l’arma non spari con un urto."
     ]
   }
 };
