@@ -1,4 +1,4 @@
-/* MonTirSportif – feuille de style commune à TOUS les sites (guide, pistol, prep, rifle, edt, sq, thot, tar, handi, juge, qcm, secu, club, iau, prov, actu).
+/* MonTirSportif – feuille de style commune à TOUS les sites (guide, pistol, prep, rifle, edt, sq, thot, tar, handi, juge, qcm, secu, club, iau, mlaic, prov, actu).
    C'est le seul fichier à modifier pour changer, sur tous les sites à la fois : la police, les couleurs d'accent,
    la taille des boutons, le mode sombre, le focus clavier et le réglage « réduire les animations ».
    Hébergée une seule fois : https://pistol.montirsportif.com/css/mts-commun.css (comme js/footer-commun.js).
@@ -115,6 +115,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 /* secu     Jaune sécurité #F2B705   #7E6200     #F2B705 */
 /* club     Rouge brique   #C4302B   #C4302B     #DF706C */
 /* iau      Brun bois      #8A4B16   #8A4B16     #D97623 */
+/* mlaic    Vert bronze    #6B7A2A   #556B2F     #A3B550 */
 /* prov     Lavande        #7A4FA8   #7A4FA8     #A384C5 */
 /* actu     Ocre           #8A5F00   #8A5F00     #C28600 */
 /* thot     Ardoise        #44546A   #44546A     #7E92AD */
@@ -132,6 +133,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 :root[data-mts-site="secu"] [style*="--acc:#7e6200" i]{--mts-acc-texte:#7e6200}
 :root[data-mts-site="club"]{--mts-acc:#C4302B;--mts-lien:#C4302B;--mts-sombre:#DF706C}
 :root[data-mts-site="iau"]{--mts-acc:#8A4B16;--mts-lien:#8A4B16;--mts-sombre:#D97623}
+:root[data-mts-site="mlaic"]{--mts-acc:#6B7A2A;--mts-lien:#556B2F;--mts-sombre:#A3B550}
 :root[data-mts-site="prov"]{--mts-acc:#7A4FA8;--mts-lien:#7A4FA8;--mts-sombre:#A384C5}
 :root[data-mts-site="actu"]{--mts-acc:#8A5F00;--mts-lien:#8A5F00;--mts-sombre:#C28600}
 :root[data-mts-site="thot"]{--mts-acc:#44546A;--mts-lien:#44546A;--mts-sombre:#7E92AD}
