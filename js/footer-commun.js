@@ -276,3 +276,25 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', suivre); else suivre();
 })();
+
+/* La voix des outils (charte vocale) : js/voix-commune.js n'est chargé que sur ces pages, dans toutes les langues.
+   Pour ajouter un outil : son nom ici et une ligne dans PAGES (js/voix-commune.js). L'école de tir et deux outils du site Arbalète ont leur propre voix. */
+(function () {
+  if (window.top !== window.self) return;
+  var VOIX = {
+    pistol: "chrono-tsv minuteries-de-tir timer-match platine-detente annonce sequence-de-tir sequence-exercice carnet-de-seance feuille-de-match analyse-match test-reactivite ma-progression mon-plan-de-saison reglage-clics ma-categorie faire-le-point lecteur-scatt triggerpressure-direct",
+    rifle: "timer-match annonce ma-categorie",
+    tar: "commandements sequenceur annonce controle-avant-match mes-scores reglages seance-initiation suivi-moniteur",
+    prep: "simulateur-visee cibles-hauteur fiche-evaluation fiche-observation ras-le-cut",
+    qcm: "index qcm-fftir",
+    mlaic: "minuterie commandements carnet-de-match",
+    sq: "annonce analyser-seance analyse-match enregistrer-match mes-matchs comparer-matchs reglage-clics",
+    handi: "annonce accessibilite-du-stand quiz-encadrant fiche-premier-accueil",
+    iau: "carnet feuille-de-marque plan-de-saison ma-categorie",
+    actu: "41e-cdf-edt-ras-le-cut 49e-cdf-ras-le-cut 49e-cdf-plan-de-tir",
+    secu: "check-lists fiche-presque-accident"
+  };
+  var p = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index', l = VOIX[location.hostname.split('.')[0]];
+  if (!l || l.split(' ').indexOf(p) < 0) return;
+  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=1'; document.head.appendChild(s);
+})();
