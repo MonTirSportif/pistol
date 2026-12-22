@@ -83,6 +83,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'a-propos.html': ['À propos', 'index.html'],
     'mentions-legales.html': ['Mentions légales', 'index.html'],
     'confidentialite.html': ['Confidentialité et cookies', 'index.html'],
+    'accessibilite.html': ['Accessibilité', 'index.html'],
     'plan-du-site.html': ['Plan du site', 'navigation.html'],
     'navigation.html': ['Naviguer dans le site', 'index.html'],
     'videotheque.html': ['La vidéothèque', 'index.html'],
@@ -114,6 +115,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'faire-le-point.html': ['Take stock', 'index.html'],
     'mentions-legales.html': ['Legal notice', 'index.html'],
     'confidentialite.html': ['Privacy and cookies', 'index.html'],
+    'accessibilite.html': ['Accessibility', 'index.html'],
     'autres-disciplines.html': ['Other disciplines', 'disciplines.html'],
     'ecole-de-tir.html': ['The shooting school', 'disciplines.html'],
     'pourquoi-le-tir.html': ['Why sport shooting?', 'index.html'],
@@ -480,7 +482,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var T = window.MTS_T || {}, key = window.MTS_KEY || '', base = window.MTS_BASE || '';
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var FK = window.MTS_IT ? 'mts-fav-it' : window.MTS_DE ? 'mts-fav-de' : window.MTS_PT ? 'mts-fav-pt' : window.MTS_EN ? 'mts-fav-en' : 'mts-fav';
-  var SKIP = /^(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|installer-appli|offline|404)\.html$/;
+  var SKIP = /^(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|accessibilite|installer-appli|offline|404)\.html$/;
 
   var st = document.createElement('style'); st.id = 'mts-navplus-css';
   st.textContent =
@@ -932,7 +934,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     home: ['Accueil', 'Home', 'Startseite', 'Inicio', 'Home', 'Início'],
     fil: ['Fil d’Ariane', 'Breadcrumb', 'Brotkrumennavigation', 'Ruta de navegación', 'Percorso di navigazione', 'Trilho de navegação']
   };
-  var SKIP = /\/(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|installer-appli|offline|404)\.html$/;
+  var SKIP = /\/(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|accessibilite|installer-appli|offline|404)\.html$/;
   function norm(u) { try { var x = new URL(u, location.href); x.pathname = x.pathname.replace(/\/index\.html$/, '/'); x.search = ''; x.hash = ''; return x.href; } catch (e) { return ''; } }
   var can = document.querySelector('link[rel="canonical"]'), ICI;
   try { ICI = norm(can && can.href && new URL(can.href).hostname === location.hostname ? can.href : location.href); } catch (e) { ICI = norm(location.href); }

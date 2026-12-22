@@ -143,6 +143,7 @@
     appli: ['Installer l’appli', 'Install the app', 'App installieren', 'Instalar la app', 'Installa l’app', 'Instalar a app'],
     part: ['Partenaire principal', 'Main partner', 'Hauptpartner', 'Socio principal', 'Partner principale', 'Parceiro principal'],
     ml: ['Mentions légales', 'Legal notice', 'Impressum', 'Aviso legal', 'Note legali', 'Aviso legal'],
+    acc: ['Accessibilité', 'Accessibility', 'Barrierefreiheit', 'Accesibilidad', 'Accessibilità', 'Acessibilidade'],
     conf: ['Confidentialité et cookies', 'Privacy and cookies', 'Datenschutz und Cookies', 'Privacidad y cookies', 'Privacy e cookie', 'Privacidade e cookies'],
     avert: ['Un support pédagogique, qui ne remplace pas un entraîneur diplômé.', 'A learning resource that does not replace a qualified coach.', 'Ein Lernangebot, das keinen qualifizierten Trainer ersetzt.', 'Un recurso pedagógico que no sustituye a un entrenador titulado.', 'Una risorsa didattica che non sostituisce un allenatore qualificato.', 'Um recurso pedagógico que não substitui um treinador qualificado.'],
     entr: ['Trouver un entraîneur', 'Find a coach', 'Einen Trainer finden', 'Encontrar un entrenador', 'Trovare un allenatore', 'Encontrar um treinador']
@@ -183,6 +184,8 @@
       if (el.contains(a) || /bensport/.test(a.href)) return;
       propres.push('<a href="' + a.getAttribute('href') + '">' + a.textContent.trim() + '</a>');
     });
+    /* un site qui a sa propre page Accessibilité (secu) garde la sienne : pas de second lien */
+    var propre = propres.some(function (x) { return /accessibilite\.html/.test(x); });
     var logo = foot.querySelector('.footlogo');
     var logoSrc = logo ? logo.getAttribute('src') : BASE + 'img/logo.webp';
     var sites = S6.map(function (s) {
@@ -201,7 +204,7 @@
       '<div class="mp-b"><p class="mp-t">' + T6.sites[li6] + '</p><div class="mp-sites">' + sites + '</div></div>' +
       '<div class="mp-b"><p class="mp-t">' + T6.suivre[li6] + '</p><div class="mp-res">' + res + '<span class="mp-ia">' + T6.ia[li6] + '</span><a class="mp-app" href="' + BASE + p6 + 'installer-appli.html">📲 ' + T6.appli[li6] + '</a></div></div>' +
       '<div class="mp-bas"><a href="https://sportquantum.com/" target="_blank" rel="noopener" title="Sport Quantum">' + T6.part[li6] + ' <img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum" height="26"></a>' +
-      '<div><p><a href="' + BASE + p6 + 'mentions-legales.html">' + T6.ml[li6] + '</a> · <a href="' + BASE + p6 + 'confidentialite.html">' + T6.conf[li6] + '</a></p>' +
+      '<div><p><a href="' + BASE + p6 + 'mentions-legales.html">' + T6.ml[li6] + '</a> · ' + (propre ? '' : '<a href="' + BASE + p6 + 'accessibilite.html">' + T6.acc[li6] + '</a> · ') + '<a href="' + BASE + p6 + 'confidentialite.html">' + T6.conf[li6] + '</a></p>' +
       '<p>' + T6.avert[li6] + ' <a href="' + 'https://prep.montirsportif.com/entraineurs.html">' + T6.entr[li6] + '</a></p></div></div>' +
       '</div>';
     if (!document.getElementById('mts-pied-css')) { var st = document.createElement('style'); st.id = 'mts-pied-css'; st.textContent = CSS6; document.head.appendChild(st); }
@@ -222,6 +225,7 @@
         : ext('https://' + s[0] + '.montirsportif.com/', s[1]);
     });
     var legal = LEGAL.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; });
+    legal.splice(1, 0, '<a href="' + BASE + (lg6 === 'fr' ? '' : lg6 + '/') + 'accessibilite.html">' + T6.acc[li6] + '</a>');
     var dom = DOMAINES.map(function (d) { return ext(d[0], d[1]); });
     var res = RESEAUX.map(function (r) { return ext(r[0], r[1]); });
 
