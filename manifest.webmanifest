@@ -1,7 +1,7 @@
 {
   "name": "MonTirSportif – Pistolet",
   "short_name": "Pistolet",
-  "description": "Le tir au pistolet ISSF : préparation, épreuves et outils (timer match, feuille de match, carnet…), utilisables même sans réseau.",
+  "description": "Le tir au pistolet ISSF : préparation, épreuves et outils (timer de match, feuille de match, carnet…), utilisables même sans réseau.",
   "lang": "fr",
   "start_url": "./?source=appli",
   "scope": "./",
@@ -14,7 +14,7 @@
     { "src": "img/app/icone-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Timer match", "url": "timer-match.html" },
+    { "name": "Timer de match", "url": "timer-match.html" },
     { "name": "Feuille de match", "url": "feuille-de-match.html" },
     { "name": "Mes outils", "url": "outils.html" }
   ]

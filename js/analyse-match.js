@@ -328,11 +328,11 @@ function phases(P) {
     if (d >= 1) {
       const w = phName(weak.ph), wl = w.toLowerCase(), dd = `${virg(d, 1)} point${d >= 2 ? 's' : ''} par série`;
       msgs.push(`La phase <b>${esc(w)}</b> coûte <span class="neg">${dd}</span> par rapport à la phase <b>${esc(phName(best.ph))}</b>.`);
-      if (P.disc === 'vo25') P.phWeak = [`Séries en ${w}`, `Les séries en ${w} coûtent ${dd} : travailler l’enchaînement des cinq cibles avec un temps un peu plus long, puis le réduire jusqu’au temps du match (minuteries).`];
-      else if (P.disc === 'std25') P.phWeak = [`Cadence ${w}`, `Les séries en ${w} coûtent ${dd} : travailler cette cadence à part, en séries chronométrées (minuteries), avant de la remettre dans le match complet.`];
+      if (P.disc === 'vo25') P.phWeak = [`Séries en ${w}`, `Les séries en ${w} coûtent ${dd} : travailler l’enchaînement des cinq cibles avec un temps un peu plus long, puis le réduire jusqu’au temps du match (timers).`];
+      else if (P.disc === 'std25') P.phWeak = [`Cadence ${w}`, `Les séries en ${w} coûtent ${dd} : travailler cette cadence à part, en séries chronométrées (timers), avant de la remettre dans le match complet.`];
       else if (P.fam === 'p25' || P.fam === 'tar') P.phWeak = weak.ph === 'Préc.'
         ? ['Phase précision', `La précision coûte ${dd} par rapport aux séries chronométrées : prendre le temps de la tenue et du lâcher, et reposer le bras plutôt que de forcer un départ.`]
-        : [`Phase ${wl}`, `Les séries chronométrées (${w}) coûtent ${dd} : travailler la mise en joue et un lâcher franc dans le temps imparti, à sec puis en tir réel, avec une minuterie.`];
+        : [`Phase ${wl}`, `Les séries chronométrées (${w}) coûtent ${dd} : travailler la mise en joue et un lâcher franc dans le temps imparti, à sec puis en tir réel, avec un timer.`];
       else if (carab(P.disc)) P.phWeak = [`Position ${wl}`, `La position ${wl} coûte ${dd} : y consacrer plus de séances, en vérifiant d’abord sa stabilité et ses appuis.`];
       else P.phWeak = [`Phase ${wl}`, `La phase ${wl} coûte ${dd} : la travailler à part avant de la remettre dans le match complet.`];
     } else msgs.push('Écart faible entre les phases : le niveau tient d’une phase à l’autre.');

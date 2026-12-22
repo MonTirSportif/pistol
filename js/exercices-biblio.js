@@ -110,7 +110,7 @@ window.MTS_EXO_LIB = [
       crit: 'L’œil refait la mise au point sur le guidon', plus: 'Passer au niveau de couleur suivant' },
     s: ['Viser, guidon net', 'Laisser le regard quitter le guidon 2 s', 'Revenir sur le guidon', 'La mise au point est refaite sur le guidon', 'Vérifier l’alignement'] },
   { id: 'sq-tenir-allonger', th: 'Stabilité', pg: 'https://sq.montirsportif.com/ma-cible-electronique.html', src: 'sq-carton-blanc', n: 'Tenir, puis allonger',
-    f: { obj: 'Gagner en stabilité et en endurance.', disc: 'Pistolet', cible: 'SQ Air : Carton blanc', vol: '5 tenues', temps: '10 s de tenue, avec la minuterie', mat: 'Assis, le bras posé sur un coussin',
+    f: { obj: 'Gagner en stabilité et en endurance.', disc: 'Pistolet', cible: 'SQ Air : Carton blanc', vol: '5 tenues', temps: '10 s de tenue, avec le timer', mat: 'Assis, le bras posé sur un coussin',
       crit: 'Le lâcher ne fait pas bouger le guidon dans le cran', plus: 'Allonger peu à peu la tenue' },
     s: ['Aligner le guidon dans le cran', 'Tenir toute la durée prévue', 'Lâcher', 'Le guidon ne bouge pas dans le cran au départ'] },
   { id: 'sq-rond-noir', th: 'Lâcher', pg: 'https://sq.montirsportif.com/ma-cible-electronique.html', src: 'sq-rond-noir', n: 'Lâcher sur le rond noir',
