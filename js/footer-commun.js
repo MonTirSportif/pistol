@@ -251,3 +251,28 @@
   s.src = 'https://guide.montirsportif.com/js/favoris-commun.js?v=7';
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* En-tête : le menu principal ne doit jamais être coupé (charte de la barre du haut).
+   S'il déborde, les boutons de droite passent d'abord en icônes seules (header.mts-compact) ;
+   s'il déborde encore, le menu passe dans le bouton « Menu ☰ », comme sur téléphone (header.mts-burger).
+   Commun à tous les sites ; le style est dans css/mts-commun.css. */
+(function () {
+  if (window.MTS_FIT_COMMUN) return; window.MTS_FIT_COMMUN = true;
+  function fit() {
+    var h = document.querySelector('header'), n = h && h.querySelector('#nav, .bar > nav');
+    if (!h || !n || !h.querySelector('.burger')) return;
+    h.classList.remove('mts-compact', 'mts-burger');
+    if (getComputedStyle(n).display === 'none') return;
+    if (n.scrollWidth > n.clientWidth + 1) h.classList.add('mts-compact');
+    if (n.scrollWidth > n.clientWidth + 1) h.classList.add('mts-burger');
+  }
+  var t = 0; function plus_tard() { clearTimeout(t); t = setTimeout(fit, 60); }
+  window.addEventListener('resize', plus_tard); window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function suivre() {
+    var bar = document.querySelector('header .bar');
+    if (bar && window.MutationObserver) new MutationObserver(plus_tard).observe(bar, { childList: true });
+    fit();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', suivre); else suivre();
+})();

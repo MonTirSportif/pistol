@@ -535,3 +535,8 @@ header .bar > .burger { order: 7; }
 /* le groupe de boutons reste collé à droite : c'est Rechercher, le premier du groupe, qui prend la marge automatique */
 header .bar > .srch-btn:not(.mts-fh) { margin-left: auto; }
 header .bar > .big-btn { margin-left: .4rem; }
+/* menu principal trop large : boutons en icônes seules, puis menu dans le bouton « Menu ☰ » (js/footer-commun.js) */
+header.mts-compact .big-btn span, header.mts-compact .srch-btn span, header.mts-compact .inst-btn span { display: none; }
+header.mts-compact .srch-btn { padding: .45rem; }
+header.mts-burger #nav, header.mts-burger .bar > nav { display: none !important; }
+header.mts-burger .burger { display: inline-flex; }
