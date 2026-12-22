@@ -523,12 +523,15 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 
 /* ---------- En-tête : ordre des boutons (charte de navigation) ----------
    De droite à gauche : le bouton Menu ☰ toujours tout à droite, puis le bouton Langue, puis le bouton ★ Mes favoris ;
-   à leur gauche : Rechercher, puis A+ Grand affichage. Même ordre sur tous les sites, quel que soit l'ordre dans le code. */
+   puis A+ Grand affichage, puis Rechercher. Même ordre sur tous les sites, quel que soit l'ordre dans le code. */
 header .bar > .logo { order: 0; }
 header .bar > .nav, header .bar > nav, header .bar > .nav-pop { order: 1; }
 header .bar > .inst-btn { order: 2; }
-header .bar > .big-btn { order: 3; }
-header .bar > .srch-btn:not(.mts-fh) { order: 4; }
+header .bar > .srch-btn:not(.mts-fh) { order: 3; }
+header .bar > .big-btn { order: 4; }
 header .bar > .mts-fh { order: 5; }
 header .bar > .lang-sw { order: 6; }
 header .bar > .burger { order: 7; }
+/* le groupe de boutons reste collé à droite : c'est Rechercher, le premier du groupe, qui prend la marge automatique */
+header .bar > .srch-btn:not(.mts-fh) { margin-left: auto; }
+header .bar > .big-btn { margin-left: .4rem; }
