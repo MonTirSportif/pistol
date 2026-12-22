@@ -98,7 +98,7 @@
 <small id="tm-micstate" style="color:var(--mut)"></small>
 </div>
 <div aria-live="polite" class="tm-screen" id="tm-screen"><div><div class="tm-phase" id="tm-phase">Pronto</div><div class="tm-count" id="tm-count">–</div><div class="tm-sub" id="tm-sub">Escolha a prova e depois «Iniciar».</div></div></div>
-<div class="row"><button class="btn" id="tm-start" type="button">▶ Iniciar</button><button class="btn sec" disabled="" id="tm-stop" type="button">■ Parar</button><button class="btn sec" id="tm-shot" title="Adicionar um tiro manualmente (tecla Espaço)" type="button">🎯 Tiro (Espaço)</button></div>
+<div class="row"><button class="btn" id="tm-start" type="button">▶ Iniciar</button><button type="button" class="btn sec" id="tm-pause" data-pause="Pausa" data-reprendre="Retomar" disabled>Pausa</button><button class="btn sec" disabled="" id="tm-stop" type="button">■ Parar</button><button class="btn sec" id="tm-shot" title="Adicionar um tiro manualmente (tecla Espaço)" type="button">🎯 Tiro (Espaço)</button></div>
 <div class="tm-res" id="tm-res"></div>
 </div>
 <script>(function(){
@@ -108,24 +108,32 @@ var ac=null,timers=[],run=false,t0=0,windows=[],shots=[],raf=0,stream=null,an=nu
 function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac;}
 function beep(f,d){if(!$('tm-beep').checked)return;var a=audio();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.frequency.value=f||880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+(d||.25));o.start();o.stop(a.currentTime+(d||.25));}
 function say(t){if(!$('tm-voice').checked||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';speechSynthesis.speak(u);}catch(e){}}
-function at(ms,fn){timers.push(setTimeout(fn,ms));}
+function TC(n,a){try{if(window.MTS_TIMER)MTS_TIMER[n](a);}catch(e){}}
+/* une seule horloge, qui s’arrête en pause : toutes les étapes de la série s’y calent */
+var hd=0,ha=0,gel=true,plan=[],guet=0;
+function horl(){return ha+(gel?0:Date.now()-hd);}
+function geler(on){if(on===gel)return;if(on){ha=horl();gel=true;clearTimeout(guet);}else{hd=Date.now();gel=false;guetter();}}
+function guetter(){clearTimeout(guet);if(gel)return;while(plan.length&&plan[0].t<=horl()+2)plan.shift().f();if(plan.length)guet=setTimeout(guetter,Math.min(1000,Math.max(1,plan[0].t-horl())));}
+function at(ms,fn){plan.push({t:ms,f:fn});plan.sort(function(a,b){return a.t-b.t;});}
+function pauser(on){if(!run)return;geler(on);TC('pause',on);$('tm-pause').textContent=on?$('tm-pause').dataset.reprendre:$('tm-pause').dataset.pause;}
 function screen(cls,ph,sub){var s=$('tm-screen');s.className='tm-screen '+(cls||'');$('tm-phase').textContent=ph;$('tm-sub').textContent=sub||'';}
-function countdown(sec){clearInterval(iv);var end=performance.now()+sec*1000;function tick(){var r=Math.max(0,(end-performance.now())/1000);$('tm-count').textContent=r>=60?Math.floor(r/60)+':'+('0'+Math.floor(r%60)).slice(-2):r.toFixed(r<10?1:0);if(r<=0)clearInterval(iv);}tick();iv=setInterval(tick,100);}
-function start(){var m=MODES[$('tm-mode').value],load=+$('tm-load').value;stop(true);run=true;shots=[];windows=[];$('tm-res').innerHTML='';$('tm-start').disabled=true;$('tm-stop').disabled=false;audio();
+function countdown(sec){clearInterval(iv);var end=horl()+sec*1000;function tick(){var r=Math.max(0,(end-horl())/1000);$('tm-count').textContent=r>=60?Math.floor(r/60)+':'+('0'+Math.floor(r%60)).slice(-2):r.toFixed(r<10?1:0);if(r<=0)clearInterval(iv);}tick();iv=setInterval(tick,sec>60?200:100);}
+function start(){var m=MODES[$('tm-mode').value],load=+$('tm-load').value;stop(true);run=true;ha=0;gel=true;TC('marche',true);$('tm-pause').disabled=false;shots=[];windows=[];$('tm-res').innerHTML='';$('tm-start').disabled=true;$('tm-stop').disabled=false;audio();
  if($('tm-mic').checked)micOn();
  var t=0;screen('load','Load',m.n+' · '+load+' s to load');say('Load');countdown(load);
  t+=load*1000;
- if(m.nored){at(t,function(){screen('green','Fire',"Fire your 5 shots");say('Fire');beep(1000,.3);countdown(m.show);t0=performance.now();windows.push([0,m.show*1000]);});t+=m.show*1000;}
+ if(m.nored){at(t,function(){screen('green','Fire',"Fire your 5 shots");say('Fire');beep(1000,.3);countdown(m.show);t0=horl();windows.push([0,m.show*1000]);});t+=m.show*1000;}
  else{
   at(t,function(){screen('red','Attention','The targets are about to appear');say('Attention');countdown(7);});t+=7000;
-  var k=m.shots||1;for(var i=0;i<k;i++){(function(i,ts){at(ts,function(){if(i===0)t0=performance.now();windows.push([performance.now()-t0,m.show*1000]);screen('green',m.shots?'Shot '+(i+1)+' / '+k:'Fire',m.shots?'3 seconds':m.show+' seconds');beep(1000,.15);countdown(m.show);});
+  var k=m.shots||1;for(var i=0;i<k;i++){(function(i,ts){at(ts,function(){if(i===0)t0=horl();windows.push([horl()-t0,m.show*1000]);screen('green',m.shots?'Shot '+(i+1)+' / '+k:'Fire',m.shots?'3 seconds':m.show+' seconds');beep(1000,.15);countdown(m.show);});
    if(m.hide&&i<k-1)at(ts+m.show*1000,function(){screen('red','Hidden','7 seconds');countdown(m.hide);});})(i,t);t+=m.show*1000+(m.hide&&i<k-1?m.hide*1000:0);}
  }
  at(t,function(){beep(500,.5);screen('','End of series','');$('tm-count').textContent='■';say('Stop. Unload');finish();});
+ geler(false);
 }
-function stop(silent){timers.forEach(clearTimeout);timers=[];clearInterval(iv);run=false;$('tm-start').disabled=false;$('tm-stop').disabled=true;if(!silent){screen('','Stopped','');$('tm-count').textContent='–';finish();}}
-function finish(){run=false;$('tm-start').disabled=false;$('tm-stop').disabled=true;micOff();report();}
-function addShot(){if(!t0)return;var now=performance.now()-t0;if(now-lastShot<+$('tm-echo').value&&shots.length)return;lastShot=now;shots.push(now);if(run)$('tm-sub').textContent=shots.length+' shot(s) detected';}
+function stop(silent){geler(true);plan=[];clearInterval(iv);run=false;$('tm-start').disabled=false;$('tm-stop').disabled=true;if(!silent){screen('','Stopped','');$('tm-count').textContent='–';finish();}}
+function finish(){run=false;geler(true);TC('marche',false);$('tm-pause').disabled=true;$('tm-pause').textContent=$('tm-pause').dataset.pause;$('tm-start').disabled=false;$('tm-stop').disabled=true;micOff();report();}
+function addShot(){if(!t0||(run&&gel))return;var now=horl()-t0;if(now-lastShot<+$('tm-echo').value&&shots.length)return;lastShot=now;shots.push(now);if(run)$('tm-sub').textContent=shots.length+' shot(s) detected';}
 function report(){if(!shots.length){$('tm-res').innerHTML=t0?'<p class="note">No shots recorded. Turn on microphone analysis, or press Space for each shot.</p>':'';return;}
  var m=MODES[$('tm-mode').value],rows='',iv2=[];
  shots.forEach(function(s,i){var d=i?s-shots[i-1]:null;if(d!==null)iv2.push(d);var rt='';if(m.shots){var w=windows[i];if(w)rt=((s-w[0])/1000).toFixed(2)+' s';}
@@ -141,7 +149,7 @@ $('tm-mic').addEventListener('change',function(){$('tm-micset').hidden=!this.che
 $('tm-sens').addEventListener('input',function(){$('tm-sens-v').textContent=this.value+' %';});
 $('tm-echo').addEventListener('input',function(){$('tm-echo-v').textContent=this.value+' ms';});
 $('tm-mictest').addEventListener('click',function(){testing=1;micOn(function(){$('tm-micstate').textContent='Clap your hands…';setTimeout(function(){testing=0;if(!run)micOff();},6000);});});
-$('tm-start').addEventListener('click',start);$('tm-stop').addEventListener('click',function(){stop(false)});
+$('tm-start').addEventListener('click',start);$('tm-pause').addEventListener('click',function(){pauser(!gel);});$('tm-stop').addEventListener('click',function(){stop(false)});
 $('tm-shot').addEventListener('click',function(){if(run)addShot()});
 document.addEventListener('keydown',function(e){if(e.code==='Space'&&run&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();addShot();}});
 })();</script></div>
@@ -259,6 +267,8 @@ document.addEventListener('keydown',function(e){if(e.code==='Space'&&run&&!/INPU
 document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
+<script src="../js/timer-commun.js?v=1"></script>
+<script>MTS_TIMER.init({ecran:'#tm-screen',temps:'#tm-count',cmd:'#tm-phase',boutons:document.getElementById('tm-start').parentNode,etats:{load:'bleu',red:'rouge',green:'vert'},roles:{pause:'#tm-pause',stop:'#tm-stop'}});</script>
 <script src="../js/share.js?v=20261213stabq14"></script>
 <script src="../js/nav.js?v=20261222acc"></script>
 <script data-base="../" data-index="js/search-index-pt.js" src="../js/search.js?v=20261207ptq14"></script>

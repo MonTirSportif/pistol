@@ -1,7 +1,8 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-22-lien-guide-epreuves';
+var VERSION = 'mts-pistol-2026-12-22-timers';
 var PRECACHE = [
+  "js/timer-commun.js?v=1",
   "./",
   "img/icones.svg",
   "index.html",

@@ -80,13 +80,14 @@ function say(t){if(!$('ts-voice').checked||!window.speechSynthesis)return;try{va
 function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=2000;o.connect(g);g.connect(ac.destination);g.gain.value=.3;o.start();o.stop(ac.currentTime+.35);}catch(e){}}
 function fmt(x){return x.toFixed(2).replace('.',',')}
 function calc(){var p=Math.max(0,(+$('ts-pts').value||0)-(+$('ts-pv').value||0)*(+$('ts-pn').value||0));$('ts-final').textContent=p;var s=el/1000;$('ts-hf').textContent=s>0?(p/s).toFixed(4).replace('.',','):'0,0000';$('ts-t').textContent=fmt(s)+' s';$('ts-n').textContent=hits.length;}
-function loop(){el=performance.now()-t0;$('ts-time').textContent=(el/1000).toFixed(2);raf=requestAnimationFrame(loop);}
-function go(){if(st!=='idle')return;st='standby';$('ts-phase').textContent='Load and make ready';say('Load and make ready');$('ts-screen').className='tm-screen load';
+function TC(n,a){try{if(window.MTS_TIMER)MTS_TIMER[n](a);}catch(e){}}
+function loop(){el=performance.now()-t0;$('ts-time').textContent=(el/1000).toFixed(2);raf=setTimeout(loop,50);}
+function go(){if(st!=='idle')return;st='standby';TC('marche',true);$('ts-phase').textContent='Load and make ready';say('Load and make ready');$('ts-screen').className='tm-screen load';
  to=setTimeout(function(){$('ts-phase').textContent='Are you ready? — Standby';say('Are you ready? Standby');$('ts-screen').className='tm-screen red';
  to=setTimeout(function(){st='run';beep();t0=performance.now();$('ts-phase').textContent='Go !';$('ts-screen').className='tm-screen green';loop();},3500+Math.random()*2500);},3000);}
 function hit(){if(st!=='run')return;var t=performance.now()-t0,pr=hits.length?hits[hits.length-1]:0;hits.push(t);$('ts-log').insertAdjacentHTML('beforeend','<tr><td>'+hits.length+'</td><td>'+fmt(t/1000)+' s</td><td>'+fmt((t-pr)/1000)+' s</td></tr>');el=t;calc();}
-function end(){if(st==='standby'){clearTimeout(to);st='idle';$('ts-phase').textContent='Cancelled';$('ts-screen').className='tm-screen';return;}if(st!=='run')return;cancelAnimationFrame(raf);st='done';el=hits.length?hits[hits.length-1]:performance.now()-t0;$('ts-time').textContent=(el/1000).toFixed(2);$('ts-phase').textContent='If you are finished, unload and show clear';say('If you are finished, unload and show clear');$('ts-screen').className='tm-screen';calc();}
-function rst(){clearTimeout(to);cancelAnimationFrame(raf);st='idle';hits=[];el=0;$('ts-log').innerHTML='';$('ts-time').textContent='0.00';$('ts-phase').textContent='Ready';$('ts-screen').className='tm-screen';calc();}
+function end(){if(st==='standby'){clearTimeout(to);TC('marche',false);st='idle';$('ts-phase').textContent='Cancelled';$('ts-screen').className='tm-screen';return;}if(st!=='run')return;clearTimeout(raf);st='done';TC('marche',false);el=hits.length?hits[hits.length-1]:performance.now()-t0;$('ts-time').textContent=(el/1000).toFixed(2);$('ts-phase').textContent='If you are finished, unload and show clear';say('If you are finished, unload and show clear');$('ts-screen').className='tm-screen';calc();}
+function rst(){TC('marche',false);clearTimeout(to);clearTimeout(raf);st='idle';hits=[];el=0;$('ts-log').innerHTML='';$('ts-time').textContent='0.00';$('ts-phase').textContent='Ready';$('ts-screen').className='tm-screen';calc();}
 $('ts-go').onclick=go;$('ts-hit').onclick=hit;$('ts-end').onclick=end;$('ts-rst').onclick=rst;['ts-pts','ts-pv','ts-pn'].forEach(function(i){$(i).addEventListener('input',calc)});
 document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(!document.getElementById('ts').getBoundingClientRect().height)return;var k=e.key.toLowerCase();if(e.code==='Space'&&st==='run'){e.preventDefault();hit();}else if(k==='s'&&!e.ctrlKey&&!e.metaKey)go();else if(k==='x')end();else if(k==='r'&&!e.ctrlKey&&!e.metaKey)rst();});})();</script>
 <div class="mini-tiles" style="margin-top:1rem"><div><b>Load and make ready</b>: load and get ready.</div><div><b>Are you ready? — Standby</b>: the beep sounds after a random delay.</div><div><b>If you are finished, unload and show clear</b>: unload and show the empty firearm.</div><div><b>Hit factor</b> = (points − penalties) ÷ time in seconds.</div></div>
@@ -200,6 +201,8 @@ document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(
 document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
+<script src="../js/timer-commun.js?v=1"></script>
+<script>MTS_TIMER.init({ecran:'#ts-screen',temps:'#ts-time',cmd:'#ts-phase',boutons:document.getElementById('ts-go').parentNode,etats:{load:'bleu',red:'rouge',green:'vert'},roles:{stop:0}});</script>
 <script src="../js/share.js?v=20261213stabq14"></script>
 <script src="../js/nav.js?v=20261222acc"></script>
 <script data-base="../" data-index="js/search-index-en.js" src="../js/search.js?v=20261207ptq14"></script>
