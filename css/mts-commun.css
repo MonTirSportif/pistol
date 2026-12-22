@@ -110,7 +110,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 /* sq       Sarcelle       #0E7C86   #0D737D     #12A0AD */
 /* tar      Bleu roi       #1D3F8F   #1D3F8F     #6C8FE1 */
 /* handi    Vert           #3D8F2A   #337723     #46A530 */
-/* juge     Framboise      #A61E4D   #A61E4D     #E46892 */
+/* juge     Rouge          #C00D1E   #C00D1E     #FF5A4D */
 /* qcm      Bleu ciel      #0284C7   #0369A1     #38BDF8 */
 /* secu     Jaune sécurité #F2B705   #7E6200     #F2B705 */
 /* club     Rouge brique   #C4302B   #C4302B     #DF706C */
@@ -127,7 +127,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 :root[data-mts-site="sq"]{--mts-acc:#0E7C86;--mts-lien:#0D737D;--mts-sombre:#12A0AD}
 :root[data-mts-site="tar"]{--mts-acc:#1D3F8F;--mts-lien:#1D3F8F;--mts-sombre:#6C8FE1}
 :root[data-mts-site="handi"]{--mts-acc:#3D8F2A;--mts-lien:#337723;--mts-sombre:#46A530}
-:root[data-mts-site="juge"]{--mts-acc:#A61E4D;--mts-lien:#A61E4D;--mts-sombre:#E46892}
+:root[data-mts-site="juge"]{--mts-acc:#C00D1E;--mts-lien:#C00D1E;--mts-sombre:#FF5A4D}
 :root[data-mts-site="qcm"]{--mts-acc:#0284C7;--mts-lien:#0369A1;--mts-sombre:#38BDF8}
 :root[data-mts-site="secu"]{--mts-acc:#F2B705;--mts-lien:#7E6200;--mts-sombre:#F2B705}
 :root[data-mts-site="secu"] [style*="--acc:#7e6200" i]{--mts-acc-texte:#7e6200}
@@ -144,6 +144,9 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 .kicker,.somm-t,dt,.tip b,.err b,.secu-gold b{color:var(--mts-acc-texte,var(--acc))}
 .tip b,dt{color:var(--acc2)}
 .mts-pied .mp-ia{color:var(--mts-lien)}
+/* juge : toujours rouge, jamais de rose (sur-titres compris) */
+:root[data-mts-site="juge"]{--mts-acc-texte:#c00d1e}
+@media (prefers-color-scheme:dark){:root[data-mts-site="juge"]{--mts-acc-texte:#ff5a4d}}
 /* Couleurs de rubrique et de site écrites dans les pages (style="--acc:#…", "--t:#…", "--navc:#…", "--c:#…") :
    variante foncée, pour les textes écrits dans cette couleur comme pour les textes blancs posés dessus. */
 [style*="--acc:#12938a" i],[style*="--acc: #12938a" i]{--acc:#0e756e!important;--mts-acc-texte:#0e756e}
@@ -342,7 +345,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--acc:#c6302c" i],[style*="--acc: #c6302c" i]{--acc:#dd6a66!important}
   [style*="--acc:#8a4b16" i],[style*="--acc: #8a4b16" i]{--acc:#d57422!important}
   [style*="--acc:#d1452f" i],[style*="--acc: #d1452f" i]{--acc:#db6c5b!important}
-  [style*="--acc:#A61E4D" i],[style*="--acc: #A61E4D" i]{--acc:#e36565!important}
+  [style*="--acc:#C00D1E" i],[style*="--acc: #C00D1E" i]{--acc:#ff5a4d!important}
   [style*="--acc:#b0306a" i],[style*="--acc: #b0306a" i]{--acc:#d6689a!important}
   [style*="--acc:#5b4bb7" i],[style*="--acc: #5b4bb7" i]{--acc:#8e83ce!important}
   [style*="--acc:#1d4f91" i],[style*="--acc: #1d4f91" i]{--acc:#538fdd!important}
@@ -354,7 +357,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--acc:#6b5b45" i],[style*="--acc: #6b5b45" i]{--acc:#a08a6c!important}
   [style*="--acc:#08705f" i],[style*="--acc: #08705f" i]{--acc:#0ba087!important}
   [style*="--acc:#2e7d4f" i],[style*="--acc: #2e7d4f" i]{--acc:#3a9f64!important}
-  [style*="--acc:#a61e4d" i],[style*="--acc: #a61e4d" i]{--acc:#e2618e!important}
+  [style*="--acc:#c00d1e" i],[style*="--acc: #c00d1e" i]{--acc:#ff5a4d!important}
   [style*="--t:#12938a" i],[style*="--t: #12938a" i]{--t:#139e95!important}
   [style*="--t:#2c6fb7" i],[style*="--t: #2c6fb7" i]{--t:#5090d5!important}
   [style*="--t:#e0601f" i],[style*="--t: #e0601f" i]{--t:#e26a2c!important}
@@ -373,7 +376,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--t:#c6302c" i],[style*="--t: #c6302c" i]{--t:#dd6a66!important}
   [style*="--t:#8a4b16" i],[style*="--t: #8a4b16" i]{--t:#d57422!important}
   [style*="--t:#d1452f" i],[style*="--t: #d1452f" i]{--t:#db6c5b!important}
-  [style*="--t:#A61E4D" i],[style*="--t: #A61E4D" i]{--t:#e36565!important}
+  [style*="--t:#C00D1E" i],[style*="--t: #C00D1E" i]{--t:#ff5a4d!important}
   [style*="--t:#b0306a" i],[style*="--t: #b0306a" i]{--t:#d6689a!important}
   [style*="--t:#5b4bb7" i],[style*="--t: #5b4bb7" i]{--t:#8e83ce!important}
   [style*="--t:#1d4f91" i],[style*="--t: #1d4f91" i]{--t:#538fdd!important}
@@ -385,7 +388,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--t:#6b5b45" i],[style*="--t: #6b5b45" i]{--t:#a08a6c!important}
   [style*="--t:#08705f" i],[style*="--t: #08705f" i]{--t:#0ba087!important}
   [style*="--t:#2e7d4f" i],[style*="--t: #2e7d4f" i]{--t:#3a9f64!important}
-  [style*="--t:#a61e4d" i],[style*="--t: #a61e4d" i]{--t:#e2618e!important}
+  [style*="--t:#c00d1e" i],[style*="--t: #c00d1e" i]{--t:#ff5a4d!important}
   [style*="--navc:#12938a" i],[style*="--navc: #12938a" i]{--navc:#139e95!important}
   [style*="--navc:#2c6fb7" i],[style*="--navc: #2c6fb7" i]{--navc:#5090d5!important}
   [style*="--navc:#e0601f" i],[style*="--navc: #e0601f" i]{--navc:#e26a2c!important}
@@ -404,7 +407,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--navc:#c6302c" i],[style*="--navc: #c6302c" i]{--navc:#dd6a66!important}
   [style*="--navc:#8a4b16" i],[style*="--navc: #8a4b16" i]{--navc:#d57422!important}
   [style*="--navc:#d1452f" i],[style*="--navc: #d1452f" i]{--navc:#db6c5b!important}
-  [style*="--navc:#A61E4D" i],[style*="--navc: #A61E4D" i]{--navc:#e36565!important}
+  [style*="--navc:#C00D1E" i],[style*="--navc: #C00D1E" i]{--navc:#ff5a4d!important}
   [style*="--navc:#b0306a" i],[style*="--navc: #b0306a" i]{--navc:#d6689a!important}
   [style*="--navc:#5b4bb7" i],[style*="--navc: #5b4bb7" i]{--navc:#8e83ce!important}
   [style*="--navc:#1d4f91" i],[style*="--navc: #1d4f91" i]{--navc:#538fdd!important}
@@ -416,7 +419,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--navc:#6b5b45" i],[style*="--navc: #6b5b45" i]{--navc:#a08a6c!important}
   [style*="--navc:#08705f" i],[style*="--navc: #08705f" i]{--navc:#0ba087!important}
   [style*="--navc:#2e7d4f" i],[style*="--navc: #2e7d4f" i]{--navc:#3a9f64!important}
-  [style*="--navc:#a61e4d" i],[style*="--navc: #a61e4d" i]{--navc:#e2618e!important}
+  [style*="--navc:#c00d1e" i],[style*="--navc: #c00d1e" i]{--navc:#ff5a4d!important}
   [style*="--c:#12938a" i],[style*="--c: #12938a" i]{--c:#139e95!important}
   [style*="--c:#2c6fb7" i],[style*="--c: #2c6fb7" i]{--c:#5090d5!important}
   [style*="--c:#e0601f" i],[style*="--c: #e0601f" i]{--c:#e26a2c!important}
@@ -435,7 +438,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--c:#c6302c" i],[style*="--c: #c6302c" i]{--c:#dd6a66!important}
   [style*="--c:#8a4b16" i],[style*="--c: #8a4b16" i]{--c:#d57422!important}
   [style*="--c:#d1452f" i],[style*="--c: #d1452f" i]{--c:#db6c5b!important}
-  [style*="--c:#A61E4D" i],[style*="--c: #A61E4D" i]{--c:#e36565!important}
+  [style*="--c:#C00D1E" i],[style*="--c: #C00D1E" i]{--c:#ff5a4d!important}
   [style*="--c:#b0306a" i],[style*="--c: #b0306a" i]{--c:#d6689a!important}
   [style*="--c:#5b4bb7" i],[style*="--c: #5b4bb7" i]{--c:#8e83ce!important}
   [style*="--c:#1d4f91" i],[style*="--c: #1d4f91" i]{--c:#538fdd!important}
@@ -447,7 +450,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--c:#6b5b45" i],[style*="--c: #6b5b45" i]{--c:#a08a6c!important}
   [style*="--c:#08705f" i],[style*="--c: #08705f" i]{--c:#0ba087!important}
   [style*="--c:#2e7d4f" i],[style*="--c: #2e7d4f" i]{--c:#3a9f64!important}
-  [style*="--c:#a61e4d" i],[style*="--c: #a61e4d" i]{--c:#e2618e!important}
+  [style*="--c:#c00d1e" i],[style*="--c: #c00d1e" i]{--c:#ff5a4d!important}
   [style*="--d:#12938a" i],[style*="--d: #12938a" i]{--d:#139e95!important}
   [style*="--d:#2c6fb7" i],[style*="--d: #2c6fb7" i]{--d:#5090d5!important}
   [style*="--d:#e0601f" i],[style*="--d: #e0601f" i]{--d:#e26a2c!important}
@@ -466,7 +469,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--d:#c6302c" i],[style*="--d: #c6302c" i]{--d:#dd6a66!important}
   [style*="--d:#8a4b16" i],[style*="--d: #8a4b16" i]{--d:#d57422!important}
   [style*="--d:#d1452f" i],[style*="--d: #d1452f" i]{--d:#db6c5b!important}
-  [style*="--d:#A61E4D" i],[style*="--d: #A61E4D" i]{--d:#e36565!important}
+  [style*="--d:#C00D1E" i],[style*="--d: #C00D1E" i]{--d:#ff5a4d!important}
   [style*="--d:#b0306a" i],[style*="--d: #b0306a" i]{--d:#d6689a!important}
   [style*="--d:#5b4bb7" i],[style*="--d: #5b4bb7" i]{--d:#8e83ce!important}
   [style*="--d:#1d4f91" i],[style*="--d: #1d4f91" i]{--d:#538fdd!important}
@@ -478,7 +481,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--d:#6b5b45" i],[style*="--d: #6b5b45" i]{--d:#a08a6c!important}
   [style*="--d:#08705f" i],[style*="--d: #08705f" i]{--d:#0ba087!important}
   [style*="--d:#2e7d4f" i],[style*="--d: #2e7d4f" i]{--d:#3a9f64!important}
-  [style*="--d:#a61e4d" i],[style*="--d: #a61e4d" i]{--d:#e2618e!important}
+  [style*="--d:#c00d1e" i],[style*="--d: #c00d1e" i]{--d:#ff5a4d!important}
   [style*="--sn:#12938a" i],[style*="--sn: #12938a" i]{--sn:#139e95!important}
   [style*="--sn:#2c6fb7" i],[style*="--sn: #2c6fb7" i]{--sn:#5090d5!important}
   [style*="--sn:#e0601f" i],[style*="--sn: #e0601f" i]{--sn:#e26a2c!important}
@@ -497,7 +500,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--sn:#c6302c" i],[style*="--sn: #c6302c" i]{--sn:#dd6a66!important}
   [style*="--sn:#8a4b16" i],[style*="--sn: #8a4b16" i]{--sn:#d57422!important}
   [style*="--sn:#d1452f" i],[style*="--sn: #d1452f" i]{--sn:#db6c5b!important}
-  [style*="--sn:#A61E4D" i],[style*="--sn: #A61E4D" i]{--sn:#e36565!important}
+  [style*="--sn:#C00D1E" i],[style*="--sn: #C00D1E" i]{--sn:#ff5a4d!important}
   [style*="--sn:#b0306a" i],[style*="--sn: #b0306a" i]{--sn:#d6689a!important}
   [style*="--sn:#5b4bb7" i],[style*="--sn: #5b4bb7" i]{--sn:#8e83ce!important}
   [style*="--sn:#1d4f91" i],[style*="--sn: #1d4f91" i]{--sn:#538fdd!important}
@@ -509,7 +512,7 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
   [style*="--sn:#6b5b45" i],[style*="--sn: #6b5b45" i]{--sn:#a08a6c!important}
   [style*="--sn:#08705f" i],[style*="--sn: #08705f" i]{--sn:#0ba087!important}
   [style*="--sn:#2e7d4f" i],[style*="--sn: #2e7d4f" i]{--sn:#3a9f64!important}
-  [style*="--sn:#a61e4d" i],[style*="--sn: #a61e4d" i]{--sn:#e2618e!important}
+  [style*="--sn:#c00d1e" i],[style*="--sn: #c00d1e" i]{--sn:#ff5a4d!important}
 }
 
 /* ---------- 8. Impression : toujours en clair ---------- */
