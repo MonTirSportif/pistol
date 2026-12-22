@@ -520,3 +520,15 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 
 /* Univers Sport Quantum : police Poppins */
 .mts-poppins,.mts-poppins *{font-family:"Poppins","Luciole",system-ui,sans-serif!important}
+
+/* ---------- En-tête : ordre des boutons (charte de navigation) ----------
+   De droite à gauche : le bouton Menu ☰ toujours tout à droite, puis le bouton Langue, puis le bouton ★ Mes favoris ;
+   à leur gauche : Rechercher, puis A+ Grand affichage. Même ordre sur tous les sites, quel que soit l'ordre dans le code. */
+header .bar > .logo { order: 0; }
+header .bar > .nav, header .bar > nav, header .bar > .nav-pop { order: 1; }
+header .bar > .inst-btn { order: 2; }
+header .bar > .big-btn { order: 3; }
+header .bar > .srch-btn:not(.mts-fh) { order: 4; }
+header .bar > .mts-fh { order: 5; }
+header .bar > .lang-sw { order: 6; }
+header .bar > .burger { order: 7; }
