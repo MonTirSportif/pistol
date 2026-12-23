@@ -159,7 +159,8 @@
         if (x[0] === 'vol' && C.vol === 0) return; var l = el('label', {}, x[1]), i = el('input', { type: 'range', min: x[2], max: x[3], step: 0.1 }); i.value = nb(R[x[0]], 1, x[2], x[3]);
         i.addEventListener('input', function () { regler(x[0], +i.value); }); l.appendChild(i); p.appendChild(l);
       });
-      var b = el('button', { type: 'button', 'class': 'mts-vx-b' }, t[3]); b.addEventListener('click', function () { lire([t[13]]); }); p.appendChild(b); p.appendChild(el('p', {}, t[6]));
+      var b = el('button', { type: 'button', 'class': 'mts-vx-b' }, t[3]); b.addEventListener('click', function () { lire([t[13]]); }); p.appendChild(b); /* enceinte Bluetooth : seulement pour les timers et outils qui parlent ; pour la lecture d'une page, juste le conseil iPhone */
+      p.appendChild(el('p', {}, (C.auto || C.parle) && cle !== 'qcm/index' ? t[6] : t[6].replace(/^.*?\.\s*/, '')));
     }
     var av = [].filter.call(main.children, function (x) { return x.matches('.nextnav,.haut-page,.print-src,.haut'); })[0]; main.insertBefore(s, av || null);
   }
