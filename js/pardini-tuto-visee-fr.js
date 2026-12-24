@@ -24,12 +24,12 @@
   function nb(x) { return String(x).replace('.', DEC); }
 
   var st = document.createElement('style');
-  st.textContent = '.pta{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.pta h4{margin:0 0 .6rem}.pta svg.pta-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.pta-h{font-weight:700;margin:.2rem 0 .5rem}.pta-x{min-height:7.2em;margin:.6rem 0;font-size:1.05rem}.pta-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.pta-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.pta-b .pta-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.pta-e{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem}.pta-e button{min-width:0;padding:.2rem}.pta-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.pta button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.pta .note{margin:.6rem 0 0}@media(min-width:560px){.pta-x{min-height:4.6em}}@media print{.pta{display:none}}';
+  st.textContent = '.pta{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.pta h4{margin:0 0 .6rem}.pta svg.pta-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.pta-h{font-weight:700;margin:.2rem 0 .5rem}.pta-x{min-height:7.2em;margin:.6rem 0;font-size:1.05rem}.pta-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.pta-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.pta-b .pta-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.pta-e{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem}.pta-e .pta-g{grid-column:1/-1}.pta-e button{min-width:0;padding:.2rem}.pta-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.pta button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.pta .note{margin:.6rem 0 0}@media(min-width:560px){.pta-x{min-height:4.6em}}@media print{.pta{display:none}}';
   document.head.appendChild(st);
   box.className = 'pta';
   box.innerHTML = '<h4>' + t.h + '</h4><p class="pta-h" id="ptaH"></p><svg class="pta-d" id="ptaS" viewBox="0 0 340 230" role="img"></svg><p class="pta-x" id="ptaT"></p>' +
     '<div class="pta-b"><button type="button" class="pta-go" id="ptaGo"></button><button type="button" id="ptaP" aria-label="' + t.pv + '" title="' + t.pv + '">⏮</button><button type="button" id="ptaN" aria-label="' + t.nx + '" title="' + t.nx + '">⏭</button><button type="button" id="ptaV"></button>' + (window.MTS_PLEIN ? '<button type="button" id="ptaF"></button>' : '') + '</div>' +
-    '<div class="pta-b pta-e" id="ptaE">' + t.s.map(function (s, i) { return '<button type="button" aria-label="' + (i ? t.et + ' ' + i : t.sec) + (LG === 'fr' ? ' : ' : ': ') + s[0] + '">' + (i || '!') + '</button>'; }).join('') + '</div><p class="note">' + t.n + '</p>';
+    '<div class="pta-b pta-e" id="ptaE">' + (window.MTS_BARRE ? '<div class="pta-g" id="ptaG"></div>' : '') + t.s.map(function (s, i) { return '<button type="button" aria-label="' + (i ? t.et + ' ' + i : t.sec) + (LG === 'fr' ? ' : ' : ': ') + s[0] + '">' + (i || '!') + '</button>'; }).join('') + '</div><p class="note">' + t.n + '</p>';
   function $(i) { return document.getElementById(i); }
 
   /* ---------- outils de dessin ---------- */
@@ -132,12 +132,14 @@
   function reg(k) { try { var v = +(JSON.parse(localStorage.getItem('mts-voix') || '{}') || {})[k]; return v > 0 ? v : 1; } catch (e) { return 1; } }
   function voix() { var L = S.getVoices().filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === LG; }); return L.filter(function (v) { return v.lang.replace('_', '-') === t.loc; })[0] || L[0] || null; }
   function duree(x) { return Math.max(2600, x.length * 72 / (voixOn ? reg('vit') : 1)); }
+  var boutE = [].slice.call($('ptaE').querySelectorAll('button')), jauge = window.MTS_BARRE ? window.MTS_BARRE($('ptaG'), N) : null;
+  function avance(a) { if (jauge) jauge(sc, t.s[sc][1], ph, a); }
   function dessin(u) { $('ptaS').innerHTML = D[sc](u); }
   function boutons() {
     $('ptaGo').textContent = joue ? '⏸ ' + t.pa : fini ? '↺ ' + t.en : '▶ ' + (commence ? t.re : t.go);
     $('ptaV').textContent = voixOn ? '🔊 ' + t.von : '🔇 ' + t.vof; $('ptaV').disabled = !PARLE;
     $('ptaT').setAttribute('aria-live', voixOn ? 'off' : 'polite');
-    [].forEach.call($('ptaE').children, function (b, i) { if (i === sc) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    boutE.forEach(function (b, i) { if (i === sc) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     $('ptaP').disabled = !sc; $('ptaN').disabled = sc === N - 1;
   }
   function texte() { var x = t.s[sc]; $('ptaH').textContent = (sc ? sc + '. ' : '') + x[0]; $('ptaT').textContent = x[1][ph]; $('ptaS').setAttribute('aria-label', x[0]); }
@@ -148,12 +150,12 @@
   function phrase() {
     couper(); var me = tour, x = t.s[sc][1][ph], d = duree(x), t0 = null, passe = false;
     texte(); boutons();
-    (function pas(q) { if (me !== tour) return; if (still) { dessin(ph + 1 - 1e-6); return; } if (t0 === null) t0 = q; var a = Math.min(1 - 1e-6, (q - t0) / d); dessin(ph + a); if (a < 1 - 1e-6) requestAnimationFrame(pas); })(performance.now());
+    (function pas(q) { if (me !== tour) return; if (still) { dessin(ph + 1 - 1e-6); avance(1); return; } if (t0 === null) t0 = q; var a = Math.min(1 - 1e-6, (q - t0) / d); dessin(ph + a); avance(a); if (a < 1 - 1e-6) requestAnimationFrame(pas); })(performance.now());
     function suite() {
       if (passe || me !== tour) return; passe = true; clearTimeout(tm);
       tm = setTimeout(function () {
         if (me !== tour) return;
-        if (ph < t.s[sc][1].length - 1) ph++; else if (sc < N - 1) { sc++; ph = 0; } else { joue = false; fini = true; tour++; boutons(); return; }
+        if (ph < t.s[sc][1].length - 1) ph++; else if (sc < N - 1) { sc++; ph = 0; } else { joue = false; fini = true; tour++; boutons(); avance(1); return; }
         phrase();
       }, ph === t.s[sc][1].length - 1 ? 900 : 350);
     }
@@ -167,11 +169,11 @@
     } catch (e) { muet(); }
   }
   function lancer() { autres(); document.dispatchEvent(new CustomEvent('mts-tuto', { detail: box })); joue = true; commence = true; fini = false; phrase(); }
-  function aller(i) { sc = Math.max(0, Math.min(N - 1, i)); ph = 0; fini = false; if (joue) phrase(); else { couper(); texte(); boutons(); dessin(t.s[sc][1].length - 1e-6); } }
+  function aller(i) { sc = Math.max(0, Math.min(N - 1, i)); ph = 0; fini = false; if (joue) phrase(); else { couper(); texte(); boutons(); dessin(t.s[sc][1].length - 1e-6); avance(0); } }
   $('ptaGo').onclick = function () { if (joue) { pause(); return; } if (fini) { sc = 0; ph = 0; } lancer(); };
   $('ptaP').onclick = function () { aller(sc - 1); }; $('ptaN').onclick = function () { aller(sc + 1); };
   $('ptaV').onclick = function () { voixOn = !voixOn; if (joue) phrase(); else boutons(); };
-  [].forEach.call($('ptaE').children, function (b, i) { b.onclick = function () { aller(i); }; });
+  boutE.forEach(function (b, i) { b.onclick = function () { aller(i); }; });
   document.addEventListener('mts-tuto', function (e) { if (e.detail !== box) pause(); }); /* un seul tutoriel parle à la fois */
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); }); window.addEventListener('pagehide', pause);
   if (!PARLE) box.querySelector('.note').textContent = t.no;
