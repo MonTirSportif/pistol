@@ -63,6 +63,8 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'morini-visees.html': ['Régler les visées', 'marque-morini.html'],
     'morini-detente.html': ['Régler la détente', 'marque-morini.html'],
     'morini-entretien.html': ['Utiliser et entretenir', 'marque-morini.html'],
+    'marque-feinwerkbau.html': ['Feinwerkbau', 'materiel-par-marque.html'],
+    'feinwerkbau-reglages.html': ['Régler et entretenir', 'marque-feinwerkbau.html'],
     'marque-pardini.html': ['Pardini', 'materiel-par-marque.html'],
     'pardini-visees.html': ['Régler les visées', 'marque-pardini.html'],
     'pardini-detente.html': ['Régler la détente', 'marque-pardini.html'],
