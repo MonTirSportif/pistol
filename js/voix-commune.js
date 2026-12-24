@@ -23,7 +23,7 @@
     'pistol/sequence-de-tir': SQ, 'pistol/sequence-exercice': SQ,
     'pistol/carnet-de-seance': { lire: ['#cs-hist'] }, 'pistol/feuille-de-match': { lire: FM }, 'pistol/analyse-match': { lire: AM },
     'pistol/test-reactivite': { lire: ['#rx .stats'] }, 'pistol/ma-progression': { lire: ['#pgT', '#pgL'] }, 'pistol/mon-plan-de-saison': { lire: ['#psList', '#psDetail'] },
-    'pistol/reglage-clics': { lire: ['#rcOut'] }, 'pistol/ma-categorie': { lire: ['#cc-out'] }, 'pistol/faire-le-point': { lire: ['#reco'] },
+    'pistol/reglage-clics': { lire: ['#rcOut', '#czOut'] }, 'pistol/ma-categorie': { lire: ['#cc-out'] }, 'pistol/faire-le-point': { lire: ['#reco'] },
     'pistol/lecteur-scatt': { lire: ['#ls-tiles', '#ls-series', '#ls-shot'] }, 'pistol/triggerpressure-direct': { lire: ['#tpd-rinfo'] },
     'sq/analyser-seance': { lire: ['#an-info', '#an-score', '#an-group', '#an-time', '#an-plan'] }, 'sq/analyse-match': { lire: ['#an-info', '#blkShow', '#an-score', '#an-group', '#an-plan'] },
     'sq/enregistrer-match': { lire: FM.concat(['#bList']) }, 'sq/mes-matchs': { lire: FM }, 'sq/comparer-matchs': { lire: ['#cCards', '#cTab'] }, 'sq/reglage-clics': { lire: ['#rcOut', '#rc'] },
