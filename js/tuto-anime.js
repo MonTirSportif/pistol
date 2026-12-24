@@ -15,10 +15,12 @@
   function voix() { var L = S.getVoices().filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === LG; }); return L.filter(function (v) { return v.lang.replace('_', '-') === t.loc; })[0] || L[0] || null; }
   /* une autre lecture de la page est en cours : on l'arrête */
   function autres() { [].forEach.call(document.querySelectorAll('.mts-vx-b[aria-pressed="true"]'), function (b) { b.click(); }); if (document.querySelector('.lis-btn[aria-pressed="true"]')) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); }
+  /* typographie française à l'écran : espaces insécables (la voix garde le texte simple) */
+  function esp(x) { return LG !== 'fr' ? x : x.replace(/ ([;:!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=(?:millimètres?|mètres?|grammes|clics?|mm|m|g)(?![a-zà-ÿ]))/g, '$1\u00a0').replace(/(vis|étape) (?=\d)/gi, '$1\u00a0'); }
   var css = false;
   function style() {
     if (css) return; css = true; var st = document.createElement('style');
-    st.textContent = '.tua{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.tua h4{margin:0 0 .6rem}.tua svg.tua-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.tua-h{font-weight:700;margin:.2rem 0 .5rem}.tua-x{min-height:8.6em;margin:.6rem 0;font-size:1.05rem}.tua-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.tua-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.tua-b button.tua-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.tua-e{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem}.tua-e .tua-g{grid-column:1/-1}.tua-e button{min-width:0;padding:.2rem}.tua-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.tua button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.tua .note{margin:.6rem 0 0}@media(min-width:560px){.tua-x{min-height:5.4em}}@media print{.tua{display:none}}';
+    st.textContent = '.tua{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.tua h4{margin:0 0 .6rem}.tua svg.tua-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.tua-h{font-weight:700;margin:.2rem 0 .5rem}.tua-x{min-height:8.6em;margin:.6rem 0;font-size:1.05rem}.tua-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.tua-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.tua-b button.tua-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.tua-e{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:.4rem}.tua-e .tua-g{grid-column:1/-1}.tua-e button{min-width:0;padding:.2rem}.tua-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.tua button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.tua .note{margin:.6rem 0 0}@media(min-width:480px){.tua-e{grid-template-columns:repeat(var(--n,8),minmax(44px,1fr))}}@media(min-width:560px){.tua-x{min-height:5.4em}}@media print{.tua{display:none}}';
     document.head.appendChild(st);
   }
   /* ---------- plein écran : celui du navigateur s'il existe, sinon (iPhone) le tutoriel recouvre toute la page ---------- */
@@ -63,7 +65,7 @@
     style(); var N = o.scenes.length, voixOn = PARLE, sc = 0, ph = 0, joue = false, fini = false, commence = false, tour = 0, tm = 0, garde = null;
     box.className = 'tua';
     box.innerHTML = '<h4>' + o.titre + '</h4><p class="tua-h"></p><svg class="tua-d" viewBox="0 0 340 230" role="img"></svg><p class="tua-x"></p><div class="tua-b"><button type="button" class="tua-go"></button><button type="button" class="tua-p" aria-label="' + t.pv + '" title="' + t.pv + '">⏮</button><button type="button" class="tua-n" aria-label="' + t.nx + '" title="' + t.nx + '">⏭</button><button type="button" class="tua-v"></button><button type="button" class="tua-f"></button></div>' +
-      '<div class="tua-b tua-e" style="grid-template-columns:repeat(' + N + ',minmax(0,1fr))"><div class="tua-g"></div>' + o.scenes.map(function (s, i) { return '<button type="button" aria-label="' + (i ? t.et + ' ' + i : t.sec) + (LG === 'fr' ? ' : ' : ': ') + s[0] + '">' + (i || '!') + '</button>'; }).join('') + '</div><p class="note">' + (PARLE ? o.note : t.no) + '</p>';
+      '<div class="tua-b tua-e" style="--n:' + N + '"><div class="tua-g"></div>' + o.scenes.map(function (s, i) { return '<button type="button" aria-label="' + (i ? t.et + ' ' + i : t.sec) + (LG === 'fr' ? ' : ' : ': ') + s[0] + '">' + (i || '!') + '</button>'; }).join('') + '</div><p class="note">' + (PARLE ? o.note : t.no) + '</p>';
     function q(c) { return box.querySelector('.tua-' + c); }
     var H = q('h'), D = q('d'), X = q('x'), GO = q('go'), P = q('p'), NX = q('n'), VX = q('v'), E = [].slice.call(q('e').querySelectorAll('button')), G = window.MTS_BARRE(q('g'), N);
     function duree(x) { return Math.max(2600, x.length * 72 / (voixOn ? reg('vit') : 1)); }
@@ -75,7 +77,7 @@
       E.forEach(function (b, i) { if (i === sc) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       P.disabled = !sc; NX.disabled = sc === N - 1;
     }
-    function texte() { var x = o.scenes[sc]; H.textContent = (sc ? sc + '. ' : '') + x[0]; X.textContent = x[1][ph]; D.setAttribute('aria-label', x[0]); }
+    function texte() { var x = o.scenes[sc]; H.textContent = (sc ? sc + '. ' : '') + x[0]; X.textContent = esp(x[1][ph]); D.setAttribute('aria-label', x[0]); }
     function couper() { tour++; clearTimeout(tm); if (PARLE) try { S.cancel(); } catch (e) {} }
     function pause() { if (!joue) return; joue = false; couper(); boutons(); }
     function phrase() {

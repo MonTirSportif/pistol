@@ -7,7 +7,7 @@
   var C = 'currentColor', A = 'var(--acc,#12938a)', R = '#e5473d', V = '#1f8a4c', F = ['#0e756e', '#a85f00', '#5b6673'];
   function lim(x) { return Math.max(0, Math.min(1, x)); }
   function doux(x) { x = lim(x); return x * x * (3 - 2 * x); }
-  function T(x, y, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="15" fill="' + C + '" ' + (o || '') + '>' + s + '</text>'; }
+  function T(x, y, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="16.5" fill="' + C + '" ' + (o || '') + '>' + s + '</text>'; }
   var MID = 'text-anchor="middle" ', GR = 'font-weight="700" ', FIN = 'text-anchor="end" ';
   function op(a, s) { return a <= 0 ? '' : '<g opacity="' + lim(a).toFixed(2) + '">' + s + '</g>'; }
   function ok(x, y, a) { return op(a, '<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + V + '"/><path d="M' + (x - 7) + ' ' + y + 'l5 6l9 -11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'); }
@@ -51,7 +51,7 @@
     s += '<circle cx="' + k.a + '" cy="' + Y(e.w) + '" r="8" fill="#ffd60a" stroke="' + C + '" stroke-width="2"/>' + T(Math.max(k.a + 6, 106), Y(e.w) - 14, 'Point dur', FIN + GR + 'style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px"');
     var g; if (p <= 44) g = e.w * .93 * (p - 34) / 10; else if (p <= k.a) g = e.w * (.93 + .07 * (p - 44) / (k.a - 44)); else if (p <= k.b) g = e.w + e.p * (p - k.a) / (k.b - k.a); else g = 0;
     s += '<circle cx="' + p + '" cy="' + Y(g) + '" r="6.5" fill="' + R + '" stroke="#fff"/>';
-    if (x.poids) s += T(k.b + 8, Y(k.t) + (bas ? 22 : -2), Math.round(k.t) + ' g', GR + 'style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px;fill:' + (bas ? R : V) + '"');
+    if (x.poids) s += T(k.b + 9, bas ? Y(k.t) + 22 : Math.max(98, Y(k.t) - 2), Math.round(k.t) + ' g', GR + 'style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px;fill:' + (bas ? R : V) + '"');
     return s;
   }
   /* le doigt vu de dessus, tireur droitier ; x : position de la détente ; r : recul */
@@ -80,26 +80,26 @@
       return doigt(x, u >= 2 ? va(u) * (u % 1 < .98 ? 1 : 1) : 0, (u - 1.2) * 4, (u - 2) * 4) + T(290, 40, 'Vis RG', MID + GR) + ok(290, 190, (u - 2.7) * 5);
     },
     function (u) { /* TS desserrée, puis CP, PG */
-      if (u < 1) return courbe(plus({ l3: 22 * doux(u * 1.6 - .3) }), 2, 0, { ref: 1 }) + vis(296, 104, -90 * doux(u * 1.6 - .3), -1, 'TS');
+      if (u < 1) return courbe(plus({ l3: 22 * doux(u * 1.6 - .3) }), 2, 0, { ref: 1 }) + vis(286, 104, -90 * doux(u * 1.6 - .3), -1, 'TS');
       var a = doux((u - 2) * 1.8 - .2), pg = u >= 3 && u < 4;
-      if (u >= 4) return courbe(plus({ l1: -72 * doux((u - 4) * 1.6), l3: 22 }), 0, 0, { ref: 1 }) + vis(296, 104, 90 + 330 * doux((u - 4) * 1.6), 1, 'CP') + non(296, 190, (u - 4.6) * 5);
-      return courbe(plus({ l1: -40 * a, l3: 22 }), 0, u < 2 ? .42 * va(u) : pg ? .25 * va(u) : 0, { ref: 1 }) + vis(296, 104, pg ? 90 * doux((u - 3) * 1.6 - .2) : 90 * a, u >= 2 ? 1 : 0, pg ? 'PG' : 'CP', pg ? 'SP, HP' : '');
+      if (u >= 4) return courbe(plus({ l1: -72 * doux((u - 4) * 1.6), l3: 22 }), 0, 0, { ref: 1 }) + vis(286, 104, 90 + 330 * doux((u - 4) * 1.6), 1, 'CP') + non(286, 190, (u - 4.6) * 5);
+      return courbe(plus({ l1: -40 * a, l3: 22 }), 0, u < 2 ? .42 * va(u) : pg ? .25 * va(u) : 0, { ref: 1 }) + vis(286, 104, pg ? 90 * doux((u - 3) * 1.6 - .2) : 90 * a, u >= 2 ? 1 : 0, pg ? 'PG' : 'CP', pg ? 'SP, HP' : '');
     },
     function (u) { /* PT ou PP */
       var h = doux((u - 1) * 2.2), b = doux((u - 2) * 2.2), w = 80 * h - 130 * b;
-      return courbe(plus({ w: w, l3: 22 }), 0, u < 1 ? .42 * va(u) : 0, { ref: 1, poids: u >= 1 }) + vis(296, 96, 90 * h - 180 * b, u < 1 ? 0 : u < 2 ? 1 : u < 3 ? -1 : 0, 'K12 : PT', 'SP, HP : PP') + non(296, 200, u >= 3 ? 0 : (u - 2.6) * 5) + (u >= 3 ? op((u - 3) * 4, T(296, 194, '⚖', MID + 'style="font-size:34px"')) : '');
+      return courbe(plus({ w: w, l3: 22 }), 0, u < 1 ? .42 * va(u) : 0, { ref: 1, poids: u >= 1 }) + vis(286, 96, 90 * h - 180 * b, u < 1 ? 0 : u < 2 ? 1 : u < 3 ? -1 : 0, 'K12 : PT', 'SP, HP : PP') + non(286, 200, u >= 3 ? 0 : (u - 2.6) * 5) + (u >= 3 ? op((u - 3) * 4, T(286, 194, '⚖', MID + 'style="font-size:34px"')) : '');
     },
     function (u) { /* PA ou PS */
       var h = doux((u - 1) * 2.2), b = doux((u - 2) * 2), r = doux((u - 3) * 2), p = 90 * h - 170 * b + 80 * r;
-      return courbe(plus({ p: p, l3: 22 }), 1, u < 1 ? .72 * va(u) : 0, { ref: 1, poids: u >= 1 }) + vis(296, 96, 90 * h - 180 * b + 90 * r, u < 1 ? 0 : u < 2 ? 1 : u < 3 ? -1 : 1, 'K12 : PA', 'SP, HP : PS') + non(296, 200, u >= 3 ? 0 : (u - 2.6) * 5) + ok(296, 200, (u - 3.5) * 5);
+      return courbe(plus({ p: p, l3: 22 }), 1, u < 1 ? .72 * va(u) : 0, { ref: 1, poids: u >= 1 }) + vis(286, 96, 90 * h - 180 * b + 90 * r, u < 1 ? 0 : u < 2 ? 1 : u < 3 ? -1 : 1, 'K12 : PA', 'SP, HP : PS') + non(286, 200, u >= 3 ? 0 : (u - 2.6) * 5) + ok(286, 200, (u - 3.5) * 5);
     },
     function (u) { /* TS */
       var a = doux((u - 1) * 1.8 - .2), z = u >= 2;
-      return courbe(plus({ l3: 22 - 66 * a }), 2, u < 1 ? va(u) : z ? .98 * doux((u - 2) * 2.4) : a >= 1 ? 1 : 0, { bute: z }) + vis(296, 104, 180 * a + (z ? 90 * doux((u - 2) * 3) : 0), u < 1 ? 0 : 1, 'TS') + ok(296, 190, z ? 0 : (u - 1.7) * 5) + non(296, 190, (u - 2.5) * 5);
+      return courbe(plus({ l3: 22 - 66 * a }), 2, u < 1 ? va(u) : z ? .98 * doux((u - 2) * 2.4) : a >= 1 ? 1 : 0, { bute: z }) + vis(286, 104, 180 * a + (z ? 90 * doux((u - 2) * 3) : 0), u < 1 ? 0 : 1, 'TS') + ok(286, 190, z ? 0 : (u - 1.7) * 5) + non(286, 190, (u - 2.5) * 5);
     },
     function (u) { /* contrôle */
       if (u < 1) return pesee(110, doux(u * 2 - .4), '500') + ok(250, 110, (u - .75) * 5);
-      if (u < 3) { var n = u < 2 ? Math.min(10, Math.floor((u - 1) * 12)) : 10; return courbe(plus({ l3: -44 }), -1, u < 2 ? ((u - 1) * 10) % 1 : 0, {}) + T(296, 76, n + ' / 10', MID + GR + 'style="font-size:22px"') + T(296, 100, 'à sec', MID) + ok(296, 150, (u - 2.3) * 4); }
+      if (u < 3) { var n = u < 2 ? Math.min(10, Math.floor((u - 1) * 12)) : 10; return courbe(plus({ l3: -44 }), -1, u < 2 ? ((u - 1) * 10) % 1 : 0, {}) + T(286, 76, n + ' / 10', MID + GR + 'style="font-size:22px"') + T(286, 100, 'à sec', MID) + ok(286, 150, (u - 2.3) * 4); }
       var c = '<circle cx="104" cy="112" r="92" fill="#f5f1e4" stroke="#8b8b8b"/><circle cx="104" cy="112" r="68" fill="#23272d"/><circle cx="104" cy="112" r="40" fill="none" stroke="#aab0b8"/><circle cx="104" cy="112" r="16" fill="none" stroke="#aab0b8"/>';
       [[-8, -5], [9, -4], [2, 9], [-9, 6], [6, -6]].forEach(function (g, i) { c += op(((u - 3) * 7 - i) * 3, '<circle cx="' + (104 + g[0]) + '" cy="' + (112 + g[1]) + '" r="6.5" fill="' + R + '" stroke="#fff" stroke-width="1.5"/>'); });
       return c + carnet(232, 50, (u - 3.5) * 8);

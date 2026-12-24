@@ -24,7 +24,7 @@
   function nb(x) { return String(x).replace('.', DEC); }
 
   var st = document.createElement('style');
-  st.textContent = '.pta{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.pta h4{margin:0 0 .6rem}.pta svg.pta-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.pta-h{font-weight:700;margin:.2rem 0 .5rem}.pta-x{min-height:7.2em;margin:.6rem 0;font-size:1.05rem}.pta-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.pta-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.pta-b .pta-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.pta-e{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem}.pta-e .pta-g{grid-column:1/-1}.pta-e button{min-width:0;padding:.2rem}.pta-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.pta button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.pta .note{margin:.6rem 0 0}@media(min-width:560px){.pta-x{min-height:4.6em}}@media print{.pta{display:none}}';
+  st.textContent = '.pta{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.pta h4{margin:0 0 .6rem}.pta svg.pta-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.pta-h{font-weight:700;margin:.2rem 0 .5rem}.pta-x{min-height:7.2em;margin:.6rem 0;font-size:1.05rem}.pta-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.pta-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.pta-b .pta-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.pta-e{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:.4rem}.pta-e .pta-g{grid-column:1/-1}.pta-e button{min-width:0;padding:.2rem}.pta-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.pta button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.pta .note{margin:.6rem 0 0}@media(min-width:480px){.pta-e{grid-template-columns:repeat(8,minmax(44px,1fr))}}@media(min-width:560px){.pta-x{min-height:4.6em}}@media print{.pta{display:none}}';
   document.head.appendChild(st);
   box.className = 'pta';
   box.innerHTML = '<h4>' + t.h + '</h4><p class="pta-h" id="ptaH"></p><svg class="pta-d" id="ptaS" viewBox="0 0 340 230" role="img"></svg><p class="pta-x" id="ptaT"></p>' +
@@ -33,9 +33,11 @@
   function $(i) { return document.getElementById(i); }
 
   /* ---------- outils de dessin ---------- */
+  /* typographie française à l'écran : espaces insécables (la voix garde le texte simple) */
+  function esp(x) { return LG !== 'fr' ? x : x.replace(/ ([;:!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=(?:millimètres?|mètres?|grammes|clics?|mm|m|g)(?![a-zà-ÿ]))/g, '$1\u00a0').replace(/(vis|étape) (?=\d)/gi, '$1\u00a0'); }
   function lim(x) { return Math.max(0, Math.min(1, x)); }
   function doux(x) { x = lim(x); return x * x * (3 - 2 * x); }
-  function T(x, y, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="15" fill="' + C + '" ' + (o || '') + '>' + s + '</text>'; }
+  function T(x, y, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="16.5" fill="' + C + '" ' + (o || '') + '>' + s + '</text>'; }
   var MID = 'text-anchor="middle" ', GR = 'font-weight="700" ';
   function P(d, o) { return '<path d="' + d + '" fill="none" stroke="' + C + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' + (o || '') + '/>'; }
   function op(a, s) { return a <= 0 ? '' : '<g opacity="' + lim(a).toFixed(2) + '">' + s + '</g>'; }
@@ -142,7 +144,7 @@
     boutE.forEach(function (b, i) { if (i === sc) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     $('ptaP').disabled = !sc; $('ptaN').disabled = sc === N - 1;
   }
-  function texte() { var x = t.s[sc]; $('ptaH').textContent = (sc ? sc + '. ' : '') + x[0]; $('ptaT').textContent = x[1][ph]; $('ptaS').setAttribute('aria-label', x[0]); }
+  function texte() { var x = t.s[sc]; $('ptaH').textContent = (sc ? sc + '. ' : '') + x[0]; $('ptaT').textContent = esp(x[1][ph]); $('ptaS').setAttribute('aria-label', x[0]); }
   function couper() { tour++; clearTimeout(tm); if (PARLE) try { S.cancel(); } catch (e) {} }
   function pause() { if (!joue) return; joue = false; couper(); boutons(); }
   /* une autre lecture de la page est en cours : on l'arrête */
