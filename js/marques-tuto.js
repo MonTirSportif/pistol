@@ -1,4 +1,4 @@
-/* Pages Steyr, Morini et Feinwerkbau (en français seulement pour l'instant) : les tutoriels animés et parlés « régler ses visées » et « régler sa détente » (textes français ici, traductions dans js/marques-tuto-i18n.js).
+/* Pages Steyr, Morini, Walther, Hämmerli et Feinwerkbau : les tutoriels animés et parlés « régler ses visées » et « régler sa détente » (textes français ici, traductions dans js/marques-tuto-i18n.js).
    Conteneurs : <div id="tuto-visee-anim" data-marque="steyr"></div> et <div id="tuto-detente-anim" data-marque="morini"></div>. À charger après js/tuto-anime.js.
    Mêmes dessins que les tutoriels Pardini ; ce qui change d'une marque à l'autre (vis, repères, valeur des clics, phrases) est dans MARQUES, en bas du fichier.
    Courses et poids de la détente : valeurs d'illustration. */
@@ -97,7 +97,7 @@
       var a = doux((u - .45) * 2.2), c = doux((u - 1.45) * 2.2), n = Math.round(e.ny * a), m = Math.round(e.nx * c), s = cible(), L = b.lettres;
       s += '<g opacity=".25">' + grp(e.x, e.y) + '</g>' + grp(e.x - e.cx * m, e.y - e.cy * n) + croix(X0, Y0, '#ffd60a');
       function bouton(y, nom, rot, d, on, l, k) { return (l ? '<circle cx="272" cy="' + y + '" r="24" fill="' + A + '" fill-opacity=".2" stroke="' + C + '" stroke-width="2"/>' + T(272, y + 9, l, MID + GR + 'style="font-size:26px;fill:' + R + '"') + T(272, y + 43, nom, MID + GR) : vis(272, y, rot, nom) + sens(272, y, d, on)) + T(272, y + 62, k, MID + GR); }
-      s += bouton(48, b.vis[0], 36 * n, 1, u < 1 ? u * 4 : 0, L && L[0], n + ' / ' + e.ny) + bouton(156, b.vis[1], -36 * m, -1, u >= 1 && u < 2 ? (u - 1) * 4 : 0, L && L[1], m + ' / ' + e.nx);
+      s += bouton(48, b.vis[0], 36 * n, 1, u < 1 ? u * 4 : 0, L && L[0], n + ' / ' + e.ny) + bouton(156, b.vis[1], (b.hx ? 36 : -36) * m, b.hx ? 1 : -1, u >= 1 && u < 2 ? (u - 1) * 4 : 0, L && L[1], m + ' / ' + e.nx);
       return s;
     },
     function (u) { /* contrôle */
@@ -173,7 +173,7 @@
     canon: function (a) { return pistolet(0) + '<path d="M304 62V158" stroke="' + C + '" stroke-width="5"/>' + op(a * 3, '<path d="M234 110H' + (234 + 48 * doux(a * 1.6)) + '" stroke="' + R + '" stroke-width="3"/><path d="M292 110l-11 -6v12z" fill="' + R + '"/>'); },
     vide: function (a) { return pistolet(doux(a * 2)) + '<path d="M304 62V158" stroke="' + C + '" stroke-width="5"/>' + op((a - .3) * 4, '<g transform="translate(180 62)"><path d="M-9 8V-2q0 -8 9 -8t9 8V8q-9 -6 -18 0Z" fill="none" stroke="' + C + '" stroke-width="2"/></g><path d="M162 80L198 44" stroke="' + R + '" stroke-width="4"/>') + ok(170, 200, (a - .6) * 5); },
     quart: function (a) { return vis(120, 104, 90 * doux(a * 1.6), 1, t.q) + ok(232, 104, (a - .5) * 4); },
-    sec: function (a) { if (b.point) return pistolet(1 - doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="84" r="15" fill="#3b4350" stroke="' + C + '" stroke-width="2"/><circle cx="272" cy="84" r="7" fill="#fff"/>' + T(272, 124, b.sec[1], MID + GR) + T(272, 144, b.sec[2], MID + GR)) + ok(170, 200, (a - .7) * 5); return pistolet(.5 * doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="96" r="13" fill="' + V + '" stroke="' + C + '" stroke-width="2"/><path d="M272 72V62M296 96h10M248 96h-10M289 79l7 -7M255 79l-7 -7" stroke="' + V + '" stroke-width="3" stroke-linecap="round"/>' + T(272, 134, b.sec[1], MID + GR) + T(272, 154, b.sec[2] || '', MID + GR)) + ok(170, 200, (a - .7) * 5); },
+    sec: function (a) { if (b.point) return pistolet(1 - doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="84" r="15" fill="#3b4350" stroke="' + C + '" stroke-width="2"/><circle cx="272" cy="84" r="7" fill="#fff"/>' + T(272, 124, b.sec[1], MID + GR) + T(272, 144, b.sec[2], MID + GR)) + ok(170, 200, (a - .7) * 5); return pistolet(.5 * doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, (b.signe === undefined ? '<circle cx="272" cy="96" r="13" fill="' + V + '" stroke="' + C + '" stroke-width="2"/><path d="M272 72V62M296 96h10M248 96h-10M289 79l7 -7M255 79l-7 -7" stroke="' + V + '" stroke-width="3" stroke-linecap="round"/>' : b.signe) + T(272, 134, b.sec[1], MID + GR) + T(272, 154, b.sec[2] || '', MID + GR)) + ok(170, 200, (a - .7) * 5); },
     pese: function (a) { return pesee(110, doux(a * 2 - .4), '500') + ok(230, 110, (a - .75) * 5); },
     note: function (a) { return pesee(82, 1, '500') + carnet(228, 50, a * 4.4); },
     queue: function (a) { return doigt(170 + 26 * Math.sin(lim(a * 1.2) * Math.PI * 2), 0, 0, 0) + T(286, 40, b.rg, MID + GR); },
@@ -211,6 +211,7 @@
 
   /* ========== les marques ==========
      ex : l'exemple (x, y : écart en mm ; cx, cy : mm par clic ; nx, ny : clics ; zx, zy : zones) ; lettres : repères gravés sur la hausse à la place du sens
+     hx : la vis de côté tourne dans le sens horaire pour des impacts trop à droite (Walther, Hämmerli) ; signe : dessin du tir à sec à la place de la lampe
      visee : [titre, phrases] pour les 8 scènes ; detente : [titre, [[dessin, phrase]…]] */
   var PREP = ['Préparez la séance', ['Notez la position de départ des visées, ou prenez-les en photo.', 'Gardez l’éclairage, la position et la munition de vos matchs.']];
   var LARGE = ['Bras tendu, regardez le guidon sous le visuel. Il doit paraître aussi large que le visuel noir.', 'Cran trop serré : la lumière disparaît.', 'Cran trop large : le guidon flotte.', 'La bonne fenêtre : une demi-largeur de guidon de chaque côté. La profondeur du cran vaut une largeur de guidon.', 'Entre le guidon et le visuel, laissez une marge de blanc d’une demi-largeur de guidon.'];
@@ -291,6 +292,52 @@
         ['Réglez le poids du second temps', [['pa', 'C’est le poids à ajouter, après le point dur, pour faire partir le coup. Vis 45 sur le P 8X, vis 6.5 sur le P 85.'], ['paPlus', 'À droite, il augmente.'], ['paMoins', 'À gauche, il diminue. Sous 500 grammes, l’arme est refusée au contrôle.'], ['paOk', 'Restez au-dessus de 500 grammes, avec une petite marge.']]],
         ['Réglez la butée en dernier', [['ts', 'La butée arrête le doigt après le départ du coup. C’est la vis 43 du P 8X, ou la vis 6.3 du P 85.'], ['tsVisser', 'Sur le P 8X, tournez à droite par petites touches pour raccourcir la course, en vérifiant à sec que le coup part librement.'], ['tsTrop', 'Trop courte, la butée empêche le coup de partir. Dévissez un peu.']]],
         ['Vérifiez tout', [['pese', 'Pesez à nouveau, plusieurs fois : l’arme doit soulever le poids à chaque essai.'], ['dix', 'Faites dix départs à sec, en prenant bien la bossette à chaque fois.'], TIENT, ['cible', 'Tirez cinq coups sur cible, puis notez vos réglages.']]]]
+    },
+    walther: {
+      lev: 70, hx: 1, vis: ['Vis 2', 'Vis 3'], cran: ['Vis', 'du cran'], zone: [['LP500, 10 m', '10 clics'], ['GSP500, 25 m', '5 clics']],
+      ex: { x: 4, y: 8, cx: .8, cy: .8, nx: 5, ny: 10, zx: .5, zy: 1 },
+      sec: ['', 'Poussoir', 'sur T'], signe: '<rect x="232" y="78" width="80" height="30" rx="7" fill="' + A + '" fill-opacity=".2" stroke="' + C + '" stroke-width="2"/><rect x="278" y="81" width="31" height="24" rx="5" fill="#0e756e"/><text x="293" y="99" font-size="16.5" fill="#fff" text-anchor="middle" font-weight="700">T</text>', rg: '3 vis', cp: 'Vis a', pt: 'Vis b', pa: 'Vis c', ts: ['Vis d', 'Butée'], w: 270, p: 250,
+      visee: [
+        ['Sécurité d’abord', [CANON, 'Sur le LP500, ouvrez la culasse et vérifiez qu’il n’y a pas de plomb.', 'Sur le GSP500 : chargeur retiré, culasse ouverte, chambre vide.']],
+        PREP,
+        ['Réglez le cran de mire', LARGE.concat('Une vis élargit le cran, une autre l’agrandit en hauteur, dans le sens horaire. Sur le LP500, faites tourner le guidon pour changer sa largeur.')],
+        ['Choisissez la ligne de mire', ['Sur le LP500, le guidon et la hausse coulissent : la ligne de mire change de longueur. Sur le GSP500, elle est fixe.'].concat(LIGNE)],
+        CINQ,
+        ['Comptez les clics', ['Mesurez l’écart avec le centre de la cible. Ici, 8 millimètres trop haut : une zone.', 'Au LP500, un clic vaut 0,8 millimètre. 8 divisé par 0,8, cela fait 10 clics.', 'Sur le côté : 4 millimètres trop à droite, une demi-zone. Donc 5 clics.', 'Une zone demande 10 clics au LP500, à 10 mètres. Au GSP500, à 25 mètres : 5 clics sur la cible de précision, 8 sur la cible de vitesse.']],
+        ['Tournez les vis', ['La hauteur d’abord. Impacts trop hauts : vis 2, 10 clics dans le sens horaire. Le groupement descend.', 'Le côté ensuite. Impacts trop à droite : vis 3, 5 clics, dans le sens horaire aussi. Le groupement va à gauche.', 'Attention, c’est l’inverse d’un Pardini ou d’un Morini. Ne forcez jamais en fin de course.']],
+        FIN],
+      detente: [
+        ['Sécurité d’abord', [['canon', CANON], ['vide', 'Culasse ouverte, aucun plomb, et la cartouche d’air dévissée.'], ['quart', 'Une seule vis à la fois, un quart de tour au plus. Ne touchez pas aux vis d’accrochage : c’est le travail d’un armurier.']]],
+        ['Pesez et notez le départ', [['sec', 'Préparez le tir à sec : culasse entièrement ouverte, poussoir vers la droite, sur la lettre T. L’arme se déclenche sans air.'], ['pese', 'Pesez la détente : canon à la verticale, l’arme doit soulever le poids sans partir.'], ['note', 'Notez ce poids, puis chaque quart de tour donné, et son sens. Vous pourrez toujours revenir en arrière.']]],
+        ['Placez la queue de détente', [['queue', 'Une vis règle la hauteur et l’inclinaison. Deux autres déplacent le support, en longueur et sur le côté.'], PULPE, ['axe', 'Le doigt recule tout droit, sans frotter la poignée. Resserrez.']]],
+        ['Réglez la course de la bossette', [['cp', BOSSE + 'C’est la vis a.'], ['cpCourt', 'Dans le sens horaire, la course raccourcit : le point dur arrive plus tôt.'], ['cpPese', 'Pesez ensuite : ce réglage peut changer le poids de départ.']]],
+        ['Réglez la dureté de la bossette', [['pt', 'C’est le poids que le doigt prend avant le point dur. C’est la vis b.'], ['ptPlus', 'Dans le sens horaire, la bossette durcit, et le poids de départ augmente aussi.'], ['ptMoins', 'Dans le sens antihoraire, elle s’adoucit, et le poids de départ peut passer sous le minimum.'], ['ptPese', 'Pesez après chaque réglage.']]],
+        ['Réglez le poids du second temps', [['pa', 'C’est la vis c. Enlevez d’abord la poignée. Si vous n’en avez pas l’habitude, demandez à un armurier.'], ['paPlus', 'Dans le sens horaire, le poids à ajouter après le point dur augmente.'], ['paMoins', 'Dans le sens antihoraire, il diminue. Sous 500 grammes, l’arme est refusée au contrôle.'], ['paOk', 'Restez au-dessus de 500 grammes, avec une petite marge.']]],
+        ['Réglez la butée en dernier', [['ts', 'La vis d arrête le doigt après le départ du coup. Trop loin, le doigt continue et peut entraîner l’arme.'], ['tsVisser', 'Vissez par petites touches, en vérifiant à sec que le coup part librement.'], ['tsTrop', 'Trop courte, le coup ne part plus. Dévissez.']]],
+        ['Vérifiez tout', [['pese', 'Remontez la poignée. Pesez à nouveau, plusieurs fois : l’arme doit soulever le poids à chaque essai.'], ['dix', 'Faites dix départs à sec, en prenant bien la bossette à chaque fois.'], TIENT, ['cible', 'Tirez cinq coups sur cible, puis notez vos réglages.']]]]
+    },
+    hammerli: {
+      lev: 70, hx: 1, vis: ['Molette 3', 'Molette 5'], cran: ['Vis 4'], zone: [['Une zone', '6 clics'], ['½ zone', '3 clics']],
+      ex: { x: 4.2, y: 8.4, cx: 1.4, cy: 1.4, nx: 3, ny: 6, zx: .5, zy: 1.1 },
+      sec: ['', 'Levier :', '10° au plus'], signe: '', rg: 'Vis a', cp: 'Vis c', pt: 'Vis d', pa: 'Vis g', ts: ['Vis f', 'Butée'], w: 270, p: 250,
+      visee: [
+        ['Sécurité d’abord', [CANON, 'Ouvrez le levier et vérifiez qu’il n’y a pas de plomb.', 'Ne posez le doigt sur la détente que pour tirer.']],
+        PREP,
+        ['Réglez le cran de mire', LARGE.concat('La vis 4 règle la largeur du cran. Attention, il s’élargit dans le sens antihoraire. Le guidon a trois largeurs : sortez-le et tournez-le pour en changer.')],
+        ['Choisissez la ligne de mire', ['Desserrez la vis 2 et faites coulisser la hausse : 15 millimètres vers le poignet au plus.'].concat(LIGNE)],
+        CINQ,
+        ['Comptez les clics', ['Mesurez l’écart avec le centre de la cible. Ici, 8,4 millimètres trop haut : un peu plus d’une zone.', 'Un clic vaut 1,4 millimètre. 8,4 divisé par 1,4, cela fait 6 clics.', 'Sur le côté : 4,2 millimètres trop à droite, une demi-zone. Donc 3 clics.', 'Sur la cible à 10 mètres, une zone demande 6 clics.']],
+        ['Tournez les molettes', ['La hauteur d’abord. Impacts trop hauts : molette 3, 6 clics dans le sens horaire. Le groupement descend.', 'Le côté ensuite. Impacts trop à droite : molette 5, 3 clics, dans le sens horaire aussi. Le groupement va à gauche.', 'Attention, c’est l’inverse d’un Pardini ou d’un Morini. Ne forcez jamais en fin de course.']],
+        FIN],
+      detente: [
+        ['Sécurité d’abord', [['canon', CANON], ['vide', 'Levier ouvert, aucun plomb, arme non armée.'], ['quart', 'Une seule vis à la fois, un quart de tour au plus. Ne touchez pas à la vis e : c’est l’accrochage, réglé en usine.']]],
+        ['Pesez et notez le départ', [['sec', 'Préparez le tir à sec : armez, puis avancez le levier de 10 degrés au plus. La culasse reste vide, l’arme se déclenche sans air.'], ['pese', 'Pesez la détente : canon à la verticale, l’arme doit soulever le poids sans partir.'], ['note', 'Notez ce poids, puis chaque quart de tour donné, et son sens. Vous pourrez toujours revenir en arrière.']]],
+        ['Placez la queue de détente', [['queue', 'La vis a tient la queue de détente. Desserrez-la : la queue avance, recule, pivote et change de hauteur.'], PULPE, ['axe', 'Le doigt recule tout droit, sans frotter la poignée. Resserrez.']]],
+        ['Réglez la course de la bossette', [['cp', BOSSE + 'C’est la vis c.'], ['cpCourt', 'Dans le sens horaire, la course raccourcit : le point dur arrive plus tôt.'], ['cpPese', 'Pesez ensuite : ce réglage peut changer le poids de départ.']]],
+        ['Réglez la dureté de la bossette', [['pt', 'C’est le poids que le doigt prend avant le point dur. C’est la vis d.'], ['ptPlus', 'Dans le sens horaire, la bossette durcit, et le poids de départ augmente aussi.'], ['ptMoins', 'Dans le sens antihoraire, elle s’adoucit, et le poids de départ peut passer sous le minimum.'], ['ptPese', 'Pesez après chaque réglage.']]],
+        ['Réglez le poids du second temps', [['pa', 'C’est la vis g. Enlevez d’abord la poignée. Si vous n’en avez pas l’habitude, demandez à un armurier.'], ['paPlus', 'Dans le sens horaire, le poids à ajouter après le point dur augmente.'], ['paMoins', 'Dans le sens antihoraire, il diminue. Sous 500 grammes, l’arme est refusée au contrôle.'], ['paOk', 'Restez au-dessus de 500 grammes, avec une petite marge.']]],
+        ['Réglez la butée en dernier', [['ts', 'La vis f arrête le doigt après le départ du coup. Trop loin, le doigt continue et peut entraîner l’arme.'], ['tsVisser', 'Vissez par petites touches, en vérifiant à sec que le coup part librement.'], ['tsTrop', 'Trop courte, les départs deviennent irréguliers. Dévissez.']]],
+        ['Vérifiez tout', [['pese', 'Remontez la poignée. Pesez à nouveau, plusieurs fois : l’arme doit soulever le poids à chaque essai.'], ['dix', 'Faites dix départs à sec, en prenant bien la bossette à chaque fois.'], TIENT, ['cible', 'Tirez cinq coups sur cible, puis notez vos réglages.']]]]
     }
   };
 

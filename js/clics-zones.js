@@ -134,7 +134,10 @@
     fpm: { n: 'Pardini FPM (50 m)', c: ['p50'], v: 8, vis: PV }, st: { n: 'Steyr (10 m)', c: ['p10'], v: 1.2, vis: SV }
   };
   /* v : mm par clic en hauteur ; w : mm par clic sur le côté, s'il est différent (mêmes valeurs que morini-visees.html) */
-  if (t.cm) { AR.cm10 = { n: t.cm.n[0], c: ['p10'], v: 1.5, w: 1, vis: t.cm.vis }; AR.cm22 = { n: t.cm.n[1], c: ['p25', 'v25'], v: 7.5, w: 5, vis: t.cm.vis }; }
+  if (t.cm) { AR.cm10 = { n: t.cm.n[0], c: ['p10'], v: 1.5, w: 1, vis: t.cm.vis }; AR.cm22 = { n: t.cm.n[1], c: ['p25', 'v25'], v: 7.5, w: 5, vis: t.cm.vis };
+    /* Walther et Hämmerli : mêmes phrases que Morini, autres numéros de vis ; côté dans l'autre sens (mêmes valeurs que walther-visees.html et hammerli-visees.html) */
+    var num = function (h, c) { return [t.cm.vis[0].replace('1', h), t.cm.vis[1].replace('1', h), t.cm.vis[3].replace('2', c), t.cm.vis[2].replace('2', c)]; };
+    AR.lp5 = { n: 'Walther LP500 (10 m)', c: ['p10'], v: .8, vis: num(2, 3) }; AR.gsp = { n: 'Walther GSP500 (25 m)', c: ['p25', 'v25'], v: 5, vis: num(2, 3) }; AR.ap20 = { n: 'Hämmerli AP20 (10 m)', c: ['p10'], v: 1.4, vis: num(3, 5) }; }
   /* Feinwerkbau P 8X : notice de mars 2026 ; en français seulement pour l'instant */
   if (LG === 'fr') { AR.p8x = { n: 'Feinwerkbau P 8X (10 m)', c: ['p10'], v: 2, vis: SV }; AR.p8xc = { n: 'Feinwerkbau P 8X canon court (10 m)', c: ['p10'], v: 2.4, vis: SV }; }
   function outil(box) {
