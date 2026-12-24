@@ -15,7 +15,7 @@
   var FM = ['#fmtInfo', '#blkShow', '#stResume', '#hist'];
   var SQ = { lire: [{ z: '#sq-list', pause: 1500 }, { z: '#sq-rate', pause: 1500 }, '#sq-histlist'], auto: 'sequence' };
   var PAGES = {
-    'pistol/chrono-tsv': { parle: 1 }, 'pistol/minuteries-de-tir': { parle: 1 }, 'pistol/timer-match': { parle: 1, vol: 0 }, 'pistol/platine-detente': { parle: 1 },
+    'pistol/chrono-tsv': { parle: 1 }, 'pistol/minuteries-de-tir': { parle: 1 }, 'pistol/timer-match': { parle: 1, vol: 0 }, 'pistol/platine-detente': { parle: 1 }, 'pistol/marque-pardini': { lire: ['#prHm', '#prDm'] },
     'rifle/timer-match': { parle: 1, vol: 0 }, 'tar/commandements': { parle: 1 }, 'tar/sequenceur': { parle: 1 }, 'prep/simulateur-visee': { parle: 1 }, 'qcm/index': { parle: 1 },
     'mlaic/minuterie': { auto: 'mlaic-minuterie' }, 'mlaic/commandements': { auto: 'mlaic-commandements', lire: ['#cd-avant ul', '#cd-avant-pl ul'] },
     'mlaic/carnet-de-match': { lire: ['#cm-res', '#cm-hist'] },
