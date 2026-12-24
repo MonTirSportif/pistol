@@ -1,4 +1,4 @@
-/* Pages Steyr et Morini : les tutoriels animés et parlés « régler ses visées » et « régler sa détente » (textes français ici, traductions dans js/marques-tuto-i18n.js).
+/* Pages Steyr, Morini et Feinwerkbau (en français seulement pour l'instant) : les tutoriels animés et parlés « régler ses visées » et « régler sa détente » (textes français ici, traductions dans js/marques-tuto-i18n.js).
    Conteneurs : <div id="tuto-visee-anim" data-marque="steyr"></div> et <div id="tuto-detente-anim" data-marque="morini"></div>. À charger après js/tuto-anime.js.
    Mêmes dessins que les tutoriels Pardini ; ce qui change d'une marque à l'autre (vis, repères, valeur des clics, phrases) est dans MARQUES, en bas du fichier.
    Courses et poids de la détente : valeurs d'illustration. */
@@ -173,7 +173,7 @@
     canon: function (a) { return pistolet(0) + '<path d="M304 62V158" stroke="' + C + '" stroke-width="5"/>' + op(a * 3, '<path d="M234 110H' + (234 + 48 * doux(a * 1.6)) + '" stroke="' + R + '" stroke-width="3"/><path d="M292 110l-11 -6v12z" fill="' + R + '"/>'); },
     vide: function (a) { return pistolet(doux(a * 2)) + '<path d="M304 62V158" stroke="' + C + '" stroke-width="5"/>' + op((a - .3) * 4, '<g transform="translate(180 62)"><path d="M-9 8V-2q0 -8 9 -8t9 8V8q-9 -6 -18 0Z" fill="none" stroke="' + C + '" stroke-width="2"/></g><path d="M162 80L198 44" stroke="' + R + '" stroke-width="4"/>') + ok(170, 200, (a - .6) * 5); },
     quart: function (a) { return vis(120, 104, 90 * doux(a * 1.6), 1, t.q) + ok(232, 104, (a - .5) * 4); },
-    sec: function (a) { return pistolet(.5 * doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="96" r="13" fill="' + V + '" stroke="' + C + '" stroke-width="2"/><path d="M272 72V62M296 96h10M248 96h-10M289 79l7 -7M255 79l-7 -7" stroke="' + V + '" stroke-width="3" stroke-linecap="round"/>' + T(272, 134, b.sec[1], MID + GR) + T(272, 154, b.sec[2] || '', MID + GR)) + ok(170, 200, (a - .7) * 5); },
+    sec: function (a) { if (b.point) return pistolet(1 - doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="84" r="15" fill="#3b4350" stroke="' + C + '" stroke-width="2"/><circle cx="272" cy="84" r="7" fill="#fff"/>' + T(272, 124, b.sec[1], MID + GR) + T(272, 144, b.sec[2], MID + GR)) + ok(170, 200, (a - .7) * 5); return pistolet(.5 * doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="96" r="13" fill="' + V + '" stroke="' + C + '" stroke-width="2"/><path d="M272 72V62M296 96h10M248 96h-10M289 79l7 -7M255 79l-7 -7" stroke="' + V + '" stroke-width="3" stroke-linecap="round"/>' + T(272, 134, b.sec[1], MID + GR) + T(272, 154, b.sec[2] || '', MID + GR)) + ok(170, 200, (a - .7) * 5); },
     pese: function (a) { return pesee(110, doux(a * 2 - .4), '500') + ok(230, 110, (a - .75) * 5); },
     note: function (a) { return pesee(82, 1, '500') + carnet(228, 50, a * 4.4); },
     queue: function (a) { return doigt(170 + 26 * Math.sin(lim(a * 1.2) * Math.PI * 2), 0, 0, 0) + T(286, 40, b.rg, MID + GR); },
@@ -181,7 +181,7 @@
     axe: function (a) { return doigt(170, va(a), 1, a * 4) + T(286, 40, b.rg, MID + GR) + ok(286, 190, (a - .7) * 5); },
     tsJeu: function (a) { a = doux(a * 1.6 - .3); return courbe(plus({ l3: 22 * a }), 2, 0, { ref: 1 }) + v2(104, -90 * a, -1, b.ts); },
     cp: function (a) { return courbe(plus({}), 0, .42 * va(a), {}) + v2(104, 0, 0, b.cp); },
-    cpCourt: function (a) { a = doux(a * 1.8 - .2); return courbe(plus({ l1: -40 * a }), 0, 0, { ref: 1 }) + v2(104, 90 * a, 1, b.cp); },
+    cpCourt: function (a) { var k = b.cpS || 1; a = doux(a * 1.8 - .2); return courbe(plus({ l1: -40 * a }), 0, 0, { ref: 1 }) + v2(104, 90 * a * k, k, b.cp); },
     cpPese: function (a) { return courbe(plus({ l1: -40 }), 0, 0, { ref: 1, poids: 1 }) + op(a * 3, T(VX, 130, '⚖', MID + 'style="font-size:40px"')); },
     pt: function (a) { return courbe(plus({}), 0, .42 * va(a), {}) + v2(96, 0, 0, b.pt); },
     ptPlus: function (a) { a = doux(a * 2.2); return courbe(plus({ w: 80 * a }), 0, 0, { ref: 1, poids: 1 }) + v2(96, 90 * a, 1, b.pt); },
@@ -265,11 +265,35 @@
         ['Réglez le poids du second temps', [['pa', 'C’est le poids à ajouter, après le point dur, pour faire partir le coup. Vis 3 sur les CM 162, vis 2 sur la CM 200.'], ['paPlus', 'Dans le sens horaire, il augmente.'], ['paMoins', 'Dans le sens antihoraire, il diminue. Sous 500 grammes, l’arme est refusée au contrôle.'], ['paOk', 'Restez au-dessus de 500 grammes, avec une petite marge.']]],
         ['Lisez la LED (électronique)', [['led1', 'Rallumez l’électronique. Un seul éclair de la LED peut signaler un second temps trop léger : durcissez-le.'], ['led3', 'Le code des éclairs change selon la version de la carte : vérifiez-le dans votre manuel.']]],
         ['Vérifiez tout', [['pese', 'Pesez à nouveau, plusieurs fois : l’arme doit soulever le poids à chaque essai.'], ['dix', 'Faites dix départs à sec, en prenant bien la bossette à chaque fois.'], TIENT, ['cible', 'Tirez cinq coups sur cible, puis notez vos réglages.']]]]
+    },
+    /* P 8X et P 85, d'après les notices de mars 2026 ; point : tir à sec signalé par un point blanc ; cpS : sens de la vis qui raccourcit la précourse (P 8X) */
+    feinwerkbau: {
+      lev: 88, vis: ['Hauteur', 'Côté'], lettres: ['H', 'R'], cran: ['P 8X : 24', 'P 85 : 4.4'], zone: [['P 8X', '4 clics'], ['Canon court', '3,3 clics']],
+      ex: { x: 6, y: 10, cx: 2, cy: 2, nx: 3, ny: 5, zx: .8, zy: 1.3 },
+      sec: ['À sec', 'P 8X :', 'point blanc'], point: 1, rg: 'Vis 40', cpS: -1, cp: ['P 8X : 48', ''], pt: ['P 8X : 46', 'P 85 : 6.6'], pa: ['P 8X : 45', 'P 85 : 6.5'], ts: ['P 8X : 43', 'Butée'], w: 350, p: 180,
+      visee: [
+        ['Sécurité d’abord', [CANON, 'Ouvrez le levier et vérifiez qu’il n’y a pas de plomb.', 'Sur le P 85, retirez aussi le chargeur.']],
+        PREP,
+        ['Réglez le cran de mire', LARGE.concat('Pour la largeur, tournez vers le signe plus pour élargir : vis 24 sur le P 8X, vis 4.4 sur le P 85. Pour la profondeur, vis 25 ou 4.5 : un clic vaut deux dixièmes de millimètre.')],
+        ['Choisissez la ligne de mire', ['Desserrez les vis de la hausse ou du guidon pour les faire coulisser. Ne dépassez pas la zone hachurée.'].concat(LIGNE)],
+        CINQ,
+        ['Comptez les clics', ['Exemple avec le P 8X. Mesurez l’écart avec le centre de la cible. Ici, 10 millimètres trop haut : un peu plus d’une zone.', 'Un clic vaut 2 millimètres. 10 divisé par 2, cela fait 5 clics.', 'Sur le côté : 6 millimètres trop à droite. Donc 3 clics.', 'Sur la cible à 10 mètres, une zone demande 4 clics, ou 3 à 4 clics avec le canon court. Pour le P 85, la notice ne donne pas cette valeur : mesurez-la sur votre arme.']],
+        ['Tournez les vis', ['Toujours avec le P 8X. La hauteur d’abord, vis du dessus. Impacts trop hauts : 5 clics vers la lettre H. Le groupement descend.', 'Le côté ensuite, vis latérale. Impacts trop à droite : 3 clics vers la lettre R. Le groupement va à gauche.', 'Trop bas, tournez vers T. Trop à gauche, tournez vers L. Ne forcez jamais en fin de course.']],
+        FIN],
+      detente: [
+        ['Sécurité d’abord', [['canon', CANON], ['vide', 'Levier ouvert, aucun plomb. Sur le P 85, retirez aussi le chargeur.'], ['quart', 'Une seule vis à la fois, un quart de tour au plus.']]],
+        ['Pesez et notez le départ', [['sec', 'Sur le P 8X, armez, poussez le curseur à gauche jusqu’au point blanc, puis fermez le levier : l’arme est en tir à sec. Sur le P 85, utilisez le chargeur d’entraînement.'], ['pese', 'Pesez la détente : canon à la verticale, l’arme doit soulever le poids sans partir.'], ['note', 'Notez ce poids, puis chaque quart de tour donné, et son sens. Vous pourrez toujours revenir en arrière.']]],
+        ['Placez la queue de détente', [['queue', 'Desserrez la vis 40 du P 8X, ou la vis 6.0 du P 85, puis avancez, reculez ou tournez la queue de détente.'], PULPE, ['axe', 'Le doigt recule tout droit, sans frotter la poignée. Resserrez la vis sans forcer.']]],
+        ['Réglez la course de la bossette', [['cp', BOSSE + 'C’est la vis 48 du P 8X, ou la vis 6.8 du P 85.'], ['cpCourt', 'Attention, le sens change avec le modèle. Sur le P 8X, on raccourcit la course en tournant à gauche. Sur le P 85, on la raccourcit en tournant à droite.'], ['cpPese', 'Sur le P 85, gardez toujours un peu de course, sinon l’arme fonctionne mal. Pesez ensuite la détente.']]],
+        ['Réglez la dureté de la bossette', [['pt', 'C’est le poids que le doigt prend avant le point dur. Vis 46 sur le P 8X, vis 6.6 sur le P 85.'], ['ptPlus', 'À droite, la bossette durcit, et le poids de départ augmente aussi.'], ['ptMoins', 'À gauche, elle s’adoucit, et le poids de départ peut passer sous le minimum.'], ['ptPese', 'Pesez après chaque réglage. Sur le P 85, un tour complet change le poids d’environ 6 grammes.']]],
+        ['Réglez le poids du second temps', [['pa', 'C’est le poids à ajouter, après le point dur, pour faire partir le coup. Vis 45 sur le P 8X, vis 6.5 sur le P 85.'], ['paPlus', 'À droite, il augmente.'], ['paMoins', 'À gauche, il diminue. Sous 500 grammes, l’arme est refusée au contrôle.'], ['paOk', 'Restez au-dessus de 500 grammes, avec une petite marge.']]],
+        ['Réglez la butée en dernier', [['ts', 'La butée arrête le doigt après le départ du coup. C’est la vis 43 du P 8X, ou la vis 6.3 du P 85.'], ['tsVisser', 'Sur le P 8X, tournez à droite par petites touches pour raccourcir la course, en vérifiant à sec que le coup part librement.'], ['tsTrop', 'Trop courte, la butée empêche le coup de partir. Dévissez un peu.']]],
+        ['Vérifiez tout', [['pese', 'Pesez à nouveau, plusieurs fois : l’arme doit soulever le poids à chaque essai.'], ['dix', 'Faites dix départs à sec, en prenant bien la bossette à chaque fois.'], TIENT, ['cible', 'Tirez cinq coups sur cible, puis notez vos réglages.']]]]
     }
   };
 
   /* pages traduites : les textes de js/marques-tuto-i18n.js remplacent le français, les dessins ne changent pas */
-  if (TR) Object.keys(MARQUES).forEach(function (n) { var b = MARQUES[n], x = TR[n]; Object.keys(x).forEach(function (k) { b[k] = k === 'detente' ? b.detente.map(function (s, i) { return [x.detente[i][0], s[1].map(function (p, j) { return [p[0], x.detente[i][1][j]]; })]; }) : x[k]; }); });
+  if (TR) Object.keys(MARQUES).forEach(function (n) { var b = MARQUES[n], x = TR[n]; if (!x) return; Object.keys(x).forEach(function (k) { b[k] = k === 'detente' ? b.detente.map(function (s, i) { return [x.detente[i][0], s[1].map(function (p, j) { return [p[0], x.detente[i][1][j]]; })]; }) : x[k]; }); });
   function poser(id, f) { var x = document.getElementById(id), b = x && MARQUES[x.getAttribute('data-marque')]; if (b) { x.tuto = f(b); window.MTS_TUTO(x, x.tuto); } }
   poser('tuto-visee-anim', function (b) { return { titre: t.titre, note: t.nv + t.bas, scenes: b.visee, dessins: visees(b) }; });
   poser('tuto-detente-anim', function (b) {

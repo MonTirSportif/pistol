@@ -135,6 +135,8 @@
   };
   /* v : mm par clic en hauteur ; w : mm par clic sur le côté, s'il est différent (mêmes valeurs que morini-visees.html) */
   if (t.cm) { AR.cm10 = { n: t.cm.n[0], c: ['p10'], v: 1.5, w: 1, vis: t.cm.vis }; AR.cm22 = { n: t.cm.n[1], c: ['p25', 'v25'], v: 7.5, w: 5, vis: t.cm.vis }; }
+  /* Feinwerkbau P 8X : notice de mars 2026 ; en français seulement pour l'instant */
+  if (LG === 'fr') { AR.p8x = { n: 'Feinwerkbau P 8X (10 m)', c: ['p10'], v: 2, vis: SV }; AR.p8xc = { n: 'Feinwerkbau P 8X canon court (10 m)', c: ['p10'], v: 2.4, vis: SV }; }
   function outil(box) {
     var K = 'mts-clics-zones', m = {}; try { m = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {}
     var rt = $('rcT'), rv = $('rcV'), arme = AR[m.arme] ? m.arme : '', cible = CI[m.cible] ? m.cible : 'p10', val = m.val && typeof m.val === 'object' ? m.val : {};
