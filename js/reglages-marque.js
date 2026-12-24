@@ -61,7 +61,7 @@
     pt: {"h1": "A alça: centrar o agrupamento", "v2": ["altura", "H: o agrupamento desce · T: sobe"], "v1": ["lateral", "R: o agrupamento vai para a esquerda · L: para a direita"], "to": "rodar para {l}", "mk": "evo 10, LP 2 (mecânico)", "me": "evo 10 E (eletrónico)", "cp": ["curso do primeiro tempo", "↻ encurta"], "cpM": "↻ encurta; desapertar antes o triggerstop", "pt": ["dureza do primeiro tempo", "↻ endurece"], "pa": ["peso de disparo", "↻ aumenta"], "paM": "↻ aumenta; é preciso tirar o punho", "ts": ["triggerstop, no fim", "↻ encurta o curso depois do tiro"], "nom": ["Verniz vermelho", "desengate", "afinado de fábrica: nunca tocar"], "mTS": "Triggerstop demasiado curto: pode desafinar o gatilho. É preciso desapertar.", "rTS": "O dedo bate no triggerstop antes da partida: o gatilho está desafinado. É preciso desapertar o parafuso 5."}
   };
   var t = TX[LG] || TX.fr; if (STEYR) { var sy = SY[LG] || SY.fr; for (var cle in sy) t[cle] = sy[cle]; }
-  /* Pardini : dessin des vis de détente de la K12, sous le titre 2 (texte de remplacement, légende) */
+  /* Pardini : dessin des vis de détente de la K12, sous les boutons de modèle, affiché pour la K12 seulement (texte de remplacement, légende) */
   var FG = {
     fr: ['Dessin du pontet de la K12 avec les repères des vis de détente : CP, TS, RG, PA et PT', '<b>Où sont les vis de détente sur la K12</b><br><b>CP</b> : course de la bossette · <b>TS</b> : triggerstop · <b>RG</b> : position de la queue de détente · <b>PA</b> : poids du second temps · <b>PT</b> : dureté de la bossette<br>Dessin : Pardini'],
     en: ['Drawing of the K12 trigger guard with the trigger screw labels: CP, TS, RG, PA and PT', '<b>Where the trigger screws are on the K12</b><br><b>CP</b>: first stage travel · <b>TS</b>: triggerstop · <b>RG</b>: trigger blade position · <b>PA</b>: second stage weight · <b>PT</b>: first stage weight<br>Drawing: Pardini'],
@@ -85,7 +85,7 @@
   document.head.appendChild(st);
   box.className = 'pr-a';
   box.innerHTML = '<h4>1. ' + t.h1 + '</h4><div class="pr-g"><svg class="pr-s" id="prC" viewBox="0 0 260 260" role="img" aria-label="' + t.tgt + '" style="max-width:320px"></svg><div><div id="prVh"></div><div class="pr-m"><button type="button" class="pr-b" id="prN">' + t.nw + '</button><button type="button" class="pr-b" id="prS">' + t.sol + '</button></div></div></div><p class="pr-r" id="prHm" aria-live="polite" aria-atomic="true"></p>' +
-    '<h4 class="pr-2">2. ' + t.h2 + '</h4>' + FIG + '<div class="pr-m"><button type="button" class="pr-b" id="prK">' + (STEYR ? t.mk : 'K12 (10 m)') + '</button><button type="button" class="pr-b" id="prP">' + (STEYR ? t.me : 'SP, SP RF, HP (25 m)') + '</button></div><div class="pr-g pr-c"><div><svg class="pr-s" id="prU" viewBox="0 0 340 240" role="img" aria-label="' + t.crv + '"></svg><div class="pr-m"><button type="button" class="pr-b pr-go" id="prG">' + t.press + '</button><button type="button" class="pr-b" id="prZ">' + t.rz + '</button></div></div><div id="prVd"></div></div><p class="pr-r" id="prDm" aria-live="polite" aria-atomic="true"></p>' +
+    '<h4 class="pr-2">2. ' + t.h2 + '</h4><div class="pr-m"><button type="button" class="pr-b" id="prK">' + (STEYR ? t.mk : 'K12 (10 m)') + '</button><button type="button" class="pr-b" id="prP">' + (STEYR ? t.me : 'SP, SP RF, HP (25 m)') + '</button></div>' + FIG + '<div class="pr-g pr-c"><div><svg class="pr-s" id="prU" viewBox="0 0 340 240" role="img" aria-label="' + t.crv + '"></svg><div class="pr-m"><button type="button" class="pr-b pr-go" id="prG">' + t.press + '</button><button type="button" class="pr-b" id="prZ">' + t.rz + '</button></div></div><div id="prVd"></div></div><p class="pr-r" id="prDm" aria-live="polite" aria-atomic="true"></p>' +
     '<p class="note">' + t.note + '</p><p><a href="platine-detente.html">' + t.lk + '</a></p>';
   function $(i) { return document.getElementById(i); }
 
@@ -144,6 +144,7 @@
         q[v[0]] = n; tn[v[0]](d, 90); dessin(); etat();
       });
     });
+    if (FIG) $('pardini-vis-detente').style.display = mo === 'K' ? '' : 'none';
     $('prK').setAttribute('aria-pressed', mo === 'K'); $('prP').setAttribute('aria-pressed', mo === 'S'); dessin(); etat();
   }
   $('prK').onclick = function () { mo = 'K'; debut(); }; $('prP').onclick = function () { mo = 'S'; debut(); }; $('prZ').onclick = debut;
