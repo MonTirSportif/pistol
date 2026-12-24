@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-24-mlaic6-steyr-k12vis-detente2b-roles-fpm-spb-marques-tutovisee-reglements';
+var VERSION = 'mts-pistol-2026-12-24-mlaic6-steyr-k12vis-detente2b-roles-fpm-spb-marques-tutovisee-reglements-regler';
 var PRECACHE = [
   "js/timer-commun.js?v=1",
   "./",
@@ -21,6 +21,7 @@ var PRECACHE = [
   "annonce.html",
   "js/annonce.js?v=20261211a",
   "faire-le-point.html",
+  "regler-son-pistolet.html",
   "reglage-clics.html",
   "platine-detente.html",
   "js/platine-detente.js?v=20261217e2",
