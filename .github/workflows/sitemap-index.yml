@@ -1,0 +1,26 @@
+name: Sitemap général (chaque nuit)
+on:
+  schedule:
+    - cron: "19 3 * * *"   # 3 h 19 UTC, soit 4 h 19 à Paris en hiver, après la mise à jour du guide
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: sitemap-index
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/sitemap_index.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Enregistrer si le fichier a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add sitemap-index.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Sitemap général : mise à jour du $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
