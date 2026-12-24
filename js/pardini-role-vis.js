@@ -51,6 +51,7 @@
   }
   z.innerHTML = '<h5>' + t.h + '</h5><p>' + t.i + '</p><p class="pv-k">' + t.r + '</p><div class="pv-g">' + carte(2) + carte(1) + '</div><p class="note">' + t.n + '</p><h5>' + t.a + '</h5>';
   h.parentNode.insertBefore(z, h.nextSibling);
+  if (h.parentNode.getAttribute('data-partie') === 'detente') z.style.display = 'none'; /* page de la détente : seuls les styles servent */
 
   function T(x, y, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="14" fill="' + C + '" ' + (o || '') + '>' + s + '</text>'; }
   function titre(n, y, s) { return '<circle cx="12" cy="' + (y - 5) + '" r="11" fill="#0e756e"/>' + T(12, y, n, 'text-anchor="middle" font-weight="700" style="fill:#fff"') + T(30, y, s, 'font-weight="700"'); }

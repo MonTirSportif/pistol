@@ -163,4 +163,7 @@
     requestAnimationFrame(image);
   };
   debut();
+  /* data-partie="visee" ou "detente" : la page n'affiche qu'une des deux moitiés */
+  var PT = box.getAttribute('data-partie');
+  if (PT) { var deux = false; [].forEach.call(box.children, function (e) { if (e.classList.contains('pr-2')) deux = true; if (deux === (PT === 'visee')) e.style.display = 'none'; }); [].forEach.call(box.querySelectorAll('h4'), function (h) { h.textContent = h.textContent.replace(/^\d\. /, ''); if (deux) h.style.marginTop = '.2rem'; }); }
 })();
