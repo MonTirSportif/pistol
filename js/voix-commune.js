@@ -15,7 +15,7 @@
   var FM = ['#fmtInfo', '#blkShow', '#stResume', '#hist'];
   var SQ = { lire: [{ z: '#sq-list', pause: 1500 }, { z: '#sq-rate', pause: 1500 }, '#sq-histlist'], auto: 'sequence' };
   var PAGES = {
-    'pistol/chrono-tsv': { parle: 1 }, 'pistol/minuteries-de-tir': { parle: 1 }, 'pistol/timer-match': { parle: 1, vol: 0 }, 'pistol/platine-detente': { parle: 1 }, 'pistol/pardini-visees': { lire: ['#pvT2', '#pvT1', '#prHm'] }, 'pistol/pardini-detente': { lire: ['#pdT', '#prDm'] }, 'pistol/marque-pardini': { lire: ['#pvT2', '#pvT1', '#prHm', '#pdT', '#prDm'] }, 'pistol/marque-steyr': { lire: ['#prHm', '#prDm'] },
+    'pistol/chrono-tsv': { parle: 1 }, 'pistol/minuteries-de-tir': { parle: 1 }, 'pistol/timer-match': { parle: 1, vol: 0 }, 'pistol/platine-detente': { parle: 1 }, 'pistol/pardini-visees': { lire: ['#pvT2', '#pvT1', '#prHm'] }, 'pistol/pardini-detente': { lire: ['#pdT', '#prDm'] }, 'pistol/marque-pardini': { lire: ['#pvT2', '#pvT1', '#prHm', '#pdT', '#prDm'] }, 'pistol/steyr-visees': { lire: ['#prHm'] }, 'pistol/steyr-detente': { lire: ['#prDm'] }, 'pistol/morini-visees': { lire: [] }, 'pistol/morini-detente': { lire: [] }, 'pistol/marque-steyr': { lire: ['#prHm', '#prDm'] },
     'rifle/timer-match': { parle: 1, vol: 0 }, 'tar/commandements': { parle: 1 }, 'tar/sequenceur': { parle: 1 }, 'prep/simulateur-visee': { parle: 1 }, 'qcm/index': { parle: 1 },
     'mlaic/minuterie': { auto: 'mlaic-minuterie' }, 'mlaic/commandements': { auto: 'mlaic-commandements', lire: ['#cd-avant ul', '#cd-avant-pl ul'] },
     'mlaic/carnet-de-match': { lire: ['#cm-res', '#cm-hist'] },
@@ -39,6 +39,8 @@
   };
   var cle = location.hostname.split('.')[0] + '/' + (location.pathname.split('/').pop().replace(/\.html$/, '') || 'index'), C = PAGES[cle], main = document.querySelector('main');
   if (!C || !main) return;
+  /* pages de marque découpées en sous-pages : plus d'animation ici, donc pas de panneau « La voix » */
+  if (/^pistol\/marque-/.test(cle) && !document.querySelector('#pardini-anim,#steyr-anim')) return;
 
   /* ---------- textes ---------- */
   var LG = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
