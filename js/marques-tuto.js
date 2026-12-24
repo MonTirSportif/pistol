@@ -1,4 +1,4 @@
-/* Pages Steyr et Morini : les tutoriels animés et parlés « régler ses visées » et « régler sa détente » (français d'abord ; traductions à venir).
+/* Pages Steyr et Morini : les tutoriels animés et parlés « régler ses visées » et « régler sa détente » (textes français ici, traductions dans js/marques-tuto-i18n.js).
    Conteneurs : <div id="tuto-visee-anim" data-marque="steyr"></div> et <div id="tuto-detente-anim" data-marque="morini"></div>. À charger après js/tuto-anime.js.
    Mêmes dessins que les tutoriels Pardini ; ce qui change d'une marque à l'autre (vis, repères, valeur des clics, phrases) est dans MARQUES, en bas du fichier.
    Courses et poids de la détente : valeurs d'illustration. */
@@ -6,8 +6,9 @@
   'use strict';
   if (!window.MTS_TUTO) return;
   var C = 'currentColor', A = 'var(--acc,#12938a)', R = '#e5473d', V = '#1f8a4c', NO = '#23272d', F = ['#0e756e', '#a85f00', '#5b6673'];
-  var t = { vis: 'Vis', cl: 'clic', cs: 'clics', zo: 'zone' };
-  function nb(x) { return String(x).replace('.', ','); }
+  var LG = (document.documentElement.lang || 'fr').slice(0, 2), TR = (window.MTS_MARQUES_TX || {})[LG];
+  var t = TR ? TR.t : { vis: 'Vis', cl: 'clic', cs: 'clics', zo: 'zone', pd: 'Point dur', q: '¼ de tour', sec: 'à sec', led: ['1 éclair', '3 éclairs'], titre: 'Le tutoriel animé, avec la voix', nv: 'Dessins de principe, mouvements exagérés. ', nd: 'Dessins de principe : courses et poids sont des valeurs d’illustration. ', bas: 'La voix se règle dans «\u00a0La voix\u00a0», en bas de page.' };
+  function nb(x) { return LG === 'en' ? String(x) : String(x).replace('.', ','); }
 
   /* ========== les visées : 8 scènes ; b : la marque ========== */
   function visees(b) {
@@ -150,7 +151,7 @@
     if (x.ref) s += '<path d="' + trace(B) + '" fill="none" stroke="' + C + '" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>';
     s += '<path d="' + trace(e) + '" fill="none" stroke="' + A + '" stroke-width="4" stroke-linejoin="round"/>' + (x.bute ? '' : '<path d="M' + k.b + ' ' + Y(k.t) + 'V212H' + k.c + '" fill="none" stroke="' + A + '" stroke-width="2.5"/>');
     /* le point dur : fin de la bossette, début du second temps */
-    s += '<circle cx="' + k.a + '" cy="' + Y(e.w) + '" r="8" fill="#ffd60a" stroke="' + C + '" stroke-width="2"/>' + T(Math.max(k.a + 6, 106), Y(e.w) - 14, 'Point dur', FIN + GR + 'style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px"');
+    s += '<circle cx="' + k.a + '" cy="' + Y(e.w) + '" r="8" fill="#ffd60a" stroke="' + C + '" stroke-width="2"/>' + T(Math.max(k.a + 6, 106, t.pd.length * 9 + 8), Y(e.w) - 14, t.pd, FIN + GR + 'style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px"');
     var g; if (p <= 44) g = e.w * .93 * (p - 34) / 10; else if (p <= k.a) g = e.w * (.93 + .07 * (p - 44) / (k.a - 44)); else if (p <= k.b) g = e.w + e.p * (p - k.a) / (k.b - k.a); else g = 0;
     s += '<circle cx="' + p + '" cy="' + Y(g) + '" r="6.5" fill="' + R + '" stroke="#fff"/>';
     if (x.poids) s += T(k.b + 9, bas ? Y(k.t) + 22 : Math.max(98, Y(k.t) - 2), Math.round(k.t) + ' g', GR + 'style="paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px;fill:' + (bas ? R : V) + '"');
@@ -171,7 +172,7 @@
   return {
     canon: function (a) { return pistolet(0) + '<path d="M304 62V158" stroke="' + C + '" stroke-width="5"/>' + op(a * 3, '<path d="M234 110H' + (234 + 48 * doux(a * 1.6)) + '" stroke="' + R + '" stroke-width="3"/><path d="M292 110l-11 -6v12z" fill="' + R + '"/>'); },
     vide: function (a) { return pistolet(doux(a * 2)) + '<path d="M304 62V158" stroke="' + C + '" stroke-width="5"/>' + op((a - .3) * 4, '<g transform="translate(180 62)"><path d="M-9 8V-2q0 -8 9 -8t9 8V8q-9 -6 -18 0Z" fill="none" stroke="' + C + '" stroke-width="2"/></g><path d="M162 80L198 44" stroke="' + R + '" stroke-width="4"/>') + ok(170, 200, (a - .6) * 5); },
-    quart: function (a) { return vis(120, 104, 90 * doux(a * 1.6), 1, '¼ de tour') + ok(232, 104, (a - .5) * 4); },
+    quart: function (a) { return vis(120, 104, 90 * doux(a * 1.6), 1, t.q) + ok(232, 104, (a - .5) * 4); },
     sec: function (a) { return pistolet(.5 * doux(a * 2)) + T(52, 66, b.sec[0], GR) + op((a - .35) * 4, '<circle cx="272" cy="96" r="13" fill="' + V + '" stroke="' + C + '" stroke-width="2"/><path d="M272 72V62M296 96h10M248 96h-10M289 79l7 -7M255 79l-7 -7" stroke="' + V + '" stroke-width="3" stroke-linecap="round"/>' + T(272, 134, b.sec[1], MID + GR) + T(272, 154, b.sec[2] || '', MID + GR)) + ok(170, 200, (a - .7) * 5); },
     pese: function (a) { return pesee(110, doux(a * 2 - .4), '500') + ok(230, 110, (a - .75) * 5); },
     note: function (a) { return pesee(82, 1, '500') + carnet(228, 50, a * 4.4); },
@@ -195,15 +196,15 @@
     tsTrop: function (a) { return courbe(plus({ l3: -44 }), 2, .98 * doux(a * 2.4), { bute: 1 }) + v2(104, 180 + 90 * doux(a * 3), 1, b.ts) + non(VX, 190, (a - .5) * 5); },
     led1: function (a) { return led((a * 2) % 1 < .5, '1') + non(284, 188, (a - .5) * 5); },
     led3: function (a) { return led((a * 6) % 1 < .5, '3') + ok(284, 188, (a - .6) * 5); },
-    dix: function (a) { return courbe(plus({ l3: -44 }), -1, (a * 10) % 1, {}) + T(VX, 76, Math.min(10, Math.floor(a * 12)) + ' / 10', MID + GR + 'style="font-size:22px"') + T(VX, 100, 'à sec', MID); },
-    tient: function (a) { return courbe(plus({ l3: -44 }), -1, 0, {}) + T(VX, 76, '10 / 10', MID + GR + 'style="font-size:22px"') + T(VX, 100, 'à sec', MID) + ok(VX, 150, (a - .3) * 4); },
+    dix: function (a) { return courbe(plus({ l3: -44 }), -1, (a * 10) % 1, {}) + T(VX, 76, Math.min(10, Math.floor(a * 12)) + ' / 10', MID + GR + 'style="font-size:22px"') + T(VX, 100, t.sec, MID); },
+    tient: function (a) { return courbe(plus({ l3: -44 }), -1, 0, {}) + T(VX, 76, '10 / 10', MID + GR + 'style="font-size:22px"') + T(VX, 100, t.sec, MID) + ok(VX, 150, (a - .3) * 4); },
     cible: function (a) {
       var c = '<circle cx="104" cy="112" r="92" fill="#f5f1e4" stroke="#8b8b8b"/><circle cx="104" cy="112" r="68" fill="#23272d"/><circle cx="104" cy="112" r="40" fill="none" stroke="#aab0b8"/><circle cx="104" cy="112" r="16" fill="none" stroke="#aab0b8"/>';
       [[-8, -5], [9, -4], [2, 9], [-9, 6], [6, -6]].forEach(function (g, i) { c += op((a * 7 - i) * 3, '<circle cx="' + (104 + g[0]) + '" cy="' + (112 + g[1]) + '" r="6.5" fill="' + R + '" stroke="#fff" stroke-width="1.5"/>'); });
       return c + carnet(232, 50, (a - .5) * 8);
     }
   };
-  function led(on, n) { return pistolet(0) + '<circle cx="290" cy="64" r="24" fill="' + (on ? R : 'none') + '" stroke="' + C + '" stroke-width="2.5"/>' + T(284, 152, n + ' éclair' + (n > 1 ? 's' : ''), MID + GR); }
+  function led(on, n) { return pistolet(0) + '<circle cx="290" cy="64" r="24" fill="' + (on ? R : 'none') + '" stroke="' + C + '" stroke-width="2.5"/>' + T(284, 152, t.led[n > 1 ? 1 : 0], MID + GR); }
   }
 
   /* ========== les marques ==========
@@ -267,12 +268,13 @@
     }
   };
 
-  var TITRE = 'Le tutoriel animé, avec la voix', BAS = 'La voix se règle dans «\u00a0La voix\u00a0», en bas de page.';
+  /* pages traduites : les textes de js/marques-tuto-i18n.js remplacent le français, les dessins ne changent pas */
+  if (TR) Object.keys(MARQUES).forEach(function (n) { var b = MARQUES[n], x = TR[n]; Object.keys(x).forEach(function (k) { b[k] = k === 'detente' ? b.detente.map(function (s, i) { return [x.detente[i][0], s[1].map(function (p, j) { return [p[0], x.detente[i][1][j]]; })]; }) : x[k]; }); });
   function poser(id, f) { var x = document.getElementById(id), b = x && MARQUES[x.getAttribute('data-marque')]; if (b) { x.tuto = f(b); window.MTS_TUTO(x, x.tuto); } }
-  poser('tuto-visee-anim', function (b) { return { titre: TITRE, note: 'Dessins de principe, mouvements exagérés. ' + BAS, scenes: b.visee, dessins: visees(b) }; });
+  poser('tuto-visee-anim', function (b) { return { titre: t.titre, note: t.nv + t.bas, scenes: b.visee, dessins: visees(b) }; });
   poser('tuto-detente-anim', function (b) {
     var d = detente(b);
-    return { titre: TITRE, note: 'Dessins de principe : courses et poids sont des valeurs d’illustration. ' + BAS, scenes: b.detente.map(function (s) { return [s[0], s[1].map(function (p) { return p[1]; })]; }),
+    return { titre: t.titre, note: t.nd + t.bas, scenes: b.detente.map(function (s) { return [s[0], s[1].map(function (p) { return p[1]; })]; }),
       dessins: b.detente.map(function (s) { return function (u) { var i = Math.min(s[1].length - 1, Math.floor(u)); return d[s[1][i][0]](u - i); }; }) };
   });
 })();
