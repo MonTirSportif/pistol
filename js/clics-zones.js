@@ -9,6 +9,8 @@
   /* textes : fr d'abord ; même structure dans les 6 langues. cl et zn : [singulier, pluriel] ; s : [titre, [phrases]], même nombre de phrases par scène */
   var TX = {
     fr: { ci: ['Pistolet 10 m', 'Pistolet 25 m précision', 'Pistolet 25 m vitesse', 'Pistolet 50 m', 'Carabine 10 m', 'Carabine 50 m'], spn: 'Pardini SP ou HP (25 m)',
+      /* cm : armes dont le clic n'a pas la même valeur en hauteur et sur le côté (Morini) ; ces armes n'apparaissent que dans les langues où cm existe (français d'abord) */
+      cm: { n: ['Morini CM 200EI ou CM 162 (10 m)', 'Morini CM 22M (25 m)'], vis: ['vis 1, sens horaire ↻', 'vis 1, sens antihoraire ↺', 'vis 2, sens antihoraire ↺', 'vis 2, sens horaire ↻'], val: 'Valeur d’un clic en hauteur (mm à la cible)', un: 'Un clic', h: 'en hauteur', c: 'sur le côté', col: ['Clics hauteur', 'Clics côté'], mm: 'Le calculateur en millimètres, en haut de page, n’utilise qu’une valeur à la fois : faites-y un calcul pour la hauteur, puis un pour le côté.' },
       pv: ['vis de hauteur, sens horaire ↻', 'vis de hauteur, sens antihoraire ↺', 'vis latérale, sens antihoraire ↺', 'vis latérale, sens horaire ↻'], sv: ['vis de hauteur, vers H', 'vis de hauteur, vers T', 'vis latérale, vers R', 'vis latérale, vers L'],
       cl: ['clic', 'clics'], zn: ['zone', 'zones'], arme: 'Mon arme', autre: 'Autre arme', cible: 'Cible', val: 'Valeur d’un clic (mm à la cible)', ex: 'ex. 1,5',
       q1: 'Où est le centre de votre groupement ?', q1b: 'Touchez la cible, ou comptez avec les flèches : une demi-zone par appui.', pad: ['Haut', 'Bas', 'Gauche', 'Droite'], pada: ['Une demi-zone plus haut', 'Une demi-zone plus bas', 'Une demi-zone plus à gauche', 'Une demi-zone plus à droite'],
@@ -120,19 +122,21 @@
     c10: { n: t.ci[4], ten: .5, z: 2.5, noir: 30.5, der: 1, rc: 'c10' },
     c50: { n: t.ci[5], ten: 10.4, z: 8, noir: 112.4, der: 1, rc: 'c50' }
   };
-  /* mêmes valeurs que les pages marque-pardini.html et marque-steyr.html ; vis : [trop haut, trop bas, trop à droite, trop à gauche] */
+  /* mêmes valeurs que les pages pardini-visees.html et steyr-visees.html ; vis : [trop haut, trop bas, trop à droite, trop à gauche] */
   var PV = t.pv, SV = t.sv;
   var AR = {
     k12: { n: 'Pardini K12 (10 m)', c: ['p10'], v: 1.8, vis: PV }, sp: { n: t.spn, c: ['p25', 'v25'], v: 5, vis: PV },
     fpm: { n: 'Pardini FPM (50 m)', c: ['p50'], v: 8, vis: PV }, st: { n: 'Steyr (10 m)', c: ['p10'], v: 1.2, vis: SV }
   };
+  /* v : mm par clic en hauteur ; w : mm par clic sur le côté, s'il est différent (mêmes valeurs que morini-visees.html) */
+  if (t.cm) { AR.cm10 = { n: t.cm.n[0], c: ['p10'], v: 1.5, w: 1, vis: t.cm.vis }; AR.cm22 = { n: t.cm.n[1], c: ['p25', 'v25'], v: 7.5, w: 5, vis: t.cm.vis }; }
   function outil(box) {
     var K = 'mts-clics-zones', m = {}; try { m = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {}
     var rt = $('rcT'), rv = $('rcV'), arme = AR[m.arme] ? m.arme : '', cible = CI[m.cible] ? m.cible : 'p10', val = m.val && typeof m.val === 'object' ? m.val : {};
     var x = 0, y = 0, suit = false, film = 0, bouge = null, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function opts(o) { return Object.keys(o).map(function (k) { return '<option value="' + k + '">' + o[k].n + '</option>'; }).join(''); }
     box.innerHTML = '<div class="card"><div class="row"><label class="cz-l">' + t.arme + '<select id="czA"><option value="">' + t.autre + '</option>' + opts(AR) + '</select></label><label>' + t.cible + '<select id="czC">' + opts(CI) + '</select></label>' +
-      '<label>' + t.val + '<input id="czV" type="text" inputmode="decimal" autocomplete="off" placeholder="' + t.ex + '"></label></div><p class="cz-une" id="czUne" aria-live="polite"></p></div>' +
+      '<label><span id="czVl">' + t.val + '</span><input id="czV" type="text" inputmode="decimal" autocomplete="off" placeholder="' + t.ex + '"></label></div><p class="cz-une" id="czUne" aria-live="polite"></p></div>' +
       '<div class="grid"><div class="card"><p style="margin:0 0 .5rem"><b>1. ' + t.q1 + '</b> ' + t.q1b + '</p>' +
       '<svg id="czSvg" viewBox="-110 -110 220 220" role="img"></svg><div class="cz-pad"><button type="button" data-x="0" data-y="1" aria-label="' + t.pada[0] + '">↑ ' + t.pad[0] + '</button><button type="button" data-x="0" data-y="-1" aria-label="' + t.pada[1] + '">↓ ' + t.pad[1] + '</button><button type="button" data-x="-1" data-y="0" aria-label="' + t.pada[2] + '">← ' + t.pad[2] + '</button><button type="button" data-x="1" data-y="0" aria-label="' + t.pada[3] + '">→ ' + t.pad[3] + '</button></div></div>' +
       '<div class="card out"><p style="margin:0"><b>2. ' + t.q2 + '</b></p><div id="czOut" aria-live="polite"></div><div class="cz-act"><button type="button" id="czFilm" class="primary">▶ ' + t.film + '</button><button type="button" id="czRaz">' + t.raz + '</button></div></div></div>' +
@@ -157,7 +161,7 @@
       if (txt) h += '<rect x="-104" y="-106" width="208" height="21" rx="6" fill="#1b2430" stroke="#fff"/><text y="-91" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">' + txt + '</text>';
       sv.innerHTML = h;
     }
-    function calcul() { var v = val[cible] || 0, z = CI[cible].z, a = Math.abs(y) * z, b = Math.abs(x) * z; return { v: v, z: z, a: a, b: b, h: v ? arr(a / v) : 0, d: v ? arr(b / v) : 0 }; }
+    function calcul() { var v = val[cible] || 0, w = v && arme && AR[arme].w || v, z = CI[cible].z, a = Math.abs(y) * z, b = Math.abs(x) * z; return { v: v, w: w, z: z, a: a, b: b, h: v ? arr(a / v) : 0, d: v ? arr(b / w) : 0 }; }
     function cote() {
       var L = []; if (y) L.push(zo(Math.abs(y)) + ' ' + t.trop[y > 0 ? 0 : 1]); if (x) L.push(zo(Math.abs(x)) + ' ' + t.trop[x > 0 ? 2 : 3]);
       return L.join(t.et);
@@ -165,18 +169,20 @@
     function resultat() {
       var r = calcul(), c = CI[cible], g = AR[arme];
       sv.setAttribute('aria-label', t.cible + ' ' + c.n + DP + t.grp + ' ' + (cote() || t.ctr));
-      $('czUne').innerHTML = r.v ? t.une + ' = ' + fr(r.z) + ' mm = <b>' + cx(r.z / r.v) + '</b>' : t.une + ' = ' + fr(r.z) + ' mm. <b>' + t.ind + '</b>' + DP + t.indb;
+      var deux = r.w !== r.v, M = t.cm;
+      $('czVl').textContent = deux ? M.val : t.val;
+      $('czUne').innerHTML = deux ? ins(M.un + ' = ' + fr(r.v, 2) + ' mm ' + M.h + ', ' + fr(r.w, 2) + ' mm ' + M.c + '.<br>' + t.une + ' = ' + fr(r.z) + ' mm = <b>' + cx(r.z / r.v) + ' ' + M.h + ', ' + cx(r.z / r.w) + ' ' + M.c + '</b>.') + '<br><span class="muted">' + ins(M.mm) + '</span>' : r.v ? t.une + ' = ' + fr(r.z) + ' mm = <b>' + cx(r.z / r.v) + '</b>' : t.une + ' = ' + fr(r.z) + ' mm. <b>' + t.ind + '</b>' + DP + t.indb;
       $('czFilm').disabled = !r.v || !(r.h || r.d);
       if (r.v) {
-        var li = [.5, 1, 1.5, 2, 3, 4].map(function (n) { return '<tr><td>' + fr(n) + '</td><td>' + fr(n * r.z) + ' mm</td><td><b>' + arr(n * r.z / r.v) + '</b></td></tr>'; }).join('');
-        $('czTab').innerHTML = '<div class="tbl-wrap"><table class="tbl" style="min-width:0;width:100%"><caption>' + (g ? g.n.replace(/ \(.*/, '') + ', ' : '') + (LG === 'de' ? c.n : c.n.toLowerCase()) + ', ' + t.cap + ' = ' + fr(r.v, 2) + ' mm</caption><thead><tr><th scope="col">' + t.col[0] + '</th><th scope="col">' + t.col[1] + '</th><th scope="col">' + t.col[2] + '</th></tr></thead><tbody>' + li + '</tbody></table></div>';
+        var li = [.5, 1, 1.5, 2, 3, 4].map(function (n) { return '<tr><td>' + fr(n) + '</td><td>' + fr(n * r.z) + ' mm</td><td><b>' + arr(n * r.z / r.v) + '</b></td>' + (deux ? '<td><b>' + arr(n * r.z / r.w) + '</b></td>' : '') + '</tr>'; }).join('');
+        $('czTab').innerHTML = '<div class="tbl-wrap"><table class="tbl' + (deux ? ' cz-deux' : '') + '" style="min-width:0;width:100%"><caption>' + (g ? g.n.replace(/ \(.*/, '') + ', ' : '') + (LG === 'de' ? c.n : c.n.toLowerCase()) + ', ' + t.cap + ' = ' + fr(r.v, 2) + ' mm' + (deux ? ' ' + M.h + ', ' + fr(r.w, 2) + ' mm ' + M.c : '') + '</caption><thead><tr><th scope="col">' + t.col[0] + '</th><th scope="col">' + t.col[1] + '</th><th scope="col">' + (deux ? M.col[0] + '</th><th scope="col">' + M.col[1] : t.col[2]) + '</th></tr></thead><tbody>' + li + '</tbody></table></div>';
       } else $('czTab').innerHTML = '<p class="muted">' + t.vide + '</p>';
       if (!x && !y) { out.innerHTML = '<p class="muted">' + t.rien + '</p>'; return; }
       var h = '<p style="margin:.4rem 0 0">' + ins(t.grp + (LG === 'fr' ? ' ' : ': ') + cote()) + '.</p>';
       if (!r.v) { out.innerHTML = h + '<p><b>' + t.ind + '</b>' + (t.indc.charAt(0) === ',' ? '' : ' ') + t.indc + '</p>'; return; }
       function bloc(ti, n, e, q, sens, vis) { return '<div><span class="muted">' + ti + '</span><b>' + pl(n) + '</b>' + (n ? sens + (vis ? '<br><span class="muted">' + vis + '</span>' : '') : e ? t.demi : t.chg) + '</div>'; }
       h += '<div class="big">' + bloc(t.hd[0], r.h, y, 0, t.vers[y > 0 ? 0 : 1], g && g.vis[y > 0 ? 0 : 1]) + bloc(t.hd[1], r.d, x, 0, t.vers[x > 0 ? 2 : 3], g && g.vis[x > 0 ? 2 : 3]) + '</div><p class="muted">' + t.calc + DP.replace(/ $/, '') + '</p><ul class="cz-calc">';
-      [[t.hc[0], y, r.a, r.h], [t.hc[1], x, r.b, r.d]].forEach(function (l) { if (l[1]) h += '<li>' + l[0] + DP + zo(Math.abs(l[1])) + ' × ' + fr(r.z) + ' mm = ' + fr(l[2], 2) + (LG === 'fr' ? ' mm ; ' : ' mm; ') + fr(l[2], 2) + ' ÷ ' + fr(r.v, 2) + ' = ' + fr(l[2] / r.v) + ', ' + t.donc + ' ' + pl(l[3]) + '.</li>'; });
+      [[t.hc[0], y, r.a, r.h, r.v], [t.hc[1], x, r.b, r.d, r.w]].forEach(function (l) { if (l[1]) h += '<li>' + l[0] + DP + zo(Math.abs(l[1])) + ' × ' + fr(r.z) + ' mm = ' + fr(l[2], 2) + (LG === 'fr' ? ' mm ; ' : ' mm; ') + fr(l[2], 2) + ' ÷ ' + fr(l[4], 2) + ' = ' + fr(l[2] / l[4]) + ', ' + t.donc + ' ' + pl(l[3]) + '.</li>'; });
       out.innerHTML = ins(h + '</ul>');
     }
     function stop() { film++; clearTimeout(bouge); $('czFilm').textContent = '▶ ' + t.film; $('czFilm').setAttribute('aria-pressed', 'false'); suit = false; }
@@ -188,10 +194,10 @@
       if (still) i = n - 1;
       var d = Math.max(110, Math.min(450, 7000 / n));
       (function pas() {
-        if (me !== film) return; var a = Math.min(i, r.h), b = i - a, q = r.v / r.z;
-        dessin(x - (x > 0 ? 1 : -1) * b * q * (x ? 1 : 0), y - (y > 0 ? 1 : -1) * a * q * (y ? 1 : 0), i === 0 ? t.dep : i <= r.h ? t.hd[0] + DP + t.cl[0] + ' ' + a + ' ' + t.sur + ' ' + r.h : t.hd[1] + DP + t.cl[0] + ' ' + b + ' ' + t.sur + ' ' + r.d);
+        if (me !== film) return; var a = Math.min(i, r.h), b = i - a, q = r.v / r.z, qx = r.w / r.z;
+        dessin(x - (x > 0 ? 1 : -1) * b * qx * (x ? 1 : 0), y - (y > 0 ? 1 : -1) * a * q * (y ? 1 : 0), i === 0 ? t.dep : i <= r.h ? t.hd[0] + DP + t.cl[0] + ' ' + a + ' ' + t.sur + ' ' + r.h : t.hd[1] + DP + t.cl[0] + ' ' + b + ' ' + t.sur + ' ' + r.d);
         if (i < n) { i++; bouge = setTimeout(pas, i === 1 || i === r.h + 1 ? 800 : d); return; }
-        bouge = setTimeout(function () { if (me !== film) return; dessin(x - (x > 0 ? 1 : -1) * r.d * q * (x ? 1 : 0), y - (y > 0 ? 1 : -1) * r.h * q * (y ? 1 : 0), t.regle + ' ' + pl(n)); $('czFilm').textContent = '↺ ' + t.revoir; $('czFilm').setAttribute('aria-pressed', 'false'); suit = false; }, 900);
+        bouge = setTimeout(function () { if (me !== film) return; dessin(x - (x > 0 ? 1 : -1) * r.d * qx * (x ? 1 : 0), y - (y > 0 ? 1 : -1) * r.h * q * (y ? 1 : 0), t.regle + ' ' + pl(n)); $('czFilm').textContent = '↺ ' + t.revoir; $('czFilm').setAttribute('aria-pressed', 'false'); suit = false; }, 900);
       })();
     }
     /* la valeur et la cible sont partagées avec le calculateur en mm */
@@ -199,12 +205,13 @@
     function versRc() {
       if (!rt || !rv || lien) return; lien = true; var c = CI[cible].rc;
       if (rt.value !== c) { rt.value = c; rt.dispatchEvent(new Event('change')); }
-      if (val[cible] && lire(rv) !== val[cible]) { rv.value = fr(val[cible], 2); rv.dispatchEvent(new Event('input')); }
+      /* deux valeurs (hauteur, côté) : on n'en impose pas une seule au calculateur en mm */
+      if (val[cible] && !(arme && AR[arme].w) && lire(rv) !== val[cible]) { rv.value = fr(val[cible], 2); rv.dispatchEvent(new Event('input')); }
       lien = false;
     }
     function champs() { sa.value = arme; sc.value = cible; iv.value = val[cible] ? fr(val[cible], 2) : ''; }
     function borne() { var M = maxi(); x = Math.max(-M, Math.min(M, x)); y = Math.max(-M, Math.min(M, y)); }
-    function depuisRc() { if (lien) return; var c = rt.value, v = lire(rv); if (CI[cible].rc !== c) cible = Object.keys(CI).filter(function (k) { return CI[k].rc === c; })[0]; if (v) val[cible] = v; if (arme && (AR[arme].c.indexOf(cible) < 0 || AR[arme].v !== val[cible])) arme = ''; borne(); champs(); garder(); tout(); }
+    function depuisRc() { if (lien) return; var c = rt.value, v = lire(rv); if (CI[cible].rc !== c) cible = Object.keys(CI).filter(function (k) { return CI[k].rc === c; })[0]; /* arme à deux valeurs : un calcul en mm avec l'une ou l'autre ne la désélectionne pas */ if (v && !(arme && AR[arme].w && AR[arme].c.indexOf(cible) >= 0)) val[cible] = v; if (arme && (AR[arme].c.indexOf(cible) < 0 || AR[arme].v !== val[cible])) arme = ''; borne(); champs(); garder(); tout(); }
     sa.addEventListener('change', function () { arme = sa.value; var g = AR[arme]; if (g) { if (g.c.indexOf(cible) < 0) cible = g.c[0]; g.c.forEach(function (c) { val[c] = g.v; }); } borne(); champs(); garder(); versRc(); tout(); });
     sc.addEventListener('change', function () { cible = sc.value; if (arme && AR[arme].c.indexOf(cible) < 0) arme = ''; if (arme) val[cible] = AR[arme].v; if (!val[cible]) { try { var o = JSON.parse(localStorage.getItem('mts-clics') || '{}')[CI[cible].rc]; if (o > 0 && CI[cible].rc !== 'p50') val[cible] = o; } catch (e) {} } borne(); champs(); garder(); versRc(); tout(); });
     iv.addEventListener('input', function () { var v = lire(iv); if (v) val[cible] = v; else delete val[cible]; if (arme && v !== AR[arme].v) { arme = ''; sa.value = ''; } garder(); versRc(); tout(); });
@@ -215,7 +222,8 @@
     window.addEventListener('pagehide', stop);
     /* départ : la cible et la valeur du calculateur en mm, si elles sont déjà connues */
     if (rt && CI[cible].rc !== rt.value) { cible = Object.keys(CI).filter(function (k) { return CI[k].rc === rt.value; })[0] || 'p10'; }
-    if (rv && lire(rv)) val[cible] = lire(rv);
+    if (arme && AR[arme].w && AR[arme].c.indexOf(cible) >= 0) val[cible] = AR[arme].v;
+    else if (rv && lire(rv)) val[cible] = lire(rv);
     if (arme && (AR[arme].c.indexOf(cible) < 0 || AR[arme].v !== val[cible])) arme = '';
     x = 1; y = 2; borne(); champs(); tout();
   }
