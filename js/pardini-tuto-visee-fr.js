@@ -166,12 +166,13 @@
       S.speak(u); tm = setTimeout(suite, 5000 + x.length * 230);
     } catch (e) { muet(); }
   }
-  function lancer() { autres(); joue = true; commence = true; fini = false; phrase(); }
+  function lancer() { autres(); document.dispatchEvent(new CustomEvent('mts-tuto', { detail: box })); joue = true; commence = true; fini = false; phrase(); }
   function aller(i) { sc = Math.max(0, Math.min(N - 1, i)); ph = 0; fini = false; if (joue) phrase(); else { couper(); texte(); boutons(); dessin(t.s[sc][1].length - 1e-6); } }
   $('ptaGo').onclick = function () { if (joue) { pause(); return; } if (fini) { sc = 0; ph = 0; } lancer(); };
   $('ptaP').onclick = function () { aller(sc - 1); }; $('ptaN').onclick = function () { aller(sc + 1); };
   $('ptaV').onclick = function () { voixOn = !voixOn; if (joue) phrase(); else boutons(); };
   [].forEach.call($('ptaE').children, function (b, i) { b.onclick = function () { aller(i); }; });
+  document.addEventListener('mts-tuto', function (e) { if (e.detail !== box) pause(); }); /* un seul tutoriel parle à la fois */
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); }); window.addEventListener('pagehide', pause);
   if (!PARLE) box.querySelector('.note').textContent = t.no;
   aller(0);
