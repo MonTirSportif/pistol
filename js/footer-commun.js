@@ -137,6 +137,7 @@
     devise: ['La passion du tir et du partage', 'A passion for shooting and for sharing', 'Leidenschaft für das Schießen und das Teilen', 'La pasión por el tiro y por compartir', 'La passione per il tiro e per la condivisione', 'A paixão pelo tiro e pela partilha'],
     ce: ['Ce site', 'This site', 'Diese Website', 'Este sitio', 'Questo sito', 'Este site'],
     sites: ['Les sites MonTirSportif', 'The MonTirSportif sites', 'Die MonTirSportif-Websites', 'Los sitios MonTirSportif', 'I siti MonTirSportif', 'Os sites MonTirSportif'],
+    frs: ['En français seulement', 'In French only', 'Nur auf Französisch', 'Solo en francés', 'Solo in francese', 'Só em francês'],
     ici: ['vous êtes ici', 'you are here', 'Sie sind hier', 'está aquí', 'sei qui', 'está aqui'],
     suivre: ['Nous suivre', 'Follow us', 'Folgen Sie uns', 'Síganos', 'Seguici', 'Siga-nos'],
     ia: ['MonTirSportif se propulse à l’IA', 'MonTirSportif is powered by AI', 'MonTirSportif wird von KI angetrieben', 'MonTirSportif se impulsa con IA', 'MonTirSportif è spinto dall’IA', 'MonTirSportif é impulsionado pela IA'],
@@ -159,6 +160,7 @@
     '.mts-pied .mp-id b{color:var(--txt,#1b2430)}.mts-pied .mp-id a{white-space:nowrap}' +
     '.mts-pied .mp-b{border-top:1px solid var(--line,#d3d9e1);padding:.85rem 0}' +
     '.mts-pied .mp-t{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .5rem}' +
+    '.mts-pied .mp-fr{margin:.9rem 0 .5rem}' +
     '.mts-pied .mp-pills{display:flex;flex-wrap:wrap;gap:.4rem}.mts-pied .mp-pills a{border:1px solid var(--line,#d3d9e1);border-radius:99px;padding:.2rem .7rem;text-decoration:none;color:var(--txt,#1b2430);background:var(--card,#fff)}' +
     '.mts-pied .mp-pills a:hover{border-color:var(--mts-lien,var(--acc,#e0601f));color:var(--mts-lien,var(--acc,#e0601f))}' +
     '.mts-pied .mp-sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:.45rem}' +
@@ -175,6 +177,8 @@
     '.mts-pied .mp-sites .mts-lf{display:inline-block;width:14px;height:10px;margin-left:2px}.mts-pied .mp-sites .mts-lf svg{width:14px;height:10px}' +
     '@media(max-width:560px){.mts-pied .mp-sites{grid-template-columns:repeat(4,minmax(0,1fr))}.mts-pied .mp-sites a,.mts-pied .mp-sites .mp-cur{font-size:.72rem;padding:.45rem .2rem}.mts-pied .mp-res .mp-ia{flex-basis:100%;text-align:left;margin:.2rem 0}}';
 
+  function traduit(s) { return s[0] === 'guide' || TRAD.indexOf(s[0]) >= 0; }
+
   function buildV2(el) {
     var foot = el.closest('footer') || el.parentNode;
     var p6 = lg6 === 'fr' ? '' : lg6 + '/';
@@ -188,12 +192,15 @@
     var propre = propres.some(function (x) { return /accessibilite\.html/.test(x); });
     var logo = foot.querySelector('.footlogo');
     var logoSrc = logo ? logo.getAttribute('src') : BASE + 'img/logo.webp';
-    var sites = S6.map(function (s) {
+    function carte(s) {
       var nom = s[2][li6];
       if (s[0] === ici) return '<span class="mp-cur" aria-current="true"><img src="' + s[1] + '" alt="" width="34" height="34">' + nom + '<small>' + T6.ici[li6] + '</small></span>';
       var url = s[0] === 'guide' ? 'https://guide.montirsportif.com/' + (lg6 === 'fr' ? '' : lg6 + '/') : 'https://' + s[0] + '.montirsportif.com/' + (TRAD.indexOf(s[0]) >= 0 ? p6 : '');
       return '<a href="' + url + '"' + (s[0] === 'guide' ? ' class="mp-g"' : '') + '><img src="' + s[1] + '" alt="" width="34" height="34">' + nom + '</a>';
-    }).join('');
+    }
+    /* hors français : les sites traduits d'abord, puis, sous un intertitre, ceux en français seulement (même règle que le sélecteur de site) */
+    var sites = '<div class="mp-sites">' + (li6 ? S6.filter(traduit) : S6).map(carte).join('') + '</div>' +
+      (li6 ? '<p class="mp-t mp-fr">' + T6.frs[li6] + '</p><div class="mp-sites">' + S6.filter(function (s) { return !traduit(s); }).map(carte).join('') + '</div>' : '');
     var res = RESEAUX.map(function (r) {
       return '<a class="mp-i" href="' + r[0] + '" target="_blank" rel="noopener" aria-label="' + r[1] + '" title="' + r[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[r[1]] + '</svg></a>';
     }).join('');
@@ -201,7 +208,7 @@
       '<div class="mts-pied">' +
       '<div class="mp-id"><img src="' + logoSrc + '" alt="MonTirSportif" width="700" height="449"><span><b>MonTirSportif</b> — ' + T6.devise[li6] + '<br><a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></span></div>' +
       (propres.length ? '<div class="mp-b"><p class="mp-t">' + T6.ce[li6] + '</p><div class="mp-pills">' + propres.join('') + '</div></div>' : '') +
-      '<div class="mp-b"><p class="mp-t">' + T6.sites[li6] + '</p><div class="mp-sites">' + sites + '</div></div>' +
+      '<div class="mp-b"><p class="mp-t">' + T6.sites[li6] + '</p>' + sites + '</div>' +
       '<div class="mp-b"><p class="mp-t">' + T6.suivre[li6] + '</p><div class="mp-res">' + res + '<span class="mp-ia">' + T6.ia[li6] + '</span><a class="mp-app" href="' + BASE + p6 + 'installer-appli.html">📲 ' + T6.appli[li6] + '</a></div></div>' +
       '<div class="mp-bas"><a href="https://sportquantum.com/" target="_blank" rel="noopener" title="Sport Quantum">' + T6.part[li6] + ' <img src="' + BASE + 'img/sportquantum.png" alt="Sport Quantum" height="26"></a>' +
       '<div><p><a href="' + BASE + p6 + 'mentions-legales.html">' + T6.ml[li6] + '</a> · ' + (propre ? '' : '<a href="' + BASE + p6 + 'accessibilite.html">' + T6.acc[li6] + '</a> · ') + '<a href="' + BASE + p6 + 'confidentialite.html">' + T6.conf[li6] + '</a></p>' +
@@ -224,13 +231,19 @@
         ? '<b aria-current="true">' + s[1] + '</b>'
         : ext('https://' + s[0] + '.montirsportif.com/', s[1]);
     });
+    /* même règle hors français : sites traduits (dans la langue de la page), puis ceux en français seulement */
+    var ligne = function (s) {
+      return s[0] === ici ? '<b aria-current="true">' + s[2][li6] + '</b>' : ext('https://' + s[0] + '.montirsportif.com/' + (traduit(s) ? lg6 + '/' : ''), s[2][li6]);
+    };
+    var rangs = !li6 ? row(sites) : row(S6.filter(traduit).map(ligne)) +
+      '<p class="foot-links"><b>' + T6.frs[li6] + '</b> : ' + S6.filter(function (s) { return !traduit(s); }).map(ligne).join(' · ') + '</p>';
     var legal = LEGAL.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; });
     legal.splice(1, 0, '<a href="' + BASE + (lg6 === 'fr' ? '' : lg6 + '/') + 'accessibilite.html">' + T6.acc[li6] + '</a>');
     var dom = DOMAINES.map(function (d) { return ext(d[0], d[1]); });
     var res = RESEAUX.map(function (r) { return ext(r[0], r[1]); });
 
     el.innerHTML =
-      row(sites) +
+      rangs +
       row(legal.concat(dom)) +
       row(res) +
       '<p class="foot-sub"><a class="yt-sub" href="https://www.youtube.com/@montirsportif?sub_confirmation=1" target="_blank" rel="noopener">' + YT_ICO + L('S\'abonner à la chaîne YouTube', 'Subscribe to the YouTube channel') + '</a></p>' +
