@@ -11,7 +11,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>I miei clic di mira – Pistola ISSF – MonTirSportif</title>
-<meta content="Calcola i clic di mira in elevazione e in deriva: tocca il centro del tuo raggruppamento sul bersaglio, e lo strumento indica il numero di clic e la direzione." name="description"/>
+<meta content="Calcola i clic di mira in elevazione e in deriva, in millimetri o in cerchi: lo strumento indica il numero di clic e la direzione. Con un’animazione parlata." name="description"/>
 <link href="https://pistol.montirsportif.com/it/reglage-clics.html" rel="canonical"/><link href="https://pistol.montirsportif.com/reglage-clics.html" hreflang="fr" rel="alternate"/><link href="https://pistol.montirsportif.com/en/reglage-clics.html" hreflang="en" rel="alternate"/><link href="https://pistol.montirsportif.com/es/reglage-clics.html" hreflang="es" rel="alternate"/><link href="https://pistol.montirsportif.com/it/reglage-clics.html" hreflang="it" rel="alternate"/><link href="https://pistol.montirsportif.com/it/reglage-clics.html" hreflang="it" rel="alternate"/><link href="https://pistol.montirsportif.com/de/reglage-clics.html" hreflang="de" rel="alternate"/><link href="https://pistol.montirsportif.com/pt/reglage-clics.html" hreflang="pt" rel="alternate"/><link href="https://pistol.montirsportif.com/reglage-clics.html" hreflang="x-default" rel="alternate"/>
 
 
@@ -20,7 +20,7 @@
 <meta content="MonTirSportif" property="og:site_name"/>
 <meta content="it_IT" property="og:locale"/>
 <meta content="I miei clic di mira – Pistola ISSF – MonTirSportif" property="og:title"/>
-<meta content="Calcola i clic di mira in elevazione e in deriva: tocca il centro del tuo raggruppamento sul bersaglio, e lo strumento indica il numero di clic e la direzione." property="og:description"/>
+<meta content="Calcola i clic di mira in elevazione e in deriva, in millimetri o in cerchi: lo strumento indica il numero di clic e la direzione. Con un’animazione parlata." property="og:description"/>
 <meta content="https://pistol.montirsportif.com/it/reglage-clics.html" property="og:url"/>
 <meta content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -37,21 +37,30 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="https://pistol.montirsportif.com/img/partage/faire-le-point.jpg" name="twitter:image"/>
 <style>
-#rc .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 1rem}
-#rc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
-@media (max-width:760px){#rc .grid{grid-template-columns:1fr}}
-#rc label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600}
-#rc select,#rc input{font:inherit;font-weight:400;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
-#rc .row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:flex-end}
-#rc .row>label{flex:1;min-width:130px}
-#rc svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:manipulation;cursor:crosshair}
-#rc .out{font-size:1.05rem}
-#rc .big{display:flex;gap:.8rem;flex-wrap:wrap;margin:.6rem 0}
-#rc .big div{flex:1;min-width:150px;border-radius:12px;padding:.8rem;background:#f4f6f9;text-align:center}
-#rc .big b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2rem;line-height:1.05;color:var(--acc)}
-#rc .muted{color:var(--mut,#667);font-size:.85rem}
-#rc button{font:inherit;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
-#rc button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rc-outil .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:0 0 1rem}
+.rc-outil .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:760px){.rc-outil .grid{grid-template-columns:1fr}}
+.rc-outil label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600}
+.rc-outil select,.rc-outil input{font:inherit;font-weight:400;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;min-width:0}
+.rc-outil .row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:flex-end}
+.rc-outil .row>label{flex:1;min-width:130px}
+.rc-outil svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:manipulation;cursor:crosshair}
+.rc-outil .out{font-size:1.05rem}
+.rc-outil .big{display:flex;gap:.8rem;flex-wrap:wrap;margin:.6rem 0}
+.rc-outil .big div{flex:1;min-width:150px;border-radius:12px;padding:.8rem;background:rgba(127,145,170,.13);text-align:center}
+.rc-outil .big b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2rem;line-height:1.05;color:var(--acc)}
+.rc-outil .muted{color:var(--mut,#667);font-size:.85rem}
+.rc-outil button{font:inherit;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--card,#fff);color:inherit;cursor:pointer}
+.rc-outil button.primary{background:#2c6fb7;color:#fff;border-color:#2c6fb7}
+.rc-outil .muted{font-size:.9rem}
+.rc-outil button{min-height:44px}
+.rc-outil button:disabled{opacity:.5;cursor:default}
+.rc-outil button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.cz-une{margin:.8rem 0 0;font-size:1.1rem}
+.cz-pad{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.7rem}
+.cz-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.cz-calc{margin:.2rem 0 0;padding-left:1.2rem;font-size:1rem}
+@media (max-width:560px){.rc-outil .row>label.cz-l{flex-basis:100%}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name": "MonTirSportif – Pistola","item":"https://pistol.montirsportif.com/it/"},{"@type":"ListItem","position":2,"name": "I miei strumenti","item":"https://pistol.montirsportif.com/it/outils.html"},{"@type":"ListItem","position":3,"name": "I miei clic di mira","item":"https://pistol.montirsportif.com/it/reglage-clics.html"}]}</script>
 <script src="../js/i18n-it.js?v=20261222acc"></script>
@@ -62,12 +71,12 @@
 <header><div class="bar"><a aria-label="MonTirSportif — home" class="logo" href="index.html"><img alt="Il mio tiro sportivo – MonTirSportif" src="../img/logo-it.webp" width="737" height="449"/></a>
 <nav id="nav"><a data-c="#e5473d" data-v="accueil" href="index.html">Home</a><a data-c="#2c6fb7" data-v="epreuves" href="disciplines.html">Specialità</a><a data-v="outils" href="outils.html" data-c="#12938a">I miei strumenti</a><a data-v="marques" href="materiel-par-marque.html" data-c="#12938a">L’attrezzatura per marca</a><a data-c="#5a6676" data-v="infos" href="infos-pratiques.html">Sicurezza</a><a data-c="#44546a" data-v="faq" href="questions-frequentes.html">Domande frequenti</a><a data-c="#44546a" data-v="a-propos" href="a-propos.html">Chi siamo</a></nav><button aria-label="Cerca nel sito" class="srch-btn" id="srch-btn" title="Cerca (tasto /)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Cerca</span></button></div></header>
 <main class="view" id="reglage-clics" style="--acc:#2c6fb7"><div class="theme-head"><img class="th-illus" src="../img/illus/material-2c6fb7.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Indietro</a><div class="kicker">Preparazione del tiratore › Strumenti</div><h1>I miei clic di mira</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-08">Aggiornato il 8 dicembre 2026</time></p><p class="lead">Il tuo raggruppamento non è centrato? Tocca il suo centro sul bersaglio: lo strumento calcola il numero di clic da impostare in elevazione e in deriva, e in quale direzione.</p><div class="regler-band" role="navigation" aria-label="Regolare la pistola" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.6rem 0 1rem"><a href="regler-son-pistolet.html" style="font-weight:700;margin-right:.3rem;padding:.45rem 0">Regolare la pistola</a><a href="platine-detente.html" style="display:inline-block;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line,#d5dbe3);text-decoration:none;font-size:.92rem;background:var(--card,#fff);color:inherit">Capire</a><a href="reglage-clics.html" style="display:inline-block;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line,#d5dbe3);text-decoration:none;font-size:.92rem;background:var(--acc,#12938a);color:#fff;font-weight:700" aria-current="page">Calcolare</a><a href="regler-son-pistolet.html#marque" style="display:inline-block;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line,#d5dbe3);text-decoration:none;font-size:.92rem;background:var(--card,#fff);color:inherit">La mia marca</a></div><nav class="somm" aria-label="Sommario"><p class="somm-t">Sommario</p><ul><li><a href="#clics">I miei clic di mira</a></li></ul></nav></div>
-<section class="first" id="clics"><div id="rc">
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-24">Aggiornato il 24 dicembre 2026</time></p><p class="lead">Il tuo raggruppamento non è centrato? Tocca il suo centro sul bersaglio: lo strumento calcola il numero di clic da impostare in elevazione e in deriva, e in quale direzione. Conti in cerchi? <a href="#zones">Converti i cerchi in clic</a>.</p><div class="regler-band" role="navigation" aria-label="Regolare la pistola" style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.6rem 0 1rem"><a href="regler-son-pistolet.html" style="font-weight:700;margin-right:.3rem;padding:.45rem 0">Regolare la pistola</a><a href="platine-detente.html" style="display:inline-block;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line,#d5dbe3);text-decoration:none;font-size:.92rem;background:var(--card,#fff);color:inherit">Capire</a><a href="reglage-clics.html" style="display:inline-block;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line,#d5dbe3);text-decoration:none;font-size:.92rem;background:var(--acc,#12938a);color:#fff;font-weight:700" aria-current="page">Calcolare</a><a href="regler-son-pistolet.html#marque" style="display:inline-block;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line,#d5dbe3);text-decoration:none;font-size:.92rem;background:var(--card,#fff);color:inherit">La mia marca</a></div><nav class="somm" aria-label="Sommario"><p class="somm-t">Sommario</p><ul><li><a href="#clics">I miei clic di mira</a></li><li><a href="#zones">Dai cerchi ai clic</a></li><li><a href="#zones-animation">L’animazione: capire il calcolo</a></li></ul></nav></div>
+<section class="first" id="clics"><div id="rc" class="rc-outil">
 <div class="card"><div class="row">
 <label>Bersaglio<select id="rcT">
 <option value="p10">Pistola 10 m</option><option value="c10">Carabina 10 m</option><option value="p50">Pistola 25 m precisione / 50 m</option><option value="vo">Pistola automatica 25 m (automatica, standard)</option><option value="c50">Carabina 50 m</option></select></label>
-<label>Valore di un clic (mm sul bersaglio)<input autocomplete="off" id="rcV" inputmode="decimal" placeholder="e.g. 1.5" type="text"/></label>
+<label>Valore di un clic (mm sul bersaglio)<input autocomplete="off" id="rcV" inputmode="decimal" placeholder="es. 1,5" type="text"/></label>
 </div>
 <p class="muted" style="margin-top:.5rem">Il valore di un clic dipende dalla pistola e dalla distanza: consulta il manuale della pistola, oppure misuralo con la calibrazione qui sotto. Viene memorizzato per ogni bersaglio in questo browser.</p></div>
 <div class="grid">
@@ -78,10 +87,18 @@
 <div class="card out"><p style="margin:0"><b>2. I clic da impostare</b></p><div id="rcOut"></div>
 <p class="muted" style="margin-top:.6rem">Regola generale: sposta la <b>tacca di mira</b> (tacca, diottra) <b>nella direzione in cui vuoi che vadano i colpi</b>. Se regoli il <b>mirino</b>, è il contrario. Tira una serie di controllo dopo ogni regolazione, e regola su un raggruppamento di almeno 5 colpi, mai su un colpo solo.</p></div>
 </div>
-<div class="card"><p style="margin:0 0 .5rem"><b>Calibrazione: misurare il valore di un clic</b></p>
+<div class="card" id="calibrage"><p style="margin:0 0 .5rem"><b>Calibrazione: misurare il valore di un clic</b></p>
 <p class="muted" style="margin:0 0 .6rem">Tira un raggruppamento, imposta un numero noto di clic (per esempio 10 in alto), tira un secondo raggruppamento e misura di quanto si è spostato il suo centro.</p>
-<div class="row"><label>Numero di clic impostati<input id="rcCn" inputmode="numeric" min="1" type="number" value="10"/></label><label>Spostamento misurato (mm)<input autocomplete="off" id="rcCd" inputmode="decimal" placeholder="e.g. 15" type="text"/></label><button class="primary" id="rcCalc" type="button">Usa questo valore</button></div></div>
+<div class="row"><label>Numero di clic impostati<input id="rcCn" inputmode="numeric" min="1" type="number" value="10"/></label><label>Spostamento misurato (mm)<input autocomplete="off" id="rcCd" inputmode="decimal" placeholder="es. 15" type="text"/></label><button class="primary" id="rcCalc" type="button">Usa questo valore</button></div></div>
 </div></section>
+<section id="zones"><h2>Dai cerchi ai clic</h2>
+<p>Qui, un <b>cerchio</b> è la distanza da una circonferenza del bersaglio alla successiva. Scegli la tua arma, posiziona il raggruppamento: lo strumento conta i clic.</p>
+<p class="tip"><b>Attenzione</b>: prima di toccare le viti, scarica l’arma e tieni la canna verso i bersagli.</p>
+<div id="clics-zones" class="rc-outil"></div>
+<noscript><p>Il calcolo: numero di cerchi × dimensione di un cerchio ÷ valore di un clic. Un cerchio misura 8 mm alla pistola 10 m, 25 mm sul bersaglio di precisione a 25 e 50 m, 40 mm in celere a 25 m.</p></noscript></section>
+<section id="zones-animation"><h2>L’animazione: capire il calcolo</h2>
+<p>Da dove viene il numero di clic? Un esempio completo, disegnato e letto ad alta voce.</p>
+<div id="clics-zones-anim"></div></section>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/it/reglage-clics.html</p></main>
 <footer>
 <img alt="MonTirSportif" class="footlogo" src="../img/logo-it.webp" width="737" height="449"/>
@@ -209,23 +226,25 @@ function draw(){var c=T[t.value],r=R(),k=100/r,h='';
  sv.innerHTML=h;}
 function calc(){var c=T[t.value],cv=num(v),x=num(X)||0,y=num(Y)||0,h='';
  if(!x&&!y){out.innerHTML='<p class="muted">Tocca il bersaglio nel punto in cui si trova il centro del tuo raggruppamento.</p>';return}
- var dist=Math.sqrt(x*x+y*y).toFixed(1);
- h+='<p class="muted" style="margin:.4rem 0 0">Raggruppamento: '+Math.abs(x).toFixed(1)+' mm '+(x>=0?'right':'left')+', '+Math.abs(y).toFixed(1)+' mm '+(y>=0?'high':'low')+' ('+dist+' mm dal centro)</p>';
+ var f=function(n){return n.toFixed(1).replace('.',',')},cl=function(n){return n?n+' '+(n===1?'clic':'clic'):'—'};
+ h+='<p class="muted" style="margin:.4rem 0 0">Raggruppamento: '+f(Math.abs(x))+' mm '+(x>=0?'a destra':'a sinistra')+', '+f(Math.abs(y))+' mm '+(y>=0?'in alto':'in basso')+' ('+f(Math.sqrt(x*x+y*y))+' mm dal centro)</p>';
  if(!cv||cv<=0){out.innerHTML=h+'<p><b>Indica il valore di un clic</b> per ottenere il numero di clic.</p>';return}
  var ch=Math.round(Math.abs(y)/cv),cd=Math.round(Math.abs(x)/cv);
- h+='<div class="big"><div><span class="muted">Elevazione</span><b>'+(ch?ch+' click'+(ch>1?'s':''):'—')+'</b>'+(ch?(y>0?'<strong>down</strong> ↓':'<strong>up</strong> ↑'):'nulla da cambiare')+'</div>';
- h+='<div><span class="muted">Deriva</span><b>'+(cd?cd+' click'+(cd>1?'s':''):'—')+'</b>'+(cd?(x>0?'<strong>left</strong> ←':'<strong>right</strong> →'):'nulla da cambiare')+'</div></div>';
+ h+='<div class="big"><div><span class="muted">Elevazione</span><b>'+cl(ch)+'</b>'+(ch?(y>0?'verso il <strong>basso</strong> ↓':'verso l’<strong>alto</strong> ↑'):'nulla da cambiare')+'</div>';
+ h+='<div><span class="muted">Deriva</span><b>'+cl(cd)+'</b>'+(cd?(x>0?'verso <strong>sinistra</strong> ←':'verso <strong>destra</strong> →'):'nulla da cambiare')+'</div></div>';
  var rx=Math.abs(Math.abs(x)-cd*cv),ry=Math.abs(Math.abs(y)-ch*cv);
- h+='<p class="muted">Dopo la regolazione, il centro del raggruppamento dovrebbe essere a meno di '+Math.max(rx,ry).toFixed(1)+' mm dal centro.</p>';
+ h+='<p class="muted">Dopo la regolazione, il centro del raggruppamento dovrebbe essere a meno di '+f(Math.max(rx,ry))+' mm dal centro.</p>';
  out.innerHTML=h;}
-function load(){v.value=clicks[t.value]!=null?String(clicks[t.value]):'';draw();calc()}
-sv.addEventListener('click',function(e){var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(sv.getScreenCTM().inverse());var k=100/R();X.value=(q.x/k).toFixed(1);Y.value=(-q.y/k).toFixed(1);draw();calc()});
+function load(){v.value=clicks[t.value]!=null?String(clicks[t.value]).replace('.',','):'';draw();calc()}
+sv.addEventListener('click',function(e){var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(sv.getScreenCTM().inverse());var k=100/R();X.value=(q.x/k).toFixed(1).replace('.',',');Y.value=(-q.y/k).toFixed(1).replace('.',',');draw();calc()});
 [X,Y].forEach(function(e){e.addEventListener('input',function(){draw();calc()})});
 v.addEventListener('input',function(){var n=num(v);if(n&&n>0){clicks[t.value]=n;set('mts-clics',clicks)}calc()});
 t.addEventListener('change',function(){set('mts-clics-t',t.value);X.value=0;Y.value=0;load()});
 $('rcReset').addEventListener('click',function(){X.value=0;Y.value=0;draw();calc()});
-$('rcCalc').addEventListener('click',function(){var n=num($('rcCn')),d=num($('rcCd'));if(!n||!d){$('rcCd').focus();return}var cv=Math.round(d/n*100)/100;v.value=String(cv);clicks[t.value]=cv;set('mts-clics',clicks);calc()});
+$('rcCalc').addEventListener('click',function(){var n=num($('rcCn')),d=num($('rcCd'));if(!n||!d){$('rcCd').focus();return}var cv=Math.round(d/n*100)/100;v.value=String(cv).replace('.',',');clicks[t.value]=cv;set('mts-clics',clicks);calc()});
 load();})();</script>
+<script src="../js/tuto-anime.js?v=5"></script>
+<script src="../js/clics-zones.js?v=2"></script>
 <script src="../js/share.js?v=20261213stabq14"></script>
 <script src="../js/nav.js?v=20261224mlaic6"></script>
 <script data-base="../" data-index="js/search-index-it.js" src="../js/search.js?v=20261207ptq14"></script>
