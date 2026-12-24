@@ -309,5 +309,5 @@
   };
   var p = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index', l = VOIX[location.hostname.split('.')[0]];
   if (!l || l.split(' ').indexOf(p) < 0) return;
-  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=3'; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=4'; document.head.appendChild(s);
 })();
