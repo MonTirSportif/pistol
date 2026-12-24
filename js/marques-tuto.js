@@ -194,6 +194,7 @@
     ts: function (a) { return courbe(plus({ l3: 22 }), 2, va(a), {}) + v2(104, 0, 0, b.ts); },
     tsVisser: function (a) { var k = doux(a * 1.8 - .2); return courbe(plus({ l3: 22 - 66 * k }), 2, k >= 1 ? 1 : 0, { ref: 1 }) + v2(104, 180 * k, 1, b.ts) + ok(VX, 190, (a - .7) * 5); },
     tsTrop: function (a) { return courbe(plus({ l3: -44 }), 2, .98 * doux(a * 2.4), { bute: 1 }) + v2(104, 180 + 90 * doux(a * 3), 1, b.ts) + non(VX, 190, (a - .5) * 5); },
+    ledTest: function (a) { var n = Math.min(4, Math.floor(a * 6.5)), on = a * 6.5 < 5 && (a * 6.5) % 1 < .55; return pistolet(0) + '<circle cx="290" cy="64" r="24" fill="' + (on ? n < 3 ? R : '#2f7de1' : 'none') + '" stroke="' + C + '" stroke-width="2.5"/>' + T(290, 118, '3 rouges', MID + GR) + op((a * 6.5 - 3) * 4, T(290, 140, '2 bleus', MID + GR)) + ok(290, 188, (a - .78) * 6); },
     led1: function (a) { return led((a * 2) % 1 < .5, '1') + non(284, 188, (a - .5) * 5); },
     led3: function (a) { return led((a * 6) % 1 < .5, '3') + ok(284, 188, (a - .6) * 5); },
     dix: function (a) { return courbe(plus({ l3: -44 }), -1, (a * 10) % 1, {}) + T(VX, 76, Math.min(10, Math.floor(a * 12)) + ' / 10', MID + GR + 'style="font-size:22px"') + T(VX, 100, t.sec, MID); },
@@ -204,6 +205,7 @@
       return c + carnet(232, 50, (a - .5) * 8);
     }
   };
+  /* éclairs : manuel CM 200EI imprimé en 2026 ; les traductions gardent l'ancien texte et l'ancien dessin (led1, led3) jusqu'à leur mise à jour */
   function led(on, n) { return pistolet(0) + '<circle cx="290" cy="64" r="24" fill="' + (on ? R : 'none') + '" stroke="' + C + '" stroke-width="2.5"/>' + T(284, 152, t.led[n > 1 ? 1 : 0], MID + GR); }
   }
 
@@ -263,7 +265,7 @@
         ['Réglez la course de la bossette', [['cp', BOSSE + 'C’est la vis 1.'], ['cpCourt', 'Dans le sens horaire, la course raccourcit : le point dur arrive plus tôt.'], ['cpPese', 'Pesez ensuite : ce réglage peut changer le poids de départ.']]],
         ['Réglez la dureté de la bossette', [['pt', 'C’est le poids que le doigt prend avant le point dur. Vis 2 sur les CM 162, vis 3 sur la CM 200.'], ['ptPlus', 'Dans le sens horaire, la bossette durcit, et le poids de départ augmente aussi.'], ['ptMoins', 'Dans le sens antihoraire, elle s’adoucit, et le poids de départ peut passer sous le minimum.'], ['ptPese', 'Pesez après chaque réglage.']]],
         ['Réglez le poids du second temps', [['pa', 'C’est le poids à ajouter, après le point dur, pour faire partir le coup. Vis 3 sur les CM 162, vis 2 sur la CM 200.'], ['paPlus', 'Dans le sens horaire, il augmente.'], ['paMoins', 'Dans le sens antihoraire, il diminue. Sous 500 grammes, l’arme est refusée au contrôle.'], ['paOk', 'Restez au-dessus de 500 grammes, avec une petite marge.']]],
-        ['Lisez la LED (électronique)', [['led1', 'Rallumez l’électronique. Un seul éclair de la LED peut signaler un second temps trop léger : durcissez-le.'], ['led3', 'Le code des éclairs change selon la version de la carte : vérifiez-le dans votre manuel.']]],
+        ['Lisez la LED (électronique)', TR ? [['led1', ''], ['led3', '']] : [['ledTest', 'Rallumez l’électronique, doigt hors de la détente. Sur la CM 200EI récente, trois éclairs rouges puis deux bleus : la carte fonctionne.'], ['led1', 'Ensuite, un seul éclair a deux sens : pile presque vide, ou second temps trop léger. Changez la pile. Si l’éclair revient, durcissez un peu le second temps.']]],
         ['Vérifiez tout', [['pese', 'Pesez à nouveau, plusieurs fois : l’arme doit soulever le poids à chaque essai.'], ['dix', 'Faites dix départs à sec, en prenant bien la bossette à chaque fois.'], TIENT, ['cible', 'Tirez cinq coups sur cible, puis notez vos réglages.']]]]
     },
     /* P 8X et P 85, d'après les notices de mars 2026 ; point : tir à sec signalé par un point blanc ; cpS : sens de la vis qui raccourcit la précourse (P 8X) */
