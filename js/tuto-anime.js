@@ -1,7 +1,8 @@
 /* Tutoriel animé et parlé : lecteur commun (scènes, voix, boutons). Une scène = une étape ; une phrase = un moment du dessin, dit et écrit en même temps.
    MTS_TUTO(conteneur, { titre, note, scenes: [[titre, [phrases]]…], dessins: [f(u)…] }) ; u = numéro de la phrase + avancement (0 à 1).
    Voix : synthèse vocale de l'appareil ; test, vitesse et volume dans « La voix » (js/voix-commune.js). Rien ne part sans un appui sur « Démarrer ».
-   Textes des boutons en français ; ajouter une langue dans TX pour les traductions. Utilisé par js/pardini-tuto-detente.js. */
+   Textes des boutons en français ; ajouter une langue dans TX pour les traductions. Utilisé par js/pardini-tuto-detente.js.
+   MTS_PLEIN(conteneur, bouton) : le bouton « Plein écran », aussi utilisé par js/pardini-tuto-visee-fr.js. */
 (function () {
   'use strict';
   if (window.MTS_TUTO) return;
@@ -19,10 +20,36 @@
     st.textContent = '.tua{border:1px solid var(--line,#d5dbe3);border-radius:14px;background:var(--card,#fff);padding:1rem;margin:1rem 0;max-width:640px;scroll-margin-top:130px}.tua h4{margin:0 0 .6rem}.tua svg.tua-d{display:block;width:100%;max-width:460px;height:auto;margin:auto;font-family:inherit}.tua-h{font-weight:700;margin:.2rem 0 .5rem}.tua-x{min-height:8.6em;margin:.6rem 0;font-size:1.05rem}.tua-b{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.tua-b button{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;min-width:44px;padding:.4rem .8rem;cursor:pointer}.tua-b button.tua-go{background:#0e756e;border-color:#0e756e;color:#fff;flex:1 1 9rem}.tua-e{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.3rem}.tua-e button{min-width:0;padding:.2rem}.tua-e button[aria-current]{background:#0e756e;border-color:#0e756e;color:#fff}.tua button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.tua .note{margin:.6rem 0 0}@media(min-width:560px){.tua-x{min-height:5.4em}}@media print{.tua{display:none}}';
     document.head.appendChild(st);
   }
+  /* ---------- plein écran : celui du navigateur s'il existe, sinon (iPhone) le tutoriel recouvre toute la page ---------- */
+  var cssP = false;
+  window.MTS_PLEIN = function (box, btn) {
+    if (!cssP) {
+      cssP = true; var st = document.createElement('style');
+      st.textContent = 'html.mts-pl,html.mts-pl body{overflow:hidden}.mts-plein{position:fixed!important;inset:0;z-index:2147483000;width:100%!important;height:100%!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;background:var(--card,#fff);padding:max(.8rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(.8rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))!important}' +
+        '.mts-plein>h4,.mts-plein>.note{display:none}.mts-plein>p{flex:none;width:100%;max-width:60rem;margin:.3rem auto;font-size:clamp(1.15rem,3.4vmin,2.4rem);line-height:1.4}.mts-plein>p:nth-of-type(1){font-size:clamp(1.25rem,3.8vmin,2.6rem)}.mts-plein>svg{flex:1 1 0;min-height:160px;width:100%!important;max-width:none!important;height:auto}.mts-plein>div{flex:none;width:100%;max-width:60rem;margin:.3rem auto}' +
+        '@media (orientation:landscape) and (max-height:560px){.mts-plein{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:1rem}.mts-plein>*{grid-column:2}.mts-plein>svg{grid-column:1;grid-row:1/5;height:100%;min-height:0}.mts-plein>p{min-height:0;font-size:1.05rem}.mts-plein>p:nth-of-type(1){font-size:1.1rem}}';
+      document.head.appendChild(st);
+    }
+    var on = false, veille = null, R = box.requestFullscreen || box.webkitRequestFullscreen;
+    function natif() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function eveil() { try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { if (on) veille = w; else w.release(); }, function () {}); } catch (e) {} }
+    function etat(v) {
+      on = v; box.classList.toggle('mts-plein', v); document.documentElement.classList.toggle('mts-pl', v);
+      btn.textContent = v ? '✕ Réduire' : '⛶ Plein écran'; btn.setAttribute('aria-pressed', v);
+      if (v) eveil(); else { if (veille) { try { veille.release(); } catch (e) {} veille = null; } box.scrollIntoView({ block: 'nearest' }); }
+    }
+    function sortir() { if (natif() === box) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} } if (on) etat(false); btn.focus({ preventScroll: true }); }
+    btn.textContent = '⛶ Plein écran'; btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () { if (on) { sortir(); return; } etat(true); if (R) try { var p = R.call(box); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (on && !natif()) etat(false); }); });
+    document.addEventListener('keydown', function (e) { if (on && e.key === 'Escape') sortir(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) eveil(); });
+  };
+
   window.MTS_TUTO = function (box, o) {
     style(); var N = o.scenes.length, voixOn = PARLE, sc = 0, ph = 0, joue = false, fini = false, commence = false, tour = 0, tm = 0, garde = null;
     box.className = 'tua';
-    box.innerHTML = '<h4>' + o.titre + '</h4><p class="tua-h"></p><svg class="tua-d" viewBox="0 0 340 230" role="img"></svg><p class="tua-x"></p><div class="tua-b"><button type="button" class="tua-go"></button><button type="button" class="tua-p" aria-label="' + t.pv + '" title="' + t.pv + '">⏮</button><button type="button" class="tua-n" aria-label="' + t.nx + '" title="' + t.nx + '">⏭</button><button type="button" class="tua-v"></button></div>' +
+    box.innerHTML = '<h4>' + o.titre + '</h4><p class="tua-h"></p><svg class="tua-d" viewBox="0 0 340 230" role="img"></svg><p class="tua-x"></p><div class="tua-b"><button type="button" class="tua-go"></button><button type="button" class="tua-p" aria-label="' + t.pv + '" title="' + t.pv + '">⏮</button><button type="button" class="tua-n" aria-label="' + t.nx + '" title="' + t.nx + '">⏭</button><button type="button" class="tua-v"></button><button type="button" class="tua-f"></button></div>' +
       '<div class="tua-b tua-e">' + o.scenes.map(function (s, i) { return '<button type="button" aria-label="' + (i ? t.et + ' ' + i : t.sec) + (LG === 'fr' ? ' : ' : ': ') + s[0] + '">' + (i || '!') + '</button>'; }).join('') + '</div><p class="note">' + (PARLE ? o.note : t.no) + '</p>';
     function q(c) { return box.querySelector('.tua-' + c); }
     var H = q('h'), D = q('d'), X = q('x'), GO = q('go'), P = q('p'), NX = q('n'), VX = q('v'), E = [].slice.call(q('e').children);
@@ -59,6 +86,6 @@
     E.forEach(function (b, i) { b.onclick = function () { aller(i); }; });
     document.addEventListener('mts-tuto', function (e) { if (e.detail !== box) pause(); }); /* un seul tutoriel parle à la fois */
     document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); }); window.addEventListener('pagehide', pause);
-    aller(0); if (box.id && location.hash === '#' + box.id) box.scrollIntoView();
+    window.MTS_PLEIN(box, q('f')); aller(0); if (box.id && location.hash === '#' + box.id) box.scrollIntoView();
   };
 })();

@@ -28,7 +28,7 @@
   document.head.appendChild(st);
   box.className = 'pta';
   box.innerHTML = '<h4>' + t.h + '</h4><p class="pta-h" id="ptaH"></p><svg class="pta-d" id="ptaS" viewBox="0 0 340 230" role="img"></svg><p class="pta-x" id="ptaT"></p>' +
-    '<div class="pta-b"><button type="button" class="pta-go" id="ptaGo"></button><button type="button" id="ptaP" aria-label="' + t.pv + '" title="' + t.pv + '">⏮</button><button type="button" id="ptaN" aria-label="' + t.nx + '" title="' + t.nx + '">⏭</button><button type="button" id="ptaV"></button></div>' +
+    '<div class="pta-b"><button type="button" class="pta-go" id="ptaGo"></button><button type="button" id="ptaP" aria-label="' + t.pv + '" title="' + t.pv + '">⏮</button><button type="button" id="ptaN" aria-label="' + t.nx + '" title="' + t.nx + '">⏭</button><button type="button" id="ptaV"></button>' + (window.MTS_PLEIN ? '<button type="button" id="ptaF"></button>' : '') + '</div>' +
     '<div class="pta-b pta-e" id="ptaE">' + t.s.map(function (s, i) { return '<button type="button" aria-label="' + (i ? t.et + ' ' + i : t.sec) + (LG === 'fr' ? ' : ' : ': ') + s[0] + '">' + (i || '!') + '</button>'; }).join('') + '</div><p class="note">' + t.n + '</p>';
   function $(i) { return document.getElementById(i); }
 
@@ -175,6 +175,7 @@
   document.addEventListener('mts-tuto', function (e) { if (e.detail !== box) pause(); }); /* un seul tutoriel parle à la fois */
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); }); window.addEventListener('pagehide', pause);
   if (!PARLE) box.querySelector('.note').textContent = t.no;
+  if (window.MTS_PLEIN) window.MTS_PLEIN(box, $('ptaF'));
   aller(0);
   if (location.hash === '#pardini-tuto-anim') box.scrollIntoView();
 })();
