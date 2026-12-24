@@ -147,6 +147,11 @@ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
 /* juge : toujours rouge, jamais de rose (sur-titres compris) */
 :root[data-mts-site="juge"]{--mts-acc-texte:#c00d1e}
 @media (prefers-color-scheme:dark){:root[data-mts-site="juge"]{--mts-acc-texte:#ff5a4d}}
+/* qcm : sur-titres en bleu, pas dans l'orange par défaut ; variante claire en mode sombre */
+:root[data-mts-site="qcm"]{--mts-acc-texte:#0369a1}
+@media (prefers-color-scheme:dark){
+  :root[data-mts-site="qcm"],:root[data-mts-site="qcm"] [style*="--acc:#0369a1" i]{--acc:#38BDF8!important;--mts-acc-texte:#38BDF8}
+}
 /* Couleurs de rubrique et de site écrites dans les pages (style="--acc:#…", "--t:#…", "--navc:#…", "--c:#…") :
    variante foncée, pour les textes écrits dans cette couleur comme pour les textes blancs posés dessus. */
 [style*="--acc:#12938a" i],[style*="--acc: #12938a" i]{--acc:#0e756e!important;--mts-acc-texte:#0e756e}
