@@ -1,13 +1,19 @@
 /* Tutoriel animé et parlé : lecteur commun (scènes, voix, boutons). Une scène = une étape ; une phrase = un moment du dessin, dit et écrit en même temps.
    MTS_TUTO(conteneur, { titre, note, scenes: [[titre, [phrases]]…], dessins: [f(u)…] }) ; u = numéro de la phrase + avancement (0 à 1).
    Voix : synthèse vocale de l'appareil ; test, vitesse et volume dans « La voix » (js/voix-commune.js). Rien ne part sans un appui sur « Démarrer ».
-   Textes des boutons en français ; ajouter une langue dans TX pour les traductions. Utilisé par js/pardini-tuto-detente.js.
-   MTS_PLEIN(conteneur, bouton) : le bouton « Plein écran », aussi utilisé par js/pardini-tuto-visee-fr.js.
+   Textes des boutons en 6 langues (TX). Utilisé par js/pardini-tuto-detente.js.
+   MTS_PLEIN(conteneur, bouton) : le bouton « Plein écran », aussi utilisé par js/pardini-tuto-visee.js.
    MTS_BARRE(élément, nombre d'étapes) : la barre de progression, demandée par la charte pour toute animation guidée. */
 (function () {
   'use strict';
   if (window.MTS_TUTO) return;
-  var TX = { fr: { loc: 'fr-FR', go: 'Démarrer', pa: 'Pause', re: 'Reprendre', en: 'Recommencer', pv: 'Étape précédente', nx: 'Étape suivante', von: 'Voix', vof: 'Voix coupée', et: 'Étape', av: 'Avancement de l’animation', sec: 'Sécurité', no: 'Ce navigateur ne propose pas de voix : suivez le texte sous le dessin.' } };
+  var TX = { fr: { loc: 'fr-FR', go: 'Démarrer', pa: 'Pause', re: 'Reprendre', en: 'Recommencer', pv: 'Étape précédente', nx: 'Étape suivante', von: 'Voix', vof: 'Voix coupée', et: 'Étape', av: 'Avancement de l’animation', sec: 'Sécurité', pl: 'Plein écran', rd: 'Réduire', no: 'Ce navigateur ne propose pas de voix : suivez le texte sous le dessin.' },
+    en: { loc: 'en-GB', go: 'Start', pa: 'Pause', re: 'Resume', en: 'Start again', pv: 'Previous step', nx: 'Next step', von: 'Voice', vof: 'Voice off', et: 'Step', av: 'Animation progress', sec: 'Safety', pl: 'Full screen', rd: 'Exit', no: 'This browser has no voice: follow the text below the drawing.' },
+    de: { loc: 'de-DE', go: 'Starten', pa: 'Pause', re: 'Fortsetzen', en: 'Noch einmal', pv: 'Vorheriger Schritt', nx: 'Nächster Schritt', von: 'Stimme', vof: 'Stimme aus', et: 'Schritt', av: 'Fortschritt der Animation', sec: 'Sicherheit', pl: 'Vollbild', rd: 'Verkleinern', no: 'Dieser Browser bietet keine Stimme: Folge dem Text unter der Zeichnung.' },
+    es: { loc: 'es-ES', go: 'Empezar', pa: 'Pausa', re: 'Continuar', en: 'Volver a empezar', pv: 'Paso anterior', nx: 'Paso siguiente', von: 'Voz', vof: 'Voz apagada', et: 'Paso', av: 'Avance de la animación', sec: 'Seguridad', pl: 'Pantalla completa', rd: 'Reducir', no: 'Este navegador no ofrece voz: sigue el texto bajo el dibujo.' },
+    it: { loc: 'it-IT', go: 'Avvia', pa: 'Pausa', re: 'Riprendi', en: 'Ricomincia', pv: 'Passo precedente', nx: 'Passo successivo', von: 'Voce', vof: 'Voce disattivata', et: 'Passo', av: 'Avanzamento dell’animazione', sec: 'Sicurezza', pl: 'Schermo intero', rd: 'Riduci', no: 'Questo browser non offre una voce: segui il testo sotto il disegno.' },
+    pt: { loc: 'pt-PT', go: 'Começar', pa: 'Pausa', re: 'Continuar', en: 'Recomeçar', pv: 'Passo anterior', nx: 'Passo seguinte', von: 'Voz', vof: 'Voz desligada', et: 'Passo', av: 'Progresso da animação', sec: 'Segurança', pl: 'Ecrã inteiro', rd: 'Reduzir', no: 'Este navegador não tem voz: segue o texto por baixo do desenho.' }
+  };
   var LG = (document.documentElement.lang || 'fr').slice(0, 2), t = TX[LG] || TX.fr; if (!TX[LG]) LG = 'fr';
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var S = window.speechSynthesis, PARLE = !!(S && window.SpeechSynthesisUtterance);
@@ -38,11 +44,11 @@
     function eveil() { try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { if (on) veille = w; else w.release(); }, function () {}); } catch (e) {} }
     function etat(v) {
       on = v; box.classList.toggle('mts-plein', v); document.documentElement.classList.toggle('mts-pl', v);
-      btn.textContent = v ? '✕ Réduire' : '⛶ Plein écran'; btn.setAttribute('aria-pressed', v);
+      btn.textContent = v ? '✕ ' + t.rd : '⛶ ' + t.pl; btn.setAttribute('aria-pressed', v);
       if (v) eveil(); else { if (veille) { try { veille.release(); } catch (e) {} veille = null; } box.scrollIntoView({ block: 'nearest' }); }
     }
     function sortir() { if (natif() === box) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} } if (on) etat(false); btn.focus({ preventScroll: true }); }
-    btn.textContent = '⛶ Plein écran'; btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = '⛶ ' + t.pl; btn.setAttribute('aria-pressed', 'false');
     btn.addEventListener('click', function () { if (on) { sortir(); return; } etat(true); if (R) try { var p = R.call(box); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (on && !natif()) etat(false); }); });
     document.addEventListener('keydown', function (e) { if (on && e.key === 'Escape') sortir(); });
