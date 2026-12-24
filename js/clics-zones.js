@@ -138,8 +138,9 @@
     /* Walther et Hämmerli : mêmes phrases que Morini, autres numéros de vis ; côté dans l'autre sens (mêmes valeurs que walther-visees.html et hammerli-visees.html) */
     var num = function (h, c) { return [t.cm.vis[0].replace('1', h), t.cm.vis[1].replace('1', h), t.cm.vis[3].replace('2', c), t.cm.vis[2].replace('2', c)]; };
     AR.lp5 = { n: 'Walther LP500 (10 m)', c: ['p10'], v: .8, vis: num(2, 3) }; AR.gsp = { n: 'Walther GSP500 (25 m)', c: ['p25', 'v25'], v: 5, vis: num(2, 3) }; AR.ap20 = { n: 'Hämmerli AP20 (10 m)', c: ['p10'], v: 1.4, vis: num(3, 5) }; }
-  /* Feinwerkbau P 8X : notice de mars 2026 ; en français seulement pour l'instant */
-  if (LG === 'fr') { AR.p8x = { n: 'Feinwerkbau P 8X (10 m)', c: ['p10'], v: 2, vis: SV }; AR.p8xc = { n: 'Feinwerkbau P 8X canon court (10 m)', c: ['p10'], v: 2.4, vis: SV }; }
+  /* Feinwerkbau P 8X : notice de mars 2026 */
+  AR.p8x = { n: 'Feinwerkbau P 8X (10 m)', c: ['p10'], v: 2, vis: SV };
+  AR.p8xc = { n: {"fr": "Feinwerkbau P 8X canon court (10 m)", "en": "Feinwerkbau P 8X, short barrel (10 m)", "de": "Feinwerkbau P 8X, Kurzlauf (10 m)", "es": "Feinwerkbau P 8X, cañón corto (10 m)", "it": "Feinwerkbau P 8X, canna corta (10 m)", "pt": "Feinwerkbau P 8X, cano curto (10 m)"}[LG], c: ['p10'], v: 2.4, vis: SV };
   function outil(box) {
     var K = 'mts-clics-zones', m = {}; try { m = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {}
     var rt = $('rcT'), rv = $('rcV'), arme = AR[m.arme] ? m.arme : '', cible = CI[m.cible] ? m.cible : 'p10', val = m.val && typeof m.val === 'object' ? m.val : {};
