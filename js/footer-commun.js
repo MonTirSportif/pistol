@@ -305,9 +305,10 @@
     handi: "annonce accessibilite-du-stand quiz-encadrant fiche-premier-accueil",
     iau: "carnet feuille-de-marque plan-de-saison ma-categorie",
     actu: "41e-cdf-edt-ras-le-cut 49e-cdf-ras-le-cut 49e-cdf-plan-de-tir mode-d-emploi-calendrier",
+    juge: "quiz",
     secu: "check-lists fiche-presque-accident"
   };
   var p = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index', l = VOIX[location.hostname.split('.')[0]];
   if (!l || l.split(' ').indexOf(p) < 0) return;
-  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=10'; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=11'; document.head.appendChild(s);
 })();

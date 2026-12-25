@@ -6,6 +6,7 @@
    Pour ajouter un outil : une ligne dans PAGES, puis son nom dans la liste VOIX de js/footer-commun.js. Clé = site/page, sans la langue.
      lire  : zones lues, chacune avec son bouton. Chaîne = sélecteur, ou { z: sélecteur, pause: ms entre les phrases, champs: 1 (champs remplis), chaque: 1 (un bouton par élément) }
      auto  : 'annonce', 'mlaic-minuterie', 'mlaic-commandements' ou 'sequence'
+     Un bouton n'est pas lu, sauf s'il porte data-lire (les réponses d'un quiz).
      parle : 1 = l'outil a déjà sa propre voix, on ajoute seulement le test et les réglages ; vol: 0 = il a déjà son volume */
 (function () {
   'use strict';
@@ -34,6 +35,7 @@
     'iau/carnet': { lire: ['#cs-stats', '#cs-list'] }, 'iau/feuille-de-marque': { lire: ['#fm-t', '#fm-bilan', '#fm-liste'] }, 'iau/plan-de-saison': { lire: ['#ps-proch', '#ps-list'] }, 'iau/ma-categorie': { lire: ['#cat-out'] },
     'prep/cibles-hauteur': { lire: ['#hc-out'] }, 'prep/fiche-evaluation': { lire: [{ z: '#fe-app', champs: 1 }, '#fe-mes-fiches-zone'] }, 'prep/fiche-observation': { lire: [{ z: '#fo-app', champs: 1 }, '#fo-mes-fiches-zone'] },
     'prep/materiel-arme-detente': { lire: [] }, 'prep/ras-le-cut': { lire: ['#rlcO-out'] }, 'actu/41e-cdf-edt-ras-le-cut': { lire: ['#rlc-app'] }, 'actu/49e-cdf-ras-le-cut': { lire: ['#rlc-app'] }, 'actu/mode-d-emploi-calendrier': { lire: [] }, 'actu/49e-cdf-plan-de-tir': { lire: ['#pdt-app'] },
+    'juge/quiz': { lire: ['#qz'] },
     'secu/check-lists': { lire: [{ z: 'main ul.cl', chaque: 1 }] }, 'secu/fiche-presque-accident': { lire: [{ z: '#fiche-pa', champs: 1 }] },
     'rifle/ma-categorie': { lire: ['#cc-out'] }, 'qcm/qcm-fftir': { lire: [{ z: '#qcm fieldset.qq', chaque: 1 }, '#qcm-resultat'] }
   };
@@ -83,7 +85,7 @@
   window.addEventListener('pagehide', taire);
 
   /* ---------- ce qui est écrit à l'écran, en phrases ---------- */
-  var MUET = 'button,svg,script,style,canvas,iframe,img,noscript,[aria-hidden=true],.mts-vx', BLOC = /^(block|flex|grid|list-item|table|table-row|table-caption|flow-root)/;
+  var MUET = 'button:not([data-lire]),svg,script,style,canvas,iframe,img,noscript,[aria-hidden=true],.mts-vx', BLOC = /^(block|flex|grid|list-item|table|table-row|table-caption|flow-root)/;
   function visible(e) { return e.getClientRects().length > 0; }
   function phrases(zone) {
     var L = [], c = '', pre = '';
