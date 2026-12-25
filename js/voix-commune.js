@@ -33,7 +33,7 @@
     'handi/fiche-premier-accueil': { lire: ['#fa-qui', '#fa-situation', '#fa-securite', '#fa-poste', '#fa-observation', '#fa-suite'].map(function (z) { return { z: z, champs: 1 }; }) },
     'iau/carnet': { lire: ['#cs-stats', '#cs-list'] }, 'iau/feuille-de-marque': { lire: ['#fm-t', '#fm-bilan', '#fm-liste'] }, 'iau/plan-de-saison': { lire: ['#ps-proch', '#ps-list'] }, 'iau/ma-categorie': { lire: ['#cat-out'] },
     'prep/cibles-hauteur': { lire: ['#hc-out'] }, 'prep/fiche-evaluation': { lire: [{ z: '#fe-app', champs: 1 }, '#fe-mes-fiches-zone'] }, 'prep/fiche-observation': { lire: [{ z: '#fo-app', champs: 1 }, '#fo-mes-fiches-zone'] },
-    'prep/materiel-arme-detente': { lire: [] }, 'prep/ras-le-cut': { lire: ['#rlcO-out'] }, 'actu/41e-cdf-edt-ras-le-cut': { lire: ['#rlc-app'] }, 'actu/49e-cdf-ras-le-cut': { lire: ['#rlc-app'] }, 'actu/49e-cdf-plan-de-tir': { lire: ['#pdt-app'] },
+    'prep/materiel-arme-detente': { lire: [] }, 'prep/ras-le-cut': { lire: ['#rlcO-out'] }, 'actu/41e-cdf-edt-ras-le-cut': { lire: ['#rlc-app'] }, 'actu/49e-cdf-ras-le-cut': { lire: ['#rlc-app'] }, 'actu/mode-d-emploi-calendrier': { lire: [] }, 'actu/49e-cdf-plan-de-tir': { lire: ['#pdt-app'] },
     'secu/check-lists': { lire: [{ z: 'main ul.cl', chaque: 1 }] }, 'secu/fiche-presque-accident': { lire: [{ z: '#fiche-pa', champs: 1 }] },
     'rifle/ma-categorie': { lire: ['#cc-out'] }, 'qcm/qcm-fftir': { lire: [{ z: '#qcm fieldset.qq', chaque: 1 }, '#qcm-resultat'] }
   };
