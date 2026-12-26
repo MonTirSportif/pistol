@@ -1,0 +1,27 @@
+name: IndexNow, pages modifiées signalées à Bing (chaque nuit)
+on:
+  schedule:
+    - cron: "49 3 * * *"   # 3 h 49 UTC, soit 4 h 49 à Paris en hiver, après le sitemap général
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [".github/workflows/indexnow.yml"]
+permissions:
+  contents: write
+concurrency: indexnow
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/indexnow.py
+      - name: Enregistrer le dernier passage
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add .github/indexnow.json
+          git diff --cached --quiet && exit 0
+          git commit -m "IndexNow : passage du $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
