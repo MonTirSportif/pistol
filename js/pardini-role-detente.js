@@ -80,7 +80,7 @@
     /* le doigt, la queue de détente et la butée */
     s += '<path d="M34 30V96" stroke="' + C + '" stroke-dasharray="3 4" opacity=".5"/>';
     s += '<rect x="' + (x - 74) + '" y="50" width="70" height="28" rx="14" fill="#f0c9a8" stroke="' + C + '" stroke-width="1.5"/>';
-    s += '<path d="M' + x + ' 28q-8 36 2 68h9q-9 -33 0 -68Z" fill="' + A + '" stroke="' + C + '" stroke-width="1.5"/>';
+    s += '<path d="M' + (x - 5) + ' 28q16 34 0 68h9q16 -34 0 -68Z" fill="' + A + '" stroke="' + C + '" stroke-width="1.5"/>';
     s += '<path d="M' + (k.c + 11) + ' 56H' + (k.c + 34) + 'V72H' + (k.c + 11) + 'Z" fill="' + (v === 'TS' ? R : 'none') + '" stroke="' + C + '" stroke-width="1.5"/>' + T(k.c + 23, 48, 'TS', 'text-anchor="middle" font-weight="700"');
     /* les trois moments */
     [[34, k.a], [k.a, k.b], [k.b, k.c]].forEach(function (q, i) { var on = i === lar; s += '<rect x="' + q[0] + '" y="106" width="' + Math.max(0, q[1] - q[0]) + '" height="22" fill="' + ['#0e756e', '#a85f00', '#5b6673'][i] + '" fill-opacity="' + (on ? 1 : .55) + '"' + (on ? ' stroke="' + C + '" stroke-width="2"' : '') + '/>' + (q[1] - q[0] > 14 ? T((q[0] + q[1]) / 2, 122, i + 1, 'text-anchor="middle" font-weight="700" style="fill:#fff"') : ''); });

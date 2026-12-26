@@ -124,7 +124,7 @@
   function carnet(x, y, n) { var s = '<rect x="' + x + '" y="' + y + '" width="92" height="116" rx="7" fill="' + A + '" fill-opacity=".12" stroke="' + C + '" stroke-width="2"/>', i; for (i = 0; i < 5; i++) s += '<path d="M' + (x - 5) + ' ' + (y + 16 + i * 21) + 'h10" stroke="' + C + '" stroke-width="3"/>'; for (i = 0; i < 4; i++) { var a = lim(n - i); if (a > 0) s += '<path d="M' + (x + 18) + ' ' + (y + 25 + i * 23) + 'h' + 58 * a + '" stroke="' + A + '" stroke-width="5" stroke-linecap="round"/>'; } return s; }
   /* le pistolet, de côté ; c : ouverture du capot */
   function pistolet(c) {
-    return '<path d="M40 104H226V116H112L104 124H86L74 176H42L52 124L40 116Z" fill="' + A + '" fill-opacity=".25" stroke="' + C + '" stroke-width="2"/><path d="M92 124q2 22 22 20q10 -4 8 -20" fill="none" stroke="' + C + '" stroke-width="2"/><path d="M101 124q6 8 1 15" fill="none" stroke="' + C + '" stroke-width="4" stroke-linecap="round"/><path d="M214 104V92H222V104ZM42 104V90H52V104Z" fill="' + C + '"/>' +
+    return '<path d="M40 104H226V116H112L104 124H86L74 176H42L52 124L40 116Z" fill="' + A + '" fill-opacity=".25" stroke="' + C + '" stroke-width="2"/><path d="M92 124q2 22 22 20q10 -4 8 -20" fill="none" stroke="' + C + '" stroke-width="2"/><path d="M102 124q-7 8 1 15" fill="none" stroke="' + C + '" stroke-width="4" stroke-linecap="round"/><path d="M214 104V92H222V104ZM42 104V90H52V104Z" fill="' + C + '"/>' +
       '<path d="M58 104H112V97H58Z" fill="' + A + '" stroke="' + C + '" stroke-width="2" transform="rotate(' + (-b.lev * c) + ' 58 104)"/>';
   }
   /* la pesée : canon à la verticale, le poids pend à la queue de détente ; m : hauteur soulevée */
@@ -144,7 +144,7 @@
   function courbe(e, m, f, x) {
     x = x || {}; var k = geo(e), p = 34 + (k.c - 34) * f, s = '', bas = k.t < 500;
     if (x.bute) p = Math.min(p, k.b - 5);
-    s += '<rect x="' + (p - 66) + '" y="16" width="62" height="24" rx="12" fill="#f0c9a8" stroke="' + C + '" stroke-width="1.5"/><path d="M' + p + ' 0q-7 28 2 54h9q-9 -26 0 -54Z" fill="' + A + '" stroke="' + C + '" stroke-width="1.5"/>';
+    s += '<rect x="' + (p - 66) + '" y="16" width="62" height="24" rx="12" fill="#f0c9a8" stroke="' + C + '" stroke-width="1.5"/><path d="M' + (p - 5) + ' 0q14 27 0 54h9q14 -27 0 -54Z" fill="' + A + '" stroke="' + C + '" stroke-width="1.5"/>';
     var bt = x.bute ? k.b + 6 : k.c + 11; s += '<path d="M' + bt + ' 20h16v16h-16Z" fill="' + (m === 2 ? R : 'none') + '" stroke="' + C + '" stroke-width="1.5"/>';
     [[34, k.a], [k.a, k.b], [k.b, k.c]].forEach(function (z, i) { s += '<rect x="' + z[0] + '" y="60" width="' + Math.max(0, z[1] - z[0]) + '" height="20" fill="' + F[i] + '" fill-opacity="' + (m < 0 || m === i ? 1 : .4) + '"/>' + (z[1] - z[0] > 14 ? T((z[0] + z[1]) / 2, 75, i + 1, MID + GR + 'style="fill:#fff"') : ''); });
     s += '<path d="M34 88V212H238" fill="none" stroke="' + C + '"/><path d="M34 ' + Y(500) + 'H238" stroke="' + R + '" stroke-dasharray="4 4"/>' + T(6, Y(500) - 5, '500 g', 'style="fill:' + R + '"');

@@ -1,6 +1,6 @@
 /* MonTirSportif – site Pistolet : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-pistol-2026-12-24-mlaic6-steyr-k12vis-detente2b-roles-fpm-spb-marques-tutovisee-reglements-regler-tutoanim-pose-tutodetente-regl2-pointdur-plein-culasse-zones-peson-barre-pardini4-charte-steyr4-morini4-pardini6l-marques6l-zones6l-zonesmorini6l-etiq-fwb-fwbtuto-logomorini-led200-walther-hammerli-pardintro-fwb6l-walther6l-detentevideo2-vtheque3-voix11-sans-activite-anciens-quizd-trad';
+var VERSION = 'mts-pistol-2026-12-24-mlaic6-steyr-k12vis-detente2b-roles-fpm-spb-marques-tutovisee-reglements-regler-tutoanim-pose-tutodetente-regl2-pointdur-plein-culasse-zones-peson-barre-pardini4-charte-steyr4-morini4-pardini6l-marques6l-zones6l-zonesmorini6l-etiq-fwb-fwbtuto-logomorini-led200-walther-hammerli-pardintro-fwb6l-walther6l-detentevideo2-vtheque3-voix11-sans-activite-anciens-quizd-trad-sensdetente';
 var PRECACHE = [
   "js/timer-commun.js?v=1",
   "./",
@@ -24,9 +24,9 @@ var PRECACHE = [
   "regler-son-pistolet.html",
   "reglage-clics.html",
   "js/tuto-anime.js?v=5",
-  "js/clics-zones.js?v=6",
+  "js/clics-zones.js?v=8",
   "platine-detente.html",
-  "js/platine-detente.js?v=20261224pg",
+  "js/platine-detente.js?v=20261226s",
   "js/platine-detente-tr.js?v=20261217e2",
   "analyse-match.html",
   "infos-pratiques.html",

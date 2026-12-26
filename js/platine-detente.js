@@ -153,7 +153,7 @@
     '<g data-k="vppc"><rect x="201.2" y="176" width="4" height="52" fill="' + C.pc + '"/><rect x="195" y="226" width="16" height="4" fill="' + C.pcD + '"/></g>' +
     '<g data-k="det"><rect data-k="vpc" x="117.6" y="130" width="4.2" height="29" fill="' + C.pc + '"/><rect data-k="vbl" x="179.8" y="139.4" width="3.2" height="29.4" fill="' + C.gr + '"/>' +
     '<polygon points="114.2,140.6 236.3,155.6 236.3,161 114.2,153" ' + P_ + '/><rect x="153" y="151.6" width="6" height="44" ' + P_ + '/><rect x="137.9" y="193.6" width="17" height="5" ' + P_ + '/>' +
-    '<path d="M 138 174.5 Q 116 192 136 211 Q 128 192 138 174.5 Z" ' + P_ + '/></g>' +
+    '<path d="M 126 174.5 Q 148 192 128 211 Q 136 192 126 174.5 Z" ' + P_ + '/></g>' +
     '<circle cx="131" cy="147.8" r="3.8" fill="' + C.red + '"/>' +
     '<g data-k="doigt" opacity="0"><path d="M 90 203 L 114 203 M 108 198 L 114 203 L 108 208" fill="none" stroke="' + C.spring + '" stroke-width="2"/></g>' +
     '<text data-k="pan" x="22" y="92" font-size="13" font-weight="600" fill="' + C.redD + '" opacity="0">' + esc(T.fire) + '</text>' +
