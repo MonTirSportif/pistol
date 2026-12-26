@@ -2,87 +2,87 @@
  "actu.montirsportif.com": {
   "depot": "MonTirSportif/actu",
   "cle": "06738d93dc362deba70f47e67a6b24ad",
-  "commit": "753872f96c00a5fde233b38321c3939682be98f4"
+  "commit": "2f792d95fed5fb2376772103116468d1e7af2c76"
  },
  "club.montirsportif.com": {
   "depot": "MonTirSportif/club",
   "cle": "88185d86586ab8e56822266e50d2ca33",
-  "commit": "993502f017486d82bfb187488b74c87f0d338d2c"
+  "commit": "bc69ac9be57a56e80bd86be3715cc61e3fe613d1"
  },
  "ctslv.montirsportif.com": {
   "depot": "MonTirSportif/CTSLV",
   "cle": "0354357db439517670f74b6354a698ea",
-  "commit": "e0706d4e4e00870786fc0927fac0aca1394ba192"
+  "commit": "d0f4fbb51800487313bc58e7e66dbb9e6c9d1cd6"
  },
  "edt.montirsportif.com": {
   "depot": "MonTirSportif/edt",
   "cle": "f8903ea5570e131d9afdafb981fc2b81",
-  "commit": "88a3d5e456a00113ee51c9da7b6015cd3d1dd18f"
+  "commit": "0957933c595e580ac2fba2fb853ac58d193549d8"
  },
  "guide.montirsportif.com": {
   "depot": "MonTirSportif/Guide",
   "cle": "a421a6e5342cd9ee71fd0287a4db8555",
-  "commit": "7945acedf1bc6c84976aa4a3788c0c4c7029f5a1"
+  "commit": "8f701cb9c848a73b535266a8ae4307500c869252"
  },
  "handi.montirsportif.com": {
   "depot": "MonTirSportif/handi",
   "cle": "46fcf1b47b09af0b85a5249e8eabd6d5",
-  "commit": "b22bb4a1417cacdd8c9aa2e7018156592b7995c3"
+  "commit": "0b587780c03c76fd4f3b572afe809d378640c2c8"
  },
  "iau.montirsportif.com": {
   "depot": "MonTirSportif/iau",
   "cle": "10d694e682817ea1fbc2a5bfad15f617",
-  "commit": "d81945cac3ae70a5a7277b46dfea74a1fdd7e2c7"
+  "commit": "ed20e4f67773ce32707aa008a487c2f5130278c1"
  },
  "juge.montirsportif.com": {
   "depot": "MonTirSportif/juge",
   "cle": "e25134b856c95dc087ded7bb9e7c45a0",
-  "commit": "c384be8d4a7a8106ee66fb009526caead3fe67e8"
+  "commit": "53af979b5d1671fe218b81b4074b2f1a8d66da3d"
  },
  "mlaic.montirsportif.com": {
   "depot": "MonTirSportif/MLAIC",
   "cle": "01d526eb6bbb74c1eca9e46f8145b587",
-  "commit": "52f064fcafba2b2f4a21fb0609baf93f51b1636f"
+  "commit": "3dc1640a5fc3081bc1b9feb5816a07ceae541e91"
  },
  "pistol.montirsportif.com": {
   "depot": "MonTirSportif/pistol",
   "cle": "dda6a173827d2edb689c6c97056caa0c",
-  "commit": "84ef071fbb02c29c1baee9b2edd3f6311f796e89"
+  "commit": "d24dbc0f4c5c5633021279c8483af59f8b781fd6"
  },
  "prep.montirsportif.com": {
   "depot": "MonTirSportif/prep",
   "cle": "c2e01b8c2aa7e9594087a2bfd51ff81a",
-  "commit": "af07bdefa13d91a28d2b85d850dba7646c6260de"
+  "commit": "58fb8c7f2de2b99b830351b592c44da4d5d3e430"
  },
  "prov.montirsportif.com": {
   "depot": "MonTirSportif/prov",
   "cle": "85f5aa31d341e1ef5fa66bbe41e3b1d1",
-  "commit": "6ad2d11973cc394547434aa12637632f4e7dcf48"
+  "commit": "e1002d32b6261487a62e80b0bc4834687d63f5a0"
  },
  "qcm.montirsportif.com": {
   "depot": "MonTirSportif/Qcm",
   "cle": "539091278d2258eb0befb493752bf344",
-  "commit": "38b54433e774e50c13fb136d8624c86abc1235b7"
+  "commit": "4e2066a9696484733241eacfee4c7a839bb94b84"
  },
  "rifle.montirsportif.com": {
   "depot": "MonTirSportif/rifle",
   "cle": "7d64e1f335ec43a7c909a7e2fed2133c",
-  "commit": "5d32e80711249e3826d363253a6ab22e0047d332"
+  "commit": "9759bb407c8559ab6976c04f80ef6afc6996b440"
  },
  "secu.montirsportif.com": {
   "depot": "MonTirSportif/Secu",
   "cle": "c5e6611914e4ad33d12d7dd1ecccb1ff",
-  "commit": "343ae2b2c911f3af1b0e0879cada77ce011b2b65"
+  "commit": "4f8d4db724b4defd167b6475e0867c8f07849a33"
  },
  "sq.montirsportif.com": {
   "depot": "MonTirSportif/sq",
   "cle": "3d2013a417c6773f49b02c48464b9156",
-  "commit": "b9f707be1cf04d2a58ff615fce19e8f22f3fade5"
+  "commit": "649c8ebea9539bfe12b156dbfa35327a875e8701"
  },
  "tar.montirsportif.com": {
   "depot": "MonTirSportif/tar",
   "cle": "03578bf03d2844a0d45214c7222356df",
-  "commit": "aaa4b48185492ec1615352606aeaf3e961423559"
+  "commit": "2a7f441eb42ad25d4ae0bb32fa4b2fca58d3d60d"
  },
  "thot.montirsportif.com": {
   "depot": "MonTirSportif/THOT",
@@ -92,6 +92,6 @@
  "tsa.montirsportif.com": {
   "depot": "MonTirSportif/TSA",
   "cle": "04f2bdd64122a63d4ac8d8c65138dbd3",
-  "commit": "1059d7e83d69f50ea9c7a5561033e9726c8a3368"
+  "commit": "3aab53f692ef5910490ac39511e12cc3ae29db98"
  }
 }
