@@ -10,12 +10,15 @@
    Sans cookies : consentement « refusé » envoyé à Clarity (aucun cookie déposé) ; désactiver aussi les cookies dans les paramètres du projet.
    Données personnelles masquées : champs mail et mot de passe, compte MonTirSportif (Mon espace), groupe SQ Air, ligne de synchronisation de Mes séries.
    Pas de Clarity si le navigateur envoie le signal Global Privacy Control, ni dans les cadres (ponts du guide), ni hors des sites montirsportif.com.
+   Pas de Clarity non plus sur les pages d'inscription aux matchs du site prov.
    Voir la page Confidentialité (pistol) et la page Chartes (guide). */
 (function () {
   var CLARITY_ID = 'vol43abit4';
   if (!CLARITY_ID || window.clarity || window.top !== window.self) return;
   if (!/(^|\.)montirsportif\.com$/.test(location.hostname)) return;
   if (navigator.globalPrivacyControl === true) return;
+  /* inscriptions aux matchs (prov) : noms, licences et coordonnées de tireurs affichés après le chargement, donc jamais de Clarity */
+  if (location.hostname === 'prov.montirsportif.com' && /^\/inscription/.test(location.pathname)) return;
   try {
     var PRIVE = 'input[type=email],input[type=password],#me-compte,#me-groupe,#me-cdf,#sqg-app,#pdt-sync,#pw-in,[data-mts-prive]';
     Array.prototype.forEach.call(document.querySelectorAll(PRIVE), function (el) { el.setAttribute('data-clarity-mask', 'true'); });
