@@ -298,7 +298,7 @@
 (function () {
   if (window.top !== window.self) return;
   var VOIX = {
-    pistol: "chrono-tsv minuteries-de-tir timer-match platine-detente marque-pardini pardini-visees pardini-detente marque-steyr steyr-visees steyr-detente morini-visees morini-detente walther-visees walther-detente hammerli-visees hammerli-detente feinwerkbau-reglages annonce sequence-de-tir sequence-exercice carnet-de-seance feuille-de-match analyse-match test-reactivite ma-progression mon-plan-de-saison reglage-clics ma-categorie faire-le-point lecteur-scatt triggerpressure-direct",
+    pistol: "chrono-tsv minuteries-de-tir timer-match platine-detente marque-pardini pardini-visees pardini-detente marque-steyr steyr-visees steyr-detente morini-visees morini-detente regler-son-pistolet walther-visees walther-detente hammerli-visees hammerli-detente feinwerkbau-reglages annonce sequence-de-tir sequence-exercice carnet-de-seance feuille-de-match analyse-match test-reactivite ma-progression mon-plan-de-saison reglage-clics ma-categorie faire-le-point lecteur-scatt triggerpressure-direct",
     rifle: "timer-match annonce ma-categorie",
     tar: "commandements sequenceur annonce controle-avant-match mes-scores reglages seance-initiation suivi-moniteur",
     prep: "simulateur-visee materiel-arme-detente cibles-hauteur fiche-evaluation fiche-observation ras-le-cut",
@@ -313,5 +313,6 @@
   };
   var p = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index', l = VOIX[location.hostname.split('.')[0]];
   if (!l || l.split(' ').indexOf(p) < 0) return;
-  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=11'; document.head.appendChild(s);
+  if (p === 'regler-son-pistolet' && !document.getElementById('trop-haut-anim')) return; /* l'animation n'est pas encore traduite partout */
+  var s = document.createElement('script'); s.src = 'https://pistol.montirsportif.com/js/voix-commune.js?v=12'; document.head.appendChild(s);
 })();
