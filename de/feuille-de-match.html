@@ -295,7 +295,7 @@
 <header><div class="bar"><a aria-label="MonTirSportif — Startseite" class="logo" href="index.html"><img alt="Mein Sportschießen – MonTirSportif" src="../img/logo-de.webp" width="1533" height="449"/></a>
 <nav id="nav"><a data-c="#e5473d" data-v="accueil" href="index.html">Start</a><a data-c="#2c6fb7" data-v="epreuves" href="disciplines.html">Disziplinen</a><a data-v="outils" href="outils.html" data-c="#12938a">Meine Werkzeuge</a><a data-v="marques" href="materiel-par-marque.html" data-c="#12938a">Ausrüstung nach Marke</a><a data-c="#5a6676" data-v="infos" href="infos-pratiques.html">Sicherheit</a><a data-c="#44546a" data-v="faq" href="#faq">Häufige Fragen</a><a data-c="#44546a" data-v="a-propos" href="a-propos.html">Über uns</a></nav><button aria-label="Die Website durchsuchen" class="srch-btn" id="srch-btn" title="Suchen (Taste /)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Suchen</span></button></div></header>
 <main class="view" id="feuille-de-match" style="--acc:#0e756e"><div class="theme-head"><img class="th-illus" src="../img/illus/calendar-12938a.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Zurück</a><div class="kicker">Vorbereitung des Schützen › Werkzeuge</div><h1 id="fmTitle">Mein Wettkampfbogen</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-11">Aktualisiert am 11. Dezember 2026</time></p><p class="lead">Notiere deine Ergebnisse Schuss für Schuss, auf 10 m, 25 m oder 50 m, am Stand oder nach dem Wettkampf: Summen, Durchschnitte, Statistiken pro Schuss oder pro Scheibe und ein Verlauf deiner Wettkämpfe, direkt im Browser. Eine PDF-Seite entsteht mit einem Klick, zum Teilen oder Drucken.</p><nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#die-ergebnisse-importieren">Die Ergebnisse importieren</a></li><li><a href="#mein-bogen">Mein Bogen</a></li><li><a href="#statistiken">Statistiken</a></li><li><a href="#serien">Serien</a></li><li><a href="#distTitle">Verteilung der Ergebnisse</a></li><li><a href="#meine-wettkampfe">Meine Wettkämpfe</a></li></ul></nav></div>
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-28">Aktualisiert am 28. Dezember 2026</time></p><p class="lead">Notiere deine Ergebnisse Schuss für Schuss, auf 10 m, 25 m oder 50 m, am Stand oder nach dem Wettkampf: Summen, Durchschnitte, Statistiken pro Schuss oder pro Scheibe und ein Verlauf deiner Wettkämpfe, direkt im Browser. Eine PDF-Seite entsteht mit einem Klick, zum Teilen oder Drucken.</p><nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#die-ergebnisse-importieren">Die Ergebnisse importieren</a></li><li><a href="#mein-bogen">Mein Bogen</a></li><li><a href="#statistiken">Statistiken</a></li><li><a href="#serien">Serien</a></li><li><a href="#distTitle">Verteilung der Ergebnisse</a></li><li><a href="#meine-wettkampfe">Meine Wettkämpfe</a></li></ul></nav></div>
 <section class="first" id="feuille">
 <div id="fm">
 <!-- 1. Récupérer les scores -->
@@ -436,7 +436,7 @@
 <svg aria-label="Summe jeder Serie" class="chart" id="chart" role="img" viewbox="0 0 420 180"></svg>
 <div hidden="" id="tgtBox">
 <h2 id="tgtTitle">Treffer pro Scheibe</h2>
-<p class="muted" id="tgtHelp" style="margin:4px 0 8px">Scheiben von links nach rechts nummeriert, in Schussreihenfolge.</p>
+<p class="muted" id="tgtHelp" style="margin:4px 0 8px">Scheiben von links nach rechts nummeriert.</p>
 <div class="tgts" id="tgts"></div>
 </div>
 <div hidden="" id="serBox">
@@ -702,7 +702,7 @@ function drawTargets(){
   $('#tgtBox').hidden=false;
   const byT=hit||D.targets;
   $('#tgtTitle').textContent=D.ser?'Treffer pro Gong':hit?'Treffer pro Scheibe':D.targets?'Durchschnitt pro Scheibe':'Durchschnitt nach Schussnummer';
-  $('#tgtHelp').textContent=D.ser?"Schnellfeuerserien auf Gongs: Trefferquote jedes Gongs, von links nach rechts.":byT?"Scheiben von links nach rechts nummeriert, in Schussreihenfolge.":`Durchschnitt vom 1. bis zum ${D.shots}. Schuss jeder Serie: Finde den Schuss, bei dem du Ringe verlierst.`;
+  $('#tgtHelp').textContent=D.ser?"Schnellfeuerserien auf Gongs: Trefferquote jedes Gongs, von links nach rechts.":byT?"Scheiben von links nach rechts nummeriert.":`Durchschnitt vom 1. bis zum ${D.shots}. Schuss jeder Serie: Finde den Schuss, bei dem du Ringe verlierst.`;
   const res=rankStats();
   const ps=res.filter(r=>r.p!==null).map(r=>r.p);
   const mx=ps.length?Math.max(...ps):null,mn=ps.length?Math.min(...ps):null;

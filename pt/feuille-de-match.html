@@ -299,7 +299,7 @@
 <header><div class="bar"><a aria-label="MonTirSportif — início" class="logo" href="index.html"><img alt="Meu Tiro Desportivo – MonTirSportif" src="../img/logo-pt.webp" width="1038" height="449"/></a>
 <nav id="nav"><a data-c="#e5473d" data-v="accueil" href="index.html">Início</a><a data-c="#2c6fb7" data-v="epreuves" href="disciplines.html">Provas</a><a data-v="outils" href="outils.html" data-c="#12938a">As minhas ferramentas</a><a data-v="marques" href="materiel-par-marque.html" data-c="#12938a">O material por marca</a><a data-c="#5a6676" data-v="infos" href="infos-pratiques.html">Segurança</a><a data-c="#44546a" data-v="faq" href="#faq">Perguntas frequentes</a><a data-c="#44546a" data-v="a-propos" href="a-propos.html">Sobre</a></nav><button aria-label="Pesquisar no site" class="srch-btn" id="srch-btn" title="Pesquisar (tecla /)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Pesquisar</span></button></div></header>
 <main class="view" id="feuille-de-match" style="--acc:#0e756e"><div class="theme-head"><img class="th-illus" src="../img/illus/calendar-12938a.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Voltar</a><div class="kicker">Preparação do atirador › Ferramentas</div><h1 id="fmTitle">A minha folha de prova</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-11">Atualizado em 11 de dezembro de 2026</time></p><p class="lead">Registe os seus resultados tiro a tiro, a 10 m, 25 m ou 50 m, na carreira ou depois da prova: totais, médias, estatísticas por tiro ou por alvo e um histórico das suas provas, diretamente no navegador. Uma página PDF é criada num clique, para partilhar ou imprimir.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#importar-os-resultados">Importar os resultados</a></li><li><a href="#a-minha-folha">A minha folha</a></li><li><a href="#estatisticas">Estatísticas</a></li><li><a href="#series">Séries</a></li><li><a href="#distTitle">Distribuição dos valores</a></li><li><a href="#as-minhas-provas">As minhas provas</a></li></ul></nav></div>
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-28">Atualizado em 28 de dezembro de 2026</time></p><p class="lead">Registe os seus resultados tiro a tiro, a 10 m, 25 m ou 50 m, na carreira ou depois da prova: totais, médias, estatísticas por tiro ou por alvo e um histórico das suas provas, diretamente no navegador. Uma página PDF é criada num clique, para partilhar ou imprimir.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#importar-os-resultados">Importar os resultados</a></li><li><a href="#a-minha-folha">A minha folha</a></li><li><a href="#estatisticas">Estatísticas</a></li><li><a href="#series">Séries</a></li><li><a href="#distTitle">Distribuição dos valores</a></li><li><a href="#as-minhas-provas">As minhas provas</a></li></ul></nav></div>
 <section class="first" id="feuille">
 <div id="fm">
 <!-- 1. Récupérer les scores -->
@@ -445,7 +445,7 @@
 <svg aria-label="Total de cada série" class="chart" id="chart" role="img" viewbox="0 0 420 180"></svg>
 <div hidden="" id="tgtBox">
 <h2 id="tgtTitle">Impactos por alvo</h2>
-<p class="muted" id="tgtHelp" style="margin:4px 0 8px">Alvos numerados da esquerda para a direita, pela ordem de tiro.</p>
+<p class="muted" id="tgtHelp" style="margin:4px 0 8px">Alvos numerados da esquerda para a direita.</p>
 <div class="tgts" id="tgts"></div>
 </div>
 <div hidden="" id="serBox">
@@ -711,7 +711,7 @@ function drawTargets(){
   $('#tgtBox').hidden=false;
   const byT=hit||D.targets;
   $('#tgtTitle').textContent=D.ser?'Hits per gong':hit?'Hits per target':D.targets?'Average per target':'Average by shot number';
-  $('#tgtHelp').textContent=D.ser?"Rapid-fire series on gongs: hit rate of each gong, from left to right.":byT?"Targets numbered from left to right, in shooting order.":`Average from the 1st to the ${D.shots}th shot of each series: spot the shot where you lose points.`;
+  $('#tgtHelp').textContent=D.ser?"Rapid-fire series on gongs: hit rate of each gong, from left to right.":byT?"Alvos numerados da esquerda para a direita.":`Average from the 1st to the ${D.shots}th shot of each series: spot the shot where you lose points.`;
   const res=rankStats();
   const ps=res.filter(r=>r.p!==null).map(r=>r.p);
   const mx=ps.length?Math.max(...ps):null,mn=ps.length?Math.min(...ps):null;
