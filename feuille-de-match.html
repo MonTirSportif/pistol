@@ -300,7 +300,7 @@
 #fmTitle .code{display:block;font-size:.5em;color:var(--mut);margin-top:.25em;letter-spacing:.02em}
 @media (max-width:560px){#fm .tg b{font-size:1.2rem}#fm .lpnav b{font-size:1.25rem}}
 </style><main class="view" id="feuille-de-match" style="--acc:#0e756e"><div class="theme-head"><img class="th-illus" src="img/illus/calendar-12938a.svg" alt="" width="400" height="300"><a class="back" href="outils.html">← Retour</a><div class="kicker">Préparation du tireur › Les outils</div><h1 id="fmTitle">Ma feuille de match</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-11">Mis à jour le 11 décembre 2026</time></p><p class="lead">Notez vos points coup par coup, à 10 m, 25 m ou 50 m, au stand ou après le match : totaux, moyennes, statistiques par coup ou par cible et suivi de vos matchs, directement dans le navigateur. Une page PDF se crée en un clic, pour la partager ou l’imprimer.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#recuperer-les-scores">Récupérer les scores</a></li><li><a href="#ma-feuille">Ma feuille</a></li><li><a href="#statistiques">Statistiques</a></li><li><a href="#series">Séries</a></li><li><a href="#distTitle">Répartition des coups</a></li><li><a href="#mes-matchs">Mes matchs</a></li></ul></nav></div>
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-28">Mis à jour le 28 décembre 2026</time></p><p class="lead">Notez vos points coup par coup, à 10 m, 25 m ou 50 m, au stand ou après le match : totaux, moyennes, statistiques par coup ou par cible et suivi de vos matchs, directement dans le navigateur. Une page PDF se crée en un clic, pour la partager ou l’imprimer.</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#recuperer-les-scores">Récupérer les scores</a></li><li><a href="#ma-feuille">Ma feuille</a></li><li><a href="#statistiques">Statistiques</a></li><li><a href="#series">Séries</a></li><li><a href="#distTitle">Répartition des coups</a></li><li><a href="#mes-matchs">Mes matchs</a></li></ul></nav></div>
 <section class="first" id="feuille">
 <div id="fm">
   <!-- 1. Récupérer les scores -->
@@ -448,7 +448,7 @@
       <svg id="chart" class="chart" viewBox="0 0 420 180" role="img" aria-label="Total de chaque série"></svg>
       <div id="tgtBox" hidden>
         <h2 id="tgtTitle">Impacts par cible</h2>
-        <p class="muted" style="margin:4px 0 8px" id="tgtHelp">Cibles numérotées de gauche à droite, dans l'ordre de tir.</p>
+        <p class="muted" style="margin:4px 0 8px" id="tgtHelp">Cibles numérotées de gauche à droite.</p>
         <div class="tgts" id="tgts"></div>
       </div>
       <div id="serBox" hidden>
@@ -851,7 +851,7 @@ function drawTargets(){
   $('#tgtBox').hidden=false;
   const byT=hit||D.targets;
   $('#tgtTitle').textContent=D.ser?'Impacts par gong':hit?'Impacts par cible':D.targets?'Moyenne par cible':'Moyenne par rang de coup';
-  $('#tgtHelp').textContent=D.ser?"Séries de vitesse sur gongs : taux de touchés de chaque gong, de gauche à droite.":byT?"Cibles numérotées de gauche à droite, dans l'ordre de tir.":`Moyenne du 1er au ${D.shots}e coup de chaque série : repérez le coup où vous perdez des points.`;
+  $('#tgtHelp').textContent=D.ser?"Séries de vitesse sur gongs : taux de touchés de chaque gong, de gauche à droite.":byT?"Cibles numérotées de gauche à droite.":`Moyenne du 1er au ${D.shots}e coup de chaque série : repérez le coup où vous perdez des points.`;
   const res=rankStats();
   const ps=res.filter(r=>r.p!==null).map(r=>r.p);
   const mx=ps.length?Math.max(...ps):null,mn=ps.length?Math.min(...ps):null;
