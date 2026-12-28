@@ -2,7 +2,7 @@
  "actu.montirsportif.com": {
   "depot": "MonTirSportif/actu",
   "cle": "06738d93dc362deba70f47e67a6b24ad",
-  "commit": "2f792d95fed5fb2376772103116468d1e7af2c76"
+  "commit": "14232a6ebe82ad6aae07423e434f41a4e9a14ee4"
  },
  "club.montirsportif.com": {
   "depot": "MonTirSportif/club",
@@ -22,7 +22,7 @@
  "guide.montirsportif.com": {
   "depot": "MonTirSportif/Guide",
   "cle": "a421a6e5342cd9ee71fd0287a4db8555",
-  "commit": "a47a9a1b2b84ea253b9c92f4e2c398291ebc4a96"
+  "commit": "4cdc49395709ac47c95a74a9ce35975298763dc7"
  },
  "handi.montirsportif.com": {
   "depot": "MonTirSportif/handi",
@@ -47,17 +47,17 @@
  "pistol.montirsportif.com": {
   "depot": "MonTirSportif/pistol",
   "cle": "dda6a173827d2edb689c6c97056caa0c",
-  "commit": "bf588d6701d10797be5a04c96ea51f93f978bfc3"
+  "commit": "d229682d69583dea95a8778702890de67d60bd42"
  },
  "prep.montirsportif.com": {
   "depot": "MonTirSportif/prep",
   "cle": "c2e01b8c2aa7e9594087a2bfd51ff81a",
-  "commit": "06a747833d1deec23e51c7a919bffa9a554b5bf5"
+  "commit": "ff7d3d1191bb45fb955b7822b140fa63cbdbdee4"
  },
  "prov.montirsportif.com": {
   "depot": "MonTirSportif/prov",
   "cle": "85f5aa31d341e1ef5fa66bbe41e3b1d1",
-  "commit": "a20c41649e1f7d1f38358f66ac18851b7b021098"
+  "commit": "041b7a1524d8f8b9d06d5fe67ee94f6739b72c74"
  },
  "qcm.montirsportif.com": {
   "depot": "MonTirSportif/Qcm",
