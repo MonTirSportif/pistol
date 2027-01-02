@@ -22,7 +22,7 @@
  "guide.montirsportif.com": {
   "depot": "MonTirSportif/Guide",
   "cle": "a421a6e5342cd9ee71fd0287a4db8555",
-  "commit": "892995e98ddfc2930ba1f78b71b07a3d7b0609d3"
+  "commit": "e7a1a2dcfd301e6f700a84c8be33aab69d3ffd71"
  },
  "handi.montirsportif.com": {
   "depot": "MonTirSportif/handi",
@@ -47,7 +47,7 @@
  "pistol.montirsportif.com": {
   "depot": "MonTirSportif/pistol",
   "cle": "dda6a173827d2edb689c6c97056caa0c",
-  "commit": "2ffc3fd20f8054546e5b2b58885dba84c78c92d9"
+  "commit": "5f38edf7b2f0ca175fac76d4565c2a2e548d1f27"
  },
  "prep.montirsportif.com": {
   "depot": "MonTirSportif/prep",
